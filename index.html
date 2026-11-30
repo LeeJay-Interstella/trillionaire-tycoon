@@ -1746,7 +1746,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026113052,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026113053,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2492,9 +2492,9 @@ const thrLevel=th=>th<=0?0:th<10?1:th<30?2:th<50?3:4;
 // the cheapest way to lower threat right now: upgrade an owned good cause or buy a new one (cash only), best $ per 1% first
 function thrTip(){const opts=[];
  s.owned.forEach(o=>{const b=B[o.bid];if(b.rate>0||gemPay(b)||o.busy)return;const x=st(o);if(x.maxed)return;const g=x.threat-x.nThreat;if(g>0)opts.push({g,c:x.up,t:`Upgrade ${b.name} to level ${o.level+1}`,bid:b.id})});
- B.forEach(b=>{if(b.rate>0||!(b.threat<0)||gemPay(b)||b.secret||own(b.id)||!available(b))return;opts.push({g:-b.threat,c:buyPrice(b),t:`Buy a ${b.name}`})});
+ B.forEach(b=>{if(b.rate>0||!(b.threat<0)||gemPay(b)||b.secret||own(b.id)||!available(b))return;opts.push({g:-b.threat,c:buyPrice(b),t:`Buy a ${b.name}`,bid:b.id,buy:1})});
  if(!opts.length)return'';opts.sort((a,b)=>a.c/a.g-b.c/b.g);const ok=opts.filter(x=>x.c<=s.cash),o=ok[0]||opts[0];
- return `<div class="thrtip"><small>${ok.length?'Best way to lower it':'Save up for'}</small><b>${esc(o.t)}</b><span class="num">−${o.g.toFixed(1)}% for ${$m(o.c)}</span>${o.bid!=null?`<button type="button" data-act="goto" data-bid="${o.bid}">Show me</button>`:''}</div>`}
+ return `<div class="thrtip"><small>${ok.length?'Best way to lower it':'Save up for'}</small><b>${esc(o.t)}</b><span class="num">−${o.g.toFixed(1)}% for ${$m(o.c)}</span>${o.bid!=null?`<button type="button" data-act="${o.buy?'wishsee':'goto'}" data-bid="${o.bid}">Show me</button>`:''}</div>`}
 // The threat pop-up explains the risk in plain numbers: where you are on the scale, your odds of a raid this hour, what a raid would cost you right now,
 // what's pushing your threat up or down, what every level means, and the cheapest way down.
 const raidP=th=>th>0?Math.pow(Math.min(th,100)/100,2)*RAID:0,raidHour=th=>1-Math.pow(1-raidP(th),120);
@@ -4151,7 +4151,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'wishgo':wishGo(bid);break;
   case'shopback':backToShop();break;
   case'buy':buy(bid);break;
-  case'goto':plotSel=null;s.cur=s.owned.findIndex(o=>o.bid===bid);closeOv();upd();break;
+  case'goto':{plotSel=null;const gw=B[bid]?B[bid].w|0:0;closeOv();if(gw!==(s.world|0)&&worldOpen(gw))travel(gw);closeOv();s.cur=s.owned.findIndex(o=>o.bid===bid);upd();break} // a business on another island takes you to that island first
   case'upgrade':askUpgrade();break;case'gild':gildDlg();break;case'gildok':doGild(bid);break;case'goldinfo':openVault();break;case'vaultcollect':vaultCollect();break;case'vaultgild':{const b=B[bid];if(!b)break;const i=s.owned.findIndex(o=>o.bid===bid);if(i<0)break;plotSel=null;if((b.w|0)!==(s.world|0)&&worldOpen(b.w|0)){s.wlast=s.wlast||{};s.wlast[b.w|0]=bid;travel(b.w|0)}s.cur=s.owned.findIndex(o=>o.bid===bid);closeOv();stageSig='';upd();setTimeout(gildDlg,60);break}case'doupgrade':upgrade();break;
   case'vaultall':{vaultAll=!vaultAll;vaultRefresh();break}
   case'sell':askSell();break;case'dosell':sell();break;
