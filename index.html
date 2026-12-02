@@ -1753,7 +1753,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120158,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120259,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2103,7 +2103,7 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
   setTimeout(()=>digShow(o),0);
  }else if(o.busy){const b=B[o.bid];artEl.innerHTML=onStage(siteArt(0),-110,1.35);artEl.dataset.act='site';
   L+=`<div class="callout"><div class="timer num" id="ctimer"></div><div class="lbl">TAP TO SPEED UP</div></div>`;
-  panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat when ${o.busy==='up'?'done':d<0?'built':'it opens'}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">You'll go from ${thrShown()}% → <b style="color:${d<0?'var(--green)':'var(--red)'}">${Math.round(thrShown()+d)}%</b></p>`})()}</div></div>
+  panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat when ${o.busy==='up'?'done':d<0?'built':'it opens'}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">${(()=>{const a=thrShown(),z=thrAfter(d);return dealHeat()>0&&d<0&&z>=a?'During your shady deal, good causes can\'t lower your threat. They kick in once it pays out.':`You'll go from ${a}% → <b style="color:${z<a?'var(--green)':z>a?'var(--red)':'inherit'}">${z}%</b>${dealHeat()>0?' while your deal runs':''}`})()}</p>`})()}</div></div>
    <button class="finish" data-act="finish"><svg class="ff" viewBox="0 0 38 30"><polygon points="0,2 16,15 0,28"/><polygon points="16,2 32,15 16,28"/><rect x="32" y="2" width="5" height="26"/></svg><div><small>FINISH NOW</small><b class="num">${GEM}<span id="fcost"></span></b></div></button>`;
  }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';
   L+=`<div class="getmore" id="getmore" data-act="shop" hidden><span>GET MORE<br>BUSINESS HERE</span><i></i></div><div class="fullflag" id="fullflag" hidden>FULL!</div><div class="safeb num" id="safeb" hidden></div><div class="mgrfig" id="mgrfig" data-act="mgrtap" hidden><div class="tcall" id="tcall" hidden><b class="num" id="tcallT"></b><small>TRAINING · TAP TO SPEED UP</small></div><b class="mgrt num" id="mgrT"></b><svg class="mgrsd" viewBox="0 0 240 223" aria-hidden="true"><defs><filter id="bcsdb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M4 196 L78 236 L250 186 L176 146Z" fill="#000" opacity=".5" filter="url(#bcsdb)"/></svg><div class="mgrbx" role="button" aria-label="Manager on duty: open the shift"><img class="mgrbc" src="img/briefcase.webp" alt="" draggable="false"><i class="mgrsh"></i></div></div>
@@ -2470,6 +2470,9 @@ function shopBody(){let h=shopTabs(),lockedShown=0;const w=shopW!=null?shopW:s.w
 const shopBalHTML=()=>`<div class="sbal"><small>AVAILABLE CASH</small><b class="num">${COIN} <span id="sbCash">${money(s.cash)}</span></b></div><div class="sbal gem"><small>CRYSTALS</small><b class="num">${GEM} <span id="sbGem">${Math.floor(s.gems).toLocaleString('en-US')}</span></b></div><div class="sbal thr" id="sbThrT"><small>THREAT</small><b class="num" id="sbThr"></b></div>`;
 // threat as shown to the player: below zero shows as a minus
 const thrShown=()=>Math.round(threatRaw()-(cleanOn()?20:0));
+// what your threat would be after a change d to your empire's own threat. While a shady deal runs, your empire counts from zero
+// and the deal's risk sits on top, so a good cause only helps if your empire's threat is still above zero
+const thrAfter=d=>{const b=threatBase(),h=dealHeat(),r=h>0?Math.max(0,b+d)+h:b+d;return Math.round(r-(cleanOn()?20:0))};
 function sbThr(){const t=$('sbThrT'),b=$('sbThr');if(!t||!b)return;const v=thrShown(),lv=thrLevel(Math.max(0,v));b.textContent=(v<0?'−'+(-v):v)+'%';t.classList.toggle('cov',v<0);for(let i=1;i<=4;i++)t.classList.toggle('l'+i,lv===i)}
 // cash, crystals and threat bar under the sheet header (Select business and the Store)
 function addBal(){const h=document.querySelector('.sheet-h');if(h){const d=document.createElement('div');d.className='shopbal';d.innerHTML=shopBalHTML();h.after(d);sbThr()}}
@@ -2497,7 +2500,7 @@ function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
 // threat colour bands: 1 very low (blue), 2 low (orange), 3 medium (red), 4 high and very high (dark red)
 const thrLevel=th=>th<=0?0:th<10?1:th<30?2:th<50?3:4;
 // the cheapest way to lower threat right now: upgrade an owned good cause or buy a new one (cash only), best $ per 1% first
-function thrTip(){const opts=[];
+function thrTip(){if(dealHeat()>0&&threatBase()<=0)return`<div class="thrtip"><small>WHILE YOUR DEAL RUNS</small><b>Good causes can't help right now</b><span>Your threat is the deal's own risk until it pays out. Then your good causes cover you again.</span></div>`;const opts=[];
  s.owned.forEach(o=>{const b=B[o.bid];if(b.rate>0||gemPay(b)||o.busy)return;const x=st(o);if(x.maxed)return;const g=x.threat-x.nThreat;if(g>0)opts.push({g,c:x.up,t:`Upgrade ${b.name} to level ${o.level+1}`,bid:b.id})});
  B.forEach(b=>{if(b.rate>0||!(b.threat<0)||gemPay(b)||b.secret||own(b.id)||!available(b))return;opts.push({g:-b.threat,c:buyPrice(b),t:`Buy a ${b.name}`,bid:b.id,buy:1})});
  if(!opts.length)return'';opts.sort((a,b)=>a.c/a.g-b.c/b.g);const ok=opts.filter(x=>x.c<=s.cash),o=ok[0]||opts[0];
