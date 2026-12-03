@@ -1753,7 +1753,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120360,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120361,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2498,7 +2498,7 @@ function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
  dialog(`Sell ${esc(b.name)}`,`<div class="pic">${picArt(b)}</div><p>Sell <span class="hl">${esc(b.name.toUpperCase())}</span> for <span class="hlg num">${COIN} ${money(sellValue(o))}</span>?</p><p class="s">You get back ${b.sellT===3?'5% of its value':b.sellP+'% of what you invested'}, plus anything stored.</p>`,
  `<button class="no" data-act="close">No</button><button class="yes" data-act="dosell">Yes</button>`)}
 // threat colour bands: 1 very low (blue), 2 low (orange), 3 medium (red), 4 high and very high (dark red)
-const thrLevel=th=>th<=0?0:th<10?1:th<30?2:th<50?3:4;
+const thrLevel=th=>th<=0?0:th<20?1:th<50?2:th<100?3:4; // same bands as the threat pop-up: Low, Medium, High, Maximum
 // the cheapest way to lower threat right now: upgrade an owned good cause or buy a new one (cash only), best $ per 1% first
 function thrTip(){if(dealHeat()>0&&threatBase()<=0)return`<div class="thrtip"><small>WHILE YOUR DEAL RUNS</small><b>Good causes can't help right now</b><span>Your threat is the deal's own risk until it pays out. Then your good causes cover you again.</span></div>`;const opts=[];
  s.owned.forEach(o=>{const b=B[o.bid];if(b.rate>0||gemPay(b)||o.busy)return;const x=st(o);if(x.maxed)return;const g=x.threat-x.nThreat;if(g>0)opts.push({g,c:x.up,t:`Upgrade ${b.name} to level ${o.level+1}`,bid:b.id})});
@@ -4583,7 +4583,7 @@ function dealsAt(c,quiet){const L=s.deals;if(!L||!L.length)return;for(const d of
 function dealUI(){const b=$('dealBtn');if(!b)return;const t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,c)=>a.end-c.end),off=!!s.deal;
  const paid=(s.dealPaid||[]).length;b.hidden=!(off||run.length||paid);if(b.hidden)return;const dd=$('dealDot');dd.hidden=!(off||paid);dd.textContent=paid?'$':'1';dd.classList.toggle('cash',!!paid);b.classList.toggle('buzz',off||!!paid);
  const tg=$('dealTag');tg.hidden=!run.length;if(run.length)tg.textContent=dur((run[0].end-t)/1000);
- b.style.top='';if(ovKind==='deals'){document.querySelectorAll('.drun .t').forEach((e,i)=>{const L=(s.deals||[]).filter(d=>d.end>t&&d!==dealSkip());if(L[i])e.textContent=dur((L[i].end-t)/1000)});const cd=$('dealCd'),k=dealSkip();if(cd)cd.textContent=k&&k.end>t?dur((k.end-t)/1000):'paid out';const rk=$('dealRk');if(rk&&k)rk.textContent=riskTxt(dealRisk(k,ownTh(k,t,dealTh(t))));const ex=$('dealExp');if(ex&&s.deal)ex.textContent=dur(Math.max(0,s.deal.exp-t)/1000);if(!dealChat&&!s.deal&&$('dealExp'))openDeals()}}
+ b.style.top='';if(ovKind==='deals'){document.querySelectorAll('.drun .t').forEach((e,i)=>{const L=(s.deals||[]).filter(d=>d.end>t&&d!==dealSkip());if(L[i])e.textContent=dur((L[i].end-t)/1000)});const cd=$('dealCd'),k=dealSkip();if(cd)cd.textContent=k&&k.end>t?dur((k.end-t)/1000):'paid out';const ex=$('dealExp');if(ex&&s.deal)ex.textContent=dur(Math.max(0,s.deal.exp-t)/1000);if(!dealChat&&!s.deal&&$('dealExp'))openDeals()}}
 const dealSkip=()=>dealChat&&dealChat.reply==='in'?(s.deals||[]).find(x=>x.at===dealChat.offer.at):null;
 const bandCol=t=>t<10?'#7FD0F2':t<30?'#F5A63A':t<50?'#FF6B5A':'#FF4D3D';
 function dealRunHTML(skip){const t=now(),L=(s.deals||[]).filter(d=>d.end>t&&d!==skip);if(!L.length)return'';
@@ -4593,7 +4593,7 @@ function dealCard(d,th,live){const r=dealRisk(d,th),now_=Math.round(threatRaw()-
  <div><span>You pay</span><b class="num">${$m(d.cost)}</b></div>
  <div><span>You get back</span><b class="num g">${$m(d.pay)}</b></div>
  <div><span>Pays out in</span><b>${d.sec/60} min</b></div>
- <div><span>Deal threat</span><b style="color:${dcol(r)}" id="dealRk">${riskTxt(r)}</b></div>
+ <div><span>Adds to your threat</span><b class="num" style="color:${['#9AA49F','#7FD0F2','#F5A63A','#FF6B5A','#FF4D3D'][thrLevel(Math.max(0,now_)+d.add)]}">+${d.add}%</b></div>
  <div><span>If caught</span><b style="color:#F2A08A">Jail</b></div></div>
  <div class="dnote">🔒 Still in jail when it pays out? It's seized.<br>🚔 ${live?`Adding +${d.add}% to your threat while it runs`:`Your threat: ${pc(now_)} → <b style="color:#FF8A73">${pc(Math.max(0,now_)+d.add)}</b> while it runs. Good causes don't cover deals`}${dealSize(d)>=.01?`<br>📈 Big money draws attention: +${Math.round(dealSize(d)*100)}% threat`:''}</div></div>`}
 function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div class="dm in">${x}</div>`,out=x=>`<div class="dm out">${x}</div>`;
