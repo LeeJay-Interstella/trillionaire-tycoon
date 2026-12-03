@@ -1761,7 +1761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120366,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120367,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3670,7 +3670,7 @@ const Mentor=(()=>{
  const megaDone=lv=>!!(M().mega&&M().mega[lv]);
  const lvNow=()=>{const m=M();let l=Math.min(LV_TOP,m.lv||1);while(l<LV_TOP&&m.mega&&m.mega[l])l++;return l};
  const nextStep=lv=>{const P=passed(lv),f=LES.find(l=>!P[l[0]]);return f?f[0]:megaDone(lv)?null:'mega'};
- const qOf=(id,lv)=>[null,LX,LX2,LX3,LX4][lv][id];
+ const qOf=(id,lv)=>[null,LX,LX2,LX3,LX4][lv][id],qSet=(id,lv)=>lv===2?[LX2[id],...(LX2B[id]||[])]:[qOf(id,lv)];
  // the book's badge shows 1 when the next step on the trail hasn't been opened yet
  const unread=()=>{const lv=lvNow(),n=nextStep(lv);return n&&M().opened!==lv+':'+n?1:0};
  function dot(){const d=document.getElementById('bookDot');if(!d)return;const n=unread();d.hidden=!n;d.textContent=n>9?'9+':n}
@@ -3874,6 +3874,128 @@ const Mentor=(()=>{
   philanthropy:{q:"What makes giving most effective for a business?",a:["Sustained support for causes that fit its values","One big flashy donation","Giving only when caught","Never mentioning it"],why:"Consistent, genuine giving builds trust that lasts. One-off stunts are quickly forgotten."},
   rest:{q:"Which shows the best balance between playing and resting?",a:["Set things up to earn while you're away","Play every hour","Never log in","Collect by hand at 3am"],why:"The best empires run without you. Good setup turns your time off into earning time."},
   legacy:{q:"In the end, what's the best measure of a tycoon's success?",a:["What they built and how they built it","Only their net worth","How many rivals they beat","How fast they got rich"],why:"Money is the score, but legacy is what you leave behind: what you built, who you helped and how you did it."}};
+ // ---- Level 2 lessons ask five questions: the one in LX2 plus these four. The first answer is the right one ----
+ const LX2B={
+  revenue:[
+   {q:"A lemonade stand sells 50 cups at $2. What's its revenue?",a:["$100","$50","$52","$25"],why:"Revenue = cups sold × price = 50 × $2 = $100."},
+   {q:"Which of these is NOT revenue for a bakery?",a:["A bank loan","Selling bread","Selling cakes","A catering order"],why:"A loan is borrowed money you must pay back. Revenue comes from selling what you make."},
+   {q:"Revenue went up, but the owner has less money at the end of the month. How?",a:["Costs went up even more","Revenue can't go up","Customers paid too early","The prices were too low to count"],why:"Revenue is only what comes in. If costs grow faster, there's less left over."},
+   {q:"A gym has 200 members paying $30 a month. What's its monthly revenue?",a:["$6,000","$230","$3,000","$600"],why:"200 × $30 = $6,000 coming in every month, before any costs."}],
+  cashflow:[
+   {q:"Which business is most likely to run short of cash?",a:["One whose customers pay months later","One paid upfront in cash","One with savings in the bank","One with few bills"],why:"When money comes in late but bills go out now, the gap has to be covered somehow."},
+   {q:"What does 'cash flow' track?",a:["Money moving in and out over time","Only total sales","How much stock you hold","The value of your buildings"],why:"Cash flow is the timing of money in and money out, not just the totals."},
+   {q:"A builder gets paid when a job ends but pays workers every week. What should they do?",a:["Ask for part of the payment upfront","Take on bigger jobs","Pay workers less often","Ignore it, it evens out"],why:"Deposits and stage payments bring cash in sooner, so the weekly bills are covered."},
+   {q:"In the game, why collect cash from businesses often?",a:["So the money can be spent and earn more","Collecting raises your threat","It makes businesses fuller","It doesn't matter at all"],why:"Cash sitting in a business can't be reinvested. Collect it and put it to work."}],
+  capacity:[
+   {q:"A business holds $1,000 and earns $100 a minute. How long until it's full?",a:["10 minutes","100 minutes","1 minute","1,000 minutes"],why:"$1,000 ÷ $100 a minute = 10 minutes. After that it stops earning."},
+   {q:"A pizza shop has 10 seats and a queue out the door every night. What's limiting it?",a:["Capacity","Revenue","Reputation","Luck"],why:"Demand is there; the shop simply can't serve more people. More capacity means more sales."},
+   {q:"What happens to a full business in the game?",a:["It stops earning until you collect","It earns double","It closes for good","It raises your threat"],why:"A full till earns nothing more. Collect or upgrade capacity to keep it going."},
+   {q:"You're going to bed for 8 hours. Which business wastes the most?",a:["The one that fills in 1 hour","The one that fills in 10 hours","The one that fills in 8 hours","They all waste the same"],why:"The 1-hour one sits full for 7 hours, earning nothing. That's where capacity or a manager helps most."}],
+  passive:[
+   {q:"Which of these is passive income?",a:["Rent from a flat you own","Wages from a shift","Tips while waiting tables","Pay for a freelance job"],why:"Rent keeps coming without you working each hour. The others stop when you stop."},
+   {q:"What's the catch with most passive income?",a:["You usually need money or work up front","It's illegal","It never pays","It only works at night"],why:"Someone has to build or buy the asset first. The passive part comes after."},
+   {q:"In the game, what earns while you're offline?",a:["Your businesses, until they're full","Only taps","Nothing at all","Only gold"],why:"Businesses keep earning until they hit capacity. That's your passive income."},
+   {q:"A YouTuber makes a video once and it earns ads for years. What kind of income is that?",a:["Passive income","A salary","A loan","A one-off sale"],why:"The work was done once; the money keeps coming. That's passive."}],
+  reinvest:[
+   {q:"You earn $500. Which choice is reinvesting?",a:["Buying a machine that makes more","Buying a new phone","Keeping it under the bed","Giving it all away"],why:"Reinvesting means putting profit back into things that earn more."},
+   {q:"Why do big companies often reinvest most of their profit?",a:["To grow faster","Because they have to by law","To lower their sales","To avoid customers"],why:"Profit put back in builds more capacity, more products and more earnings."},
+   {q:"In the game, what's a good use of spare cash?",a:["Upgrading your best earners","Letting it pile up","Waiting for it to double itself","Ignoring your businesses"],why:"Upgrades raise earnings, which pays for the next upgrade sooner."},
+   {q:"Two players earn the same. One reinvests every hour, the other once a day. Who grows faster?",a:["The hourly reinvester","The daily one","They grow the same","Neither grows"],why:"Reinvesting sooner means the new earnings start sooner, and they stack up."}],
+  roi:[
+   {q:"An upgrade costs $100 and earns you $10 a minute more. How long to pay back?",a:["10 minutes","100 minutes","1 minute","It never does"],why:"$100 ÷ $10 = 10 minutes. After that, it's pure gain."},
+   {q:"What does ROI stand for?",a:["Return on investment","Rate of income","Risk of interest","Reward over inflation"],why:"Return on investment: what you get back compared with what you put in."},
+   {q:"Which has better ROI: spend $50 to earn $25, or spend $500 to earn $100?",a:["$50 to earn $25 (50%)","$500 to earn $100","They're the same","Can't compare"],why:"$25 ÷ $50 = 50%. $100 ÷ $500 = 20%. Smaller can be better value."},
+   {q:"Why compare ROI before buying?",a:["To spend money where it earns most","To spend the most money","To lower your threat","To buy the shiniest thing"],why:"Every dollar can only be spent once. ROI shows which choice earns most for it."}],
+  opportunity:[
+   {q:"You spend Saturday at a party instead of a $100 shift. What's the opportunity cost?",a:["The $100 you didn't earn","Nothing","The cost of the party","Sunday"],why:"Opportunity cost is what you give up by choosing something else."},
+   {q:"You buy upgrade A. What's the opportunity cost?",a:["The upgrade B you couldn't afford","Nothing, you got A","The time it took","Your threat"],why:"Money spent on A can't also be spent on B. The best option you gave up is the real cost."},
+   {q:"Why can keeping lots of cash be costly?",a:["It could be earning more elsewhere","Cash disappears","It raises your threat","It's illegal"],why:"Idle cash has an opportunity cost: everything it could have earned."},
+   {q:"A shop owner spends 3 hours doing their own accounts instead of selling. What's the hidden cost?",a:["The sales they could have made","Nothing, it was free","The pen they used","A bigger tax bill"],why:"Time is a resource too. Doing one thing means not doing another."}],
+  compounding:[
+   {q:"$100 grows 10% a year. How much after 2 years?",a:["$121","$120","$110","$200"],why:"Year 1: $110. Year 2: 10% of $110 is $11, so $121. Growth on growth."},
+   {q:"Why does compounding feel slow at first?",a:["The growth builds on a small amount","It doesn't work early","Banks hold it back","It only works for the rich"],why:"Early growth is small because the base is small. It speeds up as the base grows."},
+   {q:"Which grows more over 20 years: starting at 20 or starting at 30?",a:["Starting at 20","Starting at 30","The same","It depends on luck"],why:"Ten extra years of compounding can matter more than how much you start with."},
+   {q:"In the game, what compounds?",a:["Earnings spent on upgrades that earn more","Your threat","Plot sizes","The clock"],why:"Upgrades raise earnings, which fund more upgrades sooner. That loop is compounding."}],
+  diversify:[
+   {q:"A farmer grows only one crop and a disease wipes it out. What would have helped?",a:["Growing several crops","Growing more of the same crop","Raising prices","Buying a bigger tractor"],why:"Different crops don't all fail at once. That's diversifying."},
+   {q:"What does diversifying protect you from?",a:["One failure hurting everything","All risk forever","Paying tax","Customers"],why:"Spread out, one bad result only hits part of your income."},
+   {q:"Which owner is most diversified?",a:["Owns a café, a gym and a laundry","Owns three cafés on one street","Owns one huge café","Owns no businesses"],why:"Different kinds of business react differently to bad times."},
+   {q:"In the game, why own businesses on different islands?",a:["More income streams to grow","It lowers taps","It makes gold cheaper","It's required to collect"],why:"More businesses in more places means more ways to earn."}],
+  reputation:[
+   {q:"A restaurant gets a viral bad review. What's most likely?",a:["Fewer customers for a while","More customers forever","Nothing changes","Lower rent"],why:"Reputation shapes whether people trust you. Damage drives customers away."},
+   {q:"How do businesses build a good reputation?",a:["Treating customers well, consistently","One big advert","Lowering prices once","Hiding problems"],why:"Trust grows slowly from many good experiences."},
+   {q:"In the game, what helps your reputation with the police?",a:["Good causes","Shady deals","Full businesses","Tapping fast"],why:"Good causes lower your threat, making it less likely you get caught."},
+   {q:"Why do brands care about what they're linked to?",a:["Bad links can hurt their name","They don't care","It changes their taxes","It raises their prices"],why:"People judge you by the company you keep."}],
+  risk:[
+   {q:"Which is the riskier choice?",a:["Putting all your savings in one new idea","Keeping half in the bank","Spreading money across several ideas","Saving a little each month"],why:"Everything on one uncertain bet means one bad result can wipe you out."},
+   {q:"Why do riskier investments usually offer bigger rewards?",a:["To tempt people to take the risk","Because they always win","Because they're illegal","They don't"],why:"People need a bigger possible payout to accept a bigger chance of losing."},
+   {q:"What's a sensible rule for risky bets?",a:["Only risk what you can afford to lose","Bet everything to win big","Never take any risk","Bet more after you lose"],why:"If losing wouldn't ruin you, you can survive a bad result and try again."},
+   {q:"In the game, what's the risk of a shady deal?",a:["Getting caught and losing time and money","None at all","Your businesses grow","Gold disappears forever"],why:"The payout is tempting, but a raid can put you in jail and cost you."}],
+  legal:[
+   {q:"A shop sells fake brand-name goods to save money. What's the risk?",a:["Fines and losing the business","Nothing, everyone does it","Better reviews","Lower rent"],why:"Breaking the law can cost far more than the shortcut saves."},
+   {q:"Why do businesses follow safety rules even when it costs money?",a:["Accidents and fines cost much more","They have nothing better to do","It increases sales directly","Rules are optional"],why:"Rules protect people, and breaking them risks huge costs and lost trust."},
+   {q:"In the game, what happens when you get caught?",a:["You go to jail and lose earning time","You earn double","Nothing","Your threat goes up forever"],why:"Jail stops you playing for a while. That's lost earning time."},
+   {q:"What's the best way to stay out of trouble in the game?",a:["Keep your threat low with good causes","Do more shady deals","Never collect cash","Ignore the threat meter"],why:"Good causes lower your threat, so raids are less likely."}],
+  delegation:[
+   {q:"A busy owner hires someone to answer emails. Why might that pay off?",a:["The owner can focus on growing the business","Emails stop coming","It costs nothing","The owner can stop working forever"],why:"Delegating routine work frees your time for the decisions that matter most."},
+   {q:"What should you delegate first?",a:["Repeated tasks someone else can do well","Your biggest decisions","Nothing ever","Everything at once"],why:"Routine tasks are easiest to hand over; key decisions stay with you."},
+   {q:"In the game, what does a manager do?",a:["Keeps businesses earning while you're away","Doubles your taps","Lowers your threat","Builds new islands"],why:"A manager keeps earning going past full, so your time away still pays."},
+   {q:"Why do some owners struggle to grow?",a:["They try to do every job themselves","They hire too well","They have too much time","They delegate decisions"],why:"One person has limited hours. Growth needs other people's help."}],
+  salary:[
+   {q:"Why pay good staff a fair wage?",a:["They stay longer and work better","It's always cheaper to pay less","Pay doesn't matter","To raise prices"],why:"Replacing people is costly. Fair pay keeps good people."},
+   {q:"A manager costs $100 a day and brings in $300 more. Worth it?",a:["Yes, you're $200 better off","No, they cost money","Only on weekends","Can't tell"],why:"$300 − $100 = $200 extra a day. A good hire pays for themselves."},
+   {q:"What's a salary?",a:["A fixed amount paid regularly for work","A one-off bonus","Profit from shares","A loan"],why:"A salary is regular, set pay, often monthly."},
+   {q:"In the game, what does a manager's cut mean?",a:["They keep part of what they earn for you","They take all your cash","They raise your threat","They reduce your taps"],why:"You keep the rest, which is more than a full business that earns nothing."}],
+  scale:[
+   {q:"Why can a big bakery sell bread cheaper than a tiny one?",a:["Its costs are spread over more loaves","It uses worse flour","It pays no rent","It's lucky"],why:"Economies of scale: fixed costs shared across more items make each one cheaper."},
+   {q:"What's a fixed cost?",a:["A cost that stays the same however much you sell","A cost that changes with sales","A repair bill","A one-off fine"],why:"Rent and machines cost the same whether you sell 10 or 1,000."},
+   {q:"A T-shirt printer pays $1,000 for a machine. Cost per shirt for the machine at 100 shirts vs 1,000?",a:["$10 vs $1","$1 vs $10","$10 vs $10","$100 vs $1,000"],why:"$1,000 ÷ 100 = $10. $1,000 ÷ 1,000 = $1. More output, cheaper per item."},
+   {q:"What's scaling a business?",a:["Growing output without costs growing as fast","Weighing it","Making it smaller","Raising prices only"],why:"Scaling means you can grow a lot without costs growing just as much."}],
+  investing:[
+   {q:"What's the main goal of investing?",a:["Making your money grow over time","Spending it quickly","Hiding it","Paying more tax"],why:"Investing puts money into things expected to grow or pay you."},
+   {q:"Which is an investment?",a:["Buying shares in a company","Buying a takeaway","Paying a parking fine","Buying a cinema ticket"],why:"Shares can grow in value or pay dividends. The others are spending."},
+   {q:"In the game, what does gilding do?",a:["Doubles a business's earnings forever","Lowers your threat","Opens a new island","Doubles taps"],why:"Gilding is a permanent investment: gold in, double earnings out."},
+   {q:"Why invest for the long term?",a:["Growth builds on itself over years","Short-term always wins","It avoids all risk","Prices never change"],why:"Time lets compounding work, and smooths out short-term ups and downs."}],
+  assets:[
+   {q:"Which is an asset?",a:["A shop that earns rent","A credit card bill","A parking fine","A takeaway dinner"],why:"Assets put money in your pocket. Bills and fines take it out."},
+   {q:"Why buy assets instead of just things?",a:["Assets can earn or grow in value","Things are always cheaper","Assets are always risk-free","Things earn more"],why:"Assets work for you. Most things lose value once you buy them."},
+   {q:"In the game, what are your main assets?",a:["Your businesses","Your taps","Your threat","Your name"],why:"Businesses earn money for you, which makes them assets."},
+   {q:"A delivery van earns $200 a week for a courier. Is it an asset for them?",a:["Yes, it earns money","No, it's a vehicle","Only if it's new","Only on Mondays"],why:"If something earns more than it costs to keep, it's an asset."}],
+  networth:[
+   {q:"You own $10,000 of stuff and owe $3,000. What's your net worth?",a:["$7,000","$13,000","$10,000","$3,000"],why:"Net worth = what you own − what you owe = $10,000 − $3,000."},
+   {q:"Can net worth go up without earning more?",a:["Yes, by paying off debt or assets rising","No, never","Only by luck","Only by spending"],why:"Owing less or owning things that gain value both raise net worth."},
+   {q:"In the game, what does net worth include?",a:["Your cash and the value of your businesses","Only your cash","Only your taps","Your threat"],why:"It's your whole empire: cash plus what your businesses are worth."},
+   {q:"Two people earn the same. One has a higher net worth. Why might that be?",a:["They saved and invested more","They earn more","They spend more","Net worth is random"],why:"Net worth grows from what you keep and invest, not just what you earn."}],
+  liquidity:[
+   {q:"What does 'liquid' mean for money?",a:["Easy to turn into cash quickly","Wet","Locked away","Worth nothing"],why:"Liquid assets can be spent or sold fast without losing value."},
+   {q:"Which is least liquid?",a:["A house","Cash in your wallet","Money in a bank account","A gift card"],why:"Selling a house takes weeks or months. The others are ready almost instantly."},
+   {q:"Why keep some cash even if investments earn more?",a:["For emergencies and bills","Cash earns the most","To raise your threat","It's required"],why:"You can't pay a surprise bill with something you can't sell quickly."},
+   {q:"A business owns valuable land but can't pay wages this week. What's the problem?",a:["Low liquidity","Low net worth","Too much cash","Too many customers"],why:"Wealth tied up in land doesn't pay this week's wages."}],
+  expansion:[
+   {q:"A popular café opens a second shop. What's that called?",a:["Expansion","Diversifying out of coffee","Liquidity","Delegation only"],why:"Expansion means growing into new places or markets."},
+   {q:"What's a risk of expanding too fast?",a:["Running out of cash and control","Too much profit","Too few customers ever","Nothing"],why:"New sites cost money and attention before they pay back."},
+   {q:"When is a good time to expand?",a:["When your current business runs well","When you're struggling","Before you've made any profit","Never"],why:"A strong base funds and supports the new venture."},
+   {q:"In the game, what lets you expand to a new island?",a:["Reaching the net worth it needs","Tapping a lot","Doing shady deals","Collecting gold only"],why:"Each island opens at a net worth target, so you grow into it."}],
+  luck:[
+   {q:"A player hits a lucky tap. What's the smart move?",a:["Put the winnings to work","Expect it every time","Stop playing","Ignore it"],why:"You can't plan luck, but you can make it last by investing it."},
+   {q:"Why shouldn't a business plan around luck?",a:["You can't count on it happening","Luck is illegal","Luck always runs out at noon","Luck only helps rivals"],why:"Plans need things you can control. Luck is a bonus."},
+   {q:"Someone wins three bets in a row. Are they more likely to win the next?",a:["No, each bet is separate","Yes, they're on a streak","Yes, luck builds up","No, they're due a loss"],why:"Separate chances don't remember the past."},
+   {q:"What turns luck into success more often?",a:["Being prepared when chances appear","Waiting for luck","Avoiding all chances","Copying others"],why:"Preparation lets you grab good luck when it comes."}],
+  philanthropy:[
+   {q:"What's philanthropy?",a:["Giving money or time to help others","Making a profit","Buying a company","Paying staff"],why:"Philanthropy is giving to good causes."},
+   {q:"Why do some businesses give to charity?",a:["It helps people and builds trust","It's always required","It raises prices","To hide money"],why:"Giving helps the community and earns goodwill."},
+   {q:"In the game, what do good causes do?",a:["Lower your threat","Double earnings","Open new islands","Make gold"],why:"Good causes keep the police off your back."},
+   {q:"Which giving tends to make the most difference?",a:["Regular support for a cause","One tiny gift","Promising and not giving","Giving only when it's noticed"],why:"Steady support lets causes plan and grow."}],
+  rest:[
+   {q:"Why do good businesses still work when the owner rests?",a:["They're set up to run without them","They stop","They get lucky","They don't"],why:"Systems, staff and managers keep things going."},
+   {q:"What's a risk of never taking breaks?",a:["Burnout and worse decisions","More profit forever","Better sleep","Nothing"],why:"Tired people make costly mistakes."},
+   {q:"In the game, what keeps earning while you sleep?",a:["Businesses with room, and managers","Taps","Shady deals","Nothing"],why:"Capacity and managers turn time away into earning time."},
+   {q:"Before logging off for the night, what's a smart move?",a:["Collect and upgrade capacity","Do a shady deal","Spend all your gold randomly","Nothing"],why:"Empty tills and more room mean more earned while you're away."}],
+  legacy:[
+   {q:"What's a legacy?",a:["What you leave behind for others","Your daily income","A type of loan","A tax bill"],why:"Legacy is the lasting mark you make: what you built and who you helped."},
+   {q:"Which builds a stronger legacy?",a:["A business that runs well for generations","A quick win that collapses","A big party","Spending everything"],why:"Things that last outlive you."},
+   {q:"Why do some founders keep their company for decades?",a:["To build something lasting","They can't sell it","It's required","For the parking"],why:"Some value building over selling quickly."},
+   {q:"In the game, where can you see your legacy?",a:["The Vault","The jail","The shop","The threat meter"],why:"The Vault holds your trophies, medals and plaques."}]};
  const order=(id,n)=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const o=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
  let quizPick=null,quizWrong=null;
  function lessonPage(id){const L=LI[id],X=LX[id],m=M(),done=!!m.read[id];let you='';try{you=X.you()}catch(e){you=''}
@@ -3967,8 +4089,8 @@ const Mentor=(()=>{
   document.getElementById('lx')?.remove();app().appendChild(el);requestAnimationFrame(()=>el.classList.add('in'))}
  function openLesson(id,lv){const L=LI[id],X=LX[id],m=M();lv=+lv||viewLv();if(!L||!X||lv>lvNow())return;const P=passed(lv);if(!P[id]&&nextStep(lv)!==id)return;
   let you='';if(lv===1)try{you=X.you()}catch(e){}
-  const Qd=qOf(id,lv),first=!P[id],steps=lv===1?['intro','talk',...(you?['you']:[]),'real','quiz','done']:['intro','talk','quiz','done'];
-  LX_={kind:'lesson',id,lv,i:0,steps,pick:null,checked:false,ord:order(lv>1?id+lv:id,Qd.a.length),you,first};
+  const qs=qSet(id,lv),first=!P[id],steps=lv===1?['intro','talk',...(you?['you']:[]),'real','quiz','done']:['intro','talk',...qs.map(()=>'quiz'),'done'];
+  LX_={kind:'lesson',id,lv,i:0,steps,pick:null,checked:false,qs,ords:qs.map((q,k)=>order((lv>1?id+lv:id)+(k?'q'+k:''),q.a.length)),get ord(){return this.ords[this.qk()]},qk(){return Math.max(0,this.i-this.steps.indexOf('quiz'))},you,first};
   if(first){m.opened=lv+':'+id;save();dot()}lxShell(first?RW(LV_GEM[lv],LV_AU[lv]):'');lxRender()}
  function openMega(lv){lv=+lv||viewLv();const m=M();if(lv>lvNow()||(!megaDone(lv)&&nextStep(lv)!=='mega'))return;
   const ids=shuf(LES.length).slice(0,MEGA_N).map(k=>LES[k][0]),first=!megaDone(lv);
@@ -3988,20 +4110,20 @@ const Mentor=(()=>{
     h=ok?`<div class="lx-win"><div class="lx-burst"></div><span class="lx-face big">${F('proud')}</span><h2>Mega quiz passed!</h2><p>${lv<LV_TOP?`Level ${lv+1} is unlocked: ${LV_DESC[lv+1]}.`:'You\'ve mastered the Business Book, boss.'}</p><div class="lx-stats"><div><small>SCORE</small><b class="num">${S.score}/${MEGA_N}</b></div><div><small>REWARD</small><b class="num">${S.first?RW(MEGA_GEM[lv],MEGA_AU[lv]):'Replay'}</b></div></div></div>`
      :`<div class="lx-win miss"><span class="lx-face big">${F('worried')}</span><h2>So close, boss</h2><p>You need ${MEGA_PASS} out of ${MEGA_N}. Each try asks a fresh mix of questions.</p><div class="lx-stats"><div><small>SCORE</small><b class="num">${S.score}/${MEGA_N}</b></div><div><small>TO PASS</small><b class="num">${MEGA_PASS}</b></div></div></div>`;
     go.textContent=ok?(S.first?`CLAIM ${RWT(MEGA_GEM[lv],MEGA_AU[lv])}`:'CONTINUE'):'TRY AGAIN';go.classList.add(ok?'claim':'check')}}
-  else{const L=LI[S.id],X=LX[S.id],lv=S.lv,Qd=qOf(S.id,lv);
+  else{const L=LI[S.id],X=LX[S.id],lv=S.lv,Qd=S.qs[S.qk()]||qOf(S.id,lv);
    if(step==='intro'){const lines=lv===1?['Class is in session, boss!','Pull up a chair, boss.','Pop quiz incoming. Kidding. Mostly.','Time to get smarter and richer.','My favourite lesson, this one.']:lv===2?['Level 2, boss. No more easy ones.','Think it through on this one.','Same lesson, tougher question.','Let\'s see what really stuck.']:lv===3?['Expert level. Grab a calculator, boss.','Numbers time. Take it slow.','Do the maths, then decide.','This one\'s a thinker.']:['Master level. No easy answers here.','Big decision time, boss.','Think like a real tycoon.','Judgement call. What would you do?'];
     h=`<div class="lx-intro">${COINS()}<div class="lx-badge${lv>1?' l'+lv:''}"><small>${lv>1?`LEVEL ${lv} · `:''}LESSON</small><b>${L.i+1}</b></div><h2 class="lx-big">${L.t}</h2><div class="lx-bub">${lines[(L.i*7)%lines.length]}</div>
      <img class="lx-body-img" src="${MDIR}hero-body.webp" alt="Mr Tycoon" draggable="false"><div class="lx-floor"></div></div>`;go.textContent="LET'S GO!";go.classList.add('claim')}
    else if(step==='talk')h=`<small class="lx-k">${lv>1?`LEVEL ${lv} · QUICK RECAP`:`LESSON ${L.i+1} · NEW IDEA`}</small><h2 class="lx-t">${L.t}</h2><div class="lx-talk"><span class="lx-face">${F('n')}</span><p class="lx-say"></p></div>`;
    else if(step==='you')h=`<small class="lx-k">IN YOUR EMPIRE</small><h2 class="lx-t">How it shows up for you</h2><div class="lx-card you"><span class="lx-ic">📈</span><p>${S.you}</p></div><div class="lx-talk sm"><span class="lx-face">${F((LFACE[S.id]||[])[0]||'happy')}</span><p>${(LSAY[S.id]||[])[0]||"See? You're already doing it, boss."}</p></div>`;
    else if(step==='real')h=`<small class="lx-k">IN THE REAL WORLD</small><h2 class="lx-t">It's not just a game</h2><div class="lx-card real"><span class="lx-ic">🌍</span><p>${X.real}</p></div><div class="lx-talk sm"><span class="lx-face">${F((LFACE[S.id]||[])[1]||'wink')}</span><p>${(LSAY[S.id]||[])[1]||'Same rules, bigger numbers.'}</p></div>`;
-   else if(step==='quiz'){h=`<small class="lx-k">${lv>1?`LEVEL ${lv} QUIZ`:'QUICK QUIZ'}</small><h2 class="lx-t">${Qd.q}</h2>${optsHTML(Qd,S.ord,S,false)}`;
+   else if(step==='quiz'){h=`<small class="lx-k">${lv>1?`LEVEL ${lv} QUIZ${S.qs.length>1?` · ${S.qk()+1} OF ${S.qs.length}`:''}`:'QUICK QUIZ'}</small><h2 class="lx-t">${Qd.q}</h2>${optsHTML(Qd,S.ord,S,false)}`;
     if(!S.checked){go.textContent='CHECK';go.disabled=S.pick==null;go.classList.add('check')}}
    else if(step==='done'){const P=passed(lv),n=Object.keys(P).filter(k=>LI[k]).length+(S.first&&!P[S.id]?1:0),g=LV_GEM[lv];h=`<div class="lx-win"><div class="lx-burst"></div><span class="lx-face big">${F('proud')}</span><h2>Lesson complete!</h2><p>${L.t}</p><div class="lx-stats"><div><small>REWARD</small><b class="num">${S.first?RW(g,LV_AU[lv]):'Review'}</b></div><div><small>LEVEL ${lv}</small><b class="num">${n}/${LES.length}</b></div></div></div>`;go.textContent=S.first?`CLAIM ${RWT(g,LV_AU[lv])}`:'CONTINUE';go.classList.add('claim')}}
   body.innerHTML=h;body.classList.remove('slide');void body.offsetWidth;body.classList.add('slide');
   if(step==='talk'){const p=body.querySelector('.lx-say'),full=LI[S.id].b;let n=0;const fc=body.querySelector('.lx-face');fc.classList.add('talking');const iv=setInterval(()=>{n+=2;p.textContent=full.slice(0,n);if(n>=full.length||!document.getElementById('lx')){clearInterval(iv);p.textContent=full;fc.classList.remove('talking')}},22)}}
  function lxGo(){const S=LX_,el=document.getElementById('lx');if(!S||!el)return;const step=S.steps[S.i],m=M();
-  if((step==='quiz'||step==='mq')&&!S.checked){if(S.pick==null)return;S.checked=true;const ok=S.pick===0,mega=step==='mq',Qd=mega?qOf(S.qs[S.i-1],S.lv):qOf(S.id,S.lv),fb=el.querySelector('.lx-fb'),go=el.querySelector('.lx-go');
+  if((step==='quiz'||step==='mq')&&!S.checked){if(S.pick==null)return;S.checked=true;const ok=S.pick===0,mega=step==='mq',Qd=mega?qOf(S.qs[S.i-1],S.lv):S.qs[S.qk()],fb=el.querySelector('.lx-fb'),go=el.querySelector('.lx-go');
    el.querySelectorAll('.lx-o').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===0&&(ok||mega))b.classList.add('good');if(k===S.pick&&!ok)b.classList.add('bad')});
    if(mega&&ok)S.score++;
    if(ok){fb.className='lx-fb good on';fb.innerHTML=`<b>✓ Nailed it!</b><span>${Qd.why}</span>`;go.textContent='CONTINUE';go.className='lx-go good';vib&&vib([20,30,40])}
@@ -4009,7 +4131,7 @@ const Mentor=(()=>{
    else{fb.className='lx-fb bad on';fb.innerHTML=`<b>✕ Not quite</b><span>Have another go, boss.</span>`;go.textContent='TRY AGAIN';go.className='lx-go bad';S.retry=true;vib&&vib(40)}
    const sc=el.querySelector('.lx-score b');if(sc)sc.textContent=S.score;return}
   if(step==='quiz'&&S.retry){S.retry=false;S.checked=false;S.pick=null;return lxRender()}
-  if(step==='mq'){S.checked=false;S.pick=null}
+  if(step==='mq'||step==='quiz'){S.checked=false;S.pick=null}
   if(step==='done'){const P=passed(S.lv);if(S.first&&!P[S.id]){const g=LV_GEM[S.lv],a=LV_AU[S.lv];P[S.id]=1;payBook(g,a);save();upd();dot();toast(`${RWS(g,a)} for "${LI[S.id].t}"`,'good');if(nextStep(S.lv)==='mega')setTimeout(()=>toast('Mega quiz unlocked! Find it at the top of the trail','good'),900)}lxClose();return}
   if(step==='result'){const lv=S.lv;if(S.score<MEGA_PASS){lxClose();setTimeout(()=>openMega(lv),300);return}
    if(S.first&&!megaDone(lv)){const g=MEGA_GEM[lv],a=MEGA_AU[lv];(m.mega||(m.mega={}))[lv]=Date.now();if(lv<LV_TOP){m.lv=lv+1;bookLv=null}payBook(g,a);save();upd();dot();toast(lv<LV_TOP?`${RWS(g,a)}! Level ${lv+1} of the Business Book is unlocked`:`${RWS(g,a)}! You've mastered the Business Book`,'good')}
