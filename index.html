@@ -433,6 +433,19 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .bill svg{width:100%;height:100%;display:block}
 .fall{position:absolute;left:var(--pilex,62%);width:var(--bw,62px);height:var(--bh,37px);will-change:transform;z-index:3;pointer-events:none}
 .fly{position:fixed;width:var(--bw,62px);height:var(--bh,37px);will-change:transform;z-index:60;pointer-events:none}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 14px 14px}
+.aer-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px 10px}.aer-h b{font-size:16px;font-weight:900}.aer-h span{font-size:12px;font-weight:800;color:#6B7572}
+.aer-s{padding:4px 14px 8px;font-size:11px;font-weight:900;letter-spacing:1.6px;color:#6B7572}
+.atile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;background:#fff;border:2px solid #14191A;box-shadow:0 3px 0 #14191A;font-family:inherit;color:#14191A;cursor:pointer;min-width:0}
+.atile:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
+.atile .apic{width:100%;aspect-ratio:1/.9;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#E9F6FB,#DDEFD8);overflow:hidden}
+.atile .apic svg,.atile .apic img{width:100%;height:100%;object-fit:contain}
+.atile b{font-size:11px;font-weight:900;line-height:1.15;text-align:center;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.atile small{font-size:9.5px;font-weight:800;color:#6B7572;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.atile.here{outline:3px solid #4CAF50;outline-offset:2px}.atile.gild .apic{background:linear-gradient(#FFF5D6,#F5D57A)}
+.atag{position:absolute;top:4px;left:4px;font-size:9px;font-weight:900;padding:2px 5px;color:#fff;letter-spacing:.5px}.atag.full{background:var(--red,#E04B3A);animation:nudge 1s infinite}.atag.safe{background:#3E9B37}.atag.bld{background:#F5A63A;color:#3A2A08}
+.atile.add .apic{font-size:40px;font-weight:900;color:#9AA39D;align-items:center;background:repeating-linear-gradient(45deg,#F2F4F3 0 8px,#E8ECEA 8px 16px)}
+.dark .atile{background:#1E2728;color:#EEF1EE;border-color:#0B0F10;box-shadow:0 3px 0 #0B0F10}.dark .atile .apic{background:linear-gradient(#2A3A44,#24352B)}.dark .atile.add .apic{background:#161D1E}.dark .aer-h span,.dark .aer-s,.dark .atile small{color:#A9B2AD}
 .fullflag{position:absolute;left:calc(var(--pilex,62%) + 2px);background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 8px;z-index:4;animation:nudge 1s infinite}
 
 .arrow{position:absolute;top:44%;width:38px;height:38px;border-radius:50%;background:#ffffffd9;border:2px solid var(--green);color:var(--green);display:grid;place-items:center;z-index:5;box-shadow:0 3px 0 #0001}
@@ -1160,12 +1173,13 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
   @keyframes rot{0%,20%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
 }
 /* ===== World map (prototype) ===== */
+.allbtn{top:calc(16px + var(--tsz,44px))!important}
 .mapbtn{position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:8px;z-index:6;width:var(--tsz,44px);height:var(--tsz,44px);padding:0;display:grid;place-items:center;background:#fff;color:#14191A;border:2px solid #14191A;box-shadow:0 3px 0 #14191A}
 .mapbtn svg{width:calc(var(--tsz,44px)*.55);height:calc(var(--tsz,44px)*.55);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .mapbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
 #dealBtn{top:calc(8px + var(--tsz,44px) + 14px)}
 @media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
-  .mapbtn{left:16px;top:16px;width:52px;height:52px}
+  .mapbtn{left:16px;top:16px;width:52px;height:52px}.allbtn{top:80px!important}
   .vtog{left:80px;top:16px}
   .mapbtn svg{width:28px;height:28px}
   #dealBtn{top:auto}
@@ -1496,6 +1510,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
   <section id="stage">
     <button class="dealbtn" id="dealBtn" data-act="deals" hidden aria-label="Shady deals"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span class="dot" id="dealDot" hidden>1</span><span class="tag num" id="dealTag" hidden></span></button>
     <button class="mapbtn" data-act="map" aria-label="World map: Downtown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button>
+    <button class="mapbtn allbtn" data-act="aerial" aria-label="All businesses on this island"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></button>
     <div id="city"></div>
     <div id="art"></div>
     <div class="tube" id="tube" hidden></div><div id="column" data-act="collect" aria-label="Collect cash"></div>
@@ -1761,7 +1776,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120367,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120368,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2316,6 +2331,16 @@ const grpKey=i=>{const b=B[s.owned[i].bid];return b.tier*1e6+b.id};
 const grp=g=>s.owned.map((o,i)=>i).filter(i=>B[s.owned[i].bid].w===(s.world|0)&&isGood(s.owned[i])===g).sort((x,y)=>grpKey(x)-grpKey(y));
 const wPlots=w=>sitesIn(w).map((id,i)=>own(id)?-1:i).filter(i=>i>=0);
 const inWorldList=()=>(s.world|0)&&(plotSel!=null||!(cur()&&isGood(cur())));
+// Aerial view: every business on this island at a glance, tap one to go to it
+function aerialBody(){const w=s.world|0,tile=i=>{const o=s.owned[i],b=B[o.bid],x=st(o),full=x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9,mg=typeof mgrOn==='function'&&mgrOn();
+  const tag=o.busy?'<span class="atag bld">BUILDING</span>':full?`<span class="atag ${mg?'safe':'full'}">${mg?'SAFE':'FULL'}</span>`:'';
+  return`<button type="button" class="atile${i===s.cur?' here':''}${isGild(b)?' gild':''}" data-act="pfgo" data-bid="${b.id}"><span class="apic">${o.busy?siteArt(0):picArt(b)}</span>${tag}<b>${esc(b.name)}</b><small class="num">LV ${o.level}${x.rate>0&&!o.busy?' · '+$m(x.rate)+'/min':''}</small></button>`},
+ biz=grp(false),good=grp(true),nFull=biz.filter(i=>{const o=s.owned[i],x=st(o);return x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9}).length;
+ let h=`<div class="aer-h"><b>${biz.length} business${biz.length===1?'':'es'}</b><span>${nFull?`${nFull} full`:'None full'}${good.length?` · ${good.length} good cause${good.length===1?'':'s'}`:''}</span></div>`;
+ h+=biz.length?`<div class="agrid">${biz.map(tile).join('')}<button type="button" class="atile add" data-act="shop"><span class="apic">+</span><b>Buy more</b><small>${esc(WN[w])}</small></button></div>`:`<div class="agrid"><button type="button" class="atile add" data-act="shop"><span class="apic">+</span><b>Buy your first</b><small>${esc(WN[w])}</small></button></div>`;
+ if(good.length)h+=`<div class="aer-s">GOOD CAUSES</div><div class="agrid">${good.map(tile).join('')}</div>`;
+ return h}
+function openAerial(){sheet(`${esc(WN[s.world|0])} from above`,aerialBody(),'aerial');const sb=$('sb'),h=sb&&sb.querySelector('.atile.here');if(h)sb.scrollTop=Math.max(0,h.offsetTop-sb.clientHeight/2)}
 function wList(){const w=s.world|0;return grp(false).map(b=>({b}))}
 function step(d){if(inWorldList()){const L=wList();if(L.length<2)return;let i=L.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i<0)i=0;const e=L[(i+d+L.length)%L.length];if(e.p!=null)plotSel=e.p;else{plotSel=null;s.cur=e.b}stageSig='';upd();return}
  const o=cur();if(!o)return;const L=grp(isGood(o));if(L.length<2)return;const p=Math.max(0,L.indexOf(s.cur));s.cur=L[(p+d+L.length)%L.length];upd()}
@@ -4350,6 +4375,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'storetab':storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
   case'stask':stAsk(el.dataset.v);break;
   case'stbuy':stBuy(el.dataset.v,+el.dataset.c);break;
+  case'aerial':openAerial();break;
   case'map':openMap();break;
   case'mapclose':closeMap();break;
   case'mapprev':mapGoTo(mapIdx-1);break;
