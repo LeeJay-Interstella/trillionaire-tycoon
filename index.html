@@ -1760,7 +1760,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120364,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120365,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -4462,26 +4462,28 @@ function syncText(){return cloudState==='syncing'?'Syncing…':cloudState==='err
 // Turned on when config.js has vapidPublicKey and the game runs as a home-screen app with an account.
 const VAPID=String(CFG.vapidPublicKey||'').trim();
 let swReg=null,pushOn=false,isAway=false;
-const NASK='trillionaire.notifAsk';
+const NASK='trillionaire.notifAsk',NOFF='trillionaire.notifOff';
+// turned off on this device: remembered so opening the game doesn't quietly switch them back on
+const pushOff=()=>{try{return localStorage.getItem(NOFF)==='1'}catch(e){return false}},setPushOff=v=>{try{v?localStorage.setItem(NOFF,'1'):localStorage.removeItem(NOFF)}catch(e){}};
 const pushCapable=()=>!!(VAPID&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window);
 function notifState(){if(!VAPID||!cloudOn())return'off';if(!pushCapable())return'unsupported';if(Notification.permission==='denied')return'blocked';
  if(!cloudUser)return'signin';return Notification.permission==='granted'&&pushOn?'on':'ask'}
 async function swInit(){if(!VAPID||!('serviceWorker' in navigator))return;try{swReg=await navigator.serviceWorker.register('sw.js');
   swReg.getNotifications?.().then(ns=>ns.forEach(n=>n.close())).catch(()=>{})}catch(e){swReg=null}}
 function b64u(x){const p='='.repeat((4-x.length%4)%4),b=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
-async function pushSync(){if(!swReg||!supa||!cloudUser||!pushCapable()||Notification.permission!=='granted')return false;
+async function pushSync(){if(pushOff()||!swReg||!supa||!cloudUser||!pushCapable()||Notification.permission!=='granted')return false;
  let sub=await swReg.pushManager.getSubscription();if(!sub)sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
  const j=sub.toJSON();const {error}=await supa.from('push_subs').upsert({endpoint:j.endpoint,user_id:cloudUser.id,subscription:j});pushOn=!error;refreshAcct();return pushOn}
 // Must run straight from a tap: iPhone only shows the Allow prompt in response to one.
 function enablePush(){if(!pushCapable()){closeOv();return toast('Add the game to your Home Screen to get notifications.')}
  let req;try{req=Notification.requestPermission()}catch(e){req=Promise.resolve(Notification.permission)}
- Promise.resolve(req).then(async p=>{try{localStorage.setItem(NASK,String(now()))}catch(e){}
+ Promise.resolve(req).then(async p=>{try{localStorage.setItem(NASK,String(now()))}catch(e){}setPushOff(false);
   if(p!=='granted'){closeOv();refreshAcct();return toast('Notifications are off. You can turn them on in iPhone Settings later.')}
   if(!swReg)await swInit();
   try{const ok=await pushSync();if(ok){closeOv();cloudPush();toast("Notifications on. We'll tell you when cash is ready.",'good')}else throw 0}
   catch(e){closeOv();toast("Couldn't turn on notifications. Check you're online and try again.",'bad')}})}
-async function disablePush(){try{const sub=await swReg?.pushManager.getSubscription();if(sub){await supa?.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}pushOn=false;refreshAcct()}
-function notifyPrompt(force){const st=notifState();if(st!=='ask')return false;
+async function disablePush(){setPushOff(true);try{const sub=await swReg?.pushManager.getSubscription();if(sub){await supa?.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}pushOn=false;refreshAcct()}
+function notifyPrompt(force){const st=notifState();if(st!=='ask'||pushOff())return false;
  if(!force){let last=0;try{last=+localStorage.getItem(NASK)||0}catch(e){}if(now()-last<3*864e5)return false}
  dialog('Never miss a payday',`<p>Get a notification when:</p><div class="cmp" style="grid-template-columns:1fr"><span>• a business is full and ready to collect</span><span>• construction or an upgrade finishes</span><span>• you get busted, and when you're released</span><span>• your daily chance is ready</span></div><p class="s">You'll get one each time a business fills, so you can empty it straight away.</p>`,
   `<button class="no" data-act="notiflater" style="font-size:16px">Not now</button><button class="yes" data-act="notifon" style="font-size:16px">Turn on</button>`,'notif');return true}
