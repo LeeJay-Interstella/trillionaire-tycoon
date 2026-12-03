@@ -1658,18 +1658,21 @@ const B=RAW.map((r,i)=>({id:i,code:r[0],tier:r[1],name:r[2],pt:r[3],price:r[4],r
  iP:r[11]/100,iE:r[12]/100,iC:r[13]/100,iT:r[14]/100,iTh:r[15],maxTh:r[16],req:r[17],vis:r[18],maxL:r[19],secret:r[3]===2}));
 const BY={};B.forEach(b=>BY[b.code]=b);
 // worlds: Downtown is tiers 1-8; three new worlds of new businesses; Stardust Empire is the old tiers 9-11. Each opens once at a net worth, for good
-const WU=[0,1e12,2.5e14,1e16,3e17],WN=['Downtown','Bullion Bay','Diamond Canyon','Black Gold Coast','Stardust Empire'],WS=['','BULLION BAY','DIAMOND CANYON','BLACK GOLD COAST','STARDUST'];
+const WU=[0,1e12,2.5e14,2.5e17,1e18],WN=['Downtown','Bullion Bay','Diamond Canyon','Black Gold Coast','Stardust Empire'],WS=['','BULLION BAY','DIAMOND CANYON','BLACK GOLD COAST','STARDUST'];
 const SDG={9:'Mythic',10:'Cosmic',11:'Infinite'},WDESC={"bb01":"Fresh catch sold at dawn on the quay","bb02":"Craft beer brewed on the pier","bb03":"Fine wine with a view of the yachts","bb04":"Members-only drinks by the marina","bb05":"Rare watches for collectors","bb06":"Bets on every race across the bay","bb07":"Clears plastic from the sea","bb08":"Hypercars for the waterfront set","bb09":"Eighteen holes along the cliffs","bb10":"Where pearl traders set the price","bb11":"Designer floors facing the sea","bb12":"Glass-walled homes above the berths","bb13":"Where the cruise ships dock","bb14":"Fine art sold to the highest bidder","bb15":"Funds sea rescue crews","bb16":"Berths for the world's biggest yachts","bb17":"High stakes on the boardwalk","bb18":"A private island hotel off the bay","bb19":"Banking for the ultra-rich","bb20":"A nation's fortune, managed from the bay","dc01":"Where every prospector starts","dc02":"Lumber from the canyon forests","dc03":"Slides carved into the red rock","dc04":"A rich silver seam in the canyon walls","dc05":"Cowboy films shot on location","dc06":"Ore melted down into copper bars","dc07":"Restores old mines to nature","dc08":"Ore trains through the gorge","dc09":"Saloon-style gambling for prospectors","dc10":"Shootouts and stagecoach rides","dc11":"Private patrols guarding the mines","dc12":"Turns rough stones into jewels","dc13":"Rugged trucks for rough roads","dc14":"Where every mine's freight meets","dc15":"Readies the world for the next outbreak","dc16":"Blasting supplies for every mine","dc17":"The metal behind every battery","dc18":"A whole city built into the cliff","dc19":"Hydro power from the river","dc20":"Diamonds moved off the books","gc01":"Carries crude from the wells to the shore","gc02":"Turns crude into fuel","gc03":"Medicines from the deep sea","gc04":"The internet's cables under the ocean","gc05":"Ships oil around the world","gc06":"Fresh water from the sea","gc07":"Pulls carbon out of the air","gc08":"The rarest metal on the coast","gc09":"Rigs pumping oil from the seabed","gc10":"Pours gold into bars","gc11":"Gas shipped as liquid, a fast-growing trade","gc12":"Armed boats guarding the rigs","gc13":"Newspapers and TV owned by oil money","gc14":"Turbines out at sea, the new energy boom","gc15":"Cleans up spills at sea","gc16":"Raises sunken treasure and wrecks","gc17":"Builds warships and supertankers","gc18":"Power for the whole coast","gc19":"Money that never touches land","gc20":"Where the oil money is banked","se01":"Keeps runaway AI in check","se02":"Clears junk from orbit","se03":"Watches for asteroids heading our way","se04":"Heals the planet you left behind"};
 B.forEach(b=>{const c=b.code;b.w=/^bb\d/.test(c)?1:/^dc\d/.test(c)?2:/^gc\d/.test(c)?3:/^se\d/.test(c)||b.tier>=9?4:0;b.desc=WDESC[c]||''});
 // Diamond Canyon and Black Gold Coast cost 4x their original prices (upgrades follow), so a newly opened tier is a real decision.
 B.forEach(b=>{if(b.w===2||b.w===3)b.price*=4});
+// Black Gold Coast moved from $10Qa to $250Qa, so everything on it is 25x bigger (prices, earnings and what each holds; payback times stay the same)
+B.forEach(b=>{if(b.w===3){b.price*=25;if(b.rate>0){b.rate*=25;b.hold*=25}}});
 // Stardust Empire is rebuilt on the same ladder as the other islands: each business 1.4x the last, starting at 20x Black Gold Coast's,
 // paying for itself in 7 hours for the cheapest up to 22 hours for the dearest, then 4x prices like Diamond Canyon and Black Gold Coast.
 // Its good causes sit on the same ladder. The two secret businesses and the crystal-bought one stay as they were.
-{const L=B.filter(b=>b.w===4&&b.rate>0&&!b.secret&&b.price>1e9).sort((a,c)=>a.price-c.price),n=L.length,step=k=>4e14*Math.pow(1.4,k);
- L.forEach((b,k)=>{const p=step(k),h=7+15*k/Math.max(1,n-1),fill=b.hold/b.rate;b.rate=p/(h*60);b.hold=b.rate*fill;b.price=p*4}); // keeps each one's fill time
- B.filter(b=>b.w===4&&b.secret&&b.rate>0).forEach(b=>{b.price/=20;b.rate/=20;b.hold/=20}); // the secret ones shrink in step with the island
- const C=B.filter(b=>b.w===4&&b.threat<0&&!(b.rate>0)).sort((a,c)=>a.price-c.price);[3,6,10,15].forEach((k,i)=>{if(C[i])C[i].price=step(k)*4})}
+// Stardust Empire moved from $300Qa to $1Qi, so its ladder is 3.33x bigger too
+{const SX=1e18/3e17,L=B.filter(b=>b.w===4&&b.rate>0&&!b.secret&&b.price>1e9).sort((a,c)=>a.price-c.price),n=L.length,step=k=>4e14*Math.pow(1.4,k);
+ L.forEach((b,k)=>{const p=step(k),h=7+15*k/Math.max(1,n-1),fill=b.hold/b.rate;b.rate=SX*p/(h*60);b.hold=b.rate*fill;b.price=SX*p*4}); // keeps each one's fill time
+ B.filter(b=>b.w===4&&b.secret&&b.rate>0).forEach(b=>{b.price*=SX/20;b.rate*=SX/20;b.hold*=SX/20}); // the secret ones shrink in step with the island
+ const C=B.filter(b=>b.w===4&&b.threat<0&&!(b.rate>0)).sort((a,c)=>a.price-c.price);[3,6,10,15].forEach((k,i)=>{if(C[i])C[i].price=SX*step(k)*4})}
 // one rule for every island's good causes (Bullion Bay onwards, and any island added later): each upgrade cuts 35% of the cause's
 // starting threat, and causes stop at level 10. Fully upgraded, an island's causes cover roughly that island's businesses, no more.
 B.forEach(b=>{if((b.w|0)>=1&&b.threat<0&&!(b.rate>0)){b.iTh=Math.round(b.threat*.35);b.maxTh=b.threat+9*b.iTh;b.maxL=10}});
@@ -1753,7 +1756,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120361,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120362,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -1780,7 +1783,7 @@ function unpack(raw){let d;try{d=typeof raw==='string'?JSON.parse(raw):raw}catch
  // Anyone above 10 drops to 10 with the upgrades refunded, and anyone who owns them gets an hour before the police check again.
  // the same rule now covers Diamond Canyon, Black Gold Coast and Stardust Empire: above level 10 is refunded, and owners get an hour's grace
  if(!st.wtGate){st.wtGate=1;const net=st.cash+(st.landVal||0)+(st.dealPaid||[]).reduce((a,d)=>a+d.pay,0)+st.owned.reduce((a,o)=>a+(o.stored||0)+(o.inv||0)+(o.safe||0),0),back=[];
-  const G={2:[0,5.6e14,1.3e15,3.2e15],3:[0,2.3e16,5.5e16,1.3e17]},need=b=>G[b.w][Math.ceil((+b.code.slice(2)||1)/5)-1]||0; // runs while loading, before the tier helpers exist
+  const G={2:[0,5.6e14,1.3e15,3.2e15],3:[0,5.75e17,1.4e18,3.25e18]},need=b=>G[b.w][Math.ceil((+b.code.slice(2)||1)/5)-1]||0; // runs while loading, before the tier helpers exist
   st.owned=st.owned.filter(o=>{const b=B[o.bid];if(!b||!(b.w===2||b.w===3)||net>=need(b))return true;const r=(o.inv||0)+(o.stored||0)+(o.safe||0);st.cash+=r;back.push([b.name,r]);return false});
   if(back.length){st.cur=0;st.wtNote={back,at:Date.now()}}}
  if(!st.gcCap3){st.gcCap3=1;const fix=[];let has=false;st.owned.forEach(o=>{const b=B[o.bid];if(!b||(b.w|0)<2||!(b.threat<0)||b.rate>0)return;if(o.level>1||o.busy==='up')has=true;let r=0;
@@ -1927,7 +1930,7 @@ const reqText=b=>b.req.map(condText).join(' · ');
 function tierReady(t){return t<=8&&nw()>=TREQ[t]}
 function tierHint(t){return`Net worth ${$m(TREQ[t])}`}
 // island tiers open one by one with net worth, like Downtown: tier 1 with the island, then tiers 2–4 at these amounts
-const WTREQ={2:[0,5.6e14,1.3e15,3.2e15],3:[0,2.3e16,5.5e16,1.3e17],4:[0,6.7e17,1.56e18]};
+const WTREQ={2:[0,5.6e14,1.3e15,3.2e15],3:[0,5.75e17,1.4e18,3.25e18],4:[0,2.2e18,5.2e18]};
 const wtNeed=b=>{const g=b&&b.w&&WTREQ[b.w];return g?g[wTierOf(b)-1]:0};
 const wtOpen=(w,t)=>{const g=WTREQ[w];return !g||nw()>=g[t-1]};
 const available=b=>(b.w?worldOpen(b.w)&&nw()>=wtNeed(b):b.tier<=s.tier)&&reqOk(b);
