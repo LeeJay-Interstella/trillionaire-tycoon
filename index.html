@@ -443,7 +443,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .sft button i{font-style:normal;font-size:11px;padding:0 5px;line-height:16px;border-radius:8px;background:#232D2E;color:#9AA39D}
 .sft button.on{color:#ECEFE9;border-bottom-color:var(--lime)}.sft button.on i{background:var(--lime);color:var(--green-d)}
 .tabs2 .oc{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:9px;background:#14191A;color:#fff;font-size:10px;line-height:16px}
-.lockd{margin:14px 8px 6px;padding:8px 12px;font-weight:900;font-size:12.5px;letter-spacing:.3px;color:#ECEFE9;background:#232D2E;border-left:4px solid #F5B946}
+.lockd{margin:14px 8px 8px;padding:10px 12px 11px;background:#232D2E;border-left:4px solid var(--lime);color:#ECEFE9}
+.lockd .lk-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lockd .lk-t b{font-size:13px;font-weight:900}.lockd .lk-t span{font-size:13px;font-weight:900;color:var(--lime)}
+.lk-bar{height:10px;margin:8px 0 0;background:#141B1C;overflow:hidden}.lk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
+.grid.lockg>*{filter:grayscale(1);opacity:.55}
 .tdone{margin:10px 8px 12px;padding:12px;text-align:center;font-weight:800;font-size:13px;color:#8FCB6A;background:#1A2324}
 .mstrip{display:flex;gap:10px;overflow-x:auto;padding:4px 12px 14px;scroll-snap-type:x proximity;scrollbar-width:none}.mstrip::-webkit-scrollbar{display:none}.mstrip .atile{flex:0 0 104px;scroll-snap-align:start}
 .tierh.mine .nf{font-style:normal;color:#F06B4B}.tierjump .mc{background:#F5B946!important;color:#3A2A08!important}
@@ -1788,7 +1791,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120370,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120371,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2511,10 +2514,10 @@ function tierGo(t){const sb=$('sb'),h=sb&&sb.querySelector(`.tierh[data-t="${t}"
 function shopBody(){let h=shopTabs(),lockedShown=0;const w=shopW!=null?shopW:s.world|0;if(shopF==='wish')return h+wishBody();if(shopF==='mine')return h+mineGrid(w);
  // For sale: no tier sections. What you can buy now comes first; locked ones follow under one line saying what unlocks them
  const bs=B.filter(b=>(b.w|0)===w&&shopOK(b)&&!own(b.id)).sort((a,b)=>a.tier-b.tier||(a.secret-b.secret)||a.price-b.price),
-  tOf=b=>w?wTierOf(b):b.tier,tOpen=t=>w?wtOpen(w,t):t<=s.tier,need=t=>`Unlocks at ${$m(w?WTREQ[w][t-1]:TREQ[t])} net worth`,
+  tOf=b=>w?wTierOf(b):b.tier,tOpen=t=>w?wtOpen(w,t):t<=s.tier,need=t=>{const v=w?WTREQ[w][t-1]:TREQ[t],n=nw(),p=Math.max(0,Math.min(100,n/v*100));return`<div class="lockd"><div class="lk-t"><b>🔒 Tier ${t} unlocks at ${$m(v)}</b><span class="num">${p<1?'<1':Math.floor(p)}%</span></div><div class="lk-bar"><i style="width:${Math.max(2,p).toFixed(1)}%"></i></div></div>`},
   now_=bs.filter(b=>tOpen(tOf(b))),later=bs.filter(b=>!tOpen(tOf(b)));
  h+=now_.length?`<div class="grid">${now_.map(card).join('')}</div>`:`<div class="tdone">✓ You own everything you can buy here right now</div>`;
- let lastT=-1;for(const b of later){const t=tOf(b);if(t!==lastT){if(lastT>=0)h+='</div>';h+=`<div class="lockd">🔒 ${esc(need(t))}</div><div class="grid">`;lastT=t}h+=card(b)}if(lastT>=0)h+='</div>';
+ let lastT=-1;for(const b of later){const t=tOf(b);if(t!==lastT){if(lastT>=0)h+='</div>';h+=need(t)+`<div class="grid lockg">`;lastT=t}h+=card(b)}if(lastT>=0)h+='</div>';
  return h}
 const shopBalHTML=()=>`<div class="sbal"><small>AVAILABLE CASH</small><b class="num">${COIN} <span id="sbCash">${money(s.cash)}</span></b></div><div class="sbal gem"><small>CRYSTALS</small><b class="num">${GEM} <span id="sbGem">${Math.floor(s.gems).toLocaleString('en-US')}</span></b></div><div class="sbal thr" id="sbThrT"><small>THREAT</small><b class="num" id="sbThr"></b></div>`;
 // threat as shown to the player: below zero shows as a minus
