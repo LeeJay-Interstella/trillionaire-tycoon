@@ -1792,7 +1792,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120374,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120375,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2532,10 +2532,9 @@ function sbThr(){const t=$('sbThrT'),b=$('sbThr');if(!t||!b)return;const v=thrSh
 // cash, crystals and threat bar under the sheet header (Select business and the Store)
 function addBal(bot){const h=document.querySelector(bot?'#sb':'.sheet-h');if(h){const d=document.createElement('div');d.className='shopbal'+(bot?' bot':'');d.innerHTML=shopBalHTML();h.after(d);sbThr()}}
 function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=w?WN[w]:'Select business'}}
-// swipe left/right anywhere in the shop to move between Owned, For sale and Wish (not on wishlist rows, which swipe to remove)
-const SHOP_TABS=['mine','sale','wish'];
-function shopSwipeTab(d){const cur=shopF==='mine'?0:shopF==='wish'?2:1,n=cur+d;if(n<0||n>2)return;const v=SHOP_TABS[n];shopF=v==='sale'?kindF:v;const sb=$('sb');if(!sb)return;
- sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();wishTease();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');vib&&vib(8)}
+// swipe left/right in the shop to switch between Businesses and Causes (on Owned and For sale)
+function shopSwipeTab(d){if(!(shopF==='mine'||isSale()))return;const k=d>0?'good':'biz';if(kindF===k)return;kindF=k;if(isSale())shopF=k;const sb=$('sb');if(!sb)return;
+ sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');vib&&vib(8)}
 function shopSwipe(sb){let x0=null,y0=0,t0=0;
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest('.wsw,.wrow,.lx')?null:t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
  sb.addEventListener('touchend',e=>{if(x0==null||ovKind!=='shop')return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
