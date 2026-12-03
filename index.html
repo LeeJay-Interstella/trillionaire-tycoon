@@ -250,6 +250,7 @@
 .mbk-lv button{min-width:0;white-space:nowrap}.mbk-lv:has(button:nth-child(4)) button{font-size:11.5px;letter-spacing:0;padding:9px 2px}
 .mbk-lv button.t2[aria-pressed=true]{background:#1CB0F6}.mbk-lv button.t3[aria-pressed=true]{background:#FF9600}.mbk-lv button.t4[aria-pressed=true]{background:#FF4B4B}
 .rwau{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.lgem .gbar,.lx-gem .gbar{font-size:13px}.lx-stats .gbar{font-size:.8em}
+.mbk-rl{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 14px;background:linear-gradient(#5B2A86,#3A1858);border:0;box-shadow:0 5px 0 #24103A;color:#fff;text-align:left;font-family:Montserrat,sans-serif;cursor:pointer}.mbk-rl .ri{font-size:24px}.mbk-rl .tx{flex:1;min-width:0}.mbk-rl b{display:block;font-size:15px;font-weight:900;color:#FFE08A}.mbk-rl small{font-size:12px;font-weight:700;color:#E8DAF6}.mbk-rl .go{font-size:26px;font-weight:900;color:#FFE08A}.mbk-rl:active{transform:translateY(3px);box-shadow:0 2px 0 #24103A}
 /* mock-up: vault raid */
 #raidfx{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:#160A0AF5;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s;font-family:Montserrat,sans-serif;overflow:hidden}
 #raidfx.in{opacity:1}#raidfx.out{opacity:0}
@@ -1760,7 +1761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120365,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120366,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3192,6 +3193,17 @@ button:active:not(:disabled):not(.fr):not(.club){transform:translateY(2px)}
 .crestbox b{display:block;font-family:'Lilita One','Arial Rounded MT Bold','Arial Black',sans-serif;font-weight:400;font-size:22px;color:var(--gold-l)}
 .crestbox small{display:block;font-size:11px;font-weight:700;color:#D8C2F0;line-height:1.4}
 .crestbox .bar{margin-top:6px}
+.frames.rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;padding:20px 20px 12px}
+.rp{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:16px 12px 12px;text-align:center;color:#4A2A00;
+ background:linear-gradient(160deg,#FFF0B8,#F5C451 38%,#D99A22 70%,#F2C14E);border:3px solid #8E5B0E;box-shadow:inset 0 0 0 2px #FFE7A0,inset 0 -3px 0 rgba(0,0,0,.15),0 0 0 5px #5E3A18,0 0 0 7px #3E2410,0 8px 10px rgba(0,0,0,.45)}
+.rp .sc{position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF6D0,#8E5B0E);box-shadow:0 1px 0 rgba(0,0,0,.3)}.rp .sc.l{left:7px}.rp .sc.r{right:7px}
+.rp .rn{font-size:9px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:#7A4A08}
+.rp .rt{font-family:Georgia,'Times New Roman',serif;font-size:13.5px;font-weight:700;line-height:1.28;color:#3E2404;text-shadow:0 1px 0 rgba(255,240,190,.8)}
+.rp .rl{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8A5A10;opacity:.85}
+.rp.lock{background:linear-gradient(160deg,#4A3462,#3A2650);border-color:#2A1A3C;box-shadow:inset 0 0 0 2px #5A4A6A,0 0 0 5px #2A1A3C,0 0 0 7px #1E1230,0 8px 10px rgba(0,0,0,.45);color:#B7A4CC}
+.rp.lock .rn,.rp.lock .rl{color:#9A88B0}.rp.lock .sc{background:radial-gradient(circle at 35% 35%,#8A78A0,#2A1A3C)}.rp .rq{color:#9A88B0;display:flex}
+.rp .new{position:absolute;top:-9px;right:-8px;background:#F06B4B;color:#fff;font-size:10px;font-weight:900;padding:3px 6px;z-index:2;animation:bob 1.2s ease-in-out infinite}
+.rp.big{min-height:170px;margin:4px 10px 6px;padding:26px 20px 20px}.rp.big .rn{font-size:11px}.rp.big .rt{font-size:21px}
 .lockedwing{grid-column:1/-1;text-align:center;padding:4px 10px 8px;color:#E8DAF6;font-size:12px;font-weight:700}
 .lockedwing b{color:var(--gold-l)}
 .fr .fresh{position:absolute;top:-8px;left:-6px;background:#3CCB7F;color:#0B3A22;font-size:9px;font-weight:900;padding:3px 5px;z-index:2}
@@ -3360,7 +3372,7 @@ const FRESH={ac14:1,ac15:1,ac16:1,ac17:1,ac18:1,ac19:1,ac20:1,ac21:1,ac22:1,ac23
 const MET=['bronze','bronze','bronze','silver','silver','silver','gold','gold','gold','platinum','platinum','ruby','ruby','ruby','emerald','emerald','emerald','diamond','diamond','diamond','cosmic','cosmic','cosmic'];
 const MIS_ICON=['flag','tap','up','city','bolt','globe','brief'];
 const LOOKS={bullion:{c1:'#F5C451',c2:'#0E7A8A',dark:'#7A5A10',icon:'bar'},canyon:{c1:'#FF8FB1',c2:'#B8572E',dark:'#7A2E14',icon:'gem'},coast:{c1:'#F2B33A',c2:'#2E3E4F',dark:'#141C24',icon:'drop'},stardust:{c1:'#B9A6FF',c2:'#3E3A8A',dark:'#1E1A4E',icon:'star'}};
-let ACH=[],WORLDW=[],LEGACY=[],MIS=[],NW=0,DAYS=0,CLUB=null,WINGS=[];
+let RULES=[],rulesSeen=0,lastKind=null,ACH=[],WORLDW=[],LEGACY=[],MIS=[],NW=0,DAYS=0,CLUB=null,WINGS=[];
 function fmtDate(t){const d=new Date(t);return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getFullYear()}
 function build(){
   NW=nw();DAYS=s.days||0;
@@ -3371,7 +3383,8 @@ function build(){
   MIS=GMIS.map(([t],gi)=>{const steps=GACH.filter(a=>a[5]===gi);let idx=steps.findIndex(a=>stOf(a[0])!==2);const all=idx<0;if(all)idx=steps.length-1;
     return{t,i:MIS_ICON[gi]||'flag',ids:steps.map(a=>a[0]),steps:steps.map(a=>[a[2],a[4]]),idx,st:all?2:stOf(steps[idx][0])===1?1:0}});
   CLUB=s.tril?{member:s.tril.n||0,date:fmtDate(s.tril.at||now()),first:String(s.name||'BOSS').trim().split(/\s+/)[0].toUpperCase()}:null;
-  WINGS=[{name:'TROPHY ROOM',short:'Trophies',kind:'ach'},{name:'MISSION HALL',short:'Missions',kind:'mis'}]
+  RULES=(typeof Mentor!=='undefined'&&Mentor.rulesList)?Mentor.rulesList():[];
+  WINGS=[{name:'TROPHY ROOM',short:'Trophies',kind:'ach'},{name:'MISSION HALL',short:'Missions',kind:'mis'},{name:'RULES ROOM',short:'Rules',kind:'rules'}]
    .concat(WORLDW.map((w,i)=>({name:w.name,short:['Bullion Bay','Diamond Canyon','Black Gold','Stardust'][i],kind:'world',w:i}))).concat([{name:'LEGACY HALL',short:'Legacy',kind:'legacy'}]);
 }
 /* one claim path for everything: the game's own logic */
@@ -3409,7 +3422,8 @@ const clubPlaque=()=>`<span class="wrap"><span class="spot"></span><span class="
   <span class="meta"><span>MEMBER Nº ${CLUB.member}</span><span class="k">${CLUB.date.toUpperCase()}</span></span></span>`;
 const S={screen:'game',wing:0};
 const ready=()=>ACH.filter(a=>a.st===1).length+MIS.filter(m=>m.st===1).length+WORLDW.reduce((n,w)=>n+w.items.filter(x=>x.st===1).length,0)+LEGACY.filter(x=>x.st===1).length;
-const wingReady=w=>w.kind==='ach'?ACH.filter(a=>a.st===1).length:w.kind==='mis'?MIS.filter(m=>m.st===1).length:w.kind==='world'?WORLDW[w.w].items.filter(x=>x.st===1).length:LEGACY.filter(x=>x.st===1).length;
+const rulesNew=()=>RULES.filter(r=>r.at>((s.mentor&&s.mentor.rulesSeen)||0)).length;
+const wingReady=w=>w.kind==='rules'?rulesNew():w.kind==='ach'?ACH.filter(a=>a.st===1).length:w.kind==='mis'?MIS.filter(m=>m.st===1).length:w.kind==='world'?WORLDW[w.w].items.filter(x=>x.st===1).length:LEGACY.filter(x=>x.st===1).length;
 const misDone=m=>m.idx+(m.st===2?1:0);
 let busy=false;
 
@@ -3480,6 +3494,8 @@ function render(){
   const v=$('#view'),n=ready();
   if(S.screen==='game'){v.innerHTML='';return}
   const w=WINGS[S.wing],other=WINGS[(S.wing+1)%WINGS.length].short.toUpperCase();
+  // entering the Rules Room: remember what was new for the NEW tags, then mark it all seen
+  if(w.kind==='rules'&&s.mentor&&lastKind!=='rules'){rulesSeen=s.mentor.rulesSeen||0;if(rulesNew()){s.mentor.rulesSeen=now();save()}}
   const tabs=`<div class="wtabs" id="wtabs">${WINGS.map((x,i)=>{const lk=x.kind==='world'&&!WORLDW[x.w].open,r=wingReady(x);
     return `<button class="wtab${i===S.wing?' on':''}" data-a="goWing" data-k="${i}">${lk?`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">${ICON.lock}</svg>`:''}${x.short}${r?`<span class="dt">${r}</span>`:''}</button>`}).join('')}</div>`;
   let cells,info;
@@ -3500,6 +3516,13 @@ function render(){
         <span class="pic">${medal(W,x.i,x.st>0)}</span><span class="plq">${x.t}</span><span class="val">${x.st===2?'Claimed':x.st===1?'Ready · '+GEM+x.cr:W.open?(x.p||GEM+x.cr):'Locked'}</span></button>`).join('');
     info=`<div class="row"><small>${W.name}</small><small>${W.open?done+' OF '+all+' MEDALS':'LOCKED'}</small></div><b>${W.open?'Open':'Opens at '+money(W.need)}</b>
       <div class="bar"><i style="width:${W.open?(done/all*100).toFixed(0):Math.min(100,Math.max(3,(Math.log10(NW)-12)/(Math.log10(W.need)-12)*100)).toFixed(0)}%"></i></div><div class="nx">${W.open?'Medals for exploring the world. Finish them all for the '+W.crest+' crest.':'Your net worth is '+money(NW)+'.'}</div>`;
+  } else if(w.kind==='rules'){
+    // a wall of brass plaques: one per Tycoon's Rule. NEW marks rules collected since your last visit
+    const got=RULES.filter(r=>r.at).length;
+    cells=RULES.map((r,k)=>r.at?`<button class="rp" data-a="item" data-k="${k}">${r.at>rulesSeen?'<span class="new">NEW</span>':''}<span class="sc l"></span><span class="sc r"></span><span class="rn">No. ${k+1}</span><span class="rt">${r.t}</span><span class="rl">${r.les}</span></button>`
+      :`<button class="rp lock" data-a="item" data-k="${k}"><span class="sc l"></span><span class="sc r"></span><span class="rn">No. ${k+1}</span><span class="rq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true">${ICON.lock}</svg></span><span class="rl">${r.les}</span></button>`).join('');
+    info=`<div class="row"><small>TYCOON'S RULES</small><small>${got} OF ${RULES.length} COLLECTED</small></div><b>${got} plaque${got===1?'':'s'}</b>
+      <div class="bar"><i style="width:${(got/Math.max(1,RULES.length)*100).toFixed(1)}%"></i></div><div class="nx">Mr Tycoon shares a rule as you play. Each one goes up on this wall. Tap a plaque to read it.</div>`;
   } else if(w.kind==='legacy'){
     const nx=LEGACY.find(x=>x.st===0);
     cells=LEGACY.map((x,k)=>`<button class="fr mdl${x.st?'':' lock'}" data-a="item" data-k="${k}"><span class="glow"></span>${x.st===1?'<span class="new">CLAIM!</span>':''}
@@ -3523,13 +3546,18 @@ function render(){
       <div class="crys">${GEM.replace('currentColor','#1A4A60')}${Math.floor(s.gems).toLocaleString('en-US')}</div></div>
     ${tabs}
     <div class="nw">${info}</div>
-    <div class="frames">${cells}</div>
+    <div class="frames${w.kind==='rules'?' rules':''}">${cells}</div>
     <div class="floor"><button class="b-white" data-a="leave">LEAVE</button><button class="b-gold" data-a="wing">${other} ▸</button></div></div>`;
-  const on=$('.wtab.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+  lastKind=w.kind;const on=$('.wtab.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
 }
 function sheet(k){
   const w=WINGS[S.wing],d=document.createElement('div');d.className='dim';d.dataset.a='close';
-  if(w.kind==='ach'){const a=ACH[k];
+  if(w.kind==='rules'){const r=RULES[k];if(!r)return;
+    d.innerHTML=`<div class="sheet" data-stop="1"><div class="rp big${r.at?'':' lock'}"><span class="sc l"></span><span class="sc r"></span><span class="rn">Tycoon's Rule No. ${k+1}</span>${r.at?`<span class="rt">${r.t}</span>`:`<span class="rq"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true">${ICON.lock}</svg></span>`}</div>
+      <div class="when" style="text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#8A5A2B;margin:12px 0 2px">From the lesson: ${r.les}</div>
+      <div class="when">${r.at?'Collected '+fmtDate(r.at):'Not collected yet. Mr Tycoon shares this one '+r.hint+'.'}</div>
+      <div class="acts"><button class="b-white" data-a="close">CLOSE</button></div></div>`;
+  } else if(w.kind==='ach'){const a=ACH[k];
     d.innerHTML=`<div class="sheet" data-stop="1"><span class="fr tro${a.st?'':' lock'}"><span class="pic">${trophy(a.sh,a.st?a.m:'locked')}</span></span>
       <h2>${a.t}</h2><div class="when" style="text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#8A5A2B;margin-bottom:2px">${a.st?a.m:'Locked'} trophy</div>
       <div class="when">${a.d}${a.st===0&&a.v?' · '+money(a.v-NW)+' to go':''}</div>
@@ -3579,14 +3607,15 @@ function mount(){if(host)return;host=document.createElement('div');host.id='vaul
  addEventListener('resize',()=>{if(host.style.display!=='none')place()})}
 function place(){const a=document.getElementById('app').getBoundingClientRect();Object.assign(host.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',display:'block'})}
 function unmount(){if(!host)return;cover(false);host.style.display='none';const v=$('#view');if(v)v.innerHTML='';const aw=$('.award');if(aw){aw._stop&&aw._stop();aw.remove()}if(ovKind==='vault')ovKind=null;S.screen='game';upd()}
-function open(){if(busy)return;if(ovKind&&ovKind!=='vault')closeOv();mount();place();ovKind='vault';build();S.screen='game';render();enterGallery()}
+function openRules(){const i=WINGS.findIndex(x=>x.kind==='rules');S.wing=i<0?2:i;if(host&&host.style.display!=='none'&&S.screen==='gallery'){build();render();return}open()}
+function open(){if(busy)return;lastKind=null;if(ovKind&&ovKind!=='vault')closeOv();mount();place();ovKind='vault';build();S.screen='game';render();enterGallery()}
 /* rewards waiting: trophies, the current step of each mission, world medals and days played */
 function count(){let n=0;for(const[id]of TROPHIES)if(s.ach[id]===1)n++;
  GMIS.forEach((_,gi)=>{const st=GACH.filter(a=>a[5]===gi),c=st.find(a=>s.ach[a[0]]!==2);if(c&&s.ach[c[0]]===1)n++});
  for(const w of VAULT_W)for(const it of w.items)if(s.ach[it.id]===1)n++;for(const[d]of VLEG)if(s.ach['lg'+d]===1)n++;return n}
 // the T# tag opens the Vault on the Trophies wall and shows the plaque award
 function openPlaque(){if(busy)return;S.wing=0;wantAward=true;if(host&&host.style.display!=='none'&&S.screen==='gallery'){render();autoAward();return}open()}
-return{open,openPlaque,count,isOpen:()=>!!host&&host.style.display!=='none'};
+return{open,openPlaque,openRules,count,isOpen:()=>!!host&&host.style.display!=='none'};
 })();
 
 /* ================= mentor: Mr Tycoon ================= */
@@ -3919,6 +3948,7 @@ const Mentor=(()=>{
   const gb=goldOn&&goldOn()&&s.owned.map(o=>B[o.bid]).filter(canGild).sort((a,b)=>gildCost(a)-gildCost(b))[0];if(gb&&(s.gold||0)>=gildCost(gb)&&situation('gold',{gold:Math.floor(s.gold).toLocaleString('en-US')}))return;
   const nb=nextBiz();if(nb&&s.cash>=nb.price*3&&situation('cash',{cash:$m(s.cash)}))return;
   if(t-(m.lastSay||0)>25*6e4&&m.col>=4&&situation('any',{}))return}
+ function bookRulesLink(){const n=Object.keys(M().rules||{}).length;return`<button type="button" class="mbk-rl" data-act="rulesroom"><span class="ri">📜</span><span class="tx"><b>Tycoon's Rules</b><small>${n} of ${RULES.length} plaques in the Vault's Rules Room</small></span><span class="go">›</span></button>`}
  function bookRules(){const m=M(),got=m.rules||{},n=Object.keys(got).length;
   return`<div class="mbk-s">TYCOON'S RULES · ${n} OF ${RULES.length} COLLECTED</div>${RULES.map((r,i)=>got[i]?`<div class="mbk-r"><span class="rn">#${i+1}</span><b>${r[2]}</b></div>`:'').join('')}${n<RULES.length?`<div class="mbk-r lock"><span class="rn">?</span><span>${RULES.length-n} more to collect. Mr Tycoon shares them as you play.</span></div>`:''}`}
  // ---- Duolingo-style lessons: a winding path in the book, and a full-screen player for each lesson ----
@@ -3994,7 +4024,7 @@ const Mentor=(()=>{
   const lv=viewLv(),P=passed(lv),k=LES.filter(l=>P[l[0]]).length,tabs=lvNow()>1?`<div class="mbk-lv">${Array.from({length:lvNow()},(_,i)=>i+1).map(v=>`<button type="button" class="t${v}" data-mact="blv" data-v="${v}" aria-pressed="${v===lv}">Level ${v}${megaDone(v)?' ✓':''}</button>`).join('')}</div>`:'';
   const tip=megaDone(lv)?(lv>=LV_TOP?'Business Book mastered!':`Level ${lv} complete. Replay any lesson for practice.`):lv===1?`Each quiz pays ${LV_GEM[1]} crystals. Climb the trail, then pass the mega quiz to unlock Level 2.`:`${LV_NAME[lv]} questions. Each pays ${RWS(LV_GEM[lv],LV_AU[lv]).slice(1)}, and the mega quiz pays ${RWS(MEGA_GEM[lv],MEGA_AU[lv]).slice(1)}.`;
   return`<div class="mbk">${tabs}<div class="mbk-hd"><span class="mbk-f">${F('n')}</span><span class="mbk-p"><b>Level ${lv} · ${LV_NAME[lv]} · ${k} of ${LES.length}</b><span class="bar"><i style="width:${Math.round(k/LES.length*100)}%"></i></span><small>${tip}</small></span></div>
-  ${bookPath()}${bookRules()}</div>`}
+  ${bookPath()}${bookRulesLink()}</div>`}
  function openBook(id){openL=null;bookLv=null;quizPick=quizWrong=null;hidePeek();if(box)close(true);sheet('Business Book',bookBody(),'book');bookCur(false);if(id)openLesson(id)}
  let bookY=0;function rebook(top){const sb=document.getElementById('sb');if(sb&&ovKind==='book'){const y=sb.scrollTop;sb.innerHTML=bookBody();if(top==='top')bookCur(false);else sb.scrollTop=top==='list'?bookY:y}}
  // the trail climbs from the bottom: scroll so the current node sits in view (the bottom on a fresh book)
@@ -4104,7 +4134,9 @@ const Mentor=(()=>{
   if(st_.done()){return tutGo(i+1)}
   if(st_.back){const g=st_.back();if(g){const j=TUT.findIndex(x=>x.go===g);if(j>=0&&j<i)return tutGo(j)}}}
 
- return{check,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
+ const SIT_HINT={full:'when a business fills up',collect:'when you collect',cash:'when cash piles up',bought:'when you buy a business',upgraded:'after an upgrade',deal:'around shady deals',gold:'when you deal in gold',jail:'after a spell in jail',mgr:'when you hire a manager',mgrfull:'while a manager covers you',threat:'when your threat climbs',worth:'as your net worth grows',back:'when you come back',any:'at any moment'};
+ const rulesList=()=>{const got=M().rules||{};return RULES.map((r,i)=>({t:r[2],les:(LI[r[1]]||{}).t||'',hint:SIT_HINT[r[0]]||'as you play',at:+got[i]||0}))};
+ return{check,rulesList,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
 
 /* ===== mock-up: gold vault raids during shady deals (prototype only) ===== */
 const Raid=(()=>{
@@ -4292,6 +4324,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'bossmore':{bossAll=true;const w=$('pfw');if(w)w.innerHTML=pfBody();break}
   case'pfgo':{const b=B[bid];if(!b)break;plotSel=null;const i=s.owned.findIndex(o=>o.bid===bid);if(i<0)break;if((b.w|0)!==(s.world|0)&&worldOpen(b.w|0)){s.wlast=s.wlast||{};s.wlast[b.w|0]=bid;travel(b.w|0)}s.cur=s.owned.findIndex(o=>o.bid===bid);closeOv();stageSig='';upd();break}
   case'plaque':if(s.tril)Vault.openPlaque();break;
+  case'rulesroom':closeOv();Vault.openRules();break;
   case'bosscollect':bossCollect();break;
   case'avpick':document.querySelector('.bav .avf')?.click();break;
   case'avdel':delete s.avatar;save();hud();{const el=$('sb');if(el&&ovKind==='boss')el.innerHTML=bossBody()}toast('Profile picture removed');break;
