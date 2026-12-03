@@ -1189,7 +1189,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 .mapbtn{position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:8px;z-index:6;width:var(--tsz,44px);height:var(--tsz,44px);padding:0;display:grid;place-items:center;background:#fff;color:#14191A;border:2px solid #14191A;box-shadow:0 3px 0 #14191A}
 .mapbtn svg{width:calc(var(--tsz,44px)*.55);height:calc(var(--tsz,44px)*.55);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .mapbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
-#dealBtn{top:calc(8px + var(--tsz,44px) + 14px)}
+#dealBtn{top:calc(16px + 2*var(--tsz,44px) + 14px)}
 @media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
   .mapbtn{left:16px;top:16px;width:52px;height:52px}.allbtn{top:80px!important}
   .vtog{left:80px;top:16px}
@@ -1788,7 +1788,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120369,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120370,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
