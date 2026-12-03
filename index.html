@@ -443,6 +443,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .sft button i{font-style:normal;font-size:11px;padding:0 5px;line-height:16px;border-radius:8px;background:#232D2E;color:#9AA39D}
 .sft button.on{color:#ECEFE9;border-bottom-color:var(--lime)}.sft button.on i{background:var(--lime);color:var(--green-d)}
 .tabs2 .oc{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:9px;background:#14191A;color:#fff;font-size:10px;line-height:16px}
+#sb.swl>*{animation:swl .22s ease-out}#sb.swr>*{animation:swr .22s ease-out}@keyframes swl{from{transform:translateX(40px);opacity:.3}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}}
+#sb.swl>.shoptabs,#sb.swr>.shoptabs{animation:none}
 .lockd{margin:14px 8px 8px;padding:10px 12px 11px;background:#232D2E;border-left:4px solid var(--lime);color:#ECEFE9}
 .lockd .lk-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.lockd .lk-t b{font-size:13px;font-weight:900}.lockd .lk-t span{font-size:13px;font-weight:900;color:var(--lime)}
 .lk-bar{height:10px;margin:8px 0 0;background:#141B1C;overflow:hidden}.lk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
@@ -1790,7 +1792,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120373,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120374,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2530,7 +2532,15 @@ function sbThr(){const t=$('sbThrT'),b=$('sbThr');if(!t||!b)return;const v=thrSh
 // cash, crystals and threat bar under the sheet header (Select business and the Store)
 function addBal(bot){const h=document.querySelector(bot?'#sb':'.sheet-h');if(h){const d=document.createElement('div');d.className='shopbal'+(bot?' bot':'');d.innerHTML=shopBalHTML();h.after(d);sbThr()}}
 function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=w?WN[w]:'Select business'}}
-function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet(s.world?WN[s.world]:'Select business',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
+// swipe left/right anywhere in the shop to move between Owned, For sale and Wish (not on wishlist rows, which swipe to remove)
+const SHOP_TABS=['mine','sale','wish'];
+function shopSwipeTab(d){const cur=shopF==='mine'?0:shopF==='wish'?2:1,n=cur+d;if(n<0||n>2)return;const v=SHOP_TABS[n];shopF=v==='sale'?kindF:v;const sb=$('sb');if(!sb)return;
+ sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();wishTease();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');vib&&vib(8)}
+function shopSwipe(sb){let x0=null,y0=0,t0=0;
+ sb.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest('.wsw,.wrow,.lx')?null:t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ sb.addEventListener('touchend',e=>{if(x0==null||ovKind!=='shop')return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700)shopSwipeTab(dx<0?1:-1)},{passive:true})}
+function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet(s.world?WN[s.world]:'Select business',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){shopSwipe(sb);sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
 // saying No to a purchase made from Select business goes back to the shop, where you were
 let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
