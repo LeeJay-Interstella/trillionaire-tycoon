@@ -1795,7 +1795,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120380,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120381,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2535,15 +2535,15 @@ const thrAfter=d=>{const b=threatBase(),h=dealHeat(),r=h>0?Math.max(0,b+d)+h:b+d
 function sbThr(){const t=$('sbThrT'),b=$('sbThr');if(!t||!b)return;const v=thrShown(),lv=thrLevel(Math.max(0,v));b.textContent=(v<0?'−'+(-v):v)+'%';t.classList.toggle('cov',v<0);for(let i=1;i<=4;i++)t.classList.toggle('l'+i,lv===i)}
 // cash, crystals and threat bar under the sheet header (Select business and the Store)
 function addBal(bot){const h=document.querySelector(bot?'#sb':'.sheet-h');if(h){const d=document.createElement('div');d.className='shopbal'+(bot?' bot':'');d.innerHTML=shopBalHTML()+(bot?`<div id="cAllW" class="sbcall">${colAllBtn()}</div>`:'');h.after(d);sbThr()}}
-function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=w?WN[w]:'Select business'}}
+function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=w?WN[w]:'Empire'}}
 // swipe left/right in the shop to switch between Businesses and Causes (on Owned and For sale)
 function shopSwipeTab(d){if(!(shopF==='mine'||isSale()))return;const k=d>0?'good':'biz';if(kindF===k)return;kindF=k;if(isSale())shopF=k;const sb=$('sb');if(!sb)return;
- sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');vib&&vib(8)}
+ sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');setTimeout(()=>sb.classList.remove('swl','swr'),260);vib&&vib(8)}
 function shopSwipe(sb){let x0=null,y0=0,t0=0;
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest('.wsw,.wrow,.lx')?null:t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
  sb.addEventListener('touchend',e=>{if(x0==null||ovKind!=='shop')return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700)shopSwipeTab(dx<0?1:-1)},{passive:true})}
-function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet(s.world?WN[s.world]:'Select business',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){shopSwipe(sb);sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
+function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet(s.world?WN[s.world]:'Empire',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){shopSwipe(sb);sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
 // saying No to a purchase made from Select business goes back to the shop, where you were
 let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
@@ -2664,7 +2664,7 @@ const colAllBtn=()=>{const a=colAllAmt();return`<div class="call${a>=1?'':' off'
 function bossCollect(){let a=0,n=0,gn=0;for(const o of s.owned){const b=B[o.bid];if(!b||!(b.rate>0)||o.busy)continue;gn+=goldTake(o);gemTake(o);const v=(o.stored||0)+(o.safe||0);if(v<1)continue;a+=v;n++;o.stored=0;o.safe=0}
  if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();
  toast(gn&&a<1?`Collected ${gn} gold`:`Collected ${$m(a)} from ${n} business${n>1?'es':''}${gn?` and ${gn} gold`:''}`,'good');const t=$('cash')&&$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),180)}
- upd();const w=$('cAllW');if(w)w.innerHTML=colAllBtn();const p=$('pfw');if(p)p.innerHTML=pfBody();if(ovKind==='shop'&&shopF==='mine'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=shopBody();sb.scrollTop=y}}}
+ upd();const w=$('cAllW');if(w)w.innerHTML=colAllBtn();const p=$('pfw');if(p)p.innerHTML=pfBody();if(ovKind==='shop'&&shopF==='mine'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=y}}}
 function pfBody(){const L=s.owned.filter(o=>B[o.bid]).filter(o=>{const g=!(B[o.bid].rate>0);return bossF==='all'||(bossF==='good')===g})
   .sort((a,c)=>{const A=B[a.bid],C=B[c.bid];return (C.w-A.w)||(C.tier-A.tier)||(st(c).rate-st(a).rate)});
  const nb=s.owned.filter(o=>B[o.bid]&&B[o.bid].rate>0).length,ng=s.owned.length-nb,show=bossAll?L:L.slice(0,8);
@@ -4444,7 +4444,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'prev':slideStep(-1);break;case'next':slideStep(1);break;case'vbiz':showGroup(false);break;case'vgood':showGroup(true);break;
   case'threat':threatDlg();break;
   case'ranks':sheet('Rich list',ranksBody(lbF),'ranks');loadFriends();break;
-  case'kindf':{kindF=el.dataset.v;if(isSale())shopF=kindF;const sb=$('sb');if(sb){sb.innerHTML=shopBody();sb.scrollTop=0}break}
+  case'kindf':{kindF=el.dataset.v;if(isSale())shopF=kindF;const sb=$('sb');if(sb){sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=0}break}
   case'shopf':{shopF=el.dataset.v==='sale'?kindF:el.dataset.v;if(shopW!=null){shopW=null;shopHead()}const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=shopBody();sb.scrollTop=shopF==='all'?y:0;tierSpy();wishTease()}break}
   case'tierjump':tierGo(+el.dataset.t);break;
   case'wish':wishToggle(bid,el);break;
