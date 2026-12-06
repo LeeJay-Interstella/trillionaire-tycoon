@@ -1795,7 +1795,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120381,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120382,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3713,7 +3713,7 @@ const Mentor=(()=>{
   ['legacy','Legacy','Reach $1 trillion',"Money comes and goes. What you built, and how you built it, is your legacy.",'proud',["A trillionaire. I always knew you had it in you.","Money comes and goes. What you built, and how you built it, is your legacy."]]];
  const LI={};LES.forEach((l,i)=>LI[l[0]]={i,id:l[0],t:l[1],h:l[2],b:l[3],e:l[4],say:l[5]});
  const SPECIAL={
-  intro:{e:'happy',say:["Hello, boss! I'm Mr Tycoon.","I turned one lemonade stand into a trillion-dollar empire. Stick with me and I'll show you how it's done.","I'll pop up at the big moments, and everything I teach you goes in your Business Book."]},
+  intro:{e:'happy',say:["Hello, boss! I'm Mr Tycoon.","I turned one lemonade stand into a trillion-dollar empire. Stick with me and I'll show you how it's done.","The goal: reach $1 trillion, then gild your businesses in gold and leave a legacy.","I'll pop up at the big moments, and everything I teach you goes in your Business Book."]},
   catchup:{e:'proud',say:["Well, well. I've been watching your empire, boss. I'm Mr Tycoon.","Your Business Book is ready. Work down the lesson trail, pass each quick quiz for 5 crystals, then take on the mega quiz.","From now on I'll pop up at the big moments. You can change how often in Settings."]}};
  const PEEK=["Psst, boss. Got a minute?","Boss! Quick tip?","A word of advice, boss?","Got a sec? I've been crunching your numbers.","Boss, I spotted something."];
 
@@ -4281,7 +4281,8 @@ const Mentor=(()=>{
  // ---- step-by-step onboarding for a brand-new player ----
  const lem=()=>own(0)||own(B.find(b=>b.code==='lem')?.id),bizEl=()=>document.querySelector('#sb [data-act=ask][data-bid="'+(B.find(b=>b.code==='lem')?.id??0)+'"]')||document.querySelector('#sb [data-act=ask]');
  const TUT=[
-  {hero:1,say:["Welcome, {name}! I'm Mr Tycoon.","I turned one lemonade stand into a trillion-dollar empire.","Now I'm retired, and I'm going to teach you everything I know."],e:'happy'},
+  {hero:1,say:["Welcome, {name}! I'm Mr Tycoon.","I built a trillion-dollar empire from one lemonade stand. Now I'm retiring, and I need someone to carry on my name."],e:'happy'},
+  {say:["But you're not the only one who wants it. Every tycoon on the rich list is racing to be the next Trillionaire.","Some will cut corners with shady deals. And the police are watching all of you.","Get there first, gild your empire in gold, and your name lives forever. Ready, boss?"],e:'n'},
   {say:["Every empire starts with one business. Let's buy yours."],e:'n'},
   {go:'shop',text:'Tap the globe',at:'.allbtn',done:()=>ovKind==='shop'||!!lem()},
   {text:'Pick the Lemonade Stand',at:bizEl,done:()=>ovKind==='askbuy'||!!lem(),back:()=>!ovKind?'shop':null},
@@ -4301,10 +4302,13 @@ const Mentor=(()=>{
   {go:'book',text:'Open your Business Book',at:'#bookTool',done:()=>ovKind==='book'},
   {text:'Tap your first lesson',at:()=>document.querySelector('#lx .lx-o:not([disabled])')&&!document.querySelector('#lx .lx-go:not([disabled])')?document.querySelector('#lx .lx-opts'):document.querySelector('#lx .lx-go:not([disabled])')||document.querySelector('.lpath .node.cur')||document.querySelector('.lpath .node.new'),done:()=>Object.keys(M().read).length>0&&!document.getElementById('lx')},
   {text:'Close the book',at:'.sheet-h [data-act=close]',done:()=>ovKind!=='book'},
-  {say:["That's the basics, boss! Buy more businesses, keep your threat low and collect often.","I'll pop up at the big moments. Now go build that empire."],e:'happy'}];
+  {say:["That's the basics, boss! Buy more businesses, keep your threat low and collect often.","Remember, the rich list is racing you: $1 trillion first, then turn it all gold. I'll pop up at the big moments. Now go!"],e:'happy'}];
  let tutOn=-1;
  function tutGo(i){const m=M();m.tut=i;tutOn=-1;unpoint();save()}
- function tutTick(){const m=M();if(!s.name){return}let i=m.tut|0;if(i>=TUT.length){m.tut='done';unpoint();document.getElementById('app')?.classList.remove('tut');save();return}
+ function tutTick(){const m=M();if(!s.name){return}
+  // the goal talk was added as step 1: anyone already past the welcome moves up one so they carry on where they were
+  if(!m.tutG){m.tutG=1;if(typeof m.tut==='number'&&m.tut>=1)m.tut++}
+  let i=m.tut|0;if(i>=TUT.length){m.tut='done';unpoint();document.getElementById('app')?.classList.remove('tut');save();return}
   document.getElementById('app')?.classList.add('tut');const st_=TUT[i];
   if(st_.skip&&tutOn!==i&&st_.skip()){return tutGo(i+1)}
   if(st_.say){if(box||tutOn===i)return;if(busy()){freeAt=Date.now();return}if(Date.now()-freeAt<900)return;tutOn=i;if(st_.learn){learn(st_.learn);m.seen[st_.learn]=1;dot()}
