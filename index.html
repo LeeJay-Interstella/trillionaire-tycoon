@@ -1795,7 +1795,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120382,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120383,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -1881,7 +1881,9 @@ const COIN='<i class="coin"></i>';
 function thrAt(b,L){const v=b.threat+b.iTh*(L-1);return b.threat<0||b.iTh<0?Math.max(v,b.maxTh):Math.min(v,Math.max(b.maxTh,b.threat))}
 // upgrades: every earning business gains 17% income and cash hold a level; the first upgrade costs 25% of its price, then 19% more each level.
 // Crystal businesses follow the same rule, priced in crystals. Every good cause adds 70% of its starting strength a level for 60% more each level. Every business stops at level 50, and no upgrade takes longer than 12 hours.
-const UPG=1.17,UP0=.25,UPC=1.19,UPMAX=43200,MAXL=50;
+const UPG=1.17,UP0=.25,UPC=1.19,UPMAX=43200,MAXL=50,UPS=45,UPX=1.5;
+// from level 45 each upgrade costs 50% more than the last (19% below that), so one business can't carry a whole empire
+const steep=L=>L>=UPS?Math.pow(UPX/UPC,L-UPS+1):1;
 // ===== Gold and gilding =====
 // Some Bullion Bay businesses dig up gold bars as they earn (bars per hour at level 1; +5% per level).
 // Gold builds up for up to 8 hours, and Collect picks it up with the cash.
@@ -1920,7 +1922,7 @@ function gildSvg(svg){return svg.replace(/#([0-9a-fA-F]{6})\b/g,(m,h)=>{const r=
  .replace(/<image /g,'<image filter="url(#gildf)" ')}
 const gw=(b,svg)=>isGild(b)?gildSvg(svg):svg;
 function st(o){const b=B[o.bid],L=o.level,old=b.pt===1,G=isGild(b)?2:1,g=(x,i,l)=>x*Math.pow(UPG,l-1)*G;
- return{rate:g(b.rate,b.iE,L),hold:g(b.hold,b.iC,L),threat:thrAt(b,L),up:!(b.rate>0)?(old?Math.ceil:x=>x)(b.price*Math.pow(1+b.iP,L)):old?Math.ceil(b.price*UP0*Math.pow(UPC,L-1)):b.price*UP0*Math.pow(UPC,L-1),upTime:Math.min(UPMAX,b.time*(1+b.iT*L)),
+ return{rate:g(b.rate,b.iE,L),hold:g(b.hold,b.iC,L),threat:thrAt(b,L),up:!(b.rate>0)?(old?Math.ceil:x=>x)(b.price*Math.pow(1+b.iP,L)):old?Math.ceil(b.price*UP0*Math.pow(UPC,L-1)*steep(L)):b.price*UP0*Math.pow(UPC,L-1)*steep(L),upTime:Math.min(UPMAX,b.time*(1+b.iT*L)),
   nRate:g(b.rate,b.iE,L+1),nHold:g(b.hold,b.iC,L+1),nThreat:thrAt(b,L+1),maxed:L>=Math.min(MAXL,b.maxL||MAXL)}}
 const gemPay=b=>b.pt===1;
 const priceHTML=(b,v)=>gemPay(b)?`${GEM} ${money(v)}`:`${COIN} ${money(v)}`;
@@ -5210,6 +5212,7 @@ function mapEdges(c){const tc=document.querySelector('meta[name=theme-color]'),R
  if(c){if(tc&&tc.dataset.map==null)tc.dataset.map=tc.content;if(R.dataset.mapbg==null){R.dataset.mapbg=R.style.background||'';Bd.dataset.mapbg=Bd.style.background||''}if(tc)tc.content=c;R.style.background=c;Bd.style.background=c;return}
  if(tc&&tc.dataset.map!=null){tc.content=tc.dataset.map;delete tc.dataset.map}if(R.dataset.mapbg!=null){R.style.background=R.dataset.mapbg;Bd.style.background=Bd.dataset.mapbg;delete R.dataset.mapbg;delete Bd.dataset.mapbg}}
 function closeMap(){const el=$('mapscr');if(el){el.hidden=true;el.innerHTML=''}mapEdges(null)}
+
 
 })();
 </script>
