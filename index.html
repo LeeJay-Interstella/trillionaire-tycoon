@@ -1912,7 +1912,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120403,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120404,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2155,8 +2155,11 @@ function gildCeremony(b,holo){document.getElementById('gildfx')?.remove();let be
  d.onclick=()=>{if(!ok)return;d.classList.add('out');setTimeout(()=>d.remove(),300)}}
 function goldInfo(){const mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean),n=Object.keys(s.gild||{}).length,tot=B.filter(b=>b.rate>0).length;
  dialog('Gold',`<p>Gold is dug up by some businesses in Bullion Bay. It builds up for up to ${GOLD_CAP_H} hours, and Collect picks it up with the cash.</p><p>Spend it to <b>gild</b> any business with the gold button next to Upgrade. A gilded business turns gold and <b>earns 2× forever</b>.</p><p class="s">Gold makers: ${mk.map(b=>esc(b.name)).join(', ')}.</p><p class="s">You've gilded ${n} of ${tot} businesses.</p>`,`<button class="ok" data-act="close">Got it</button>`)}
+const GILDF_B='<filter id="gildfB" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".40 .78 .15 0 .05  .30 .58 .11 0 .01  .10 .20 .04 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" amplitude="1.08" exponent=".9" offset="0"/><feFuncG type="gamma" amplitude="1.04" exponent=".95" offset="0"/><feFuncB type="gamma" amplitude="1" exponent="1.1" offset="0"/></feComponentTransfer></filter>';
 function gildDlg(){const o=cur();if(!o)return;const b=B[o.bid];if(!canGild(b))return;const c=gildCost(b),have=Math.floor(s.gold||0),ok=have>=c,x=st(o);
- const tmp=s.gild||(s.gild={});tmp[b.code]=1;const after=picArt(b);delete tmp[b.code];
+ const tmp=s.gild||(s.gild={});tmp[b.code]=1;let after=picArt(b);delete tmp[b.code];
+ // iPhone: give painted pictures their own copy of the gold filter so it still applies inside the box
+ if(after.includes('url(#gildf)'))after=after.replace(/url\(#gildf\)/g,'url(#gildfB)').replace(/^(<svg[^>]*>)/,'$1<defs>'+GILDF_B+'</defs>');
  const GB='<i class="gbar"></i>';
  dialog('Gild',`<div class="rglow"><div class="gbox"><div class="gtop"></div><div class="ghinge" aria-hidden="true"><div class="glf"><div class="gmed"></div></div><div class="glb"><i class="gemb"></i><small>TRILLIONAIRE</small></div></div>
   <div class="gbase"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
