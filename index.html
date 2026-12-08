@@ -451,6 +451,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .uplv{display:flex;justify-content:center;align-items:baseline;gap:10px;font-weight:900;font-size:20px;margin:0 0 14px;text-transform:uppercase}.uplv span{color:#9AA39D;font-size:.8em}.uplv i{font-style:normal;color:var(--lime)}.uplv b{color:var(--teal,#38B2C0)}
 .btns:has(.upy){margin-top:8px;padding:0 4px}
 .btns:has(.upy) .yes{flex:1;display:flex;flex-direction:row;line-height:1;align-items:center;justify-content:center;gap:10px;padding:14px 8px;border-radius:14px;background:#7B4FD6;color:#fff;font-size:clamp(20px,6vw,26px);letter-spacing:1px;box-shadow:0 5px 0 #4E2F99;transition:transform .1s}
+.btns:has(.upy) .yes.cd{justify-content:flex-start;gap:14px;padding:10px 18px;min-height:64px}
+.btns:has(.upy) .yes.cd svg{width:30px;height:30px}
+.btns:has(.upy) .yes.cd .ubl{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding-right:30px}
+.btns:has(.upy) .yes.cd .ubl small{font-size:13px;letter-spacing:.5px}.btns:has(.upy) .yes.cd .ubl b{font-size:26px;font-weight:900;text-transform:none}
 .btns:has(.upy) .yes:active{transform:translateY(4px);box-shadow:0 1px 0 #4E2F99}
 .btns:has(.upy) .yes svg{width:1em;height:1em;fill:#fff}
 .btns:has(.upy) .yes:disabled{background:#8E9693;box-shadow:0 5px 0 #6A716E;color:rgba(255,255,255,.75)}.btns:has(.upy) .yes:disabled svg{opacity:.75}
@@ -1876,7 +1880,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120400,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120401,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2647,11 +2651,11 @@ function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))
   `<button class="no" data-act="${shopBack!=null?'shopback':'close'}">No</button><button class="yes" data-act="buy" data-bid="${bid}" ${canPay(b,p)?'':'disabled'}>Yes</button>`,shopBack!=null?'askbuy':undefined)}
 // progress towards an upgrade you can't afford yet, like the wishlist: how far along, how much is left and roughly how long at your income
 function upBarInner(b,c){const g=gemPay(b),have=g?s.gems:s.cash,p=Math.min(1,have/c),left=Math.max(0,c-have),inc=income(),eta=!g&&inc>0?left/inc*60:0;
- const l=document.querySelector('#ovl .ubl');if(l)l.textContent=eta?'Upgrade in '+dur(Math.ceil(eta)):'Upgrade';
+ const l=document.querySelector('#ovl .ubl');if(l){l.innerHTML=eta?`<small>Upgrade in</small><b class="num">${dur(Math.ceil(eta))}</b>`:'Upgrade';l.parentNode.classList.toggle('cd',!!eta)}
  return`<div class="ubrow"><div class="ubar"><i style="width:${(p*100).toFixed(1)}%"></i></div></div><div class="eta"><b>${g?left.toLocaleString('en-US')+' crystals':$m(left)} to go</b></div>`}
 const upBarHTML=(b,c)=>`<div class="upbar" id="upbar" data-bid="${b.id}" data-c="${c}">${upBarInner(b,c)}</div>`;
 setInterval(()=>{const u=document.getElementById('upbar');if(!u)return;const b=B[+u.dataset.bid],c=+u.dataset.c;if(!b)return;
- if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;document.getElementById('rpay')?.classList.remove('off');const l=document.querySelector('#ovl .ubl');if(l)l.textContent='Upgrade';u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
+ if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;document.getElementById('rpay')?.classList.remove('off');const l=document.querySelector('#ovl .ubl');if(l){l.textContent='Upgrade';l.parentNode.classList.remove('cd')}u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
 function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);
  if(x.maxed)return dialog('Max level',`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> is already at its highest level.</p>`,`<button class="ok" data-act="close">OK</button>`);
  dialog('Upgrade',`<div class="rglow"><div class="rcpt"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rh"><em>UPGRADE</em><b>${esc(b.name)}</b><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
