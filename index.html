@@ -1818,7 +1818,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120390,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120391,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -4376,7 +4376,9 @@ const Raid=(()=>{
  // a raid is its own thing (not jail): it waits until you're in the game, then you get one go at locking the vault
  setInterval(()=>{if(typeof s==='undefined'||!s)return;const t=now();
   // never both: getting arrested calls off any raid, and no raid starts while you're in jail
-  if(s.jail){let ch=false;for(const d of s.deals||[])if(d.raidAt&&!d.raided){d.raided=1;ch=true}if(s.raidPending){s.raidPending=null;ch=true}if(ch)save();return}for(const d of s.deals||[]){if(d.raidAt&&!d.raided&&t>=d.raidAt){d.raided=1;s.raidPending={at:t,who:d.who};save()}}
+  if(s.jail){let ch=false;for(const d of s.deals||[])if(d.raidAt&&!d.raided){d.raided=1;ch=true}if(s.raidPending){s.raidPending=null;ch=true}if(ch)save();return}for(const d of s.deals||[]){if(d.raidAt&&!d.raided&&t>=d.raidAt){d.raided=1;
+   // only while the deal is still running: once it has paid out (or ended while you were away) the raid is off
+   if(t<d.end)s.raidPending={at:t,who:d.who};save()}}
   if(s.raidPending&&!ovKind&&!document.getElementById('raidfx')&&!document.getElementById('lockfx')&&!document.getElementById('mhero')&&!document.getElementById('mentor'))lockGame()},1000);
  function lockGame(){const pend=s.raidPending;if(!pend)return;const el=document.createElement('div');el.id='lockfx';const LOCKS=3,TIME=20,first=!s.raidSeen;let got=0,ang=0,spd=first?80:110,zone=0,width=50,dead=false,t0=0,last=0,raf=0,practice=first;
   const newZone=()=>{zone=(ang+120+Math.random()*180)%360};newZone();
