@@ -492,10 +492,14 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rpay.off b{color:#A0A6A3}
 .dlg .rcpt p.rsp,.dark .dlg .rcpt p.rsp{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(0,0,0,.25);font-size:11px;line-height:1.45;color:#6B6B6B;text-align:center;letter-spacing:.2px;font-weight:400;opacity:1}
 .rcpt .upbar{display:block;margin:12px 0 2px}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
-.rcpt .lrbs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
+.rcpt .lrbs{filter:drop-shadow(0 4px 3px rgba(0,0,0,.28));display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
 .lrb{font-family:var(--font);background:#2FA3AE;color:#fff;font-weight:900;font-size:28px;line-height:1;width:56px;text-align:center;padding:0 0 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%)}
 .lrb small{display:block;font-size:10px;letter-spacing:.5px;background:#A8C256;color:#2E4A12;padding:4px 0;margin-bottom:6px}
 .lrb.was{opacity:.45;transform:scale(.85)}
+.lrb:not(.was){position:relative;overflow:hidden}
+.lrb:not(.was)::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-80%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:lrbsh 2.6s .7s ease-in-out infinite;pointer-events:none}
+@keyframes lrbsh{0%{left:-80%}40%,100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.lrb:not(.was)::after{animation:none;display:none}}
 .rcpt .rf{text-align:center;font-size:11px;letter-spacing:1.5px;color:#888;padding:4px 0 6px}
 .ucmp .utp{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:rgba(123,79,214,.1);color:#7B4FD6;font-size:16px;font-weight:900}.ucmp .utp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.ucmp .ut{font-weight:800}
 .upbar{display:none}.upnote{margin:14px 0 0}.upbar .wbar{height:12px}.upbar .eta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;margin-top:6px;white-space:normal;text-align:left}.upbar .eta span{color:#9AA39D;text-align:right}.upbar .eta b{font-weight:900}
@@ -1870,7 +1874,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120398,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120399,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
