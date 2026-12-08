@@ -461,7 +461,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x}
 .dark .rcpt{background:#FFFCF2}
 .rcpt .rh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 10px;border-bottom:2px dashed rgba(0,0,0,.35);text-align:center}
-.rcpt .rh b{font-size:17px;letter-spacing:2px}.rcpt .rh span{font-size:13px;font-weight:700;color:#555}
+.rcpt .rh b{font-size:19px;letter-spacing:1px}.rcpt .rh span{font-size:13px;font-weight:700;color:#555}
 .rcpt .ucmp,.dark .rcpt .ucmp{background:none;border-radius:0;padding:4px 0;margin:0;font-family:inherit;font-size:14px}
 .rcpt .ucmp>*,.dark .rcpt .ucmp>*{border-top:1px dashed rgba(0,0,0,.22)}.rcpt .ucmp>:nth-child(-n+4),.dark .rcpt .ucmp>:nth-child(-n+4){border-top:0}
 .rcpt .ucmp .a,.dark .rcpt .ucmp .a{color:#777}.rcpt .ucmp i,.dark .rcpt .ucmp i{color:#888}.rcpt .ucmp .b,.dark .rcpt .ucmp .b{color:#1E7A2E}.rcpt .ucmp .t,.dark .rcpt .ucmp .t{color:#2A2A2A}
@@ -1845,7 +1845,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120393,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120394,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2622,7 +2622,7 @@ setInterval(()=>{const u=document.getElementById('upbar');if(!u)return;const b=B
  if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
 function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);
  if(x.maxed)return dialog('Max level',`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> is already at its highest level.</p>`,`<button class="ok" data-act="close">OK</button>`);
- dialog('Upgrade',`<div class="rcpt"><div class="rh"><b>UPGRADE RECEIPT</b><span>${esc(b.name)}</span><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
+ dialog('Upgrade',`<div class="rcpt"><div class="rh"><b>${esc(b.name)}</b><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
   return (b.rate?r('Earning rate',$m(x.rate),$m(x.nRate))+r('Max capacity',$m(x.hold),$m(x.nHold)):'')+(GOLDM[b.code]?r('Gold',(+goldRate(o).toFixed(2))+'/h',(+(GOLDM[b.code]*(1+.05*o.level)).toFixed(2))+'/h','#D69E2E'):'')
    +`<span class="l">Threat</span><span class="a">${pct(x.threat)}</span><i aria-hidden="true">→</i><span class="b"${x.nThreat>x.threat?' style="color:var(--red)"':''}>${pct(x.nThreat)}</span>`
    +`<span class="l ut">Upgrade time</span><span class="t"><b class="utp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>${dur(x.upTime)}</b></span>`})()}</div></div>
