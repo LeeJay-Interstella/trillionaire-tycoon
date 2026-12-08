@@ -487,8 +487,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .dlg:has(.rglow) .btns,.dlg:has(.rglow) .upnote{animation:rbtn .3s .45s ease-out both}
 @keyframes rbtn{from{opacity:0;transform:translateY(12px)}}
 .dlg:has(.rglow) .upnote,.dark .dlg:has(.rglow) .upnote{color:rgba(255,255,255,.75)}
-.gbox .gcush{height:150px;box-sizing:border-box}
-@media (prefers-reduced-motion:reduce){.ghinge,.dlg:has(.rglow) .gbox,.gbox .gcush>*,.dlg:has(.rglow) .rcpt,.dlg:has(.rglow) .btns,.dlg:has(.rglow) .upnote{animation:none}}
+.gbox .gcush{height:124px;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.gspace,.ghinge,.dlg:has(.rglow) .gbox,.gbox .gcush>*,.dlg:has(.rglow) .rcpt,.dlg:has(.rglow) .btns,.dlg:has(.rglow) .upnote{animation:none}}
 .rcpt .rx{position:absolute;top:16px;right:12px;width:34px;height:34px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
 .rcpt .rx svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 .rpay{display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px;margin-top:4px;border-top:2px dashed rgba(0,0,0,.35);font-weight:900}
@@ -500,32 +500,32 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rcpt .ubrow{display:flex;align-items:center;gap:8px}.rcpt .ubar{flex:1;height:12px;background:rgba(0,0,0,.1)}.rcpt .ubar i{display:block;height:100%;background:var(--green);transition:width .3s}
 .rcpt .ubpct{font-family:var(--font);font-size:12px;font-weight:900;color:#fff;background:var(--green);padding:3px 7px;letter-spacing:.5px;line-height:1}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
 .gbox{position:relative;width:calc(100% - 8px);margin:0 4px 6px;perspective:900px;color:#F3E3B5;text-align:center;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
-.gtop{height:166px;position:relative}
+.gspace{height:136px;animation:gspace .75s .7s cubic-bezier(.5,0,.3,1.25) both}@keyframes gspace{from{height:0}}
 .gbox .rx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);border:1px solid rgba(201,162,74,.6);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}
 .gbox .rx svg{width:14px;height:14px;fill:none;stroke:#E8C874;stroke-width:3;stroke-linecap:round}
-.gbase{position:relative;border-radius:0 0 14px 14px;background:radial-gradient(120% 80% at 50% 0%,#14653F 0%,#0A4A2D 55%,#06331F 100%);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 18px 40px rgba(0,0,0,.45);padding:2px 0 4px}
-.ghinge{position:absolute;left:0;right:0;top:166px;height:166px;transform-origin:50% 0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(180deg);animation:glidopen .75s .7s cubic-bezier(.5,0,.3,1.25) both;z-index:4;pointer-events:none}
+.gbase{position:relative;border-radius:0 0 14px 14px;background:radial-gradient(120% 80% at 50% 0%,#14653F 0%,#0A4A2D 55%,#06331F 100%);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 18px 40px rgba(0,0,0,.45);padding:2px 0 4px;perspective:900px}
+.ghinge{position:absolute;left:0;right:0;top:0;height:136px;transform-origin:50% 0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(180deg);animation:glidopen .75s .7s cubic-bezier(.5,0,.3,1.25) both;z-index:4;pointer-events:none}
 @keyframes glidopen{from{transform:rotateX(0)}}
 .ghinge>div{position:absolute;inset:0;border-radius:14px 14px 0 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .glf{border-radius:0!important;background:radial-gradient(110% 90% at 50% 20%,#17704A,#0A4A2D 60%,#05301C);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 10px 24px rgba(0,0,0,.35)}
 .glb{transform:rotateX(180deg);background:linear-gradient(180deg,#0E5233,#1B7A4E 70%,#126040);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 6px #0D4E31,inset 0 0 0 7px rgba(201,162,74,.5),inset 0 -14px 20px rgba(0,0,0,.25)}
-.gmed{width:88px;height:88px;border-radius:50%;background:url(vault/v1/vault-emblem.webp) 50% 50%/auto 66% no-repeat,radial-gradient(circle at 40% 35%,#FFE9A6,#F5B946 50%,#C98A1E);box-shadow:0 0 0 4px #0A4A2D,0 0 0 6px #C9A24A,0 6px 14px rgba(0,0,0,.4)}
+.gmed{width:76px;height:76px;border-radius:50%;background:url(vault/v1/vault-emblem.webp) 50% 50%/auto 66% no-repeat,radial-gradient(circle at 40% 35%,#FFE9A6,#F5B946 50%,#C98A1E);box-shadow:0 0 0 4px #0A4A2D,0 0 0 6px #C9A24A,0 6px 14px rgba(0,0,0,.4)}
 .glb .gemb{display:block;width:46px;height:62px;background:url(vault/v1/vault-emblem.webp) 50% 50%/contain no-repeat}
 .glb small{font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:5px;color:#E8C874}
-.gcush{position:relative;margin:14px 16px 0;padding:14px 10px 10px;border-radius:10px;background:radial-gradient(70% 60% at 50% 45%,#2A2A2A 0%,#151515 65%,#0A0A0A 100%);box-shadow:inset 0 3px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,162,74,.4)}
-.gcush .gp{height:126px;display:grid;place-items:end center}.gcush .gp svg,.gcush .gp img{max-width:80%;height:126px;object-fit:contain}
+.gcush{position:relative;margin:12px 16px 0;padding:8px 10px 8px;border-radius:10px;background:radial-gradient(70% 60% at 50% 45%,#2A2A2A 0%,#151515 65%,#0A0A0A 100%);box-shadow:inset 0 3px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,162,74,.4)}
+.gcush .gp{height:108px;display:grid;place-items:end center}.gcush .gp svg,.gcush .gp img{max-width:80%;height:108px;object-fit:contain}
 .gcush>*{animation:gpop .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes gpop{from{opacity:0;transform:scale(.8)}}
 .gcush::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(110deg,transparent 40%,rgba(255,240,190,.35) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:gglint 3.4s 1s ease-in-out infinite;pointer-events:none}
 @keyframes gglint{0%{background-position:-150% 0}40%,100%{background-position:150% 0}}
-.gname{margin:14px 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#C9A24A;text-transform:uppercase}
+.gname{margin:10px 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#C9A24A;text-transform:uppercase}
 .gname b{display:block;margin-top:4px;font-family:var(--font);font-weight:900;font-size:24px;letter-spacing:0;color:#F6DC8C;text-transform:none}
-.gdet{display:grid;grid-template-columns:1fr auto;gap:0;margin:14px 20px 0;font-weight:700;font-size:15px;text-align:left}
-.gdet>*{padding:10px 0;border-top:1px solid rgba(201,162,74,.28)}.gdet .v{text-align:right;font-weight:900;color:#F6DC8C}.gdet .v s{text-decoration:none;color:rgba(243,227,181,.55);font-weight:700;margin-right:8px}
-.gprice{display:flex;align-items:center;justify-content:space-between;margin:4px 20px 0;padding:14px 0 4px;border-top:1px solid rgba(201,162,74,.55)}
+.gdet{display:grid;grid-template-columns:1fr auto;gap:0;margin:10px 20px 0;font-weight:700;font-size:15px;text-align:left}
+.gdet>*{padding:8px 0;border-top:1px solid rgba(201,162,74,.28)}.gdet .v{text-align:right;font-weight:900;color:#F6DC8C}.gdet .v s{text-decoration:none;color:rgba(243,227,181,.55);font-weight:700;margin-right:8px}
+.gprice{display:flex;align-items:center;justify-content:space-between;margin:2px 20px 0;padding:10px 0 2px;border-top:1px solid rgba(201,162,74,.55)}
 .gprice span{font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9A24A}
 .gprice b{display:flex;align-items:center;gap:8px;font-family:var(--font);font-weight:900;font-size:34px;line-height:1;color:#F6DC8C}.gprice .gbar{width:1.05em;height:.64em}
 .gprice.off b{color:rgba(243,227,181,.45)}.gprice.off .gbar{filter:grayscale(1);opacity:.6}
-.dlg .gbox p.gsp,.dark .dlg .gbox p.gsp{margin:10px 20px 18px;font-size:11.5px;line-height:1.45;color:rgba(243,227,181,.7)}
+.dlg .gbox p.gsp,.dark .dlg .gbox p.gsp{margin:8px 20px 14px;font-size:11.5px;line-height:1.45;color:rgba(243,227,181,.7)}
 .btns:has(.upy) .yes.gld{background:linear-gradient(135deg,#F7D774,#C9A24A 55%,#A9802C)!important;color:#2B1C02!important;box-shadow:0 5px 0 #6E5214!important}
 .btns:has(.upy) .yes.gld .gbar{width:1.1em;height:.66em;margin:0}
 .btns:has(.upy) .yes.gld:disabled{background:#8E9693!important;color:rgba(255,255,255,.8)!important;box-shadow:0 5px 0 #6A716E!important;filter:none;opacity:1}
@@ -1912,7 +1912,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120404,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120405,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2161,8 +2161,8 @@ function gildDlg(){const o=cur();if(!o)return;const b=B[o.bid];if(!canGild(b))re
  // iPhone: give painted pictures their own copy of the gold filter so it still applies inside the box
  if(after.includes('url(#gildf)'))after=after.replace(/url\(#gildf\)/g,'url(#gildfB)').replace(/^(<svg[^>]*>)/,'$1<defs>'+GILDF_B+'</defs>');
  const GB='<i class="gbar"></i>';
- dialog('Gild',`<div class="rglow"><div class="gbox"><div class="gtop"></div><div class="ghinge" aria-hidden="true"><div class="glf"><div class="gmed"></div></div><div class="glb"><i class="gemb"></i><small>TRILLIONAIRE</small></div></div>
-  <div class="gbase"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+ dialog('Gild',`<div class="rglow"><div class="gbox"><div class="gspace"></div><div class="gbase"><div class="ghinge" aria-hidden="true"><div class="glf"><div class="gmed"></div></div><div class="glb"><i class="gemb"></i><small>TRILLIONAIRE</small></div></div>
+  <button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="gcush"><div class="gp">${after}</div></div>
   <div class="gname">Gilded edition<b>${esc(b.name)}</b></div>
   <div class="gdet num">${b.rate?`<span>Earning rate</span><span class="v"><s>${$m(x.rate)}</s>${$m(x.rate*2)}</span>`:''}<span>Bonus</span><span class="v">2× forever</span></div>
