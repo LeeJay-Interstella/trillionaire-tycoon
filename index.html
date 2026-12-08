@@ -1484,18 +1484,26 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 .gx-tap{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));font-size:13px;font-weight:800;letter-spacing:.6px;color:#EBD9B0;opacity:0;transition:opacity .4s}
 #gildfx.ready .gx-tap{opacity:.85;animation:gxbl 1.6s ease-in-out infinite}@keyframes gxbl{50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.gx-rays{animation:none;opacity:1}.gx-b{animation-duration:.01s}}
+#gildfx.holofx{background:radial-gradient(60% 45% at 50% 45%,#3C2F6B 0%,#1E1838 60%,#0D0A1C 100%)}
+#gildfx.holofx .gx-rays{background:repeating-conic-gradient(from 0deg,#C9A6F233 0 7deg,transparent 7deg 20deg)}
+#gildfx.holofx .gx-glow{background:radial-gradient(#FFE3F6 0%,#C9A6F288 30%,#9BE7FF33 50%,transparent 65%)}
+#gildfx.holofx .gx-b{filter:drop-shadow(0 0 18px #C9A6F2);animation:gxfill 1.4s cubic-bezier(.6,0,.3,1) .5s forwards,holohue 6s ease-in-out 1.9s infinite}
+#gildfx.holofx .gx-shine{background:linear-gradient(110deg,transparent 35%,#F4EDFFcc 50%,transparent 65%)}
+#gildfx.holofx .gx-txt small{color:#D9C8F5}
+#gildfx.holofx .gx-txt b{background:linear-gradient(100deg,#FFC8E6,#C9A6F2 35%,#9BE7FF 65%,#F4FFF9);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 4px 0 #3C2F6B)}
+#gildfx.holofx .gx-txt span{color:#2E2450;background:linear-gradient(135deg,#FFC8E6,#C9A6F2 50%,#9BE7FF)}
+#gildfx.holofx .gfly{width:14px;height:14px;background:linear-gradient(135deg,#fff,#FFC8E6 30%,#C9A6F2 60%,#9BE7FF);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#gildfx.holofx .gx-tap{color:#D9C8F5}
 
 #stage.gilded #art svg{filter:drop-shadow(0 0 12px #FFD45A99)}
 /* maxed good cause: a holographic aura. The building stays visible; colours shimmer over it and a rainbow glow turns behind it */
 .holosheen{position:absolute;inset:0;pointer-events:none;display:none}
 #stage.holo .holosheen{display:block}
 #stage.holo #art svg{animation:holohue 6s ease-in-out infinite}
-.holosheen{z-index:3;background:linear-gradient(115deg,transparent 32%,#ffffff 44%,#e8fbff 48%,transparent 60%);background-size:260% 100%;mix-blend-mode:overlay;opacity:.8;-webkit-mask:radial-gradient(closest-side at 50% 56%,#000 40%,transparent 80%);mask:radial-gradient(closest-side at 50% 56%,#000 40%,transparent 80%);animation:holosweep 3.6s ease-in-out infinite}
-.holosheen i{position:absolute;width:8px;height:8px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:holospk 2.8s ease-in-out infinite;mix-blend-mode:normal}
-.holosheen i:nth-child(1){left:34%;top:38%}.holosheen i:nth-child(2){left:64%;top:44%;animation-delay:.6s}.holosheen i:nth-child(3){left:46%;top:30%;animation-delay:1.2s;width:11px;height:11px}.holosheen i:nth-child(4){left:58%;top:62%;animation-delay:1.8s}.holosheen i:nth-child(5){left:40%;top:58%;animation-delay:2.3s;width:6px;height:6px}
+.holosheen{z-index:3;background:linear-gradient(115deg,transparent 40%,#ffffff 47%,transparent 54%);background-size:300% 100%;mix-blend-mode:overlay;opacity:.35;-webkit-mask:radial-gradient(closest-side at 50% 56%,#000 40%,transparent 80%);mask:radial-gradient(closest-side at 50% 56%,#000 40%,transparent 80%);animation:holosweep 6s ease-in-out infinite}
 @keyframes holohue{0%,100%{filter:hue-rotate(0deg) saturate(1.15)}33%{filter:hue-rotate(-40deg) saturate(1.3) brightness(1.05)}66%{filter:hue-rotate(35deg) saturate(1.25)}}
 @keyframes holosweep{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
-@keyframes holospk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+
 @keyframes gglowart{0%,100%{filter:drop-shadow(0 0 6px #FFD45A55) brightness(1)}50%{filter:drop-shadow(0 0 18px #FFD45ACC) brightness(1.1)}}
 .gspark{position:absolute;inset:8% 14% 22% 10%;pointer-events:none;z-index:3}
 .gspark i{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;background:#FFF6C8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:gtw 2.2s ease-in-out infinite;filter:drop-shadow(0 0 4px #FFD45A)}
@@ -1543,7 +1551,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
     <button class="mapbtn" data-act="map" aria-label="World map: Downtown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></button>
     <div id="city"></div>
     <div id="art"></div>
-    <div class="holosheen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="holosheen" aria-hidden="true"></div>
     <div class="tube" id="tube" hidden></div><div id="column" data-act="collect" aria-label="Collect cash"></div>
     <div id="layer"></div>
     <div class="tools">
@@ -1807,7 +1815,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120386,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120387,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2035,10 +2043,11 @@ function openVault(){vaultAll=false;sheet('Gold Vault',vaultBody(),'vault')}
 function vaultRefresh(){const sb=$('sb');if(sb&&ovKind==='vault'){const y=sb.scrollTop;sb.innerHTML=vaultBody();sb.scrollTop=y}}
 function vaultCollect(){let n=0;for(const c of Object.keys(GOLDM)){const b=BY[c],o=b&&own(b.id);if(o)n+=goldTake(o)}if(!n)return toast('No gold to collect yet');save();hud();toast(`Collected ${n} gold`,'good');const gt=$('goldT');if(gt){gt.classList.add('bump');setTimeout(()=>gt.classList.remove('bump'),400)}vaultRefresh()}
 // the gilding moment: full screen, the business fills with gold from the ground up, then GILDED
-function gildCeremony(b){document.getElementById('gildfx')?.remove();const tmp=s.gild||(s.gild={}),had=!!tmp[b.code];delete tmp[b.code];const before=picArt(b);tmp[b.code]=1;const after=picArt(b);if(!had&&!isGild(b))delete tmp[b.code];
- const d=document.createElement('div');d.id='gildfx';d.setAttribute('role','dialog');d.setAttribute('aria-label',b.name+' is gilded');
+let holoQ=0;
+function gildCeremony(b,holo){document.getElementById('gildfx')?.remove();let before,after;if(holo){before=picArt(b);after=holoSvg(before)}else{const tmp=s.gild||(s.gild={}),had=!!tmp[b.code];delete tmp[b.code];before=picArt(b);tmp[b.code]=1;after=picArt(b);if(!had&&!isGild(b))delete tmp[b.code]}
+ const d=document.createElement('div');d.id='gildfx';if(holo)d.className='holofx';d.setAttribute('role','dialog');d.setAttribute('aria-label',b.name+(holo?' reached max level':' is gilded'));
  d.innerHTML=`<div class="gx-rays"></div><div class="gx-glow"></div><div class="gx-art"><div class="gx-a">${before}</div><div class="gx-b">${after}</div><div class="gx-shine"></div></div>
-  <div class="gx-txt"><small>${esc(b.name)}</small><b>GILDED</b><span>Earns 2× forever</span></div><div class="gx-tap">Tap to continue</div>`;
+  <div class="gx-txt"><small>${esc(b.name)}</small><b>${holo?'MAXED':'GILDED'}</b><span>${holo?'Fully upgraded good cause':'Earns 2× forever'}</span></div><div class="gx-tap">Tap to continue</div>`;
  document.body.appendChild(d);vib([20,60,20,60,80]);
  const art=d.querySelector('.gx-art');
  setTimeout(()=>{const r=art.getBoundingClientRect();for(let k=0;k<28;k++){const f=document.createElement('i');f.className='gfly';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height*.6)+'px';d.appendChild(f);
@@ -2141,7 +2150,7 @@ let stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';$('tube').hidden=true;artEl.dataset.p='';
  let L='';
- {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));stage.classList.toggle('holo',!!o&&!o.busy&&isGood(o)&&st(o).maxed);if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
+ {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
  if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}</button></div>`;
  const WL=inWorldList()?wList():null,cnt=WL?WL.length:G.length;
  if(cnt>1)L+=`<button class="arrow l" data-act="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow r" data-act="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
