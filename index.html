@@ -477,14 +477,13 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .dlg:has(.rcpt) h3{display:none}
 .dlg:has(.rcpt) .body,.dark .dlg:has(.rcpt) .body{background:none;padding:0;overflow:visible}
 .rcpt .rh em{font-style:normal;font-weight:900;font-size:12px;letter-spacing:4px;color:#fff;background:#2A2A2A;padding:3px 10px;margin-bottom:6px}
-.rglow{position:relative;z-index:2;width:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 0 10px rgba(255,214,90,.75)) drop-shadow(0 0 26px rgba(255,190,40,.45));animation:rglow 2.2s .65s ease-in-out infinite}
-@keyframes rglow{50%{filter:drop-shadow(0 0 16px rgba(255,224,110,.95)) drop-shadow(0 0 40px rgba(255,190,40,.6))}}
+.rglow{position:relative;z-index:2;width:100%;touch-action:none;cursor:grab;}
 .dlg:has(.rcpt) .rcpt{width:calc(100% - 8px);margin:0 4px 6px;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rprint{0%{transform:translateY(110vh)}55%{transform:translateY(-8px)}70%{transform:translateY(3px)}100%{transform:none}}
 .dlg:has(.rcpt) .btns,.dlg:has(.rcpt) .upnote{animation:rbtn .3s .45s ease-out both}
 @keyframes rbtn{from{opacity:0;transform:translateY(12px)}}
 .dlg:has(.rcpt) .upnote,.dark .dlg:has(.rcpt) .upnote{color:rgba(255,255,255,.75)}
-@media (prefers-reduced-motion:reduce){.rglow,.dlg:has(.rcpt) .rcpt,.dlg:has(.rcpt) .btns,.dlg:has(.rcpt) .upnote{animation:none}}
+@media (prefers-reduced-motion:reduce){.dlg:has(.rcpt) .rcpt,.dlg:has(.rcpt) .btns,.dlg:has(.rcpt) .upnote{animation:none}}
 .rcpt .rx{position:absolute;top:16px;right:12px;width:34px;height:34px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
 .rcpt .rx svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 .rpay{display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px;margin-top:4px;border-top:2px dashed rgba(0,0,0,.35);font-weight:900}
@@ -1871,7 +1870,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120397,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120398,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
