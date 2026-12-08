@@ -500,11 +500,11 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rcpt .ubrow{display:flex;align-items:center;gap:8px}.rcpt .ubar{flex:1;height:12px;background:rgba(0,0,0,.1)}.rcpt .ubar i{display:block;height:100%;background:var(--green);transition:width .3s}
 .rcpt .ubpct{font-family:var(--font);font-size:12px;font-weight:900;color:#fff;background:var(--green);padding:3px 7px;letter-spacing:.5px;line-height:1}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
 .gbox{position:relative;width:calc(100% - 8px);margin:0 4px 6px;perspective:900px;color:#F3E3B5;text-align:center;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
-.gspace{height:136px;animation:gspace .75s .7s cubic-bezier(.5,0,.3,1.25) both}@keyframes gspace{from{height:0}}
+.gspace{height:136px;animation:gspace .6s .35s cubic-bezier(.45,0,.3,1.2) both}@keyframes gspace{from{height:0}}
 .gbox .rx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);border:1px solid rgba(201,162,74,.6);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}
 .gbox .rx svg{width:14px;height:14px;fill:none;stroke:#E8C874;stroke-width:3;stroke-linecap:round}
 .gbase{position:relative;border-radius:0 0 14px 14px;background:radial-gradient(120% 80% at 50% 0%,#14653F 0%,#0A4A2D 55%,#06331F 100%);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 18px 40px rgba(0,0,0,.45);padding:2px 0 4px;perspective:900px}
-.ghinge{position:absolute;left:0;right:0;top:0;height:136px;transform-origin:50% 0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(180deg);animation:glidopen .75s .7s cubic-bezier(.5,0,.3,1.25) both;z-index:4;pointer-events:none}
+.ghinge{position:absolute;left:0;right:0;top:0;height:136px;transform-origin:50% 0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transform:rotateX(180deg);animation:glidopen .6s .35s cubic-bezier(.45,0,.3,1.2) both;z-index:4;pointer-events:none}
 @keyframes glidopen{from{transform:rotateX(0)}}
 .ghinge>div{position:absolute;inset:0;border-radius:14px 14px 0 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .glf{border-radius:0!important;background:radial-gradient(110% 90% at 50% 20%,#17704A,#0A4A2D 60%,#05301C);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 10px 24px rgba(0,0,0,.35)}
@@ -514,8 +514,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .glb small{font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:5px;color:#E8C874}
 .gcush{position:relative;margin:12px 16px 0;padding:8px 10px 8px;border-radius:10px;background:radial-gradient(70% 60% at 50% 45%,#2A2A2A 0%,#151515 65%,#0A0A0A 100%);box-shadow:inset 0 3px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,162,74,.4)}
 .gcush .gp{height:108px;display:grid;place-items:end center}.gcush .gp svg,.gcush .gp img{max-width:80%;height:108px;object-fit:contain}
-.gcush>*{animation:gpop .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes gpop{from{opacity:0;transform:scale(.8)}}
-.gcush::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(110deg,transparent 40%,rgba(255,240,190,.35) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:gglint 3.4s 1s ease-in-out infinite;pointer-events:none}
+.gcush>*{animation:gpop .45s .7s cubic-bezier(.3,1.4,.5,1) both}@keyframes gpop{from{opacity:0;transform:scale(.8)}}
+.gcush::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(110deg,transparent 40%,rgba(255,240,190,.35) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:gglint 3.4s .9s ease-in-out infinite;pointer-events:none}
 @keyframes gglint{0%{background-position:-150% 0}40%,100%{background-position:150% 0}}
 .gname{margin:10px 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#C9A24A;text-transform:uppercase}
 .gname b{display:block;margin-top:4px;font-family:var(--font);font-weight:900;font-size:24px;letter-spacing:0;color:#F6DC8C;text-transform:none}
@@ -1912,7 +1912,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120405,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120406,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
