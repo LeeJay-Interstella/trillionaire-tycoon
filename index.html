@@ -530,6 +530,29 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .btns:has(.upy) .yes.gld .gbar{width:1.1em;height:.66em;margin:0}
 .btns:has(.upy) .yes.gld:disabled{background:#8E9693!important;color:rgba(255,255,255,.8)!important;box-shadow:0 5px 0 #6A716E!important;filter:none;opacity:1}
 .btns:has(.upy) .yes.gld.cd .gbar{width:30px;height:18px;filter:grayscale(1) brightness(1.6)}
+.lst{position:relative;width:calc(100% - 8px);margin:0 4px 6px;border-radius:16px;overflow:hidden;background:#FFFDF8;color:#1F2A24;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:rprint .6s cubic-bezier(.2,.7,.2,1) both}
+.lst .rx{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}
+.lst .rx svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.lph{position:relative;height:190px;background:linear-gradient(180deg,#9FD3F0 0%,#CFEAF7 60%,#E9F5E0 100%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.lpic{width:62%;height:170px;display:grid;place-items:end center}.lpic svg,.lpic img{width:100%;height:170px;object-fit:contain}
+.lsgn{position:absolute;top:0;left:18px;z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:lswing 1.6s .45s cubic-bezier(.3,.6,.4,1) both}
+.lsgn i{width:3px;height:26px;background:linear-gradient(90deg,#6B6B6B,#B5B5B5,#6B6B6B);box-shadow:44px 0 0 #8A8A8A}
+.lsgn i{position:relative;left:-22px}
+.lsgn b{margin-top:-1px;padding:7px 12px 6px;background:#D9372B;color:#fff;font-family:var(--font);font-weight:900;font-size:15px;letter-spacing:1px;border:3px solid #fff;outline:2px solid #D9372B;box-shadow:0 6px 10px rgba(0,0,0,.25);white-space:nowrap}
+@keyframes lswing{0%{transform:translateY(-120%) rotate(-25deg)}35%{transform:translateY(0) rotate(14deg)}55%{transform:rotate(-8deg)}72%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}100%{transform:none}}
+.lbd{padding:14px 18px 16px}
+.lpr{display:flex;align-items:center;gap:6px;font-family:var(--font);font-weight:900;font-size:30px;line-height:1;color:#2E9E2A}.lpr svg,.lpr .coin{width:.8em;height:.8em}
+.lbd h4{margin:6px 0 2px;font-weight:900;font-size:20px;color:#1F2A24}
+.lloc{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#7A847E}.lloc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2}
+.lfx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid #ECE8DC}
+.lfx>div{background:#F4F1E8;border-radius:10px;padding:8px 9px;min-width:0}
+.lfx small{display:block;font-size:10px;font-weight:900;letter-spacing:.4px;text-transform:uppercase;color:#8A928C}
+.lfx b{display:block;margin-top:2px;font-size:14px;font-weight:900;color:#1F2A24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dlg .lst p.lnote,.dark .dlg .lst p.lnote{margin:12px 0 0;font-size:12px;font-weight:700;line-height:1.4;color:#6B746E;text-align:left}
+.btns:has(.upy) .yes.lsell{background:#D9372B;box-shadow:0 5px 0 #9A2219}.btns:has(.upy) .yes.lsell:active{box-shadow:0 1px 0 #9A2219}
+.btns:has(.upy) .yes.lsell svg,.btns:has(.upy) .yes.lsell .coin{width:.85em;height:.85em}
+.lask{display:block;font-size:11px;font-weight:900;letter-spacing:1px;color:#8A928C;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.lst,.lsgn{animation:none}}
 .rcpt .lrbs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
 .lrb{font-family:var(--font);background:#2FA3AE;color:#fff;font-weight:900;font-size:28px;line-height:1;width:56px;text-align:center;padding:0 0 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%)}
 .lrb small{display:block;font-size:10px;letter-spacing:.5px;background:#A8C256;color:#2E4A12;padding:4px 0;margin-bottom:6px}
@@ -1912,7 +1935,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120406,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120407,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2710,18 +2733,25 @@ function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o
  // the help note sits under the buttons
  document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`);rcptDrag()}
 // drag the receipt down to close it
-function rcptDrag(){const g=ovl.querySelector('.rglow'),r=g&&g.firstElementChild,bt=ovl.querySelector('.btns');if(!g)return;
+function rcptDrag(){const gs=ovl.querySelectorAll('.rglow'),g=gs[gs.length-1],r=g&&g.firstElementChild,bt=g&&g.closest('.dlg').querySelector('.btns');if(!g)return;
  let y0=null,t0=0,dy=0;r.addEventListener('animationend',()=>{r.style.animation='none'},{once:true});
  g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;t0=performance.now();dy=0;g.style.transition='none';try{g.setPointerCapture(e.pointerId)}catch(_){}});
  g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);g.style.transform=`translateY(${dy}px)`;if(bt)bt.style.opacity=Math.max(0,1-dy/60)});
  const end=()=>{if(y0==null)return;y0=null;const v=dy/Math.max(1,performance.now()-t0);
-  if(dy>90||(dy>30&&v>.6)){g.style.transition='transform .22s ease-in';g.style.transform='translateY(110vh)';if(bt)bt.style.opacity=0;const d=ovl.querySelector('.dim');if(d)d.style.transition='opacity .22s',d.style.opacity=0;setTimeout(()=>{if(ovl.querySelector('.rglow')===g)closeOv()},220)}
+  if(dy>90||(dy>30&&v>.6)){g.style.transition='transform .22s ease-in';g.style.transform='translateY(110vh)';if(bt)bt.style.opacity=0;const d=g.closest('.dim');if(d)d.style.transition='opacity .22s',d.style.opacity=0;setTimeout(()=>{if(!g.isConnected)return;if(ovKind==='askbuy')backToShop();else closeOv()},220)}
   else{g.style.transition='transform .2s ease-out';g.style.transform='';if(bt)bt.style.opacity=''}};
  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
  if(!sellable(o))return dialog("Can't sell",`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> can never be sold.</p><p class="s">${b.threat<0?'Threat reducers stay with you for good.':'Businesses bought with crystals stay with you for good.'}</p>`,`<button class="ok" data-act="close">OK</button>`);
- dialog(`Sell ${esc(b.name)}`,`<div class="pic">${picArt(b)}</div><p>Sell <span class="hl">${esc(b.name.toUpperCase())}</span> for <span class="hlg num">${COIN} ${money(sellValue(o))}</span>?</p><p class="s">You get back ${b.sellT===3?'5% of its value':b.sellP+'% of what you invested'}, plus anything stored.</p>`,
- `<button class="no" data-act="close">No</button><button class="yes" data-act="dosell">Yes</button>`)}
+ const v=sellValue(o),x=st(o),stored=(o.stored||0)+(o.safe||0),loc=b.w?(b.w===4?SDG[b.tier]:WN[b.w]):'Tier '+b.tier+' · '+TIERS[b.tier];
+ const f=(k,val,c)=>`<div><small>${k}</small><b${c?` style="color:${c}"`:''}>${val}</b></div>`;
+ dialog(`Sell ${esc(b.name)}`,`<div class="rglow"><div class="lst"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lph"><div class="lsgn" aria-hidden="true"><i></i><b>FOR SALE</b></div><div class="lpic">${picArt(b)}</div></div>
+  <div class="lbd"><small class="lask">YOU GET</small><div class="lpr num">${COIN} ${money(v)}</div><h4>${esc(b.name)}</h4>
+  <div class="lloc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(loc)}</div>
+  <div class="lfx num">${f('Level',o.level)}${x.rate>0?f('Earning',$m(x.rate)+'/min'):''}${b.sellT===3?f('Get back','5% of value'):f('Invested',$m(o.inv))+f('Get back',b.sellP+'%')}${stored>=1?f('Stored',$m(stored),'#2E8B2A'):''}${f('Threat',(b.threat<0?'−'+Math.abs(b.threat):'+'+b.threat)+'%',thrCol(b.threat))}</div>
+  <p class="lnote">You get back ${b.sellT===3?'5% of its value':b.sellP+'% of what you invested'}, plus anything stored. This can't be undone.</p></div></div></div>`,
+ `<button class="yes upy lsell num" data-act="dosell">Sell · ${COIN} ${money(v)}</button>`);rcptDrag()}
 // threat colour bands: 1 very low (blue), 2 low (orange), 3 medium (red), 4 high and very high (dark red)
 const thrLevel=th=>th<=0?0:th<20?1:th<50?2:th<100?3:4; // same bands as the threat pop-up: Low, Medium, High, Maximum
 // the cheapest way to lower threat right now: upgrade an owned good cause or buy a new one (cash only), best $ per 1% first
