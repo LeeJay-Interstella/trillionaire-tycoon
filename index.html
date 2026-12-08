@@ -476,7 +476,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .dlg:has(.rcpt){background:none;box-shadow:none;padding:0;animation:none;overflow:visible}
 .dlg:has(.rcpt) h3{display:none}
 .dlg:has(.rcpt) .body,.dark .dlg:has(.rcpt) .body{background:none;padding:0;overflow:visible}
-.rcpt .rh em{font-style:normal;font-weight:900;font-size:12px;letter-spacing:4px;color:#fff;background:#2A2A2A;padding:3px 10px;margin-bottom:6px}
+.rcpt .rh em{font-style:normal;font-weight:900;font-size:12px;letter-spacing:4px;color:#fff;background:#7B4FD6;padding:3px 10px;margin-bottom:6px}
 .rglow{position:relative;z-index:2;width:100%;touch-action:none;cursor:grab;}
 .dlg:has(.rcpt) .rcpt{width:calc(100% - 8px);margin:0 4px 6px;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rprint{0%{transform:translateY(110vh)}55%{transform:translateY(-8px)}70%{transform:translateY(3px)}100%{transform:none}}
@@ -491,8 +491,10 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rpay b{display:flex;align-items:center;gap:8px;font-family:var(--font);font-weight:900;font-size:34px;line-height:1;color:#2E9E2A}.rpay b svg,.rpay b .coin{width:.85em;height:.85em}
 .rpay.off b{color:#A0A6A3}
 .dlg .rcpt p.rsp,.dark .dlg .rcpt p.rsp{margin:12px 0 0;padding-top:10px;border-top:1px dashed rgba(0,0,0,.25);font-size:11px;line-height:1.45;color:#6B6B6B;text-align:center;letter-spacing:.2px;font-weight:400;opacity:1}
-.rcpt .upbar{display:block;margin:12px 0 2px}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
-.rcpt .lrbs{filter:drop-shadow(0 4px 3px rgba(0,0,0,.28));display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
+.rcpt .upbar{display:none}
+.rcpt .ubrow{display:flex;align-items:center;gap:8px}.rcpt .ubar{flex:1;height:12px;background:rgba(0,0,0,.1)}.rcpt .ubar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.rcpt .ubpct{font-family:var(--font);font-size:12px;font-weight:900;color:#fff;background:var(--green);padding:3px 7px;letter-spacing:.5px;line-height:1}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
+.rcpt .lrbs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
 .lrb{font-family:var(--font);background:#2FA3AE;color:#fff;font-weight:900;font-size:28px;line-height:1;width:56px;text-align:center;padding:0 0 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%)}
 .lrb small{display:block;font-size:10px;letter-spacing:.5px;background:#A8C256;color:#2E4A12;padding:4px 0;margin-bottom:6px}
 .lrb.was{opacity:.45;transform:scale(.85)}
@@ -535,8 +537,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rounds{position:absolute;left:max(14px,env(safe-area-inset-left,0px));bottom:3%;display:flex;gap:10px;z-index:5}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 0 #0002;border:3px solid #fff}
 .round svg{width:26px;height:26px;fill:#fff}
-.round.sell{background:var(--orange)} .round.up{background:var(--green)}
-.round.up.can{animation:glow 1.2s infinite}
+.round.sell{background:var(--orange)} .round.up{background:#7B4FD6}
+.round.up.can{animation:pglow 1.2s infinite}@keyframes pglow{50%{box-shadow:0 0 0 6px #7B4FD644}}
 @keyframes glow{50%{box-shadow:0 0 0 6px #3E9B3744}}
 .boost{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:44px;background:var(--gold);color:var(--ink);font-weight:900;font-size:12px;padding:5px 9px;z-index:5;box-shadow:0 3px 0 #0002}
 
@@ -1874,7 +1876,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120399,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120400,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2645,17 +2647,19 @@ function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))
   `<button class="no" data-act="${shopBack!=null?'shopback':'close'}">No</button><button class="yes" data-act="buy" data-bid="${bid}" ${canPay(b,p)?'':'disabled'}>Yes</button>`,shopBack!=null?'askbuy':undefined)}
 // progress towards an upgrade you can't afford yet, like the wishlist: how far along, how much is left and roughly how long at your income
 function upBarInner(b,c){const g=gemPay(b),have=g?s.gems:s.cash,p=Math.min(1,have/c),left=Math.max(0,c-have),inc=income(),eta=!g&&inc>0?left/inc*60:0;
- return`<div class="wbar"><i style="width:${(p*100).toFixed(1)}%"></i></div><div class="eta"><b>${Math.floor(p*100)}% · ${g?left.toLocaleString('en-US')+' crystals':$m(left)} to go</b><span>${eta?'about '+dur(Math.ceil(eta))+' at your income':''}</span></div>`}
+ const l=document.querySelector('#ovl .ubl');if(l)l.textContent=eta?'Upgrade in '+dur(Math.ceil(eta)):'Upgrade';
+ return`<div class="ubrow"><div class="ubar"><i style="width:${(p*100).toFixed(1)}%"></i></div></div><div class="eta"><b>${g?left.toLocaleString('en-US')+' crystals':$m(left)} to go</b></div>`}
 const upBarHTML=(b,c)=>`<div class="upbar" id="upbar" data-bid="${b.id}" data-c="${c}">${upBarInner(b,c)}</div>`;
 setInterval(()=>{const u=document.getElementById('upbar');if(!u)return;const b=B[+u.dataset.bid],c=+u.dataset.c;if(!b)return;
- if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;document.getElementById('rpay')?.classList.remove('off');u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
+ if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;document.getElementById('rpay')?.classList.remove('off');const l=document.querySelector('#ovl .ubl');if(l)l.textContent='Upgrade';u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
 function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);
  if(x.maxed)return dialog('Max level',`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> is already at its highest level.</p>`,`<button class="ok" data-act="close">OK</button>`);
  dialog('Upgrade',`<div class="rglow"><div class="rcpt"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rh"><em>UPGRADE</em><b>${esc(b.name)}</b><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
   return (b.rate?r('Earning rate',$m(x.rate),$m(x.nRate))+r('Max capacity',$m(x.hold),$m(x.nHold)):'')+(GOLDM[b.code]?r('Gold',(+goldRate(o).toFixed(2))+'/h',(+(GOLDM[b.code]*(1+.05*o.level)).toFixed(2))+'/h','#D69E2E'):'')
    +`<span class="l">Threat</span><span class="a">${pct(x.threat)}</span><i aria-hidden="true">→</i><span class="b"${x.nThreat>x.threat?' style="color:var(--red)"':''}>${pct(x.nThreat)}</span>`
    +`<span class="l ut">Upgrade time</span><span class="t"><b class="utp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>${dur(x.upTime)}</b></span>`})()}</div><div class="rpay${canPay(b,x.up)?'':' off'}" id="rpay"><span>PRICE</span><b class="num">${priceHTML(b,x.up)}</b></div>${canPay(b,x.up)?'':upBarHTML(b,x.up)}</div></div>`,
- `<button class="yes upy" data-act="doupgrade" ${canPay(b,x.up)?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg>Upgrade</button>`);
+ `<button class="yes upy" data-act="doupgrade" ${canPay(b,x.up)?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg><span class="ubl">Upgrade</span></button>`);
+ {const u=document.getElementById('upbar');if(u)u.innerHTML=upBarInner(b,x.up)}
  // the help note sits under the buttons
  document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`);rcptDrag()}
 // drag the receipt down to close it
