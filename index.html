@@ -460,6 +460,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .atile .apic svg,.atile .apic img{width:100%;height:100%;object-fit:contain}
 .atile b{font-size:11px;font-weight:900;line-height:1.15;text-align:center;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
 .atile small{font-size:9.5px;font-weight:800;color:#6B7572;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.atile.holo .apic{background:linear-gradient(160deg,#F6ECFF,#E4F6FF 55%,#FFE9F5)}.atile.holo .apic svg{animation:holohue 6s ease-in-out infinite}.dark .atile.holo .apic{background:linear-gradient(160deg,#3A2F5C,#24364A 55%,#4A2A44)}
 .atile.here{outline:3px solid #4CAF50;outline-offset:2px}.atile.gild .apic{background:linear-gradient(#FFF5D6,#F5D57A)}
 .atag{position:absolute;top:4px;left:4px;font-size:9px;font-weight:900;padding:2px 5px;color:#fff;letter-spacing:.5px}.atag.full{background:var(--red,#E04B3A);animation:nudge 1s infinite}.atag.safe{background:#3E9B37}.atag.pct{background:var(--green)}.sfc{display:inline-flex;align-items:center;gap:3px;background:var(--gold);color:#5A3A08;font-style:normal;font-weight:900;box-shadow:0 2px 0 #C98F1E}.sfc svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;flex:none}
 .atile .apic{position:relative}.atile .apic{position:relative}.atile .apic img.abc{position:absolute;left:3px;bottom:3px;width:22px;height:auto;object-fit:initial;filter:drop-shadow(0 1px 0 #0004)}
@@ -1815,7 +1816,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120387,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120388,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2383,7 +2384,7 @@ const inWorldList=()=>(s.world|0)&&(plotSel!=null||!(cur()&&isGood(cur())));
 function mineTile(i){const o=s.owned[i],b=B[o.bid],x=st(o),full=x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9,mg=mgrOn();
  const pct=x.rate>0&&!o.busy&&!full?Math.min(99,Math.floor((o.stored||0)/x.hold*100)):-1,pc=pct>=0?`<span class="atag pct num">${pct}%</span>`:'';
  const tag=o.busy?'<span class="atag bld">BUILDING</span>':full&&!mg?'<span class="atag full">FULL</span>':'',sf=(o.safe||0)>0?`<span class="atag sfc num" title="Your manager has put this in the safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.4.9M6 19v2M18 19v2"/></svg>${$m(o.safe)}</span>`:'';
- return`<button type="button" class="atile${i===s.cur&&(b.w|0)===(s.world|0)?' here':''}${isGild(b)?' gild':''}" data-act="pfgo" data-bid="${b.id}"><span class="apic">${o.busy?siteArt(0):picArt(b)}${mg&&full?'<img class="abc" src="img/briefcase.webp" alt="Manager covering" draggable="false">':''}</span>${tag||sf||pc}<b>${esc(b.name)}</b><small class="num">LV ${o.level}${x.rate>0&&!o.busy?' · '+$m(x.rate)+'/min':''}</small></button>`}
+ const hz=!o.busy&&isGood(o)&&x.maxed;return`<button type="button" class="atile${i===s.cur&&(b.w|0)===(s.world|0)?' here':''}${isGild(b)?' gild':''}${hz?' holo':''}" data-act="pfgo" data-bid="${b.id}"><span class="apic">${o.busy?siteArt(0):hz?holoSvg(picArt(b)):picArt(b)}${mg&&full?'<img class="abc" src="img/briefcase.webp" alt="Manager covering" draggable="false">':''}</span>${tag||sf||pc}<b>${esc(b.name)}</b><small class="num">LV ${o.level}${x.rate>0&&!o.busy?' · '+$m(x.rate)+'/min':''}</small></button>`}
 function mineGrid(w){const mine=g=>s.owned.map((o,i)=>i).filter(i=>(B[s.owned[i].bid].w|0)===w&&isGood(s.owned[i])===g).sort((x,y)=>grpKey(x)-grpKey(y)),biz=mine(false),good=mine(true);
  const nFull=biz.filter(i=>{const o=s.owned[i],x=st(o);return x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9}).length;
  if(!biz.length&&!good.length)return`<div class="wempty">You don't own anything on ${esc(WN[w])} yet.<br><button type="button" class="bigbtn" data-act="shopf" data-v="all" style="margin-top:12px;width:auto;padding:12px 18px">See what's for sale</button></div>`;
