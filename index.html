@@ -477,7 +477,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .dlg:has(.rcpt) h3{display:none}
 .dlg:has(.rcpt) .body,.dark .dlg:has(.rcpt) .body{background:none;padding:0;overflow:visible}
 .rcpt .rh em{font-style:normal;font-weight:900;font-size:12px;letter-spacing:4px;color:#fff;background:#2A2A2A;padding:3px 10px;margin-bottom:6px}
-.rglow{width:100%;filter:drop-shadow(0 0 10px rgba(255,214,90,.75)) drop-shadow(0 0 26px rgba(255,190,40,.45));animation:rglow 2.2s .65s ease-in-out infinite}
+.rglow{position:relative;z-index:2;width:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 0 10px rgba(255,214,90,.75)) drop-shadow(0 0 26px rgba(255,190,40,.45));animation:rglow 2.2s .65s ease-in-out infinite}
 @keyframes rglow{50%{filter:drop-shadow(0 0 16px rgba(255,224,110,.95)) drop-shadow(0 0 40px rgba(255,190,40,.6))}}
 .dlg:has(.rcpt) .rcpt{width:calc(100% - 8px);margin:0 4px 6px;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rprint{0%{transform:translateY(110vh)}55%{transform:translateY(-8px)}70%{transform:translateY(3px)}100%{transform:none}}
@@ -1871,7 +1871,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120396,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120397,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2654,7 +2654,16 @@ function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o
    +`<span class="l ut">Upgrade time</span><span class="t"><b class="utp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>${dur(x.upTime)}</b></span>`})()}</div><div class="rpay${canPay(b,x.up)?'':' off'}" id="rpay"><span>PRICE</span><b class="num">${priceHTML(b,x.up)}</b></div>${canPay(b,x.up)?'':upBarHTML(b,x.up)}</div></div>`,
  `<button class="yes upy" data-act="doupgrade" ${canPay(b,x.up)?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg>Upgrade</button>`);
  // the help note sits under the buttons
- document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`)}
+ document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`);rcptDrag()}
+// drag the receipt down to close it
+function rcptDrag(){const g=ovl.querySelector('.rglow'),r=g&&g.querySelector('.rcpt'),bt=ovl.querySelector('.btns');if(!g)return;
+ let y0=null,t0=0,dy=0;r.addEventListener('animationend',()=>{r.style.animation='none'},{once:true});
+ g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;t0=performance.now();dy=0;g.style.transition='none';try{g.setPointerCapture(e.pointerId)}catch(_){}});
+ g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);g.style.transform=`translateY(${dy}px)`;if(bt)bt.style.opacity=Math.max(0,1-dy/60)});
+ const end=()=>{if(y0==null)return;y0=null;const v=dy/Math.max(1,performance.now()-t0);
+  if(dy>90||(dy>30&&v>.6)){g.style.transition='transform .22s ease-in';g.style.transform='translateY(110vh)';if(bt)bt.style.opacity=0;const d=ovl.querySelector('.dim');if(d)d.style.transition='opacity .22s',d.style.opacity=0;setTimeout(()=>{if(ovl.querySelector('.rglow')===g)closeOv()},220)}
+  else{g.style.transition='transform .2s ease-out';g.style.transform='';if(bt)bt.style.opacity=''}};
+ g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
  if(!sellable(o))return dialog("Can't sell",`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> can never be sold.</p><p class="s">${b.threat<0?'Threat reducers stay with you for good.':'Businesses bought with crystals stay with you for good.'}</p>`,`<button class="ok" data-act="close">OK</button>`);
  dialog(`Sell ${esc(b.name)}`,`<div class="pic">${picArt(b)}</div><p>Sell <span class="hl">${esc(b.name.toUpperCase())}</span> for <span class="hlg num">${COIN} ${money(sellValue(o))}</span>?</p><p class="s">You get back ${b.sellT===3?'5% of its value':b.sellP+'% of what you invested'}, plus anything stored.</p>`,
