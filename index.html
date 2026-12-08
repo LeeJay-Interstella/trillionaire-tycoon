@@ -475,19 +475,20 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rcpt .ucmp .a,.dark .rcpt .ucmp .a{color:#777}.rcpt .ucmp i,.dark .rcpt .ucmp i{color:#888}.rcpt .ucmp .b,.dark .rcpt .ucmp .b{color:#1E7A2E}.rcpt .ucmp .t,.dark .rcpt .ucmp .t{color:#2A2A2A}
 .rcpt .rt{display:flex;justify-content:space-between;align-items:center;padding:12px 0 8px;border-top:2px dashed rgba(0,0,0,.35);font-weight:900;font-size:18px;letter-spacing:1px}
 .rcpt .rt b{display:flex;align-items:center;gap:6px}.rcpt .rt b svg,.rcpt .rt b .coin{width:.9em;height:.9em}
-.dim:has(.rcpt){background:rgba(8,12,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:rdim .25s ease-out}
+.dim:has(.rglow){background:rgba(8,12,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:rdim .25s ease-out}
 @keyframes rdim{from{background:rgba(8,12,12,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
-.dlg:has(.rcpt){background:none;box-shadow:none;padding:0;animation:none;overflow:visible}
-.dlg:has(.rcpt) h3{display:none}
-.dlg:has(.rcpt) .body,.dark .dlg:has(.rcpt) .body{background:none;padding:0;overflow:visible}
+.dlg:has(.rglow){background:none;box-shadow:none;padding:0;animation:none;overflow:visible}
+.dlg:has(.rglow) h3{display:none}
+.dlg:has(.rglow) .body,.dark .dlg:has(.rglow) .body{background:none;padding:0;overflow:visible}
 .rcpt .rh em{font-style:normal;font-weight:900;font-size:12px;letter-spacing:4px;color:#fff;background:#7B4FD6;padding:3px 10px;margin-bottom:6px}
 .rglow{position:relative;z-index:2;width:100%;touch-action:none;cursor:grab;}
-.dlg:has(.rcpt) .rcpt{width:calc(100% - 8px);margin:0 4px 6px;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
+.dlg:has(.rglow) .rcpt{width:calc(100% - 8px);margin:0 4px 6px;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rprint{0%{transform:translateY(110vh)}55%{transform:translateY(-8px)}70%{transform:translateY(3px)}100%{transform:none}}
-.dlg:has(.rcpt) .btns,.dlg:has(.rcpt) .upnote{animation:rbtn .3s .45s ease-out both}
+.dlg:has(.rglow) .btns,.dlg:has(.rglow) .upnote{animation:rbtn .3s .45s ease-out both}
 @keyframes rbtn{from{opacity:0;transform:translateY(12px)}}
-.dlg:has(.rcpt) .upnote,.dark .dlg:has(.rcpt) .upnote{color:rgba(255,255,255,.75)}
-@media (prefers-reduced-motion:reduce){.dlg:has(.rcpt) .rcpt,.dlg:has(.rcpt) .btns,.dlg:has(.rcpt) .upnote{animation:none}}
+.dlg:has(.rglow) .upnote,.dark .dlg:has(.rglow) .upnote{color:rgba(255,255,255,.75)}
+.gbox .gcush{height:150px;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){.ghinge,.dlg:has(.rglow) .gbox,.gbox .gcush>*,.dlg:has(.rglow) .rcpt,.dlg:has(.rglow) .btns,.dlg:has(.rglow) .upnote{animation:none}}
 .rcpt .rx{position:absolute;top:16px;right:12px;width:34px;height:34px;border-radius:50%;background:#2A2A2A;display:flex;align-items:center;justify-content:center;padding:0;z-index:2}
 .rcpt .rx svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
 .rpay{display:flex;justify-content:space-between;align-items:center;padding:12px 0 2px;margin-top:4px;border-top:2px dashed rgba(0,0,0,.35);font-weight:900}
@@ -498,6 +499,38 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .rcpt .upbar{display:none}
 .rcpt .ubrow{display:flex;align-items:center;gap:8px}.rcpt .ubar{flex:1;height:12px;background:rgba(0,0,0,.1)}.rcpt .ubar i{display:block;height:100%;background:var(--green);transition:width .3s}
 .rcpt .ubpct{font-family:var(--font);font-size:12px;font-weight:900;color:#fff;background:var(--green);padding:3px 7px;letter-spacing:.5px;line-height:1}.rcpt .upbar .wbar{height:10px;background:rgba(0,0,0,.1)}.rcpt .upbar .eta{font-size:12px;color:#2A2A2A}.rcpt .upbar .eta span{color:#777}
+.gbox{position:relative;width:calc(100% - 8px);margin:0 4px 6px;perspective:900px;color:#F3E3B5;text-align:center;animation:rprint .65s cubic-bezier(.2,.7,.2,1) both}
+.gtop{height:166px;position:relative}
+.gbox .rx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);border:1px solid rgba(201,162,74,.6);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}
+.gbox .rx svg{width:14px;height:14px;fill:none;stroke:#E8C874;stroke-width:3;stroke-linecap:round}
+.gbase{position:relative;border-radius:0 0 14px 14px;background:radial-gradient(120% 80% at 50% 0%,#14653F 0%,#0A4A2D 55%,#06331F 100%);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 18px 40px rgba(0,0,0,.45);padding:2px 0 4px}
+.ghinge{position:absolute;left:0;right:0;top:166px;height:166px;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(180deg);animation:glidopen .75s .7s cubic-bezier(.5,0,.3,1.25) both;z-index:4;pointer-events:none}
+@keyframes glidopen{from{transform:rotateX(0)}}
+.ghinge>div{position:absolute;inset:0;border-radius:14px 14px 0 0;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.glf{border-radius:0!important;background:radial-gradient(110% 90% at 50% 20%,#17704A,#0A4A2D 60%,#05301C);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 5px #0A4A2D,inset 0 0 0 6px rgba(201,162,74,.55),0 10px 24px rgba(0,0,0,.35)}
+.glb{transform:rotateX(180deg);background:linear-gradient(180deg,#0E5233,#1B7A4E 70%,#126040);box-shadow:inset 0 0 0 2px #C9A24A,inset 0 0 0 6px #0D4E31,inset 0 0 0 7px rgba(201,162,74,.5),inset 0 -14px 20px rgba(0,0,0,.25)}
+.gmed{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#FFE9A6,#F5B946 50%,#C98A1E);box-shadow:0 0 0 4px #0A4A2D,0 0 0 6px #C9A24A,0 6px 14px rgba(0,0,0,.4)}
+.gmed img{height:66%;width:auto;filter:drop-shadow(0 3px 2px rgba(120,70,10,.45))}
+.glb img{height:62px;width:auto;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.glb small{font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:5px;color:#E8C874}
+.gcush{position:relative;margin:14px 16px 0;padding:14px 10px 10px;border-radius:10px;background:radial-gradient(70% 60% at 50% 45%,#2A2A2A 0%,#151515 65%,#0A0A0A 100%);box-shadow:inset 0 3px 12px rgba(0,0,0,.7),inset 0 0 0 1px rgba(201,162,74,.4)}
+.gcush .gp{height:126px;display:grid;place-items:end center}.gcush .gp svg,.gcush .gp img{max-width:80%;height:126px;object-fit:contain}
+.gcush>*{animation:gpop .5s 1.15s cubic-bezier(.3,1.4,.5,1) both}@keyframes gpop{from{opacity:0;transform:scale(.8)}}
+.gcush::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(110deg,transparent 40%,rgba(255,240,190,.35) 50%,transparent 60%) -150% 0/250% 100% no-repeat;animation:gglint 3.4s 1s ease-in-out infinite;pointer-events:none}
+@keyframes gglint{0%{background-position:-150% 0}40%,100%{background-position:150% 0}}
+.gname{margin:14px 16px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;letter-spacing:4px;color:#C9A24A;text-transform:uppercase}
+.gname b{display:block;margin-top:4px;font-family:var(--font);font-weight:900;font-size:24px;letter-spacing:0;color:#F6DC8C;text-transform:none}
+.gdet{display:grid;grid-template-columns:1fr auto;gap:0;margin:14px 20px 0;font-weight:700;font-size:15px;text-align:left}
+.gdet>*{padding:10px 0;border-top:1px solid rgba(201,162,74,.28)}.gdet .v{text-align:right;font-weight:900;color:#F6DC8C}.gdet .v s{text-decoration:none;color:rgba(243,227,181,.55);font-weight:700;margin-right:8px}
+.gprice{display:flex;align-items:center;justify-content:space-between;margin:4px 20px 0;padding:14px 0 4px;border-top:1px solid rgba(201,162,74,.55)}
+.gprice span{font-family:Georgia,serif;font-size:13px;letter-spacing:3px;color:#C9A24A}
+.gprice b{display:flex;align-items:center;gap:8px;font-family:var(--font);font-weight:900;font-size:34px;line-height:1;color:#F6DC8C}.gprice .gbar{width:1.05em;height:.64em}
+.gprice.off b{color:rgba(243,227,181,.45)}.gprice.off .gbar{filter:grayscale(1);opacity:.6}
+.dlg .gbox p.gsp,.dark .dlg .gbox p.gsp{margin:10px 20px 18px;font-size:11.5px;line-height:1.45;color:rgba(243,227,181,.7)}
+.btns:has(.upy) .yes.gld{background:linear-gradient(135deg,#F7D774,#C9A24A 55%,#A9802C)!important;color:#2B1C02!important;box-shadow:0 5px 0 #6E5214!important}
+.btns:has(.upy) .yes.gld .gbar{width:1.1em;height:.66em;margin:0}
+.btns:has(.upy) .yes.gld:disabled{background:#8E9693!important;color:rgba(255,255,255,.8)!important;box-shadow:0 5px 0 #6A716E!important;filter:none;opacity:1}
+.btns:has(.upy) .yes.gld.cd .gbar{width:30px;height:18px;filter:grayscale(1) brightness(1.6)}
 .rcpt .lrbs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
 .lrb{font-family:var(--font);background:#2FA3AE;color:#fff;font-weight:900;font-size:28px;line-height:1;width:56px;text-align:center;padding:0 0 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%)}
 .lrb small{display:block;font-size:10px;letter-spacing:.5px;background:#A8C256;color:#2E4A12;padding:4px 0;margin-bottom:6px}
@@ -1880,7 +1913,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120401,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120402,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2123,10 +2156,18 @@ function gildCeremony(b,holo){document.getElementById('gildfx')?.remove();let be
  d.onclick=()=>{if(!ok)return;d.classList.add('out');setTimeout(()=>d.remove(),300)}}
 function goldInfo(){const mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean),n=Object.keys(s.gild||{}).length,tot=B.filter(b=>b.rate>0).length;
  dialog('Gold',`<p>Gold is dug up by some businesses in Bullion Bay. It builds up for up to ${GOLD_CAP_H} hours, and Collect picks it up with the cash.</p><p>Spend it to <b>gild</b> any business with the gold button next to Upgrade. A gilded business turns gold and <b>earns 2× forever</b>.</p><p class="s">Gold makers: ${mk.map(b=>esc(b.name)).join(', ')}.</p><p class="s">You've gilded ${n} of ${tot} businesses.</p>`,`<button class="ok" data-act="close">Got it</button>`)}
-function gildDlg(){const o=cur();if(!o)return;const b=B[o.bid];if(!canGild(b))return;const c=gildCost(b),have=Math.floor(s.gold||0),ok=have>=c;
- const tmp=s.gild||(s.gild={});const before=picArt(b);tmp[b.code]=1;const after=picArt(b);delete tmp[b.code];
- dialog(`Gild ${esc(b.name)}?`,`<div class="gpair"><div><div class="gp">${before}</div><small>Now</small></div><i aria-hidden="true">→</i><div><div class="gp">${after}</div><small>Gilded</small></div></div><p>Spend <b class="num"><i class="gbar"></i> ${c.toLocaleString('en-US')} gold</b> to turn ${esc(b.name)} gold. It earns <b>2× forever</b>.</p><p class="s">${ok?`You have ${have.toLocaleString('en-US')} gold.`:`You have ${have.toLocaleString('en-US')} gold, so you need ${(c-have).toLocaleString('en-US')} more. Gold makers in Bullion Bay dig it up.`}</p>`,
-  `<button class="no" data-act="close">Not now</button><button class="yes gld ${ok?'':'off'}" data-act="${ok?'gildok':'close'}" data-bid="${b.id}">${ok?'Gild it':'OK'}</button>`,'gilddlg')}
+function gildDlg(){const o=cur();if(!o)return;const b=B[o.bid];if(!canGild(b))return;const c=gildCost(b),have=Math.floor(s.gold||0),ok=have>=c,x=st(o);
+ const tmp=s.gild||(s.gild={});tmp[b.code]=1;const after=picArt(b);delete tmp[b.code];
+ const GB='<i class="gbar"></i>';
+ dialog('Gild',`<div class="rglow"><div class="gbox"><div class="gtop"></div><div class="ghinge" aria-hidden="true"><div class="glf"><div class="gmed"><img src="vault/v1/vault-emblem.webp" alt="" draggable="false"></div></div><div class="glb"><img src="vault/v1/vault-emblem.webp" alt="" draggable="false"><small>TRILLIONAIRE</small></div></div>
+  <div class="gbase"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="gcush"><div class="gp">${after}</div></div>
+  <div class="gname">Gilded edition<b>${esc(b.name)}</b></div>
+  <div class="gdet num">${b.rate?`<span>Earning rate</span><span class="v"><s>${$m(x.rate)}</s>${$m(x.rate*2)}</span>`:''}<span>Bonus</span><span class="v">2× forever</span></div>
+  <div class="gprice${ok?'':' off'}"><span>PRICE</span><b class="num">${GB}${c.toLocaleString('en-US')}</b></div>
+  <p class="gsp">${ok?`You have ${have.toLocaleString('en-US')} gold.`:`You have ${have.toLocaleString('en-US')} gold. Gold makers in Bullion Bay dig up more.`}</p></div></div></div>`,
+  ok?`<button class="yes gld upy" data-act="gildok" data-bid="${b.id}">${GB}<span class="ubl">Gild it</span></button>`
+    :`<button class="yes gld upy cd" disabled>${GB}<span class="ubl"><small>You need</small><b class="num">${(c-have).toLocaleString('en-US')} more</b></span></button>`,'gilddlg');rcptDrag()}
 function doGild(bid){const o=cur();if(!o||o.bid!==bid)return closeOv();const b=B[bid],c=gildCost(b);if(!canGild(b)||(s.gold||0)<c)return closeOv();
  s.gold-=c;s.gild=s.gild||{};s.gild[b.code]=1;ev('gild',{code:b.code,cost:c});closeOv();vib(30);save();stageSig='';upd();hud();
  gildCeremony(b)}
@@ -2667,7 +2708,7 @@ function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o
  // the help note sits under the buttons
  document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`);rcptDrag()}
 // drag the receipt down to close it
-function rcptDrag(){const g=ovl.querySelector('.rglow'),r=g&&g.querySelector('.rcpt'),bt=ovl.querySelector('.btns');if(!g)return;
+function rcptDrag(){const g=ovl.querySelector('.rglow'),r=g&&g.firstElementChild,bt=ovl.querySelector('.btns');if(!g)return;
  let y0=null,t0=0,dy=0;r.addEventListener('animationend',()=>{r.style.animation='none'},{once:true});
  g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;y0=e.clientY;t0=performance.now();dy=0;g.style.transition='none';try{g.setPointerCapture(e.pointerId)}catch(_){}});
  g.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);g.style.transform=`translateY(${dy}px)`;if(bt)bt.style.opacity=Math.max(0,1-dy/60)});
