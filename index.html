@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120428,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120429,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2850,11 +2850,16 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
  const cardW=()=>{const nxp=pn.querySelector('.peek.nx');return nxp?nxp.offsetLeft-30:pn.offsetWidth-48};
  // a bit of resistance: the card follows your finger less and less the further you pull
  const rub=v=>{const W=cardW()*.9;return Math.sign(v)*W*(1-Math.exp(-Math.abs(v)/W))};
- const stopSpin=()=>{if(spinT){clearTimeout(spinT);spinT=0;flashArt()}};
- // a fast flick spins through several businesses, quick at first and easing to a stop
- function spin(d,n){let i=0;const W=cardW();const go=()=>{spinT=0;i++;step(d);const last=i>=n;pn.style.transition='none';pn.style.transform=`translateX(${d*W*(last?.35:.22)}px)`;void pn.offsetWidth;
-   pn.style.transition=last?'transform .5s cubic-bezier(.15,1.35,.35,1)':'transform .09s linear';pn.style.transform='';
-   if(last){flashArt();return}const t=i/n;spinT=setTimeout(go,45+260*t*t*t)};go()}
+ // a fast flick glides through the businesses like a carousel, slowing down with friction, then snaps to the nearest card
+ let raf=0,pos=0,vel=0,dir=1,lastT=0;
+ const settle=()=>{cancelAnimationFrame(raf);raf=0;const W=cardW();if(pos>.5){step(dir);pos-=1}pn.style.transition='transform .45s cubic-bezier(.15,1.35,.35,1)';pn.style.transform='';pos=0;flashArt()};
+ const stopSpin=()=>{if(raf)settle()};
+ function glide(d,v){dir=d;vel=Math.min(v,.03);pos=0;lastT=performance.now();const W=cardW();
+  const tick=t=>{const dt=Math.min(40,t-lastT);lastT=t;pos+=vel*dt;vel*=Math.exp(-dt/2300);
+   while(pos>=1){pos-=1;step(dir)}
+   if(vel<.0016){settle();return}
+   pn.style.transition='none';pn.style.transform=`translateX(${-dir*pos*W}px)`;raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick)}
  pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[]});
  pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag)return;
   dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
@@ -2862,7 +2867,7 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
   const a=trail[0],b=trail[trail.length-1],v=a&&b&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0; // px per ms
   const fast=Math.abs(v)>.7&&Math.sign(v)===Math.sign(dx);
   if(Math.abs(dx)>60||fast){const d=dx<0?1:-1,n=fast?Math.min(40,Math.max(2,Math.round(Math.abs(v)*7))):1;
-   if(n>1){pn.style.transition='transform .12s ease-in';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>spin(d,n),110)}
+   if(n>1){const off=-rub(dx)/W*d;glide(d,Math.abs(v)/W*1.6);pos=Math.max(0,Math.min(.95,off))}
    else{pn.style.transition='transform .2s cubic-bezier(.3,.8,.4,1)';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt()},190)}}
   else{pn.style.transition='transform .3s cubic-bezier(.2,1.4,.4,1)';pn.style.transform=''}};
  pn.addEventListener('pointerup',end);pn.addEventListener('pointercancel',end);
