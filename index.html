@@ -27,6 +27,28 @@
 .dark .mdots i{background:#3A4660}.dark .mdots i.on{background:#EEF1EE}
 #mapscr:before{display:none!important}
 .mslide.locked .mart{filter:saturate(.55) brightness(1.15) opacity(.45)}.dark .mslide.locked .mart{filter:brightness(.42) saturate(.6) opacity(1)}.dio.art{transform:scale(var(--dz,1.3)) translateY(-4%)}
+
+/* bottom panel as a card (same in light and dark) */
+@media not all and (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
+html body #stage{z-index:0;overflow:visible;clip-path:inset(0 0 calc(-1 * var(--pov,0px)) 0)}html body #city{bottom:calc(-1 * var(--pov,0px))}#panel,.dark #panel{background:transparent;z-index:1;zoom:.95}
+body #panel{isolation:isolate;padding:20px max(26px,calc(env(safe-area-inset-right,0px) + 18px)) calc(34px + env(safe-area-inset-bottom,0px)) max(26px,calc(env(safe-area-inset-left,0px) + 18px))}
+#panel::before{content:"";position:absolute;inset:6px max(8px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:-1;border-radius:26px;border:7px solid #FFFFFF;
+ background:radial-gradient(circle at 0 0,#fff 14px,transparent 15px),radial-gradient(circle at 100% 0,#fff 14px,transparent 15px),radial-gradient(circle at 0 100%,#fff 14px,transparent 15px),radial-gradient(circle at 100% 100%,#fff 14px,transparent 15px),#F3EEE2;
+ box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.04)}
+}
+#panel .ribbon{width:60px}#panel .ribbon small{background:#B6E52A;color:#2B2422;font-size:13px;padding:4px 0 3px;border-radius:6px 6px 0 0}
+#panel .ribbon b{background:#26A3AA;font-size:32px;padding:6px 0 16px}
+#panel .info h2,.dark #panel .info h2{color:#2B2422;font-size:clamp(22px,6.8vw,30px);line-height:.98;letter-spacing:-.3px;margin-bottom:6px}
+body #panel .lines{font-size:14.5px;line-height:1.38;font-weight:800;column-gap:7px}body #panel .info{padding-right:0}body #panel .info h2{padding-right:40px;min-height:calc(2 * .98 * clamp(22px,6.8vw,30px));display:flex;flex-direction:column;justify-content:center}body #panel .lines span{white-space:nowrap}
+#panel .lines>span:nth-child(3n+1),#panel .lines>span:nth-child(3n+2),.dark #panel .lines>span:nth-child(3n+1),.dark #panel .lines>span:nth-child(3n+2){color:#2B2422!important}
+#panel .lines>span.g:nth-child(3n),.dark #panel .lines>span.g:nth-child(3n){color:#33A017}
+#panel .lines>span.k:nth-child(3n),.dark #panel .lines>span.k:nth-child(3n){color:#2B2422}
+#panel .lines>span.r:nth-child(3n),.dark #panel .lines>span.r:nth-child(3n){color:#EF5A50}
+#panel .lines>span.gl:nth-child(3n),.dark #panel .lines>span.gl:nth-child(3n){color:#A8770E}
+#panel .lines>span.b:nth-child(3n),.dark #panel .lines>span.b:nth-child(3n){color:#1E8FD8}
+#panel .pib{width:40px;height:40px;background:radial-gradient(circle at 40% 30%,#3BB6FF,#1585E0 70%);border:4px solid #2B2422;box-shadow:0 3px 0 #2B2422;top:24px;right:max(26px,calc(env(safe-area-inset-right,0px) + 18px))}#panel .pib svg{width:21px;height:21px}body #panel .pib{top:18px;right:max(20px,calc(env(safe-area-inset-right,0px) + 14px));border-width:3px;box-shadow:0 2px 0 #2B2422}
+#panel .collect,#panel .finish,#panel .bigbtn{border-radius:18px;overflow:hidden}
+
 </style><style>/* ===== mentor: Mr Tycoon ===== */
 .mt{position:absolute;inset:0;z-index:38;font-family:Montserrat,'Arial Black',sans-serif;-webkit-tap-highlight-color:transparent}
 .mt-dim{position:absolute;inset:0;background:#14141480;opacity:0;transition:opacity .25s}
@@ -1969,7 +1991,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120418,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120419,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2299,12 +2321,14 @@ let bgRAF=0,bgKey='';
 // measured once the screen has settled (next frame), and again only if the view really changes size, so switching business never moves it
 function placeBG(){cancelAnimationFrame(bgRAF);bgRAF=requestAnimationFrame(()=>placeBGnow(stage.clientWidth,stage.clientHeight))}
 try{new ResizeObserver(()=>placeBG()).observe(stage)}catch(e){}
+try{const pn=$('panel'),pv=()=>{stage.style.setProperty('--pov',pn.offsetHeight+'px');placeBG()};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
- const key=w+'x'+hh+(WIDEQ.matches?'w':'')+c.dataset.w;if(key===bgKey)return;bgKey=key;
+ const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
+ const key=w+'x'+hh+'p'+pv+(WIDEQ.matches?'w':'')+c.dataset.w;if(key===bgKey)return;bgKey=key;
  // fixed framing (the painted-building one), so the background stays put when you switch business
  const Z=WIDEQ.matches?1.25:1,vw=VW*Z,vh=VH*Z,sc=Math.max(w/vw,hh/vh);let cy=(bimgTop()+69)/2;if(WIDEQ.matches)cy+=.15*hh/sc;const vy=Math.round(cy-vh/2),oy=(hh-vh*sc)/2-vy*sc;
- const k=Math.max(w/b.w,hh/b.h)*1.18,W=b.w*k,H=b.h*k,ax=w/2,ay=oy+BG_ANCHOR*sc;
- const x=Math.min(0,Math.max(w-W,ax-b.px*W)),y=Math.min(0,Math.max(hh-H,ay-b.py*H));
+ const k=Math.max(w/b.w,H2/b.h)*1.18,W=b.w*k,H=b.h*k,ax=w/2,ay=oy+BG_ANCHOR*sc;
+ const x=Math.min(0,Math.max(w-W,ax-b.px*W)),y=Math.min(0,Math.max(H2-H,ay-b.py*H));
  c.style.setProperty('--bgw',W.toFixed(0)+'px');c.style.setProperty('--bgh',H.toFixed(0)+'px');c.style.setProperty('--bgx',x.toFixed(0)+'px');c.style.setProperty('--bgy',y.toFixed(0)+'px')}
 paintCity(s.world|0);
 function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;
@@ -2352,7 +2376,7 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
     (gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
    ${b.rate>0?`<div class="collect" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"><div class="amt num">${COIN}<div class="amtw"><span id="camt">0</span><small id="csafe" hidden></small></div></div><button data-act="collect" id="cbtn"><i class="coin"></i>COLLECT</button></div>`:
     ''}`}
- closeTiles();layer.innerHTML=L;layout();updStage()}
+ closeTiles();layer.innerHTML=L;layout();updStage();fitName()}
 function updStage(){const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!bo&&!tp;bc.textContent=[bo?(s.boostX||2)+'X INCOME · '+dur((s.boostUntil-now())/1000):'',tp?'2X TAPS · '+dur((s.tapUntil-now())/1000):''].filter(Boolean).join('  ·  ')}
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
@@ -2805,6 +2829,9 @@ function bizMenu(){const o=cur();if(!o||o.busy||ovl.querySelector('.dim'))return
 function mgrMenu(){if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'))}
+// shrink the panel's business name until both lines fit
+function fitName(){const h=document.querySelector('#panel h2.h2l');if(!h)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&f>14&&n++<20){f-=1;h.style.fontSize=f+'px'}}
+addEventListener('resize',()=>fitName());
 // split a business name over two lines at the word break that makes them most even (one word stays on one line)
 function twoLines(n){const w=String(n).split(' ');if(w.length<2)return esc(n);let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}return esc(w.slice(0,best).join(' '))+'<br>'+esc(w.slice(best).join(' '))}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
