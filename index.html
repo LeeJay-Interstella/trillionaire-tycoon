@@ -1007,7 +1007,7 @@ input.nm:focus{outline:none;border-color:var(--green)}
 .duty b{display:block;font-weight:900;font-size:13px;line-height:1.2}
 .duty small{display:block;font-weight:700;font-size:11px;color:#C9D6EA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.safeb{position:absolute;right:58px;z-index:4;background:var(--gold);color:#5A3A08;font-weight:900;font-size:12px;padding:5px 9px;box-shadow:0 3px 0 #C98F1E;white-space:nowrap;pointer-events:none}
+.safeb{position:absolute;left:calc(var(--pilex,62%) - 2px);z-index:4;background:var(--gold);color:#5A3A08;font-weight:900;font-size:12px;padding:5px 9px;box-shadow:0 3px 0 #C98F1E;white-space:nowrap;pointer-events:none}
 .mgrfig{position:absolute;z-index:3;width:56px;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none}
 /* the on-duty briefcase: a squishy hop every couple of seconds, with a shine sweeping across it */
 .mgrfig .mgrbx{pointer-events:auto;cursor:pointer}
@@ -1964,7 +1964,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120413,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120414,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2306,7 +2306,7 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  {const n=document.querySelectorAll('.tools .tool').length||7,sz=Math.max(30,Math.min(44,Math.floor((hh-24-(n-1)*6)/n)-3));stage.style.setProperty('--tsz',sz+'px')}const sc=Math.max(w/VWc,hh/VHc),ox=w/2,oy=(hh-VHc*sc)/2-VY*sc;
  BW=Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
- VIEW={sc,ox,oy};placeBG();const px=w-BW-60;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',Math.round(hh*.04)+'px');
+ VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',Math.round(hh*.04)+'px');
  SP=Math.max(3.5,BH*.13);PILE=Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));try{stackN=-1}catch(e){}}
 let stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
