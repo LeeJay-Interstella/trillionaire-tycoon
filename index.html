@@ -1996,7 +1996,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120434,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120435,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2870,8 +2870,8 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
   dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
  const end=()=>{clearTimeout(holdT);if(x0==null)return;x0=null;if(!drag){if(holding){holding=false;rainOff();setTimeout(()=>swallow=false,350)}return}drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=cardW();
   const a=trail[0],b=trail[trail.length-1],v=a&&b&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0; // px per ms
-  const fast=Math.abs(v)>2.2&&Math.sign(v)===Math.sign(dx);
-  if(Math.abs(dx)>30||fast){const d=dx<0?1:-1,n=fast?Math.min(40,Math.max(2,Math.round(Math.abs(v)*4))):1;
+  const fast=Math.abs(v)>.6&&Math.sign(v)===Math.sign(dx); // a quick flick counts even if short
+  if(Math.abs(dx)>30||fast){const d=dx<0?1:-1,n=1; // every swipe moves exactly one business
    if(n>1){pn.style.transition='transform .1s ease-in';pn.style.transform=`translateX(${-d*W}px)`;dir=d;gliding=true;clickT=setTimeout(()=>{lightStep(d);pn.style.transition='none';pn.style.transform='';clickT=setTimeout(()=>spin(d,n-1),50)},100)}
    else{pn.style.transition='transform .2s cubic-bezier(.3,.8,.4,1)';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt();rainOff()},190)}}
   else{pn.style.transition='transform .3s cubic-bezier(.2,1.4,.4,1)';pn.style.transform='';rainOff()}};
