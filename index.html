@@ -1691,18 +1691,19 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 @media (prefers-reduced-motion:reduce){#stage.gilded #art svg,.gspark i{animation:none}}
 .st .gl{color:#B7791F}.st .cl{color:#1E8FC6}
 
-#splash .spf{position:absolute;top:0;width:var(--s);height:calc(var(--s)*.6);z-index:1;pointer-events:none;animation:spfall linear infinite;perspective:220px}
-#splash .spf.front{z-index:3}
+:is(#splash,#mrain) .spf{position:absolute;top:0;width:var(--s);height:calc(var(--s)*.6);z-index:1;pointer-events:none;animation:spfall linear infinite;perspective:220px}
+:is(#splash,#mrain) .spf.front{z-index:3}
 @keyframes spfall{from{transform:translateY(-12vh)}to{transform:translateY(112vh)}}
-#splash .sps{width:100%;height:100%;animation:spsway ease-in-out infinite alternate}
+:is(#splash,#mrain) .sps{width:100%;height:100%;animation:spsway ease-in-out infinite alternate}
 @keyframes spsway{from{transform:translateX(calc(var(--sx)*-1)) rotate(calc(var(--tz)*-1))}to{transform:translateX(var(--sx)) rotate(var(--tz))}}
-#splash .spl,#splash .spt{width:100%;height:100%;transform-style:preserve-3d}
-#splash .spl{animation:spflut ease-in-out infinite alternate}
+:is(#splash,#mrain) .spl,:is(#splash,#mrain) .spt{width:100%;height:100%;transform-style:preserve-3d}
+:is(#splash,#mrain) .spl{animation:spflut ease-in-out infinite alternate}
 @keyframes spflut{from{transform:rotate(var(--r0)) rotateX(calc(var(--fx)*-1))}to{transform:rotate(var(--r0)) rotateX(var(--fx)) rotateY(20deg)}}
-#splash .spt{animation:sptumb linear infinite}
+:is(#splash,#mrain) .spt{animation:sptumb linear infinite}
 @keyframes sptumb{from{transform:rotate(var(--r0)) rotate3d(1,.35,0,0deg)}to{transform:rotate(var(--r0)) rotate3d(1,.35,0,360deg)}}
-#splash .spf svg{width:100%;height:100%;display:block}
+:is(#splash,#mrain) .spf svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#splash .spf{display:none}}
+#mrain{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden;animation:mrin .4s ease-out}#mrain.off{opacity:0;transition:opacity .55s}@keyframes mrin{from{opacity:0}}
 
 .t-nw{cursor:pointer;position:relative}.nwv{position:absolute;right:10px;bottom:8px;font-size:9.5px;font-weight:900;letter-spacing:.6px;padding:3px 7px;background:#0002;color:#E7F7D5;pointer-events:none}
 .nwv.on{background:#E5484D;color:#fff;animation:nwvp 1.6s ease-in-out infinite}@keyframes nwvp{50%{transform:scale(1.06)}}
@@ -1995,7 +1996,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120432,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120434,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2854,33 +2855,26 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
 function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L=wList();if(L.length<2)return;let i=L.findIndex(e=>e.b===s.cur);if(i<0)i=0;n=L[(i+d+L.length)%L.length].b;plotSel=null}else{const L=grp(isGood(o));if(L.length<2)return;const p=Math.max(0,L.indexOf(s.cur));n=L[(p+d+L.length)%L.length]}
  const no=s.owned[n];if(!no||no.busy){s.cur=n;gliding=false;stageSig='';upd();return}s.cur=n;const b=B[no.bid],x=st(no);
  artEl.innerHTML=onStage(isGood(no)&&x.maxed?holoSvg(bizArt(b)):bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);$('panel').innerHTML=peekCard(n);addPeeks();fitName();stageSig=sigNow()}
-// a fast flick glides through the businesses like a carousel, slowing down with friction, then snaps to the nearest card
- // fast: the cards flow past smoothly; once it slows down it clicks card by card (like a single swipe), easing to a stop
- let raf=0,pos=0,vel=0,dir=1,lastT=0,clickT=0;
+// every swipe clicks card by card: one card for a normal swipe; a really fast flick clicks through several, quick at first then easing to a stop
+ let clickT=0,dir=1,holdT=0,holding=false;
  const finish=()=>{gliding=false;stageSig='';upd()};
- const snapIn=(last)=>{const W=cardW();pn.style.transition='none';pn.style.transform=`translateX(${dir*W*.3}px)`;void pn.offsetWidth;
-  pn.style.transition=last?'transform .5s cubic-bezier(.15,1.35,.35,1)':'transform .24s cubic-bezier(.2,1.25,.4,1)';pn.style.transform='';if(last)flashArt()};
- function clicks(left,gap){clickT=0;const last=left<=1;lightStep(dir);if(last)finish();snapIn(last);if(!last)clickT=setTimeout(()=>clicks(left-1,gap*1.4),gap)}
- const settle=()=>{cancelAnimationFrame(raf);raf=0;const W=cardW();if(pos>.5){lightStep(dir);pos-=1}const off=-dir*pos*W;pos=0;finish();pn.style.transition='none';pn.style.transform=`translateX(${off}px)`;void pn.offsetWidth;pn.style.transition='transform .45s cubic-bezier(.15,1.35,.35,1)';pn.style.transform='';flashArt()};
- const stopSpin=()=>{if(raf)settle();else if(clickT){clearTimeout(clickT);clickT=0;finish();pn.style.transform='';flashArt()}};
- function glide(d,v){gliding=true;dir=d;vel=Math.min(v,.03);pos=0;lastT=performance.now();const W=cardW();
-  const tick=t=>{const dt=Math.min(40,t-lastT);lastT=t;pos+=vel*dt;vel*=Math.exp(-dt/2300);
-   while(pos>=1){pos-=1;lightStep(dir)}
-   if(vel<.006){ // slowed down: finish this card, then a few clicks
-    raf=0;const n=Math.max(1,Math.min(4,Math.round(vel*600)));pn.style.transition='transform .1s ease-in';pn.style.transform=`translateX(${-dir*W}px)`;
-    clickT=setTimeout(()=>{lightStep(dir);pn.style.transition='none';pn.style.transform='';if(n<=1){finish();snapIn(true)}else clickT=setTimeout(()=>clicks(n-1,170),140)},100);return}
-   pn.style.transition='none';pn.style.transform=`translateX(${-dir*pos*W}px)`;raf=requestAnimationFrame(tick)};
-  raf=requestAnimationFrame(tick)}
- pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[]});
- pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag)return;
+ const snapIn=last=>{const W=cardW();pn.style.transition='none';pn.style.transform=`translateX(${dir*W*.3}px)`;void pn.offsetWidth;
+  pn.style.transition=last?'transform .5s cubic-bezier(.15,1.35,.35,1)':'transform .12s ease-out';pn.style.transform='';if(last){flashArt();rainOff()}};
+ function spin(d,n){dir=d;gliding=true;let i=0;const go=()=>{clickT=0;i++;lightStep(dir);const last=i>=n;if(last)finish();snapIn(last);if(!last){const t=i/n;clickT=setTimeout(go,50+300*t*t*t)}};go()}
+ const stopSpin=()=>{if(clickT){clearTimeout(clickT);clickT=0;finish();pn.style.transform='';flashArt();rainOff()}};
+ // easter egg: press and hold the card to make it rain; it keeps raining through a fast spin and stops when the cards do
+ function rainOn(){if($('mrain')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.id='mrain';d.innerHTML=billRain(46);document.body.appendChild(d);vib(15)}
+ function rainOff(){const d=$('mrain');if(!d||d.classList.contains('off'))return;d.classList.add('off');setTimeout(()=>d.remove(),600)}
+ pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[];holding=false;clearTimeout(holdT);holdT=setTimeout(()=>{holding=true;swallow=true;rainOn()},550)});
+ pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;clearTimeout(holdT);x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag){if(Math.abs(my)>10)clearTimeout(holdT);return}
   dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
- const end=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=cardW();
+ const end=()=>{clearTimeout(holdT);if(x0==null)return;x0=null;if(!drag){if(holding){holding=false;rainOff();setTimeout(()=>swallow=false,350)}return}drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=cardW();
   const a=trail[0],b=trail[trail.length-1],v=a&&b&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0; // px per ms
-  const fast=Math.abs(v)>.7&&Math.sign(v)===Math.sign(dx);
-  if(Math.abs(dx)>60||fast){const d=dx<0?1:-1,n=fast?Math.min(40,Math.max(2,Math.round(Math.abs(v)*7))):1;
-   if(n>1){const off=-rub(dx)/W*d;glide(d,Math.abs(v)/W*1.6);pos=Math.max(0,Math.min(.95,off))}
-   else{pn.style.transition='transform .2s cubic-bezier(.3,.8,.4,1)';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt()},190)}}
-  else{pn.style.transition='transform .3s cubic-bezier(.2,1.4,.4,1)';pn.style.transform=''}};
+  const fast=Math.abs(v)>2.2&&Math.sign(v)===Math.sign(dx);
+  if(Math.abs(dx)>30||fast){const d=dx<0?1:-1,n=fast?Math.min(40,Math.max(2,Math.round(Math.abs(v)*4))):1;
+   if(n>1){pn.style.transition='transform .1s ease-in';pn.style.transform=`translateX(${-d*W}px)`;dir=d;gliding=true;clickT=setTimeout(()=>{lightStep(d);pn.style.transition='none';pn.style.transform='';clickT=setTimeout(()=>spin(d,n-1),50)},100)}
+   else{pn.style.transition='transform .2s cubic-bezier(.3,.8,.4,1)';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt();rainOff()},190)}}
+  else{pn.style.transition='transform .3s cubic-bezier(.2,1.4,.4,1)';pn.style.transform='';rainOff()}};
  pn.addEventListener('pointerup',end);pn.addEventListener('pointercancel',end);
  pn.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true)}
 // the new business stays where it is and flashes with a short glow pulse
@@ -4721,10 +4715,11 @@ const Raid=(()=>{
 
 /* intro */
 // falling money like real paper: each bill drops at its own pace, drifts side to side and tilts into the drift, and flutters or tumbles as it goes
-function splash(){ovKind='splash';const R=(a,b)=>a+Math.random()*(b-a);let rain='';for(let i=0;i<38;i++){const sz=R(28,70),front=i%6===0,fall=R(7,13)*(front?.8:1)*(1.15-sz/140),tumble=Math.random()<.4;
+function billRain(N){const R=(a,b)=>a+Math.random()*(b-a);let rain='';for(let i=0;i<N;i++){const sz=R(28,70),front=i%6===0,fall=R(7,13)*(front?.8:1)*(1.15-sz/140),tumble=Math.random()<.4;
  rain+=`<div class="spf${front?' front':''}" style="left:${R(-4,96).toFixed(1)}%;--s:${sz.toFixed(0)}px;opacity:${front?.95:(.5+sz/150).toFixed(2)};animation-duration:${fall.toFixed(2)}s;animation-delay:${(-R(0,fall)).toFixed(2)}s">`+
   `<div class="sps" style="--sx:${R(14,46).toFixed(0)}px;--tz:${R(14,32).toFixed(0)}deg;animation-duration:${R(1.6,3.2).toFixed(2)}s;animation-delay:${(-R(0,3)).toFixed(2)}s">`+
-  `<div class="${tumble?'spt':'spl'}" style="--r0:${R(0,360).toFixed(0)}deg;--fx:${R(35,70).toFixed(0)}deg;animation-duration:${(tumble?R(1.4,2.8):R(.9,1.8)).toFixed(2)}s;animation-delay:${(-R(0,2)).toFixed(2)}s">${BILL}</div></div></div>`}
+  `<div class="${tumble?'spt':'spl'}" style="--r0:${R(0,360).toFixed(0)}deg;--fx:${R(35,70).toFixed(0)}deg;animation-duration:${(tumble?R(1.4,2.8):R(.9,1.8)).toFixed(2)}s;animation-delay:${(-R(0,2)).toFixed(2)}s">${BILL}</div></div></div>`}return rain}
+function splash(){ovKind='splash';const rain=billRain(38);
  const tc=document.querySelector('meta[name=theme-color]');if(tc){tc.dataset.was=tc.dataset.was||tc.content;tc.content='#96BCF9'}
  ovl.innerHTML=`<div class="fullscreen" id="splash" data-act="begin">${rain}<img class="splogo" src="img/tt-logo.webp" alt="Trillionaire Tycoon" decoding="async" fetchpriority="high"><div class="tap">${s.name?'TAP TO CONTINUE':'TAP TO START'}</div><div class="spbuild">Build ${BUILD}${window.VISUAL_PREVIEW?' (Visual)':''}</div></div>`}
 function askName(){dialog("What's your name, boss?",`<p class="s">It goes on the rich list next to the competition.</p><input class="nm" id="on" maxlength="20" placeholder="Your name" autocomplete="off">`,`<button class="yes" data-act="named">Start</button>`,'name');setTimeout(()=>$('on')?.focus(),60)}
