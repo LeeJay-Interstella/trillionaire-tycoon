@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120426,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120427,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2844,20 +2844,33 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
  const p=Math.max(0,L.indexOf(s.cur)),pv=L[(p-1+L.length)%L.length],nx=L[(p+1)%L.length];
  pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`);
  // every card in the swipe gets the height of the tallest one, so the card doesn't change size (and jump) when you swipe
- const m=document.createElement('div');m.className='peek';m.style.cssText='visibility:hidden;top:0;bottom:auto;left:0';pn.appendChild(m);let h=0;L.forEach(i=>{m.innerHTML=peekCard(i);h=Math.max(h,m.offsetHeight)});m.remove();
+ const hk=L.map(i=>s.owned[i].bid+':'+s.owned[i].level).join(',')+'|'+pn.style.zoom+'|'+innerWidth;let h=addPeeks.hk===hk?addPeeks.h:0;if(!h){const m=document.createElement('div');m.className='peek';m.style.cssText='visibility:hidden;top:0;bottom:auto;left:0';pn.appendChild(m);L.forEach(i=>{m.innerHTML=peekCard(i);h=Math.max(h,m.offsetHeight)});m.remove();addPeeks.hk=hk;addPeeks.h=h}
  if(h)pn.style.minHeight=`calc(${h+16}px + env(safe-area-inset-bottom,0px))`}
-{const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false;
- pn.addEventListener('pointerdown',e=>{if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false});
- pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag)return;dx=e.clientX-x0;pn.style.transition='none';pn.style.transform=`translateX(${dx}px)`});
- const end=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;swallow=true;setTimeout(()=>swallow=false,350);const nxp=pn.querySelector('.peek.nx'),W=nxp?nxp.offsetLeft-30:pn.offsetWidth-48;
-  if(Math.abs(dx)>60){const d=dx<0?1:-1;pn.style.transition='transform .18s ease-out';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt()},180)}
-  else{pn.style.transition='transform .22s cubic-bezier(.2,1.4,.4,1)';pn.style.transform=''}};
+{const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false,trail=[],spinT=0;
+ const cardW=()=>{const nxp=pn.querySelector('.peek.nx');return nxp?nxp.offsetLeft-30:pn.offsetWidth-48};
+ // a bit of resistance: the card follows your finger less and less the further you pull
+ const rub=v=>{const W=cardW()*.9;return Math.sign(v)*W*(1-Math.exp(-Math.abs(v)/W))};
+ const stopSpin=()=>{if(spinT){clearTimeout(spinT);spinT=0;flashArt()}};
+ // a fast flick spins through several businesses, quick at first and easing to a stop
+ function spin(d,n){let i=0;const W=cardW();const go=()=>{spinT=0;i++;step(d);const last=i>=n;pn.style.transition='none';pn.style.transform=`translateX(${d*W*(last?.35:.22)}px)`;void pn.offsetWidth;
+   pn.style.transition=last?'transform .5s cubic-bezier(.15,1.35,.35,1)':'transform .09s linear';pn.style.transform='';
+   if(last){flashArt();return}const t=i/n;spinT=setTimeout(go,45+260*t*t*t)};go()}
+ pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[]});
+ pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag)return;
+  dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
+ const end=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=cardW();
+  const a=trail[0],b=trail[trail.length-1],v=a&&b&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0; // px per ms
+  const fast=Math.abs(v)>.7&&Math.sign(v)===Math.sign(dx);
+  if(Math.abs(dx)>60||fast){const d=dx<0?1:-1,n=fast?Math.min(40,Math.max(2,Math.round(Math.abs(v)*7))):1;
+   if(n>1){pn.style.transition='transform .12s ease-in';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>spin(d,n),110)}
+   else{pn.style.transition='transform .2s cubic-bezier(.3,.8,.4,1)';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt()},190)}}
+  else{pn.style.transition='transform .3s cubic-bezier(.2,1.4,.4,1)';pn.style.transform=''}};
  pn.addEventListener('pointerup',end);pn.addEventListener('pointercancel',end);
  pn.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true)}
 // the new business stays where it is and flashes with a short glow pulse
 function flashArt(){try{artEl.getAnimations().forEach(a=>a.cancel());if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;artEl.animate([{filter:'brightness(1.5) drop-shadow(0 0 0 rgba(255,212,90,0))'},{filter:'brightness(1.2) drop-shadow(0 0 26px rgba(255,212,90,.9))',offset:.35},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,212,90,0))'}],{duration:560,easing:'ease-out'})}catch(_){}}
-// smaller phones get a smaller card (95% on tall screens, down to 78% on short ones)
-function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.78,Math.min(.95,innerHeight/900)).toFixed(3)}
+// the card is kept compact so the business has room (85% on tall screens, down to 70% on short ones)
+function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.7,Math.min(.85,innerHeight/1000)).toFixed(3)}
 fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTools)});
 // keep the side buttons above the card: shrink them until the whole column (with its timer labels) fits in the game area
 function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matches)return;const room=stage.clientHeight-t.offsetTop-10;let sz=44,n=0;stage.style.setProperty('--tsz','44px');
