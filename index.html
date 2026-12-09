@@ -1954,7 +1954,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120410,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120411,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2763,7 +2763,7 @@ function rcptDrag(){const gs=ovl.querySelectorAll('.rglow'),g=gs[gs.length-1],r=
 // pop-up row of option tiles above the bottom buttons (business options, manager options)
 function closeTiles(){const t=document.getElementById('tmenu');if(t)t.remove()}
 function tileMenu(title,items,anchor){closeTiles();const el=document.createElement('div');el.id='tmenu';
- el.innerHTML=`<div class="tmw"><h4>${title}</h4><div class="tmr">${items.map((t,i)=>`<button type="button" class="tmt ${t.k}" data-i="${i}" style="--i:${i}">${t.tag?`<span class="tmtag num${t.tagc?' '+t.tagc:''}">${t.tag}</span>`:''}<i class="tmi">${t.icon}</i><b>${t.label}</b></button>`).join('')}</div></div>`;
+ el.innerHTML=`<div class="tmw"><div class="tmr">${items.map((t,i)=>`<button type="button" class="tmt ${t.k}" data-i="${i}" style="--i:${i}">${t.tag?`<span class="tmtag num${t.tagc?' '+t.tagc:''}">${t.tag}</span>`:''}<i class="tmi">${t.icon}</i><b>${t.label}</b></button>`).join('')}</div></div>`;
  document.body.appendChild(el);const w=el.querySelector('.tmw'),a=anchor&&anchor.getBoundingClientRect(),app=$('app').getBoundingClientRect();
  w.style.left=(app.left+app.width/2-(WIDEQ.matches?0:30))+'px';w.style.bottom=(innerHeight-(a?a.top:innerHeight*.7)+14)+'px';
  // run the tile's action straight away on release (phones can drop the click), then keep a clear layer for a moment to swallow the follow-up click
