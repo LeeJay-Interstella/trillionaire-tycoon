@@ -556,7 +556,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .round.ib{background:#2F8DC0}#panel .pib{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:22px;z-index:6}#panel:has(.pib) .info{padding-right:56px}.round.ib svg{fill:#fff}.round.ib.can{animation:iglow 1.2s infinite}
 @keyframes iglow{50%{box-shadow:0 3px 0 #0002,0 0 0 6px #4AAFE366}}
 #tmenu{position:fixed;inset:0;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#tmenu.gone>*{display:none}
+#tmenu.gone>*{display:none!important}body:has(#ovl>.dim) #tmenu>*{display:none!important}
 #tmenu .tmglow{position:fixed;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,120,.95),rgba(255,200,60,.7) 40%,rgba(255,190,40,.25) 70%,rgba(255,190,40,0) 100%);animation:tmglow .35s ease-out both,tmpulse 2.4s .35s ease-in-out infinite}
 @keyframes tmglow{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}@keyframes tmpulse{50%{opacity:.7}}
 #tmenu .tmart{position:fixed;pointer-events:none;animation:tmfoc .3s ease-out both}#tmenu .tmart svg{width:100%;height:100%;display:block}
@@ -1969,7 +1969,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120416,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120417,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2788,7 +2788,7 @@ function tileMenu(title,items,anchor){closeTiles();const el=document.createEleme
  document.body.appendChild(el);const w=el.querySelector('.tmw'),a=anchor&&anchor.getBoundingClientRect(),app=$('app').getBoundingClientRect();
  w.style.left=(bb?gx:app.left+app.width/2-(WIDEQ.matches?0:30))+'px';{const lim=(a?a.top:innerHeight*.7)-84;if(bb)w.style.top=Math.round(Math.min(bb.b-62,lim))+'px';else w.style.top=Math.round(lim)+'px'}
  // run the tile's action straight away on release (phones can drop the click), then keep a clear layer for a moment to swallow the follow-up click
- let down=null,done=false;const run=t=>{if(done)return;done=true;el.classList.add('gone');setTimeout(closeTiles,450);const f=items[+t.dataset.i]&&items[+t.dataset.i].fn;if(f)f()};
+ let down=null,done=false;const run=t=>{if(done)return;done=true;el.classList.add('gone');el.querySelectorAll(':scope>*').forEach(c=>c.remove());setTimeout(closeTiles,450);const f=items[+t.dataset.i]&&items[+t.dataset.i].fn;if(f)f()};
  el.addEventListener('pointerdown',e=>{down=e.target.closest('.tmt')});
  el.addEventListener('pointerup',e=>{const t=e.target.closest('.tmt');if(t&&t===down)run(t);down=null});
  el.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();if(done)return;const t=e.target.closest('.tmt');if(t)run(t);else closeTiles()});vib(5)}
@@ -2797,12 +2797,12 @@ const TI={sell:'<svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2
  gild:'<svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
  shift:'<svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3V6a2 2 0 0 1 2-2zm0 3h6V6H9z"/></svg>',
  train:'<svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg>'};
-function bizMenu(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),it=[];
+function bizMenu(){const o=cur();if(!o||o.busy||ovl.querySelector('.dim'))return;const b=B[o.bid],x=st(o),it=[];
  it.push({k:'sell',fn:askSell,icon:TI.sell,label:'For Sale',tag:sellable(o)?COIN+' '+money(sellValue(o)):''});
  if(!x.maxed)it.push({k:'up',fn:askUpgrade,icon:TI.up,label:'Upgrade',tag:COIN+' '+money(x.up),tagc:s.cash>=x.up?'':'off'});
  if(canGild(b)&&goldOn())it.push({k:'gild',fn:gildDlg,icon:TI.gild,label:'Gild',tag:'<i class="gbar"></i> '+gildCost(b).toLocaleString('en-US'),tagc:(s.gold||0)>=gildCost(b)?'gold':'off'});
  tileMenu(`${esc(b.name)} <span>(Level ${o.level})</span>`,it,$('panel'))}
-function mgrMenu(){const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
+function mgrMenu(){if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'))}
 // split a business name over two lines at the word break that makes them most even (one word stays on one line)
