@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120421,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120422,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2837,7 +2837,7 @@ function mgrMenu(){if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it
 function peekCard(i){const o=s.owned[i];if(!o)return'';const b=B[o.bid],x=st(o);
  return `<div class="info"><div class="ribbon"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><div style="min-width:0"><h2 class="h2l">${twoLines(b.name)}</h2>${b.rate>0?`<div class="lines num"><span class="g">Earning Rate</span><span class="g">:</span><span class="g">${$m(x.rate)}/min</span><span class="k">Max Capacity</span><span class="k">:</span><span class="k">${$m(x.hold)}</span><span class="r">Threat</span><span class="r">:</span><span class="r">${pct(x.threat)}</span></div>`:''}</div></div>${b.rate>0?`<div class="collect"><div class="amt num">${COIN}<div class="amtw"><span>${money(Math.floor(o.stored||0))}</span></div></div><button tabindex="-1"><i class="coin"></i>COLLECT</button></div>`:''}`}
 function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>e.remove());pn.classList.remove('pk');pn.style.transform='';
- if(WIDEQ.matches||inWorldList())return;const o=cur();if(!o||o.busy||!pn.querySelector('.collect,.lines'))return;const L=grp(isGood(o));if(L.length<2)return;
+ if(WIDEQ.matches||plotSel!=null)return;const o=cur();if(!o||o.busy||!pn.querySelector('.collect,.lines'))return;const L=inWorldList()?wList().map(e=>e.b):grp(isGood(o));if(L.length<2)return;
  const p=Math.max(0,L.indexOf(s.cur)),pv=L[(p-1+L.length)%L.length],nx=L[(p+1)%L.length];
  pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`)}
 {const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false;
