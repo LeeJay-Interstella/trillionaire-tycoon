@@ -31,8 +31,8 @@
 /* bottom panel as a card (same in light and dark) */
 @media not all and (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
 html body #stage{z-index:0;overflow:visible;clip-path:inset(0 0 calc(-1 * var(--pov,0px)) 0)}html body #city{bottom:calc(-1 * var(--pov,0px))}#panel,.dark #panel{background:transparent;z-index:1;zoom:.95}
-body #panel{isolation:isolate;padding:20px max(26px,calc(env(safe-area-inset-right,0px) + 18px)) calc(34px + env(safe-area-inset-bottom,0px)) max(26px,calc(env(safe-area-inset-left,0px) + 18px))}
-#panel::before{content:"";position:absolute;inset:6px max(8px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:-1;border-radius:26px;border:7px solid #FFFFFF;
+body #panel{isolation:isolate;padding:20px max(26px,calc(env(safe-area-inset-right,0px) + 18px)) calc(24px + env(safe-area-inset-bottom,0px)) max(26px,calc(env(safe-area-inset-left,0px) + 18px))}
+#panel::before{content:"";position:absolute;inset:6px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:-1;border-radius:26px;border:7px solid #FFFFFF;
  background:radial-gradient(circle at 0 0,#fff 14px,transparent 15px),radial-gradient(circle at 100% 0,#fff 14px,transparent 15px),radial-gradient(circle at 0 100%,#fff 14px,transparent 15px),radial-gradient(circle at 100% 100%,#fff 14px,transparent 15px),#F3EEE2;
  box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.04)}
 }
@@ -1991,7 +1991,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120419,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120420,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2336,7 +2336,7 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  BW=Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
  VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',Math.round(hh*.04)+'px');
- SP=Math.max(3.5,BH*.13);PILE=Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));try{stackN=-1}catch(e){}}
+ requestAnimationFrame(fitTools);SP=Math.max(3.5,BH*.13);PILE=Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));try{stackN=-1}catch(e){}}
 let stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';$('tube').hidden=true;artEl.dataset.p='';
@@ -2376,7 +2376,7 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
     (gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
    ${b.rate>0?`<div class="collect" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"><div class="amt num">${COIN}<div class="amtw"><span id="camt">0</span><small id="csafe" hidden></small></div></div><button data-act="collect" id="cbtn"><i class="coin"></i>COLLECT</button></div>`:
     ''}`}
- closeTiles();layer.innerHTML=L;layout();updStage();fitName()}
+ closeTiles();layer.innerHTML=L;layout();updStage();fitName();requestAnimationFrame(()=>{fitName();fitTools()})}
 function updStage(){const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!bo&&!tp;bc.textContent=[bo?(s.boostX||2)+'X INCOME · '+dur((s.boostUntil-now())/1000):'',tp?'2X TAPS · '+dur((s.tapUntil-now())/1000):''].filter(Boolean).join('  ·  ')}
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
@@ -2829,9 +2829,15 @@ function bizMenu(){const o=cur();if(!o||o.busy||ovl.querySelector('.dim'))return
 function mgrMenu(){if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'))}
+// smaller phones get a smaller card (95% on tall screens, down to 78% on short ones)
+function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.78,Math.min(.95,innerHeight/900)).toFixed(3)}
+fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTools)});
+// keep the side buttons above the card: shrink them until the whole column (with its timer labels) fits in the game area
+function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matches)return;const room=stage.clientHeight-t.offsetTop-10;let sz=parseFloat(stage.style.getPropertyValue('--tsz'))||44,n=0;
+ while(t.scrollHeight>room&&sz>24&&n++<24){sz-=1;stage.style.setProperty('--tsz',sz+'px')}}
 // shrink the panel's business name until both lines fit
 function fitName(){const h=document.querySelector('#panel h2.h2l');if(!h)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&f>14&&n++<20){f-=1;h.style.fontSize=f+'px'}}
-addEventListener('resize',()=>fitName());
+addEventListener('resize',()=>fitName());try{document.fonts.ready.then(()=>{fitName();fitTools()})}catch(e){}
 // split a business name over two lines at the word break that makes them most even (one word stays on one line)
 function twoLines(n){const w=String(n).split(' ');if(w.length<2)return esc(n);let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}return esc(w.slice(0,best).join(' '))+'<br>'+esc(w.slice(best).join(' '))}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
