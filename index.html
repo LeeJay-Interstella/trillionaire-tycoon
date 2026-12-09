@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120431,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120432,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2855,13 +2855,20 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
  const no=s.owned[n];if(!no||no.busy){s.cur=n;gliding=false;stageSig='';upd();return}s.cur=n;const b=B[no.bid],x=st(no);
  artEl.innerHTML=onStage(isGood(no)&&x.maxed?holoSvg(bizArt(b)):bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);$('panel').innerHTML=peekCard(n);addPeeks();fitName();stageSig=sigNow()}
 // a fast flick glides through the businesses like a carousel, slowing down with friction, then snaps to the nearest card
- let raf=0,pos=0,vel=0,dir=1,lastT=0;
- const settle=()=>{cancelAnimationFrame(raf);raf=0;const W=cardW();if(pos>.5){lightStep(dir);pos-=1}const off=-dir*pos*W;pos=0;gliding=false;stageSig='';upd();pn.style.transition='none';pn.style.transform=`translateX(${off}px)`;void pn.offsetWidth;pn.style.transition='transform .45s cubic-bezier(.15,1.35,.35,1)';pn.style.transform='';flashArt()};
- const stopSpin=()=>{if(raf)settle()};
+ // fast: the cards flow past smoothly; once it slows down it clicks card by card (like a single swipe), easing to a stop
+ let raf=0,pos=0,vel=0,dir=1,lastT=0,clickT=0;
+ const finish=()=>{gliding=false;stageSig='';upd()};
+ const snapIn=(last)=>{const W=cardW();pn.style.transition='none';pn.style.transform=`translateX(${dir*W*.3}px)`;void pn.offsetWidth;
+  pn.style.transition=last?'transform .5s cubic-bezier(.15,1.35,.35,1)':'transform .24s cubic-bezier(.2,1.25,.4,1)';pn.style.transform='';if(last)flashArt()};
+ function clicks(left,gap){clickT=0;const last=left<=1;lightStep(dir);if(last)finish();snapIn(last);if(!last)clickT=setTimeout(()=>clicks(left-1,gap*1.4),gap)}
+ const settle=()=>{cancelAnimationFrame(raf);raf=0;const W=cardW();if(pos>.5){lightStep(dir);pos-=1}const off=-dir*pos*W;pos=0;finish();pn.style.transition='none';pn.style.transform=`translateX(${off}px)`;void pn.offsetWidth;pn.style.transition='transform .45s cubic-bezier(.15,1.35,.35,1)';pn.style.transform='';flashArt()};
+ const stopSpin=()=>{if(raf)settle();else if(clickT){clearTimeout(clickT);clickT=0;finish();pn.style.transform='';flashArt()}};
  function glide(d,v){gliding=true;dir=d;vel=Math.min(v,.03);pos=0;lastT=performance.now();const W=cardW();
   const tick=t=>{const dt=Math.min(40,t-lastT);lastT=t;pos+=vel*dt;vel*=Math.exp(-dt/2300);
    while(pos>=1){pos-=1;lightStep(dir)}
-   if(vel<.0016){settle();return}
+   if(vel<.006){ // slowed down: finish this card, then a few clicks
+    raf=0;const n=Math.max(1,Math.min(4,Math.round(vel*600)));pn.style.transition='transform .1s ease-in';pn.style.transform=`translateX(${-dir*W}px)`;
+    clickT=setTimeout(()=>{lightStep(dir);pn.style.transition='none';pn.style.transform='';if(n<=1){finish();snapIn(true)}else clickT=setTimeout(()=>clicks(n-1,170),140)},100);return}
    pn.style.transition='none';pn.style.transform=`translateX(${-dir*pos*W}px)`;raf=requestAnimationFrame(tick)};
   raf=requestAnimationFrame(tick)}
  pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[]});
