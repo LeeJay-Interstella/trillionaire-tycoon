@@ -555,19 +555,25 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lst,.lsgn{animation:none}}
 .round.ib{background:#2F8DC0}#panel .pib{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:22px;z-index:6}#panel:has(.pib) .info{padding-right:56px}.round.ib svg{fill:#fff}.round.ib.can{animation:iglow 1.2s infinite}
 @keyframes iglow{50%{box-shadow:0 3px 0 #0002,0 0 0 6px #4AAFE366}}
-#tmenu{position:fixed;inset:0;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent}#tmenu.gone .tmw{display:none}
+#tmenu{position:fixed;inset:0;z-index:60;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tmenu.gone>*{display:none}
+#tmenu .tmglow{position:fixed;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,120,.95),rgba(255,200,60,.7) 40%,rgba(255,190,40,.25) 70%,rgba(255,190,40,0) 100%);animation:tmglow .35s ease-out both,tmpulse 2.4s .35s ease-in-out infinite}
+@keyframes tmglow{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}@keyframes tmpulse{50%{opacity:.7}}
+#tmenu .tmart{position:fixed;pointer-events:none;animation:tmfoc .3s ease-out both}#tmenu .tmart svg{width:100%;height:100%;display:block}
+@keyframes tmfoc{from{transform:scale(.96);opacity:.6}}
+#tmenu h4.tmh{position:fixed;transform:translateX(-50%);margin:0;white-space:nowrap}
 #tmenu .tmw{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:96vw}
 #tmenu h4{margin:0;font-family:var(--font);font-weight:900;font-size:21px;color:#fff;text-align:center;-webkit-text-stroke:5px #1E2526;paint-order:stroke fill;text-shadow:0 3px 0 #1E2526;animation:tmh .2s ease-out both}
 #tmenu h4 span{color:#FFE08A}
-#tmenu .tmr{display:flex;gap:10px}
-#tmenu .tmt{position:relative;width:96px;height:92px;padding:8px 4px 6px;border-radius:16px;background:linear-gradient(180deg,#FFFDF6,#EFE6D2);border:3px solid #1E2526;box-shadow:0 5px 0 #1E2526;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:#1E2526;animation:tmpop .32s calc(var(--i)*50ms) cubic-bezier(.3,1.5,.5,1) both}
+#tmenu .tmr{display:flex;gap:8px}
+#tmenu .tmt{position:relative;width:78px;height:76px;padding:6px 3px 5px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#EFE6D2);border:3px solid #1E2526;box-shadow:0 5px 0 #1E2526;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:#1E2526;animation:tmpop .32s calc(var(--i)*50ms) cubic-bezier(.3,1.5,.5,1) both}
 #tmenu .tmt:active{transform:translateY(3px);box-shadow:0 2px 0 #1E2526}
-#tmenu .tmt b{font-family:var(--font);font-weight:900;font-size:13.5px;line-height:1;white-space:nowrap}
-#tmenu .tmi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 0 #0003}
-#tmenu .tmi svg{width:24px;height:24px;fill:#fff}
+#tmenu .tmt b{font-family:var(--font);font-weight:900;font-size:11.5px;line-height:1;white-space:nowrap}
+#tmenu .tmi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 0 #0003}
+#tmenu .tmi svg{width:19px;height:19px;fill:#fff}
 #tmenu .sell .tmi{background:var(--orange)}#tmenu .up .tmi{background:#7B4FD6}#tmenu .gild .tmi{background:linear-gradient(135deg,#F7C64F,#D98E16)}#tmenu .gild .tmi svg{color:#fff}
 #tmenu .shift .tmi{background:#3E9B37}#tmenu .train .tmi{background:#1F3A5F}
-#tmenu .tmtag{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:#3E9B37;color:#fff;font-family:var(--font);font-weight:900;font-size:12px;white-space:nowrap;border:2px solid #1E2526;box-shadow:0 2px 0 #1E2526}
+#tmenu .tmtag{position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:center;gap:4px;padding:2px 6px;border-radius:7px;background:#3E9B37;color:#fff;font-family:var(--font);font-weight:900;font-size:10.5px;white-space:nowrap;border:2px solid #1E2526;box-shadow:0 2px 0 #1E2526}
 #tmenu .tmtag svg,#tmenu .tmtag .coin{width:12px;height:12px}#tmenu .tmtag .gbar{width:16px;height:10px}
 #tmenu .tmtag.gold{background:linear-gradient(135deg,#F7C64F,#D98E16);color:#3F2804}#tmenu .tmtag.off{background:#8E9693}
 @keyframes tmpop{from{opacity:0;transform:translateY(18px) scale(.6)}}@keyframes tmh{from{opacity:0;transform:translateY(8px)}}
@@ -1954,7 +1960,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120411,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120412,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2763,9 +2769,15 @@ function rcptDrag(){const gs=ovl.querySelectorAll('.rglow'),g=gs[gs.length-1],r=
 // pop-up row of option tiles above the bottom buttons (business options, manager options)
 function closeTiles(){const t=document.getElementById('tmenu');if(t)t.remove()}
 function tileMenu(title,items,anchor){closeTiles();const el=document.createElement('div');el.id='tmenu';
- el.innerHTML=`<div class="tmw"><div class="tmr">${items.map((t,i)=>`<button type="button" class="tmt ${t.k}" data-i="${i}" style="--i:${i}">${t.tag?`<span class="tmtag num${t.tagc?' '+t.tagc:''}">${t.tag}</span>`:''}<i class="tmi">${t.icon}</i><b>${t.label}</b></button>`).join('')}</div></div>`;
+ // the business stays sharp above the dimmed, blurred screen, with its name and level over it
+ const art=$('art'),ar=art&&art.getBoundingClientRect(),g=art&&art.querySelector('.hit');let top=ar?ar.top+ar.height*.25:innerHeight*.3;
+ if(g){let t=1e9;[...g.children].slice(1).forEach(c=>{const r=c.getBoundingClientRect();if(r.height>2&&r.top<t)t=r.top});if(t<1e9)top=t}
+ let bb=null;if(g){[...g.children].slice(1).forEach(c=>{const r=c.getBoundingClientRect();if(r.height>2&&r.width>2)bb=bb?{l:Math.min(bb.l,r.left),t:Math.min(bb.t,r.top),r:Math.max(bb.r,r.right),b:Math.max(bb.b,r.bottom)}:{l:r.left,t:r.top,r:r.right,b:r.bottom}})}
+ const gw=bb?Math.max(bb.r-bb.l,bb.b-bb.t)*1.5:(ar?ar.width*.8:300),gx=bb?(bb.l+bb.r)/2:(ar?ar.left+ar.width/2:innerWidth/2),gy=bb?(bb.t+bb.b)/2:(ar?ar.top+ar.height*.5:innerHeight*.4);
+ const spot=ar?`<i class="tmglow" style="left:${gx}px;top:${gy}px;width:${gw}px;height:${gw}px"></i><div class="tmart" style="left:${ar.left}px;top:${ar.top}px;width:${ar.width}px;height:${ar.height}px">${art.innerHTML}</div>`:'';
+ el.innerHTML=`${spot}<div class="tmw"><div class="tmr">${items.map((t,i)=>`<button type="button" class="tmt ${t.k}" data-i="${i}" style="--i:${i}">${t.tag?`<span class="tmtag num${t.tagc?' '+t.tagc:''}">${t.tag}</span>`:''}<i class="tmi">${t.icon}</i><b>${t.label}</b></button>`).join('')}</div></div>`;
  document.body.appendChild(el);const w=el.querySelector('.tmw'),a=anchor&&anchor.getBoundingClientRect(),app=$('app').getBoundingClientRect();
- w.style.left=(app.left+app.width/2-(WIDEQ.matches?0:30))+'px';w.style.bottom=(innerHeight-(a?a.top:innerHeight*.7)+14)+'px';
+ w.style.left=(bb?gx:app.left+app.width/2-(WIDEQ.matches?0:30))+'px';{const lim=(a?a.top:innerHeight*.7)-84;if(bb)w.style.top=Math.round(Math.min(bb.b-62,lim))+'px';else w.style.top=Math.round(lim)+'px'}
  // run the tile's action straight away on release (phones can drop the click), then keep a clear layer for a moment to swallow the follow-up click
  let down=null,done=false;const run=t=>{if(done)return;done=true;el.classList.add('gone');setTimeout(closeTiles,450);const f=items[+t.dataset.i]&&items[+t.dataset.i].fn;if(f)f()};
  el.addEventListener('pointerdown',e=>{down=e.target.closest('.tmt')});
