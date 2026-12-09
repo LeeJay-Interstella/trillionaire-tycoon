@@ -553,6 +553,25 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .btns:has(.upy) .yes.lsell svg,.btns:has(.upy) .yes.lsell .coin{width:.85em;height:.85em}
 .lask{display:block;font-size:11px;font-weight:900;letter-spacing:1px;color:#8A928C;margin-bottom:2px}
 @media (prefers-reduced-motion:reduce){.lst,.lsgn{animation:none}}
+.round.ib{background:#2F8DC0}#panel .pib{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:22px;z-index:6}#panel:has(.pib) .info{padding-right:56px}.round.ib svg{fill:#fff}.round.ib.can{animation:iglow 1.2s infinite}
+@keyframes iglow{50%{box-shadow:0 3px 0 #0002,0 0 0 6px #4AAFE366}}
+#tmenu{position:fixed;inset:0;z-index:60}
+#tmenu .tmw{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:96vw}
+#tmenu h4{margin:0;font-family:var(--font);font-weight:900;font-size:21px;color:#fff;text-align:center;-webkit-text-stroke:5px #1E2526;paint-order:stroke fill;text-shadow:0 3px 0 #1E2526;animation:tmh .2s ease-out both}
+#tmenu h4 span{color:#FFE08A}
+#tmenu .tmr{display:flex;gap:10px}
+#tmenu .tmt{position:relative;width:96px;height:92px;padding:8px 4px 6px;border-radius:16px;background:linear-gradient(180deg,#FFFDF6,#EFE6D2);border:3px solid #1E2526;box-shadow:0 5px 0 #1E2526;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;color:#1E2526;animation:tmpop .32s calc(var(--i)*50ms) cubic-bezier(.3,1.5,.5,1) both}
+#tmenu .tmt:active{transform:translateY(3px);box-shadow:0 2px 0 #1E2526}
+#tmenu .tmt b{font-family:var(--font);font-weight:900;font-size:13.5px;line-height:1;white-space:nowrap}
+#tmenu .tmi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 0 #0003}
+#tmenu .tmi svg{width:24px;height:24px;fill:#fff}
+#tmenu .sell .tmi{background:var(--orange)}#tmenu .up .tmi{background:#7B4FD6}#tmenu .gild .tmi{background:linear-gradient(135deg,#F7C64F,#D98E16)}#tmenu .gild .tmi svg{color:#fff}
+#tmenu .shift .tmi{background:#3E9B37}#tmenu .train .tmi{background:#1F3A5F}
+#tmenu .tmtag{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-3deg);display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:#3E9B37;color:#fff;font-family:var(--font);font-weight:900;font-size:12px;white-space:nowrap;border:2px solid #1E2526;box-shadow:0 2px 0 #1E2526}
+#tmenu .tmtag svg,#tmenu .tmtag .coin{width:12px;height:12px}#tmenu .tmtag .gbar{width:16px;height:10px}
+#tmenu .tmtag.gold{background:linear-gradient(135deg,#F7C64F,#D98E16);color:#3F2804}#tmenu .tmtag.off{background:#8E9693}
+@keyframes tmpop{from{opacity:0;transform:translateY(18px) scale(.6)}}@keyframes tmh{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#tmenu .tmt,#tmenu h4{animation:none}}
 .rcpt .lrbs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;color:#2FA3AE}.rcpt .lrbs svg{width:22px;height:22px}
 .lrb{font-family:var(--font);background:#2FA3AE;color:#fff;font-weight:900;font-size:28px;line-height:1;width:56px;text-align:center;padding:0 0 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 12px),0 100%)}
 .lrb small{display:block;font-size:10px;letter-spacing:.5px;background:#A8C256;color:#2E4A12;padding:4px 0;margin-bottom:6px}
@@ -1685,7 +1704,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
     </div>
   </section>
   <section id="panel"></section>
-  <button class="gear" data-act="boss" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.4 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.4-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
+
   <div id="ovl"></div>
   <button id="jailpill" data-act="openjail" hidden aria-label="On community service. Tap for ways out">⚖️ <span>Community service · <b class="num" id="jpt">0:00</b></span><small>½ income</small></button>
   <div id="elsewhere" class="fullscreen" hidden><div class="ew-i">📱</div><h3>Playing somewhere else</h3><p id="ewTxt">Your game is open on another device.</p><button class="dc-bb" data-act="playhere">Play here</button></div>
@@ -1935,7 +1954,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120407,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120409,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2311,14 +2330,14 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
    <button class="finish${s.gems<skipCost(o)?' off':''}" data-act="finish"><svg class="ff" viewBox="0 0 38 30"><polygon points="0,2 16,15 0,28"/><polygon points="16,2 32,15 16,28"/><rect x="32" y="2" width="5" height="26"/></svg><div><small id="fsm">${s.gems<skipCost(o)?'NOT ENOUGH CRYSTALS':'FINISH NOW'}</small><b class="num">${GEM}<span id="fcost"></span></b></div></button>`;
  }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(isGood(o)&&x.maxed?holoSvg(bizArt(b)):bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';
   L+=`<div class="getmore" id="getmore" data-act="shop" hidden><span>GET MORE<br>BUSINESS HERE</span><i></i></div><div class="fullflag" id="fullflag" hidden>FULL!</div><div class="safeb num" id="safeb" hidden></div><div class="mgrfig" id="mgrfig" data-act="mgrtap" hidden><div class="tcall" id="tcall" hidden><b class="num" id="tcallT"></b><small>TRAINING · TAP TO SPEED UP</small></div><b class="mgrt num" id="mgrT"></b><svg class="mgrsd" viewBox="0 0 240 223" aria-hidden="true"><defs><filter id="bcsdb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M4 196 L78 236 L250 186 L176 146Z" fill="#000" opacity=".5" filter="url(#bcsdb)"/></svg><div class="mgrbx" role="button" aria-label="Manager on duty: open the shift"><img class="mgrbc" src="img/briefcase.webp" alt="" draggable="false"><i class="mgrsh"></i></div></div>
-   <div class="rounds"><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
-   <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></div>`;
-  panel.innerHTML=`<div class="info${isGild(b)?' gilded':''}"><div class="ribbon"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><div style="min-width:0"><h2>${esc(b.name)}</h2>
+   <div class="rounds"><span class="rhid" hidden><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
+   <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></span></div>`;
+  panel.innerHTML=`<button class="round ib pib" id="infoBtn" data-act="bizmenu" aria-label="Business options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="2.3"/><path d="M9 10h4.6v8.3H16V21H8v-2.7h2.4v-5.6H9z"/></svg></button><div class="info${isGild(b)?' gilded':''}"><div class="ribbon"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><div style="min-width:0"><h2>${esc(b.name)}</h2>
    ${b.rate>0?`<div class="lines num"><span class="g">Earning Rate</span><span class="g">:</span><span class="g" id="lrate"></span><span class="k">Max Capacity</span><span class="k">:</span><span class="k">${$m(x.hold)}</span><span class="r">Threat</span><span class="r">:</span><span class="r">${pct(x.threat)}</span>${GOLDM[b.code]?`<span class="gl">Gold</span><span class="gl">:</span><span class="gl"><i class="gbar"></i><span id="lgold">0</span> ready · ${(+goldRate(o).toFixed(2))}/h</span>`:''}${CRYM[b.code]?`<span class="cl">Crystals</span><span class="cl">:</span><span class="cl">${GEM} <span id="lcry">0</span> ready · ${(+gemRateO(o).toFixed(2))}/h</span>`:''}${isGild(b)?`<span class="gl">Gilded</span><span class="gl">:</span><span class="gl">2× forever</span>`:''}${gemTapBiz(b)?`<span style="color:var(--sky)">Lucky taps</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)">${GEM} <span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY} today</span>`:''}</div>`:
     (gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
    ${b.rate>0?`<div class="collect" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"><div class="amt num">${COIN}<div class="amtw"><span id="camt">0</span><small id="csafe" hidden></small></div></div><button data-act="collect" id="cbtn"><i class="coin"></i>COLLECT</button></div>`:
     ''}`}
- layer.innerHTML=L;layout();updStage()}
+ closeTiles();layer.innerHTML=L;layout();updStage()}
 function updStage(){const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!bo&&!tp;bc.textContent=[bo?(s.boostX||2)+'X INCOME · '+dur((s.boostUntil-now())/1000):'',tp?'2X TAPS · '+dur((s.tapUntil-now())/1000):''].filter(Boolean).join('  ·  ')}
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
@@ -2326,9 +2345,9 @@ function updStage(){const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=M
   const p=1-(o.end-now())/o.total;const want=Math.floor(p*6);if(artEl.dataset.p!=want){artEl.dataset.p=want;artEl.innerHTML=onStage(siteArt(want/6),-110,1.35)}return}
  const x=st(o);if(!(x.rate>0)){$('fullflag').hidden=true;const gm0=$('getmore');if(gm0)gm0.hidden=true;$('tube').hidden=true;if(stackN!==0){colEl.innerHTML='';stackN=0}const ub=$('upBtn');if(ub){ub.classList.toggle('can',canPay(B[o.bid],x.up));if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed}updTrain();return}
  const sf=o.safe||0;$('camt').textContent=money(o.stored+sf);{const c=$('csafe');c.hidden=!(sf>=1);if(sf>=1)c.textContent='incl. '+$m(sf)+' from the safe';const cl=c.closest('.collect');if(cl)cl.classList.toggle('pend',!!s.pm);c.classList.toggle('plbl',!!s.pm);if(s.pm){c.hidden=false;c.textContent=sf>=1?'Pending · incl. safe':'Pending'}}
- updTrain();{const f=$('mgrfig');f.hidden=!mgrOn();f.classList.toggle('tr',!!s.mgr.train);const tc=$('tcall');if(tc){tc.hidden=!s.mgr.train;if(s.mgr.train)$('tcallT').textContent=dur(s.mgr.train.left/1000)}if(mgrOn()){const o=cur(),[X,Y,W]=briefAt(o&&B[o.bid]),w=Math.round(W*VIEW.sc);f.style.width=w+'px';f.style.setProperty('--bch',Math.round(w*223/240)+'px');f.style.left=Math.round(VIEW.ox+X*VIEW.sc-w/2)+'px';f.style.bottom='';{const h=Math.round(w*223/240),ub=$('upBtn'),st=f.offsetParent;let top=Math.round(VIEW.oy+Y*VIEW.sc-h);if(ub&&st){const lim=ub.getBoundingClientRect().top-st.getBoundingClientRect().top-10-h;if(lim>0)top=Math.min(top,lim)}f.style.top=top+'px'}}}$('lrate').textContent=$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'');
+ updTrain();{const f=$('mgrfig');f.hidden=!mgrOn();f.classList.toggle('tr',!!s.mgr.train);const tc=$('tcall');if(tc){tc.hidden=!s.mgr.train;if(s.mgr.train)$('tcallT').textContent=dur(s.mgr.train.left/1000)}if(mgrOn()){const o=cur(),[X,Y,W]=briefAt(o&&B[o.bid]),w=Math.round(W*VIEW.sc);f.style.width=w+'px';f.style.setProperty('--bch',Math.round(w*223/240)+'px');f.style.left=Math.round(VIEW.ox+X*VIEW.sc-w/2)+'px';f.style.bottom='';{const h=Math.round(w*223/240),ub=$('panel'),st=f.offsetParent;let top=Math.round(VIEW.oy+Y*VIEW.sc-h);if(ub&&st){const lim=ub.getBoundingClientRect().top-st.getBoundingClientRect().top-10-h;if(lim>0)top=Math.min(top,lim)}f.style.top=top+'px'}}}$('lrate').textContent=$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'');
  const full=o.stored>=x.hold-1e-9;$('cbtn').classList.toggle('full',full);$('fullflag').hidden=!full||sf>=1;{const sb=$('safeb');sb.hidden=!(sf>=1);if(sf>=1)sb.textContent='+'+$m(sf)+' in the safe'}
- {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed}
+ {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed;const ib=$('infoBtn'),gb=$('gildBtn');if(ib)ib.classList.toggle('can',(!x.maxed&&s.cash>=x.up)||!!(gb&&gb.classList.contains('can')))}
  const gm=$('getmore');if(gm){gm.hidden=s.seenShop||!(s.owned.length<4&&B.some(b=>!own(b.id)&&available(b)&&canPay(b,buyPrice(b))));if(!gm.hidden)aimGetMore()}
  const n=full?PILE:Math.floor(o.stored/x.hold*PILE);
  const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
@@ -2741,6 +2760,26 @@ function rcptDrag(){const gs=ovl.querySelectorAll('.rglow'),g=gs[gs.length-1],r=
   if(dy>90||(dy>30&&v>.6)){g.style.transition='transform .22s ease-in';g.style.transform='translateY(110vh)';if(bt)bt.style.opacity=0;const d=g.closest('.dim');if(d)d.style.transition='opacity .22s',d.style.opacity=0;setTimeout(()=>{if(!g.isConnected)return;if(ovKind==='askbuy')backToShop();else closeOv()},220)}
   else{g.style.transition='transform .2s ease-out';g.style.transform='';if(bt)bt.style.opacity=''}};
  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
+// pop-up row of option tiles above the bottom buttons (business options, manager options)
+function closeTiles(){const t=document.getElementById('tmenu');if(t)t.remove()}
+function tileMenu(title,items,anchor){closeTiles();const el=document.createElement('div');el.id='tmenu';
+ el.innerHTML=`<div class="tmw"><h4>${title}</h4><div class="tmr">${items.map((t,i)=>`<button type="button" class="tmt ${t.k}" data-act="${t.act}" style="--i:${i}">${t.tag?`<span class="tmtag num${t.tagc?' '+t.tagc:''}">${t.tag}</span>`:''}<i class="tmi">${t.icon}</i><b>${t.label}</b></button>`).join('')}</div></div>`;
+ document.body.appendChild(el);const w=el.querySelector('.tmw'),a=anchor&&anchor.getBoundingClientRect(),app=$('app').getBoundingClientRect();
+ w.style.left=(app.left+app.width/2-(WIDEQ.matches?0:30))+'px';w.style.bottom=(innerHeight-(a?a.top:innerHeight*.7)+14)+'px';
+ el.addEventListener('click',e=>{if(!e.target.closest('.tmt'))e.stopPropagation();requestAnimationFrame(closeTiles)});vib(5)}
+const TI={sell:'<svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>',
+ up:'<svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg>',
+ gild:'<svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+ shift:'<svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3V6a2 2 0 0 1 2-2zm0 3h6V6H9z"/></svg>',
+ train:'<svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg>'};
+function bizMenu(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),it=[];
+ it.push({k:'sell',act:'sell',icon:TI.sell,label:'For Sale',tag:sellable(o)?COIN+' '+money(sellValue(o)):''});
+ if(!x.maxed)it.push({k:'up',act:'upgrade',icon:TI.up,label:'Upgrade',tag:COIN+' '+money(x.up),tagc:s.cash>=x.up?'':'off'});
+ if(canGild(b)&&goldOn())it.push({k:'gild',act:'gild',icon:TI.gild,label:'Gild',tag:'<i class="gbar"></i> '+gildCost(b).toLocaleString('en-US'),tagc:(s.gold||0)>=gildCost(b)?'gold':'off'});
+ tileMenu(`${esc(b.name)} <span>(Level ${o.level})</span>`,it,$('panel'))}
+function mgrMenu(){const it=[];if(s.shift)it.push({k:'shift',act:'shiftopen',icon:TI.shift,label:'Shift'});
+ const max=s.mgr.level>=MGR_MAX;it.push({k:'train',act:'train',icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
+ tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'))}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
  if(!sellable(o))return dialog("Can't sell",`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> can never be sold.</p><p class="s">${b.threat<0?'Threat reducers stay with you for good.':'Businesses bought with crystals stay with you for good.'}</p>`,`<button class="ok" data-act="close">OK</button>`);
  const v=sellValue(o),x=st(o),stored=(o.stored||0)+(o.safe||0),loc=b.w?(b.w===4?SDG[b.tier]:WN[b.w]):'Tier '+b.tier+' · '+TIERS[b.tier];
@@ -3227,7 +3266,7 @@ const lawyerCost=()=>s.jail?Math.max(1,Math.ceil((s.jail.until-now())/600000)):1
 const bribeCost=()=>{if(!s.jail)return 100;const f=Math.min(1,Math.max(0,(s.jail.until-now())/s.jail.total));return Math.max(200,s.cash*.06*f,(s.jail.law&&s.jail.law.fee||0)*2)}; // 6% of your cash for a full sentence (always at least double the lawyer's fee), less as you serve it
 function closeJail(){if(ovKind==='jail')closeOv();jailHid=false;updPill()}
 let jailHid=false;
-function updPill(){const p=$('jailpill');if(!p)return;const on=!!(s.jail&&ovKind!=='jail'&&!paused);p.hidden=!on;if(on){$('jpt').textContent=jdur((s.jail.until-now())/1000);const ub=$('upBtn'),pn=$('panel'),ar=$('app').getBoundingClientRect(),r=ub&&ub.offsetParent?ub.getBoundingClientRect():null,pr=pn.getBoundingClientRect();p.style.top=((r&&!WIDEQ.matches?r.top:pr.top)-52)+'px';p.style.left=(WIDEQ.matches?pr.left+pr.width/2:ar.left+ar.width/2)+'px'}}
+function updPill(){const p=$('jailpill');if(!p)return;const on=!!(s.jail&&ovKind!=='jail'&&!paused);p.hidden=!on;if(on){$('jpt').textContent=jdur((s.jail.until-now())/1000);const ub=$('panel'),pn=$('panel'),ar=$('app').getBoundingClientRect(),r=ub&&ub.offsetParent?ub.getBoundingClientRect():null,pr=pn.getBoundingClientRect();p.style.top=((r&&!WIDEQ.matches?r.top:pr.top)-52)+'px';p.style.left=(WIDEQ.matches?pr.left+pr.width/2:ar.left+ar.width/2)+'px'}}
 function release(m,how,cost){jailNote=null;jailOut(how||'served',now(),cost);if(s.jail&&s.jail.mgr)s.mgrUntil-=Math.max(0,s.jail.until-now());s.jail=null;s.coolUntil=now()+COOL;closeJail();toast(m,'good');save();upd()}
 
 
@@ -4669,10 +4708,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'shiftmore':shiftAll=!shiftAll;$('sb').innerHTML=shiftBody(shiftIdx);break;
   case'collectall':collectAll();break;
   case'train':trainDlg();break;
+  case'bizmenu':bizMenu();break;
+  case'shiftopen':if(s.shift)openShift('live',false);break;
   case'dotrain':{const c=trainCost();if(s.mgr.train||s.mgr.level>=MGR_MAX||s.cash<c)return;s.cash-=c;s.mgr.train={left:trainTime(),total:trainTime()};closeOv();
    toast(mgrOn()?`Training started: Level ${s.mgr.level+1} in ${hrs(s.mgr.train.total)}`:'Training starts when your manager\'s next shift begins','good');vib(15);save();upd();break}
   case'trainskip':{if(!s.mgr.train)return;const c=trainSkip();if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Skip manager training');closeOv();finishTrain();upd();break}
-  case'mgrtap':{const m=s.mgr.train;if(!mgrOn())return;if(!m){if(s.shift)openShift('live',false);break}const cut=Math.max(1300,m.total*.005);m.left-=cut;s.taps++;vib(5);floaty(e.clientX||innerWidth/2,e.clientY||innerHeight/2,'-'+(cut/1000).toFixed(1)+'s','#1F3A5F');if(m.left<=0)finishTrain();upd();break}
+  case'mgrtap':{const m=s.mgr.train;if(!mgrOn())return;if(!m){mgrMenu();break}const cut=Math.max(1300,m.total*.005);m.left-=cut;s.taps++;vib(5);floaty(e.clientX||innerWidth/2,e.clientY||innerHeight/2,'-'+(cut/1000).toFixed(1)+'s','#1F3A5F');if(m.left<=0)finishTrain();upd();break}
   case'perkuse':usePerk(el.dataset.v);break;
   case'claim':{const id=el.dataset.v,A=ACH.find(x=>x[0]===id);if(s.ach[id]!==1)return;s.ach[id]=2;s.gems+=A[4];gemLog(A[4],'Awards');toast(`+${A[4]} crystals`,'good');$('sb').innerHTML=mailBody();upd();break}
   case'free':{if(s.freeAt>now())return toast(`Next free gift in ${dur((s.freeAt-now())/1000)}`);const c=Math.max(50,income()*2);
