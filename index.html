@@ -666,7 +666,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .ribbon{flex:none;width:58px;display:flex;flex-direction:column;align-items:center}
 .ribbon small{background:var(--lime);color:var(--green-d);font-size:10px;font-weight:900;width:100%;text-align:center;padding:2px 0}
 .ribbon b{background:var(--teal);color:#fff;font-size:28px;font-weight:900;width:100%;text-align:center;padding:4px 0 14px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
-.info h2.h2l{min-height:2.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info h2.h2l .nl{display:block;width:max-content}#panel .info>div:not(.ribbon){flex:1}body #panel:has(.pib) .info{padding-right:0}.info h2.h2l{min-height:2.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .info h2{margin:0 0 4px;color:var(--teal);font-weight:900;font-size:clamp(18px,5.6vw,24px);line-height:1.05;text-transform:uppercase;text-wrap:balance}
 .lines{display:grid;grid-template-columns:auto auto 1fr;column-gap:6px;font-weight:700;font-size:14px;line-height:1.45}
 .lines .g{color:var(--green)} .lines .k{color:var(--ink)} .lines .r{color:var(--red)} .lines .c{color:var(--green)}
@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120425,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120426,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2325,7 +2325,7 @@ let bgRAF=0,bgKey='';
 // measured once the screen has settled (next frame), and again only if the view really changes size, so switching business never moves it
 function placeBG(){cancelAnimationFrame(bgRAF);bgRAF=requestAnimationFrame(()=>placeBGnow(stage.clientWidth,stage.clientHeight))}
 try{new ResizeObserver(()=>placeBG()).observe(stage)}catch(e){}
-try{const pn=$('panel'),pv=()=>{stage.style.setProperty('--pov',pn.offsetHeight+'px');placeBG()};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
+try{const pn=$('panel'),pv=()=>{stage.style.setProperty('--pov',pn.offsetHeight+'px');placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
  const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
  const key=w+'x'+hh+'p'+pv+(WIDEQ.matches?'w':'')+c.dataset.w;if(key===bgKey)return;bgKey=key;
@@ -2860,13 +2860,16 @@ function flashArt(){try{artEl.getAnimations().forEach(a=>a.cancel());if(matchMed
 function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.78,Math.min(.95,innerHeight/900)).toFixed(3)}
 fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTools)});
 // keep the side buttons above the card: shrink them until the whole column (with its timer labels) fits in the game area
-function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matches)return;const room=stage.clientHeight-t.offsetTop-10;let sz=parseFloat(stage.style.getPropertyValue('--tsz'))||44,n=0;
+function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matches)return;const room=stage.clientHeight-t.offsetTop-10;let sz=44,n=0;stage.style.setProperty('--tsz','44px');
  while(t.scrollHeight>room&&sz>24&&n++<24){sz-=1;stage.style.setProperty('--tsz',sz+'px')}}
 // shrink the panel's business name until both lines fit
-function fitName(){document.querySelectorAll('#panel h2.h2l').forEach(h=>{h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize),n=0;while(h.scrollWidth>h.clientWidth+1&&f>14&&n++<20){f-=1;h.style.fontSize=f+'px'}})}
+function fitName(){document.querySelectorAll('#panel h2.h2l').forEach(h=>{h.style.fontSize='';const ls=h.querySelectorAll('.nl');if(!ls.length)return;
+ // measured on screen (getBoundingClientRect), so it works the same whether or not the browser scales the card
+ const cs=getComputedStyle(h),r=h.getBoundingClientRect(),k=h.offsetWidth?r.width/h.offsetWidth:1,room=(h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*k;
+ const wide=()=>Math.max(...[...ls].map(l=>l.getBoundingClientRect().width));let f=parseFloat(cs.fontSize),n=0;while(wide()>room+.5&&f>14&&n++<24){f-=1;h.style.fontSize=f+'px'}})}
 addEventListener('resize',()=>fitName());try{document.fonts.ready.then(()=>{fitName();fitTools()})}catch(e){}
 // split a business name over two lines at the word break that makes them most even (one word stays on one line)
-function twoLines(n){const w=String(n).split(' ');if(w.length<2)return esc(n);let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}return esc(w.slice(0,best).join(' '))+'<br>'+esc(w.slice(best).join(' '))}
+function twoLines(n){const w=String(n).split(' ');if(w.length<2)return '<span class="nl">'+esc(n)+'</span>';let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(w.slice(0,i).join(' ').length-w.slice(i).join(' ').length);if(d<bd){bd=d;best=i}}return '<span class="nl">'+esc(w.slice(0,best).join(' '))+'</span><span class="nl">'+esc(w.slice(best).join(' '))+'</span>'}
 function askSell(){const o=cur();if(!o)return;const b=B[o.bid];
  if(!sellable(o))return dialog("Can't sell",`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> can never be sold.</p><p class="s">${b.threat<0?'Threat reducers stay with you for good.':'Businesses bought with crystals stay with you for good.'}</p>`,`<button class="ok" data-act="close">OK</button>`);
  const v=sellValue(o),x=st(o),stored=(o.stored||0)+(o.safe||0),loc=b.w?(b.w===4?SDG[b.tier]:WN[b.w]):'Tier '+b.tier+' · '+TIERS[b.tier];
