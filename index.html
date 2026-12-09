@@ -35,6 +35,10 @@ body #panel{isolation:isolate;padding:20px max(26px,calc(env(safe-area-inset-rig
 #panel::before{content:"";position:absolute;inset:6px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:-1;border-radius:26px;border:7px solid #FFFFFF;
  background:radial-gradient(circle at 0 0,#fff 14px,transparent 15px),radial-gradient(circle at 100% 0,#fff 14px,transparent 15px),radial-gradient(circle at 0 100%,#fff 14px,transparent 15px),radial-gradient(circle at 100% 100%,#fff 14px,transparent 15px),#F3EEE2;
  box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 0 0 1px rgba(0,0,0,.04)}
+body #panel.pk{padding-left:48px;padding-right:48px;touch-action:pan-y}#panel.pk::before{left:30px;right:30px}body #panel.pk .pib{right:42px}
+#panel .peek{position:absolute;top:6px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 60px);box-sizing:border-box;padding:14px 18px 16px;border-radius:26px;border:7px solid #fff;background:#F3EEE2;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:10px;pointer-events:none;overflow:hidden}
+#panel .peek.pv{left:calc(78px - 100%)}#panel .peek.nx{left:calc(100% - 18px)}
+#panel .peek .collect{pointer-events:none}
 }
 #panel .ribbon{width:60px}#panel .ribbon small{background:#B6E52A;color:#2B2422;font-size:13px;padding:4px 0 3px;border-radius:6px 6px 0 0}
 #panel .ribbon b{background:#26A3AA;font-size:32px;padding:6px 0 16px}
@@ -1991,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120420,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120421,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2376,7 +2380,7 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
     (gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
    ${b.rate>0?`<div class="collect" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"><div class="amt num">${COIN}<div class="amtw"><span id="camt">0</span><small id="csafe" hidden></small></div></div><button data-act="collect" id="cbtn"><i class="coin"></i>COLLECT</button></div>`:
     ''}`}
- closeTiles();layer.innerHTML=L;layout();updStage();fitName();requestAnimationFrame(()=>{fitName();fitTools()})}
+ closeTiles();layer.innerHTML=L;layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools()})}
 function updStage(){const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!bo&&!tp;bc.textContent=[bo?(s.boostX||2)+'X INCOME · '+dur((s.boostUntil-now())/1000):'',tp?'2X TAPS · '+dur((s.tapUntil-now())/1000):''].filter(Boolean).join('  ·  ')}
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
@@ -2829,6 +2833,21 @@ function bizMenu(){const o=cur();if(!o||o.busy||ovl.querySelector('.dim'))return
 function mgrMenu(){if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'))}
+// neighbouring business cards peeking in at either side; swipe the card to move between them
+function peekCard(i){const o=s.owned[i];if(!o)return'';const b=B[o.bid],x=st(o);
+ return `<div class="info"><div class="ribbon"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><div style="min-width:0"><h2 class="h2l">${twoLines(b.name)}</h2>${b.rate>0?`<div class="lines num"><span class="g">Earning Rate</span><span class="g">:</span><span class="g">${$m(x.rate)}/min</span><span class="k">Max Capacity</span><span class="k">:</span><span class="k">${$m(x.hold)}</span><span class="r">Threat</span><span class="r">:</span><span class="r">${pct(x.threat)}</span></div>`:''}</div></div>${b.rate>0?`<div class="collect"><div class="amt num">${COIN}<div class="amtw"><span>${money(Math.floor(o.stored||0))}</span></div></div><button tabindex="-1"><i class="coin"></i>COLLECT</button></div>`:''}`}
+function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>e.remove());pn.classList.remove('pk');pn.style.transform='';
+ if(WIDEQ.matches||inWorldList())return;const o=cur();if(!o||o.busy||!pn.querySelector('.collect,.lines'))return;const L=grp(isGood(o));if(L.length<2)return;
+ const p=Math.max(0,L.indexOf(s.cur)),pv=L[(p-1+L.length)%L.length],nx=L[(p+1)%L.length];
+ pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`)}
+{const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false;
+ pn.addEventListener('pointerdown',e=>{if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false});
+ pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;try{pn.setPointerCapture(e.pointerId)}catch(_){}}if(!drag)return;dx=mx;pn.style.transition='none';pn.style.transform=`translateX(${dx}px)`;slideEls().forEach(el=>{el.style.transition='none';el.style.transform=`translateX(${dx}px)`;el.style.opacity=1-Math.min(.6,Math.abs(dx)/(stage.clientWidth||400))})});
+ const end=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=pn.offsetWidth-48;
+  if(Math.abs(dx)>60){const d=dx<0?1:-1;pn.style.transition='transform .18s ease-out';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';slideStep(d)},180)}
+  else{pn.style.transition='transform .22s cubic-bezier(.2,1.4,.4,1)';pn.style.transform='';dragReset()}};
+ pn.addEventListener('pointerup',end);pn.addEventListener('pointercancel',end);
+ pn.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true)}
 // smaller phones get a smaller card (95% on tall screens, down to 78% on short ones)
 function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.78,Math.min(.95,innerHeight/900)).toFixed(3)}
 fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTools)});
