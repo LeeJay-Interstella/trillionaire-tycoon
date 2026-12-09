@@ -1995,7 +1995,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120422,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026120423,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2842,12 +2842,14 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
  pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`)}
 {const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false;
  pn.addEventListener('pointerdown',e=>{if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false});
- pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;try{pn.setPointerCapture(e.pointerId)}catch(_){}}if(!drag)return;dx=mx;pn.style.transition='none';pn.style.transform=`translateX(${dx}px)`;slideEls().forEach(el=>{el.style.transition='none';el.style.transform=`translateX(${dx}px)`;el.style.opacity=1-Math.min(.6,Math.abs(dx)/(stage.clientWidth||400))})});
+ pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;try{pn.setPointerCapture(e.pointerId)}catch(_){}}if(!drag)return;dx=mx;pn.style.transition='none';pn.style.transform=`translateX(${dx}px)`});
  const end=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;swallow=true;setTimeout(()=>swallow=false,350);const W=pn.offsetWidth-48;
-  if(Math.abs(dx)>60){const d=dx<0?1:-1;pn.style.transition='transform .18s ease-out';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';slideStep(d)},180)}
-  else{pn.style.transition='transform .22s cubic-bezier(.2,1.4,.4,1)';pn.style.transform='';dragReset()}};
+  if(Math.abs(dx)>60){const d=dx<0?1:-1;pn.style.transition='transform .18s ease-out';pn.style.transform=`translateX(${-d*W}px)`;setTimeout(()=>{pn.style.transition='none';step(d);flashArt()},180)}
+  else{pn.style.transition='transform .22s cubic-bezier(.2,1.4,.4,1)';pn.style.transform=''}};
  pn.addEventListener('pointerup',end);pn.addEventListener('pointercancel',end);
  pn.addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault();swallow=false}},true)}
+// the new business stays where it is and flashes with a short glow pulse
+function flashArt(){try{artEl.getAnimations().forEach(a=>a.cancel());if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;artEl.animate([{filter:'brightness(1.5) drop-shadow(0 0 0 rgba(255,212,90,0))'},{filter:'brightness(1.2) drop-shadow(0 0 26px rgba(255,212,90,.9))',offset:.35},{filter:'brightness(1) drop-shadow(0 0 0 rgba(255,212,90,0))'}],{duration:560,easing:'ease-out'})}catch(_){}}
 // smaller phones get a smaller card (95% on tall screens, down to 78% on short ones)
 function fitCard(){const pn=$('panel');if(!pn)return;pn.style.zoom=WIDEQ.matches?'':Math.max(.78,Math.min(.95,innerHeight/900)).toFixed(3)}
 fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTools)});
