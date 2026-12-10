@@ -2000,7 +2000,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026120440,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121001,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2894,8 +2894,8 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
    requestAnimationFrame(loop)};
   addEventListener('resize',fit);requestAnimationFrame(loop)}
  function rainOff(){if(gun)gun.firing=false}
- // a small burst (used when Mr Tycoon pops up)
- window.moneyBurst=()=>{if(gun&&gun.firing)return;rainOn();setTimeout(()=>{if(!holding)rainOff()},230)};
+ // a burst of cash from the bottom: short when Mr Tycoon pops up, bigger on Collect All
+ window.moneyBurst=(ms=230)=>{if(gun&&gun.firing)return;rainOn();setTimeout(()=>{if(!holding)rainOff()},ms)};
  pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[];holding=false;clearTimeout(holdT);holdT=setTimeout(()=>{holding=true;swallow=true;rainOn()},550)});
  pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;clearTimeout(holdT);x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag){if(Math.abs(my)>10)clearTimeout(holdT);return}
   dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
@@ -3034,7 +3034,7 @@ const colAllAmt=()=>s.owned.reduce((a,o)=>{const b=B[o.bid];return a+(b&&b.rate>
 const safeAmt=()=>s.owned.reduce((a,o)=>a+(o.safe||0),0),safeLine=()=>{const v=safeAmt();return v>=1?'incl. '+$m(v)+' from the safe':''};
 const colAllBtn=()=>{const a=colAllAmt();return`<div class="call${a>=1?'':' off'}" data-act="bosscollect" role="button"><span class="amt num"><i class="coin"></i><span class="amtw"><b>${$m(a)}</b><small id="sbSafe"${safeLine()?'':' hidden'}>${safeLine()}</small></span></span><span class="go"><i class="coin"></i>COLLECT ALL</span></div>`};
 function bossCollect(){let a=0,n=0,gn=0;for(const o of s.owned){const b=B[o.bid];if(!b||!(b.rate>0)||o.busy)continue;gn+=goldTake(o);gemTake(o);const v=(o.stored||0)+(o.safe||0);if(v<1)continue;a+=v;n++;o.stored=0;o.safe=0}
- if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();
+ if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();try{window.moneyBurst&&window.moneyBurst(900)}catch(_){}
  toast(gn&&a<1?`Collected ${gn} gold`:`Collected ${$m(a)} from ${n} business${n>1?'es':''}${gn?` and ${gn} gold`:''}`,'good');const t=$('cash')&&$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),180)}
  upd();const w=$('cAllW');if(w)w.innerHTML=colAllBtn();const p=$('pfw');if(p)p.innerHTML=pfBody();if(ovKind==='shop'&&shopF==='mine'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=y}}}
 function pfBody(){const L=s.owned.filter(o=>B[o.bid]).filter(o=>{const g=!(B[o.bid].rate>0);return bossF==='all'||(bossF==='good')===g})
@@ -3337,7 +3337,7 @@ function shiftBody(i){const d=shiftData(i);if(!d)return`<div class="sr-note">Thi
 function openShift(i,back){shiftIdx=i;shiftAll=false;sheet('Manager shift',shiftBody(i),'shiftrep');const hd=ovl.querySelector('.sheet-h');hd.classList.add('navy');
  if(back){const b=hd.querySelector('[data-act=close]');b.dataset.act='perkstab';b.dataset.v='shifts';b.setAttribute('aria-label','Back to shifts');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'}}
 function collectAll(){let a=0,gn=0;for(const o of s.owned){if(o.busy||!(st(o).rate>0))continue;gn+=goldTake(o);gemTake(o);a+=o.stored+(o.safe||0);o.stored=0;o.safe=0}
- if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);closeOv();toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
+ if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);closeOv();try{window.moneyBurst&&window.moneyBurst(900)}catch(_){}toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
 function shiftsBody(){const t=now(),list=s.shifts||[],wk=list.filter(r=>r.end>t-7*864e5);let h='';
  const live=s.shift?shiftData('live'):null,lx=live?shiftStats(live):null;
  const tot=wk.reduce((a,r)=>a+r.rows.reduce((b,x)=>b+x.extra-(x.cut||0),0)+(r.taps||0),0)+(lx?lx.keep+(live.taps||0):0),bus=wk.reduce((a,r)=>a+r.jails.length,0)+(live?live.jails.length:0);
