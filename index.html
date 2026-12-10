@@ -2008,7 +2008,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121004,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121005,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2401,7 +2401,7 @@ function updStage(){if(gliding)return;const o=cur();{const lg=$('lgold');if(lg&&
  const full=o.stored>=x.hold-1e-9;$('cbtn').classList.toggle('full',full);$('fullflag').hidden=!full||sf>=1;{const sb=$('safeb');sb.hidden=!(sf>=1);if(sf>=1)sb.textContent='+'+$m(sf)+' in the safe'}
  {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed;const ib=$('infoBtn'),gb=$('gildBtn');if(ib)ib.classList.toggle('can',(!x.maxed&&s.cash>=x.up)||!!(gb&&gb.classList.contains('can')))}
  const gm=$('getmore');if(gm){gm.hidden=s.seenShop||!(s.owned.length<4&&B.some(b=>!own(b.id)&&available(b)&&canPay(b,buyPrice(b))));if(!gm.hidden)aimGetMore()}
- const n=full?PILE:Math.floor(o.stored/x.hold*PILE);
+ const n=full?PILE:Math.max(o.stored>=1?1:0,Math.floor(o.stored/x.hold*PILE)); // any cash at all shows at least one note, so falling bills always land on something
  const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(n!==stackN){const h=colEl.clientHeight||200;
   const billAt=i=>`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${BILL}</div>`;
