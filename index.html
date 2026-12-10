@@ -1827,7 +1827,8 @@ function lotArt(){let s=box(-60,-60,-7,120,120,7,'#C5DFA3')+box(-56,-56,0,112,11
  const[cx,cy]=P(-2,0,51);s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="16" fill="#2C7526">$</text>`;
  return`<svg viewBox="-118 -110 236 190" preserveAspectRatio="xMidYMax meet">${s}</svg>`}
 let PILE=30,SP=6,BW=62,BH=37;const JIT=[0,0,0,0];
-const BILL=`<svg viewBox="0 0 64 38"><polygon points="2,17 34,1 62,15 30,31" fill="#2F8F3A"/><polygon points="2,17 30,31 30,35 2,21" fill="#1E6B28"/><polygon points="30,31 62,15 62,19 30,35" fill="#175A21"/><polyline points="2,19 30,33 62,17" fill="none" stroke="#E8F5E0" stroke-width=".8" opacity=".55"/><polygon points="2,17 34,1 62,15 30,31" fill="#43B14F"/><polygon points="8,17 34,4.2 56,15 30,27.8" fill="none" stroke="#9BE08F" stroke-width="1.2"/><ellipse cx="32" cy="16" rx="9.5" ry="5.2" fill="#B9EBAF" transform="rotate(-2 32 16)"/><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="#2E7D32" transform="translate(32 16) scale(1.35 .75)">$</text><circle cx="14" cy="17" r="1.6" fill="#9BE08F"/><circle cx="50" cy="15" r="1.6" fill="#9BE08F"/></svg>`
+const BILL=`<svg viewBox="0 0 64 38"><polygon points="2,17 34,1 62,15 30,31" fill="#2F8F3A"/><polygon points="2,17 30,31 30,35 2,21" fill="#1E6B28"/><polygon points="30,31 62,15 62,19 30,35" fill="#175A21"/><polyline points="2,19 30,33 62,17" fill="none" stroke="#E8F5E0" stroke-width=".8" opacity=".55"/><polygon points="2,17 34,1 62,15 30,31" fill="#43B14F"/><polygon points="8,17 34,4.2 56,15 30,27.8" fill="none" stroke="#9BE08F" stroke-width="1.2"/><ellipse cx="32" cy="16" rx="9.5" ry="5.2" fill="#B9EBAF" transform="rotate(-2 32 16)"/><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="#2E7D32" transform="translate(32 16) scale(1.35 .75)">$</text><circle cx="14" cy="17" r="1.6" fill="#9BE08F"/><circle cx="50" cy="15" r="1.6" fill="#9BE08F"/></svg>`;
+const BILLG=BILL.replace(/#2F8F3A/g,'#C98A1E').replace(/#1E6B28/g,'#9A6410').replace(/#175A21/g,'#82520C').replace(/#E8F5E0/g,'#FFF3C8').replace(/#43B14F/g,'#F0B83A').replace(/#9BE08F/g,'#FFE58A').replace(/#B9EBAF/g,'#FFEFB0').replace(/#2E7D32/g,'#8A5A0E')
 // scenery: Downtown's city blocks; the bay has sea and white villas, the canyon red mesas, the coast tanks and rigs on a dark sea, Stardust a night city
 const SCN=[{base:'#E9E5D9',road:'#F8F6F1',cols:['#F4C7A1','#F7E0A3','#BFE3E8','#D7C4EE','#F6B7B0','#CDE6B0','#E8E0D2'],win:'#ffffff',hi:110,lo:60,veil:'#fff',vo:.52},
  {base:'#EFE6CC',road:'#F7F1DE',cols:['#FFFFFF','#F5EBD3','#BFE3E8','#F2D58A','#E8E3D6'],win:'#9ED6F0',hi:80,lo:40,veil:'#fff',vo:.42,sea:'#7FC8E8'},
@@ -2000,7 +2001,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121001,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121003,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2878,10 +2879,14 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
   const cv=document.createElement('canvas');cv.id='mrain';document.body.appendChild(cv);const cx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
   const fit=()=>{cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};fit();
   const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BILL.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+  const imgG=new Image();imgG.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(BILLG.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));let bmpG=null;
   const P=[];let last=performance.now(),acc=0,t0=last,bmp=null;gun={firing:true,cv};vib([12,30,12]);
   // the bill is drawn once to a small bitmap, which is much faster to stamp hundreds of times a frame
   img.onload=()=>{try{const c=document.createElement('canvas');c.width=128;c.height=76;c.getContext('2d').drawImage(img,0,0,128,76);bmp=c}catch(_){bmp=img}};
+  imgG.onload=()=>{try{const c=document.createElement('canvas');c.width=128;c.height=76;c.getContext('2d').drawImage(imgG,0,0,128,76);bmpG=c}catch(_){bmpG=imgG}};
   const loop=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;const W=innerWidth,H=innerHeight;
+   if(gun.boom){const n=gun.boom;gun.boom=0;for(let j=0;j<n&&P.length<2200;j++){const sp=H*(1.2+Math.random()*1.3),a=-Math.PI/2+(Math.random()-.5)*2.2,sc=.7+Math.random()*1.1; // one blast: every bill leaves at once and fans out wide
+    P.push({x:W/2+(Math.random()-.5)*60,y:H+20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:Math.random()*6.3,vr:(Math.random()-.5)*24,f:Math.random()*6.3,vf:6+Math.random()*10,s:sc,g:Math.random()<(gun.gold||0)})}}
    if(gun.firing){const k=Math.min(1,(t-t0)/1800);acc+=dt*(180+k*620); // it builds up the longer you hold, until the screen is a wall of cash
     while(acc>=1&&P.length<2200){acc--;const sp=H*(1.55+Math.random()*.75),a=-Math.PI/2+(Math.random()-.5)*(1.1+k*.5),sc=.6+Math.random()*.8+k*.5;
     P.push({x:W/2+(Math.random()-.5)*W*.35,y:H+20,vx:Math.cos(a)*sp*.9,vy:Math.sin(a)*sp,r:Math.random()*6.3,vr:(Math.random()-.5)*14,f:Math.random()*6.3,vf:6+Math.random()*8,s:sc})}}
@@ -2889,13 +2894,16 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=H*2.6*dt;if(p.vy>0){p.vy=Math.min(p.vy,(gun.firing?110:190)+p.s*70);p.vx*=Math.pow(.25,dt);p.vr*=Math.pow(.4,dt)} // paper: drifts down slowly once it tops out
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.f+=p.vf*dt;if(p.vy>0)p.x+=Math.sin(p.f*.5)*40*dt;
     if(p.y>H+60||p.x<-80||p.x>W+80){if(p.vy>0){P.splice(i,1);continue}}
-    const im=bmp||(img.complete?img:null);if(im){const c=Math.cos(p.r),sn=Math.sin(p.r),sy=Math.cos(p.f);cx.setTransform(dpr*p.s*c,dpr*p.s*sn,-dpr*p.s*sy*sn,dpr*p.s*sy*c,dpr*p.x,dpr*p.y);cx.drawImage(im,-32,-19,64,38)}}cx.setTransform(1,0,0,1,0,0);
+    const im=p.g?(bmpG||(imgG.complete?imgG:null)):(bmp||(img.complete?img:null));if(im){const c=Math.cos(p.r),sn=Math.sin(p.r),sy=Math.cos(p.f);cx.setTransform(dpr*p.s*c,dpr*p.s*sn,-dpr*p.s*sy*sn,dpr*p.s*sy*c,dpr*p.x,dpr*p.y);cx.drawImage(im,-32,-19,64,38)}}cx.setTransform(1,0,0,1,0,0);
    if(!gun.firing&&!P.length){cv.remove();gun=null;removeEventListener('resize',fit);return}
    requestAnimationFrame(loop)};
   addEventListener('resize',fit);requestAnimationFrame(loop)}
  function rainOff(){if(gun)gun.firing=false}
- // a burst of cash from the bottom: short when Mr Tycoon pops up, bigger on Collect All
+ // a burst of cash from the bottom: short when Mr Tycoon pops up
  window.moneyBurst=(ms=230)=>{if(gun&&gun.firing)return;rainOn();setTimeout(()=>{if(!holding)rainOff()},ms)};
+ // Collect All: an explosion of cash that blasts out of the bottom of the screen all at once (with gold notes from gilded businesses)
+ window.moneyBoom=(gold=0,n=650)=>{if(gun&&gun.firing)return;rainOn();if(!gun)return;gun.firing=false;gun.boom=n;gun.gold=gold>0?Math.min(.7,Math.max(.3,gold)):0; // gilded businesses add gold notes, in proportion to the cash they made
+  vib([30,20,60])};
  pn.addEventListener('pointerdown',e=>{stopSpin();if(!pn.classList.contains('pk')||e.target.closest('.pib'))return;x0=e.clientX;y0=e.clientY;dx=0;drag=false;trail=[];holding=false;clearTimeout(holdT);holdT=setTimeout(()=>{holding=true;swallow=true;rainOn()},550)});
  pn.addEventListener('pointermove',e=>{if(x0==null)return;const mx=e.clientX-x0,my=e.clientY-y0;if(!drag&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)){drag=true;clearTimeout(holdT);x0=e.clientX;try{pn.setPointerCapture(e.pointerId)}catch(_){}return}if(!drag){if(Math.abs(my)>10)clearTimeout(holdT);return}
   dx=e.clientX-x0;const t=performance.now();trail.push([t,e.clientX]);while(trail.length>2&&t-trail[0][0]>90)trail.shift();pn.style.transition='none';pn.style.transform=`translateX(${rub(dx)}px)`});
@@ -3033,8 +3041,8 @@ function pfRow(o){const b=B[o.bid],x=st(o),good=!(b.rate>0),f=x.hold>0?Math.min(
 const colAllAmt=()=>s.owned.reduce((a,o)=>{const b=B[o.bid];return a+(b&&b.rate>0&&!o.busy?(o.stored||0)+(o.safe||0):0)},0);
 const safeAmt=()=>s.owned.reduce((a,o)=>a+(o.safe||0),0),safeLine=()=>{const v=safeAmt();return v>=1?'incl. '+$m(v)+' from the safe':''};
 const colAllBtn=()=>{const a=colAllAmt();return`<div class="call${a>=1?'':' off'}" data-act="bosscollect" role="button"><span class="amt num"><i class="coin"></i><span class="amtw"><b>${$m(a)}</b><small id="sbSafe"${safeLine()?'':' hidden'}>${safeLine()}</small></span></span><span class="go"><i class="coin"></i>COLLECT ALL</span></div>`};
-function bossCollect(){let a=0,n=0,gn=0;for(const o of s.owned){const b=B[o.bid];if(!b||!(b.rate>0)||o.busy)continue;gn+=goldTake(o);gemTake(o);const v=(o.stored||0)+(o.safe||0);if(v<1)continue;a+=v;n++;o.stored=0;o.safe=0}
- if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();try{window.moneyBurst&&window.moneyBurst(900)}catch(_){}
+function bossCollect(){let a=0,ag=0,n=0,gn=0;for(const o of s.owned){const b=B[o.bid];if(!b||!(b.rate>0)||o.busy)continue;gn+=goldTake(o);gemTake(o);const v=(o.stored||0)+(o.safe||0);if(v<1)continue;a+=v;if(isGild(b))ag+=v;n++;o.stored=0;o.safe=0}
+ if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}
  toast(gn&&a<1?`Collected ${gn} gold`:`Collected ${$m(a)} from ${n} business${n>1?'es':''}${gn?` and ${gn} gold`:''}`,'good');const t=$('cash')&&$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),180)}
  upd();const w=$('cAllW');if(w)w.innerHTML=colAllBtn();const p=$('pfw');if(p)p.innerHTML=pfBody();if(ovKind==='shop'&&shopF==='mine'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=y}}}
 function pfBody(){const L=s.owned.filter(o=>B[o.bid]).filter(o=>{const g=!(B[o.bid].rate>0);return bossF==='all'||(bossF==='good')===g})
@@ -3336,8 +3344,8 @@ function shiftBody(i){const d=shiftData(i);if(!d)return`<div class="sr-note">Thi
  return h}
 function openShift(i,back){shiftIdx=i;shiftAll=false;sheet('Manager shift',shiftBody(i),'shiftrep');const hd=ovl.querySelector('.sheet-h');hd.classList.add('navy');
  if(back){const b=hd.querySelector('[data-act=close]');b.dataset.act='perkstab';b.dataset.v='shifts';b.setAttribute('aria-label','Back to shifts');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'}}
-function collectAll(){let a=0,gn=0;for(const o of s.owned){if(o.busy||!(st(o).rate>0))continue;gn+=goldTake(o);gemTake(o);a+=o.stored+(o.safe||0);o.stored=0;o.safe=0}
- if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);closeOv();try{window.moneyBurst&&window.moneyBurst(900)}catch(_){}toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
+function collectAll(){let a=0,ag=0,gn=0;for(const o of s.owned){if(o.busy||!(st(o).rate>0))continue;gn+=goldTake(o);gemTake(o);a+=o.stored+(o.safe||0);if(isGild(B[o.bid]))ag+=o.stored+(o.safe||0);o.stored=0;o.safe=0}
+ if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);closeOv();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
 function shiftsBody(){const t=now(),list=s.shifts||[],wk=list.filter(r=>r.end>t-7*864e5);let h='';
  const live=s.shift?shiftData('live'):null,lx=live?shiftStats(live):null;
  const tot=wk.reduce((a,r)=>a+r.rows.reduce((b,x)=>b+x.extra-(x.cut||0),0)+(r.taps||0),0)+(lx?lx.keep+(live.taps||0):0),bus=wk.reduce((a,r)=>a+r.jails.length,0)+(live?live.jails.length:0);
