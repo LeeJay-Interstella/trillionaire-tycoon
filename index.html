@@ -325,7 +325,22 @@ html.dark #panel .pib{border-color:#0E1314;box-shadow:0 3px 0 #0E1314}
 
 .lk-how{display:flex;gap:10px;align-items:flex-end;background:#fff;color:#1E1E1E;border:3px solid #1E1E1E;box-shadow:0 4px 0 #1E1E1E;padding:10px 12px;text-align:left;margin-top:4px}
 .lk-how p{margin:0;font-size:13.5px;font-weight:800;line-height:1.4;opacity:1}.lk-f{width:48px;height:58px;flex:none}.lk-f img{width:100%;height:100%;object-fit:contain}
-</style></head><body><title>Trillionaire Tycoon</title>
+</style></head><body><div id="boot" style="position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .35s ease"><video id="bootv" src="img/intro.mp4" poster="img/intro-poster.webp" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="Pirate Games" style="width:min(78vw,380px);aspect-ratio:720/440;display:block;background:#000;pointer-events:none"></video><div aria-hidden="true" style="width:min(46vw,200px);height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden"><div id="bootb" style="height:100%;width:0;border-radius:3px;background:#fff"></div></div></div>
+<script>
+// Pirate Games intro: plays on black while the game loads, with a thin progress bar. It leaves once the clip has played and the page has loaded.
+(function(){var B=document.getElementById('boot'),V=document.getElementById('bootv'),bar=document.getElementById('bootb'),t0=performance.now(),loaded=document.readyState==='complete',vidDone=false,gone=false,p=0,want=null,tc=document.querySelector('meta[name=theme-color]');
+ if(tc){want=tc.content;tc.content='#000000'}
+ addEventListener('load',function(){loaded=true});
+ var fin=function(){vidDone=true};V.addEventListener('ended',fin);V.addEventListener('error',fin);
+ try{var pr=V.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+ function done(){if(gone)return;gone=true;bar.style.width='100%';if(tc){tc.content=want||tc.content}setTimeout(function(){B.style.opacity='0';setTimeout(function(){B.remove()},380)},120)}
+ function tick(){if(gone)return;var t=(performance.now()-t0)/1000,d=V.duration>0&&isFinite(V.duration)?V.duration:1.9;
+  if(!vidDone&&t>d+1.2&&(V.paused||V.currentTime<.05))vidDone=true; // autoplay blocked (e.g. Low Power Mode): the poster shows and the bar runs on time
+  if(tc&&tc.content!=='#000000'){want=tc.content;tc.content='#000000'} // the game may set its own bar colour underneath; keep black until we leave
+  var vp=vidDone?1:Math.max(V.currentTime/d,Math.min(1,t/(d+1.2))*.6),target=Math.min(vp,loaded?1:.9);p+=(target-p)*.25;bar.style.width=(p*100).toFixed(1)+'%';
+  if((vidDone&&loaded)||t>10){done();return}requestAnimationFrame(tick)}
+ requestAnimationFrame(tick)})();
+</script><title>Trillionaire Tycoon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@600;700;800;900&display=swap">
@@ -2008,7 +2023,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121005,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121006,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
