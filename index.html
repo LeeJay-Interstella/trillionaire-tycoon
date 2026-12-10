@@ -52,6 +52,13 @@ body #panel .lines{font-size:14.5px;line-height:1.38;font-weight:800;column-gap:
 #panel .lines>span.b:nth-child(3n),.dark #panel .lines>span.b:nth-child(3n){color:#1E8FD8}
 #panel .pib{width:40px;height:40px;background:radial-gradient(circle at 40% 30%,#3BB6FF,#1585E0 70%);border:4px solid #2B2422;box-shadow:0 3px 0 #2B2422;top:24px;right:max(26px,calc(env(safe-area-inset-right,0px) + 18px))}#panel .pib svg{width:21px;height:21px}body #panel .pib{top:18px;right:max(20px,calc(env(safe-area-inset-right,0px) + 14px));border-width:3px;box-shadow:0 2px 0 #2B2422}
 #panel .collect,#panel .finish,#panel .bigbtn{border-radius:18px;overflow:hidden}
+/* night: the card goes dark, the green collect bar stays as it is */
+html.dark #panel::before{border-color:#3A4546;background:radial-gradient(circle at 0 0,#3A4546 14px,transparent 15px),radial-gradient(circle at 100% 0,#3A4546 14px,transparent 15px),radial-gradient(circle at 0 100%,#3A4546 14px,transparent 15px),radial-gradient(circle at 100% 100%,#3A4546 14px,transparent 15px),#1E2526;box-shadow:0 4px 18px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.04)}
+html.dark #panel .peek{border-color:#3A4546;background:#1E2526;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+html.dark #panel .info h2{color:#F3EEE2}
+html.dark #panel .lines>span:nth-child(3n+1),html.dark #panel .lines>span:nth-child(3n+2){color:#E6E0D2!important}
+html.dark #panel .lines>span.g:nth-child(3n){color:#7BDB4F}html.dark #panel .lines>span.k:nth-child(3n){color:#F3EEE2}html.dark #panel .lines>span.r:nth-child(3n){color:#FF6F64}html.dark #panel .lines>span.gl:nth-child(3n){color:#F2BE45}html.dark #panel .lines>span.b:nth-child(3n){color:#4DB8FF}
+html.dark #panel .pib{border-color:#0E1314;box-shadow:0 3px 0 #0E1314}
 
 </style><style>/* ===== mentor: Mr Tycoon ===== */
 .mt{position:absolute;inset:0;z-index:38;font-family:Montserrat,'Arial Black',sans-serif;-webkit-tap-highlight-color:transparent}
@@ -2001,7 +2008,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121003,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121004,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
