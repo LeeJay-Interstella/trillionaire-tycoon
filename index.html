@@ -480,6 +480,32 @@ html.nui.dark .nperks .dc-perk b{color:#ECEFE9}html.nui.dark .nperks .dc-perk sm
 html.nui.dark .nperks .dc-perk .n{background:#24391C;color:#8BE04E}
 html.nui.dark .nperks .dc-use.off{background:#2C3536;color:#7F8A86}
 html.nui.dark .nperks .dc-sec,html.nui.dark .nperks .sr-dh{color:#9AA39D}
+/* Store perks as tiles (new layout): tap a tile for the full text */
+html.nui .st-ptiles .st-pt{cursor:pointer;padding:14px 10px 10px;gap:6px;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+html.nui .st-ptiles .st-pt:active{transform:scale(.97)}
+html.nui .st-pt .pki{width:72px;height:72px;border-radius:18px;background:#EFE8D8;display:grid;place-items:center;margin-top:4px}
+html.nui .st-pt .pki img.ic{width:60px;height:60px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+html.nui .st-pt h5{margin:2px 0 0;font-family:Bungee,var(--font);font-weight:400;font-size:13px;line-height:1.15;color:#2B2422;letter-spacing:.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em;display:-webkit-box}
+html.nui .st-pt .dsc{margin:0;font-weight:700;font-size:11.5px;line-height:1.3;color:#7A746B;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+html.nui .st-pt .st-buy{margin-top:auto;border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:14px;letter-spacing:.2px;box-shadow:0 3px 0 #1F6B0E;padding:9px 6px}
+html.nui .st-pt .st-buy.gem{box-shadow:0 3px 0 #1F5F86}html.nui .st-pt .st-buy.off{box-shadow:0 3px 0 #9C9C95}
+html.nui .st-pt .st-buy small{font-family:var(--font);font-weight:800;font-size:9.5px}
+html.nui .st-pt .rib.own{left:auto;right:-6px;background:#E3F3D4;color:#2E7D14;border-color:#fff;transform:rotate(4deg);font-family:var(--font);font-weight:900;font-size:10.5px}
+html.nui .st-pt .inf{position:absolute;top:8px;left:8px;width:18px;height:18px;border-radius:50%;background:rgba(43,36,34,.08);color:#8A847B;font:italic 900 11px/18px Georgia,serif;text-align:center}
+html.nui.dark .st-pt .pki{background:#2B3536}
+html.nui.dark .st-pt h5{color:#ECEFE9}html.nui.dark .st-pt .dsc{color:#9AA39D}
+html.nui.dark .st-pt .rib.own{background:#24391C;color:#8BE04E;border-color:#2C3536}
+html.nui.dark .st-pt .inf{background:rgba(255,255,255,.08);color:#9AA39D}
+html.nui.dark .st-pt .st-buy.off{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
+html.nui .stinf{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+html.nui .stinf .pki{width:88px;height:88px;border-radius:22px;background:#EFE8D8;display:grid;place-items:center}
+html.nui .stinf .pki img.ic{width:74px;height:74px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+html.nui .stinf p{margin:0}
+html.nui .stinf i{font-style:normal;padding:2px 9px;border-radius:9px;background:#E3F3D4;color:#2E7D14;font-weight:900;font-size:12px}
+html.nui .stinf .pr{font-family:Bungee,var(--font);font-size:20px;display:flex;flex-direction:column;align-items:center}
+html.nui .stinf .pr>span{display:inline-flex;align-items:center;gap:6px}html.nui .stinf .pr svg{width:20px;height:20px}
+html.nui .stinf .pr small{font-family:var(--font);font-weight:800;font-size:11px;opacity:.7}
+html.nui.dark .stinf .pki{background:#2B3536}html.nui.dark .stinf i{background:#24391C;color:#8BE04E}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2466,7 +2492,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121202,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121203,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5341,6 +5367,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'store':case'openstore':openStore();break;
   case'storetab':if(NUI){storeGo(el.dataset.v);break}storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
   case'stask':stAsk(el.dataset.v);break;
+  case'stinfo':stInfo(el.dataset.v);break;
   case'stbuy':stBuy(el.dataset.v,+el.dataset.c);break;
   case'aerial':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop(NUI||s.owned.some(o=>(B[o.bid].w|0)===(s.world|0))?'mine':kindF);break;
   case'map':openMap();break;
@@ -6034,6 +6061,9 @@ function storeBody(){
   return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
   <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
   <p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
+ if(storeTab==='perks'&&NUI)return tabs+`<div class="st-grid st-ptiles">${ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=stHave(k);
+  return`<div class="st-pack st-pt" data-act="stinfo" data-v="${k}" role="button" aria-label="${esc(n)}: more info">${have?`<span class="rib own">You have ${have}</span>`:''}<span class="inf">i</span><span class="pki">${UIC(PK_IMG[k]||'boost')}</span><h5>${n}</h5><p class="dsc">${d}</p><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')}</div>
+  <p class="st-note">Tap a perk for the full details. Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
  if(storeTab==='perks')return tabs+ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
   return`<div class="st-perk">${NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
   `<p class="st-note">Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
@@ -6053,6 +6083,11 @@ function storeSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];st(t.clientX,t.clientY,e.target)},{passive:true});sb.addEventListener('touchend',e=>{const t=e.changedTouches[0];en(t.clientX,t.clientY)},{passive:true})}
 function stItem(v){if(v[0]==='g'&&v.length===2){const[n,bon]=ST_PACKS[+v[1]];return{n:`${n+Math.round(n*bon/100)} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n+Math.round(n*bon/100);gemLog(n+Math.round(n*bon/100),'Bought with cash')}}}
  const p=ST_PERKS.find(x=>x[0]===v);if(!p)return null;return{n:p[2],min:pMin(v,p[1]),give:()=>{if(v==='mgr8')s.perks.mgr.push(8);else s.perks[v]=(s.perks[v]||0)+1}}}
+const stHave=k=>k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
+// new layout: tap a perk tile for its full description, with a Buy button
+function stInfo(k){const r=ST_PERKS.find(x=>x[0]===k);if(!r)return;const[,min,n,d]=r,c=stPrice(k,pMin(k,min)),have=stHave(k),ln=stLine(k,min);
+ dialog(esc(n),`<div class="stinf"><span class="pki">${UIC(PK_IMG[k]||'boost')}</span><p>${d}</p>${have?`<i>You have ${have} in your wallet</i>`:''}<div class="pr num"><span>${stTag$(k,c)}</span>${ln?`<small>${ln}</small>`:''}</div></div>`,
+  `<button class="no" data-act="openstore">Back</button><button class="yes" data-act="stask" data-v="${k}" ${stCan(k,c)&&!stOut(k)?'':'disabled'}>Buy</button>`)}
 function stAsk(v){if(!storeOpen())return openStore();const it=stItem(v);if(!it)return;const c=stPrice(v,it.min);if(s.jail)return jailNag();if(stFull(v))return toast(`You can hold ${ST_HOLD[v]} managers at a time. Use one to buy another`,'bad');if(stOut(v))return toast(`Sold out today. Back at midnight`,'bad');
  dialog('Buy '+esc(it.n)+'?',`<p>Spend <span class="hlg num">${stTag$(v,c)}</span><br>on <span class="hl">${esc(it.n.toUpperCase())}</span>?</p><p class="s">${stGem(v)?`${ST_GEM_UP[v]?(stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:'')+'The next one today will cost a bit more. ':''}You have ${s.gems.toLocaleString('en-US')} crystals.${s.gems<c?` You need ${c-s.gems} more.`:''}`:ST_FREE[v]?`Buy as many as you like.${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`:`${stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:''}${stCount(v)+1<ST_CAP?'The next one today will cost a bit more.':'This is your last one today.'}${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`}</p>`,
   `<button class="no" data-act="openstore">No</button><button class="yes" data-act="stbuy" data-v="${v}" data-c="${c}" ${stCan(v,c)?'':'disabled'}>Buy</button>`)}
