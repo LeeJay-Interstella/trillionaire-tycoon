@@ -500,7 +500,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .sft button{display:flex;align-items:center;gap:5px;padding:9px 2px 8px;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:#8A938F;font-family:var(--font);font-weight:800;font-size:12.5px;white-space:nowrap;cursor:pointer}.dark .sft button{color:#7F8A86}
 .sft button svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;flex:none}
 .sft button i{font-style:normal;font-size:11px;padding:0 5px;line-height:16px;border-radius:8px;background:#E3E7E4;color:#6B7572}.dark .sft button i{background:#232D2E;color:#9AA39D}
-.sft button.on{color:#14191A;border-bottom-color:var(--lime)}.dark .sft button.on{color:#ECEFE9}.sft button.on i{background:var(--lime);color:var(--green-d)}
+.sft button.on{color:#14191A;border-bottom-color:transparent}
+.sft{position:relative}.sft::after{content:"";position:absolute;left:0;bottom:-1px;width:50%;height:3px;background:var(--lime);transform:translateX(calc(var(--k,0)*100%));transition:transform .3s cubic-bezier(.2,.8,.2,1)}.dark .sft button.on{color:#ECEFE9}.sft button.on i{background:var(--lime);color:var(--green-d)}
 .tabs2 .oc{display:inline-block;min-width:16px;padding:0 4px;margin-left:3px;border-radius:9px;background:#14191A;color:#fff;font-size:10px;line-height:16px}
 #sb.swl>*{animation:swl .22s ease-out}#sb.swr>*{animation:swr .22s ease-out}@keyframes swl{from{transform:translateX(40px);opacity:.3}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}}
 #sb.swl>.shoptabs,#sb.swr>.shoptabs{animation:none}
@@ -2050,7 +2051,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121118,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121119,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2793,7 +2794,7 @@ const isSale=()=>['all','biz','good'].includes(shopF);
 // one filter bar for Owned and For sale, styled like the Businesses / Good causes switch on the main screen
 let kindF='biz';
 const shopCounts=w=>{const mine=g=>s.owned.filter(o=>(B[o.bid].w|0)===w&&isGood(o)===g).length,sale=g=>B.filter(b=>(b.w|0)===w&&!own(b.id)&&!(b.rate>0)===g&&(w?wtOpen(w,wTierOf(b)):b.tier<=s.tier)).length;return shopF==='mine'?[mine(false),mine(true)]:[sale(false),sale(true)]};
-const saleRow=()=>{const w=shopW!=null?shopW:s.world|0,[nb,ng]=shopCounts(w);return`<div class="sfbar"><div class="sft" role="group" aria-label="Show businesses or good causes"><button type="button" data-act="kindf" data-v="biz" class="${kindF==='biz'?'on':''}" aria-pressed="${kindF==='biz'}"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>Businesses <i>${nb}</i></button><button type="button" data-act="kindf" data-v="good" class="${kindF==='good'?'on':''}" aria-pressed="${kindF==='good'}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Causes <i>${ng}</i></button></div></div>`};
+const saleRow=()=>{const w=shopW!=null?shopW:s.world|0,[nb,ng]=shopCounts(w);return`<div class="sfbar"><div class="sft" role="group" aria-label="Show businesses or good causes" style="--k:${kindF==='good'?1:0}"><button type="button" data-act="kindf" data-v="biz" class="${kindF==='biz'?'on':''}" aria-pressed="${kindF==='biz'}"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>Businesses <i>${nb}</i></button><button type="button" data-act="kindf" data-v="good" class="${kindF==='good'?'on':''}" aria-pressed="${kindF==='good'}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Causes <i>${ng}</i></button></div></div>`};
 const shopTabs2=()=>{const n=wishList().length,w=shopW!=null?shopW:s.world|0,no=s.owned.filter(o=>(B[o.bid].w|0)===w).length;return`<div class="tabs2">${[['mine',`Owned <span class="oc">${no}</span>`],['sale','For sale'],['wish',`<svg class="wh" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Wish${n?`<span class="wn">${n}</span>`:''}`]].map(([k,l])=>`<button type="button" data-act="shopf" data-v="${k}" class="${(k==='sale'?isSale():shopF===k)?'on':''}" aria-pressed="${k==='sale'?isSale():shopF===k}" ${k==='wish'?'aria-label="Wishlist"':''}>${l}</button>`).join('')}</div>`};
 const shopTabs=()=>`<div class="shoptabs">${shopTabs2()}${isSale()||shopF==='mine'?saleRow():''}</div>`;
 function tierSpy(){const sb=$('sb');if(!sb)return;const st=sb.querySelector('.shoptabs'),top=sb.getBoundingClientRect().top+(st?st.offsetHeight:0)+6;let cur=0;sb.querySelectorAll('.tierh[data-t]').forEach(h=>{if(h.getBoundingClientRect().top<=top)cur=+h.dataset.t});if(!cur){const f=sb.querySelector('.tierh[data-t]');cur=f?+f.dataset.t:0}sb.querySelectorAll('.tierjump button').forEach(b=>b.classList.toggle('on',+b.dataset.t===cur))}
@@ -2815,15 +2816,31 @@ const thrAfter=d=>{const b=threatBase(),h=dealHeat(),r=h>0?Math.max(0,b+d)+h:b+d
 function sbThr(){const t=$('sbThrT'),b=$('sbThr');if(!t||!b)return;const v=thrShown(),lv=thrLevel(Math.max(0,v));b.textContent=(v<0?'−'+(-v):v)+'%';t.classList.toggle('cov',v<0);for(let i=1;i<=4;i++)t.classList.toggle('l'+i,lv===i)}
 // cash, crystals and threat bar under the sheet header (Select business and the Store)
 function addBal(bot){const h=document.querySelector(bot?'#sb':'.sheet-h');if(h){const d=document.createElement('div');d.className='shopbal'+(bot?' bot':'');d.innerHTML=shopBalHTML()+(bot?`<div id="cAllW" class="sbcall">${colAllBtn()}</div>`:'');h.after(d);sbThr()}}
-function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=w?WN[w]:'Empire'}}
+function shopHead(){const h=document.querySelector('.sheet-h h3');if(h){const w=shopW!=null?shopW:s.world|0;h.textContent=shopW!=null&&w!==(s.world|0)?WN[w]:'Empire'}} // your own island's shop is your Empire; another island you're browsing shows its name
 // swipe left/right in the shop to switch between Businesses and Causes (on Owned and For sale)
+// switching Businesses/Causes: the tabs stay put (the underline slides across) and the lists slide past each other, instead of the whole sheet redrawing
+function kindSwap(d){const sb=$('sb');if(!sb)return;const tmp=document.createElement('div');tmp.innerHTML=shopBody();
+ const ot=sb.querySelector('.shoptabs'),nt=tmp.querySelector('.shoptabs'),sft=ot&&ot.querySelector('.sft');
+ if(sft&&nt&&nt.querySelector('.sft')){sft.style.setProperty('--k',kindF==='good'?1:0);sft.querySelectorAll('button').forEach(bt=>{const on=bt.dataset.v===kindF;bt.classList.toggle('on',on);bt.setAttribute('aria-pressed',on)})}else if(ot&&nt)ot.replaceWith(nt);else if(nt)sb.prepend(nt);
+ nt&&nt.remove();const old=[...sb.children].filter(e=>!e.classList.contains('shoptabs'));
+ const pane=document.createElement('div');pane.className='swpane';while(tmp.firstChild)pane.appendChild(tmp.firstChild);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!old.length||reduce||!pane.animate){old.forEach(e=>e.remove());sb.appendChild(pane);sb.scrollTop=0;return}
+ const tabsH=sb.querySelector('.shoptabs')?.offsetHeight||0,y=Math.max(0,sb.scrollTop-0);
+ const out=document.createElement('div');out.className='swpane swout';old.forEach(e=>out.appendChild(e));
+ sb.style.position='relative';sb.style.overflowX='hidden';sb.appendChild(out);sb.appendChild(pane);
+ out.style.cssText=`position:absolute;left:0;right:0;top:${tabsH}px;margin-top:${-y}px;pointer-events:none`;sb.scrollTop=0;
+ const e={duration:300,easing:'cubic-bezier(.2,.8,.2,1)'},dx=d>0?1:-1;
+ out.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-dx*35}%)`,opacity:0}],e).onfinish=()=>out.remove();
+ pane.animate([{transform:`translateX(${dx*35}%)`,opacity:0},{transform:'translateX(0)',opacity:1}],e);
+ try{tierSpy()}catch(_){}}
 function shopSwipeTab(d){if(!(shopF==='mine'||isSale()))return;const k=d>0?'good':'biz';if(kindF===k)return;kindF=k;if(isSale())shopF=k;const sb=$('sb');if(!sb)return;
- sb.innerHTML=shopBody();sb.scrollTop=0;tierSpy();sb.classList.remove('swl','swr');void sb.offsetWidth;sb.classList.add(d>0?'swl':'swr');setTimeout(()=>sb.classList.remove('swl','swr'),260);vib&&vib(8)}
+ kindSwap(d);vib&&vib(8)}
 function shopSwipe(sb){let x0=null,y0=0,t0=0;
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest('.wsw,.wrow,.lx')?null:t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
  sb.addEventListener('touchend',e=>{if(x0==null||ovKind!=='shop')return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700)shopSwipeTab(dx<0?1:-1)},{passive:true})}
-function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet(s.world?WN[s.world]:'Empire',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){shopSwipe(sb);sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
+function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')shopF=kindF;sheet('Empire',shopBody(),'shop');addBal(true);const sb=$('sb');if(sb){shopSwipe(sb);sb.addEventListener('scroll',tierSpy,{passive:true});tierSpy();wishTease()}}
 // saying No to a purchase made from Select business goes back to the shop, where you were
 let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
@@ -4886,7 +4903,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'prev':case'next':{el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap');slideStep(a==='prev'?-1:1);break}case'vbiz':showGroup(false);break;case'vgood':showGroup(true);break;
   case'threat':threatDlg();break;
   case'ranks':sheet('Rich list',ranksBody(lbF),'ranks');loadFriends();break;
-  case'kindf':{kindF=el.dataset.v;if(isSale())shopF=kindF;const sb=$('sb');if(sb){sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=0}break}
+  case'kindf':{const nk=el.dataset.v;if(nk===kindF)break;kindF=nk;if(isSale())shopF=kindF;kindSwap(nk==='good'?1:-1);break}
   case'shopf':{shopF=el.dataset.v==='sale'?kindF:el.dataset.v;if(shopW!=null){shopW=null;shopHead()}const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=shopBody();sb.scrollTop=shopF==='all'?y:0;tierSpy();wishTease()}break}
   case'tierjump':tierGo(+el.dataset.t);break;
   case'wish':wishToggle(bid,el);break;
