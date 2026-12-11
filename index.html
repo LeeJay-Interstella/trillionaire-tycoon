@@ -173,6 +173,11 @@ html.nui #stage .acts .lvup{width:auto;height:auto;flex-direction:column;align-i
 html.nui #stage .acts .lvup .upa{position:static;order:-1;margin:0 0 2px;width:24px;height:24px}
 html.nui #stage .acts .lvup .upa img.ic{width:24px;height:24px}
 html.nui #stage .acts .bhead .ribbon{width:40px}html.nui #stage .acts .bhead .ribbon small{font-size:8px}html.nui #stage .acts .bhead .ribbon b{font-size:18px}
+/* icons in a row along the top of the city, under the header */
+html.nui #stage .tools{flex-direction:row;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:8px;justify-content:space-between;align-items:flex-start;gap:4px;--tsz:40px}
+html.nui #stage .tools .vtog{display:contents}
+html.nui #stage .tools>*,html.nui #stage .tools .vtog button{flex:1 1 0}
+html.nui #stage .tools>.tool,html.nui #stage .tools .vtog button{width:auto;height:var(--tsz)}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2159,7 +2164,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121134,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121135,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
