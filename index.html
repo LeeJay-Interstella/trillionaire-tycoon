@@ -309,9 +309,6 @@ html.nui #stage .nupg.can i{display:none}
 /* bottom bar: Store and Perks grouped on the right */
 html.nui .bnav{justify-content:flex-start;gap:0}
 html.nui .bnav>button{flex:1 1 0;width:auto}
-html.nui .bnav .grp1{margin-left:10px;position:relative}
-html.nui .bnav .grp1::before{content:"";position:absolute;left:-6px;top:4px;bottom:16px;width:2px;border-radius:1px;background:rgba(20,25,26,.15)}
-html.nui.dark .bnav .grp1::before{background:rgba(255,255,255,.18)}
 html.nui .srow .si.bk{background:none}html.nui .srow .si.bk img{width:30px;height:30px;object-fit:contain}
 html.nui .bnav #forSaleBtn b.lb{white-space:nowrap}
 html.nui #stage .lside .mapbtn img.ic{width:46px;height:46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
@@ -2469,7 +2466,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121201,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121202,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
