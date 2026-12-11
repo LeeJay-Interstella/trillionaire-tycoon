@@ -408,6 +408,27 @@ html.nui #stage .rside .mgrfig b.lb{order:2;color:#9FD0FF}
 html.nui #stage .rside .mgrfig .mgrt{order:3;position:static;transform:none;margin-top:1px;height:16px;padding:0 6px;border-radius:8px;border:2px solid #fff;background:#1F3A5F;color:#fff;font-size:9.5px;line-height:12px;display:flex;align-items:center;gap:3px;box-sizing:border-box}
 html.nui #stage .rside .mgrfig .mgrt:before{width:8px;height:8px}
 html.nui #stage .rside .mgrfig.tr .mgrt{background:#7B4FD6}
+/* the Perks button doesn't glow while a manager is on duty (the briefcase shows that now) */
+html.nui .bnav .tool.glow{animation:none;box-shadow:none;outline:0}
+/* manager shift report in the drawer style */
+html.nui .sheet.drawer.nd .sheet-h.navy{background:#F3EEE2}html.nui.dark .sheet.drawer.nd .sheet-h.navy{background:#14191A}
+/* shift report contents as rounded cards with Bungee headings */
+html.nui .nshift .sr-top{margin:12px 14px 0;border-radius:18px;padding:12px 14px;border:4px solid #fff;box-shadow:0 3px 10px rgba(43,36,34,.14)}
+html.nui .nshift .sr-top b{font-family:Bungee,var(--font);font-weight:400;letter-spacing:.2px}
+html.nui .nshift .sr-hero,html.nui .nshift .sr-tl{margin:10px 14px 0;border-radius:18px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui .nshift .sr-hero b{font-family:Bungee,var(--font);font-weight:400}
+html.nui .nshift .sr-stats{padding:10px 14px 0;gap:8px}
+html.nui .nshift .sr-stats div{border-radius:14px;background:#FBF8F1;border:3px solid #fff;box-shadow:0 2px 8px rgba(43,36,34,.1)}
+html.nui .nshift .sr-stats div b{font-family:Bungee,var(--font);font-weight:400}
+html.nui .nshift .sr-sec{margin:14px 14px 0;border-radius:12px 12px 0 0;font-family:Bungee,var(--font);font-weight:400;letter-spacing:.3px}
+html.nui .nshift .sr-key{margin:0 14px;background:#FBF8F1}
+html.nui .nshift .sr-biz{margin:0 14px;background:#FBF8F1;border-bottom-color:#ECE5D6}
+html.nui .nshift .sr-biz b{font-family:Bungee,var(--font);font-weight:400;font-size:13px}
+html.nui .nshift .sr-more{margin:0 14px;width:calc(100% - 28px);background:#FBF8F1;border-radius:0 0 12px 12px}
+html.nui .nshift .sr-tip{margin:12px 14px 0;border-radius:14px}
+html.nui.dark .nshift .sr-top{border-color:#2C3536;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+html.nui.dark .nshift .sr-hero,html.nui.dark .nshift .sr-tl,html.nui.dark .nshift .sr-stats div,html.nui.dark .nshift .sr-key,html.nui.dark .nshift .sr-biz,html.nui.dark .nshift .sr-more{background:#1E2526;border-color:#2C3536;box-shadow:none}
+html.nui.dark .nshift .sr-biz{border-bottom-color:#2C3536}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2394,7 +2415,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121195,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121196,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3041,8 +3062,8 @@ function closeOv(){if(ovKind==='deals'){dealChat=null;if((s.dealPaid||[]).length
 function dialog(title,body,btns,kind){ovKind=kind||'dlg';ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
-const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;const [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing']};
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
@@ -3304,7 +3325,7 @@ function bizMenu(){{const tm=document.getElementById('tmenu');if(tm&&tm.dataset.
  if(!x.maxed)it.push({k:'up',fn:askUpgrade,icon:TI.up,label:'Upgrade',tag:COIN+' '+money(x.up),tagc:s.cash>=x.up?'':'off'});
  if(canGild(b)&&goldOn())it.push({k:'gild',fn:gildDlg,icon:TI.gild,label:'Gild',tag:'<i class="gbar"></i> '+gildCost(b).toLocaleString('en-US'),tagc:(s.gold||0)>=gildCost(b)?'gold':'off'});
  tileMenu(`${esc(b.name)} <span>(Level ${o.level})</span>`,it,$('panel'));{const tm=document.getElementById('tmenu');if(tm)tm.dataset.k='biz'}}
-function mgrMenu(){{const tm=document.getElementById('tmenu');if(tm&&tm.dataset.k==='mgr'&&!tm.classList.contains('gone')){closeTiles(true);return}}if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
+function mgrMenu(){if(NUI){if(s.shift)openShift('live',false);else trainDlg();return}{const tm=document.getElementById('tmenu');if(tm&&tm.dataset.k==='mgr'&&!tm.classList.contains('gone')){closeTiles(true);return}}if(ovl.querySelector('.dim'))return;const it=[];if(s.shift)it.push({k:'shift',fn:()=>{if(s.shift)openShift('live',false)},icon:TI.shift,label:'Shift'});
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'));{const tm=document.getElementById('tmenu');if(tm)tm.dataset.k='mgr'}}
 // the business card's contents (also used, with live ids removed, for the cards peeking in at the sides)
