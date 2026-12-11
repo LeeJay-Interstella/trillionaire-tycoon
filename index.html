@@ -135,7 +135,7 @@ html.nui #panel .stats .sc.g b{color:#2E9415}html.nui #panel .stats .sc.r b{colo
 html.nui.dark #panel .stats .sc{background:rgba(255,255,255,.07)}html.nui.dark #panel .stats .sc small{color:#9AA39D}html.nui.dark #panel .stats .sc b{color:#ECEFE9}
 html.nui.dark #panel .stats .sc.g b{color:#8BE04E}html.nui.dark #panel .stats .sc.r b{color:#FF7A70}html.nui.dark #panel .stats .sc.gl b{color:#F0B83A}html.nui.dark #panel .stats .sc.cl b,html.nui.dark #panel .stats .sc.sk b{color:#6CC8F5}
 html.nui #panel .stats .sc.gw{flex-basis:100%}html.nui #panel .stats .sc.gw .gwrow{width:100%;margin:2px 0 0}html.nui #panel .stats .sc.gw .gwbar{flex:1 1 auto;width:auto}
-html.nui #panel .stats .gwmax{font-size:10px}
+html.nui #panel .stats .gwmax,html.nui.dark #panel .stats .sc b.gwmax,html.nui #panel .stats .sc b.gwmax{font-size:10px;color:#fff;padding:2px 7px;vertical-align:2px}
 /* bottom of the screen: the bar takes the iPhone safe area, so the card doesn't add it again; the page behind is the sky's colour so no cream or white strip shows */
 html.nui body #panel{padding-bottom:16px}
 html.nui #panel::before{bottom:6px}
@@ -254,8 +254,24 @@ html.nui #panel>.ctop{margin-top:-8px}
 html.nui #panel .cflip{right:-4px}
 html.nui.flipped #panel>.cback,html.nui #panel.flipped>.cback{top:28px;bottom:28px}
 html.nui #panel.pk.flipped>.cback{left:58px;right:58px}
-html.nui #panel,html.nui.dark #panel{background:transparent} /* the sky shows behind the card, with no cream band */
+html.nui #panel,html.nui.dark #panel{background:transparent;touch-action:pan-y} /* the sky shows behind the card, with no cream band */
 html.nui #stage.good #city::after{opacity:0} /* good causes use the same sky as businesses */
+html.nui #stage #globeTool .n{position:absolute;left:50%;right:auto;top:auto;bottom:-15px;transform:translateX(-50%);min-width:22px;height:20px;padding:0 7px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;background:#14191A;color:#fff;font-weight:900;font-size:11.5px;line-height:16px;text-align:center;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}html.nui #stage #globeTool .n[hidden]{display:none}
+/* right-hand column beside the business: Upgrade, Gild, Daily chance, Shady deals (only the ones that apply show) */
+html.nui #stage .rside{position:absolute;right:6px;top:20%;width:86px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:6;pointer-events:none}
+html.nui #stage .rside>*{pointer-events:auto;position:relative;left:auto;right:auto;top:auto;bottom:auto;width:86px;height:auto;display:flex;flex-direction:column;align-items:center;background:none;border:0;box-shadow:none;padding:0;cursor:pointer}
+html.nui #stage .rside>[hidden]{display:none!important}
+html.nui #stage .rside #dealBtn{width:86px!important;height:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;position:relative!important}
+html.nui #stage .rside .nupg,html.nui #stage .rside .ngild{position:relative;top:auto;right:auto}
+html.nui #stage .rside img.ic{width:44px;height:44px}
+html.nui #stage .rside b.lb{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:nowrap;margin-top:-3px;font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:0;text-transform:uppercase;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,2px 2px 0 #000;position:static;background:none;padding:0;width:auto;height:auto;border:0}
+html.nui #stage .rside #dailyTool b.lb{color:#FF9AD5}html.nui #stage .rside #dealBtn b.lb{color:#9BF0B0}
+html.nui #stage .rside #dailyTool{animation:nuibob 1.8s ease-in-out infinite}
+html.nui #stage .rside #dailyTool img.ic{filter:drop-shadow(0 0 6px #FF5DB8) drop-shadow(0 0 10px #FF5DB8AA) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+html.nui #stage .rside #dealBtn .tag{position:absolute;left:50%;right:auto;top:calc(100% + 2px);bottom:auto;transform:translateX(-50%);height:18px;padding:0 6px;border-radius:9px;border:2px solid #fff;background:#14191A;color:#fff;font-size:10.5px;line-height:14px}
+html.nui #stage .rside #dealBtn .dot{position:absolute;top:-4px;right:18px;left:auto}
+html.nui #stage .rside .dot{z-index:2}
+@media (prefers-reduced-motion:reduce){html.nui #stage .rside #dailyTool{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2242,7 +2258,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121143,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121147,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2581,10 +2597,17 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
  const put=(b,l)=>{if(!b)return;if(!b.querySelector('b.lb'))b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);nav.appendChild(b)};
  const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('store'),'Store');put(q('ranks'),'Ranks');put(document.querySelector('.mapbtn'),'Map');put(q('perks'),'Perks');const bk=document.getElementById('bookTool');if(bk){swap(bk);put(bk,'Book')}
   const g=$('globeTool');if(g&&T.firstElementChild!==g)T.prepend(g)};
- slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true})}
+ slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true});
+ const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[ $('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)})}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
-function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
+function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild').forEach(e=>e.remove());const g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(g)rs.prepend(g);if(u)rs.prepend(u)}}{const g=$('globeTool');if(g){const w=s.world|0,n=s.owned.filter(o=>B[o.bid]&&(B[o.bid].w|0)===w).length;let b=g.querySelector('.n');if(!b){b=document.createElement('span');b.className='n';g.appendChild(b)}b.textContent=n;b.hidden=!n}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
 nuiInit();
+// new layout: swiping the card changes business too (the card itself doesn't drag)
+if(NUI){const pn=$('panel');let x0=null,y0=0,sw=false;
+ pn.addEventListener('pointerdown',e=>{if(pn.classList.contains('flipped')||e.target.closest('.cflip,.cback')){x0=null;return}x0=e.clientX;y0=e.clientY;sw=false});
+ pn.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&canStep()){sw=true;slideStep(dx<0?1:-1)}});
+ pn.addEventListener('pointercancel',()=>{x0=null});
+ pn.addEventListener('click',e=>{if(sw){sw=false;e.stopPropagation();e.preventDefault()}},true)}
 try{const pn=$('panel'),nav=document.querySelector('.bnav'),pv=()=>{stage.style.setProperty('--pov',(pn.offsetHeight+(nav?nav.offsetHeight:0))+'px');placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
  const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
@@ -5061,11 +5084,12 @@ function welcome(r,arr){dialog('Welcome back, boss',`<p>You were away for <span 
 /* ================= events ================= */
 // Swiping between properties: the building and its cash stack follow your finger, then slide out while the next one slides in.
 let swipeX=null,swipeY=0,swiped=false,dragDX=0,dragging=false,sliding=false;
-const slideEls=()=>[artEl,colEl];
+const slideEls=()=>NUI?[artEl]:[artEl,colEl]; // new layout: the cash stack stays put and bounces when the new business lands
 const canStep=()=>{if(inWorldList())return wList().length>1;const o=cur();return!!o&&grp(isGood(o)).length>1};
 function slideStep(d){if(!canStep())return step(d);step(d);const W=stage.clientWidth||400; // switch straight away, then slide the new one in (no waiting, rapid taps just keep going)
  slideEls().forEach(e=>{try{e.getAnimations().forEach(a=>a.cancel())}catch(_){}e.style.transition='none';e.style.transform='';e.style.opacity=1;
-  try{e.animate([{transform:`translateX(${d*W*.4}px)`,opacity:.25},{transform:'translateX(0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})}catch(_){}})}
+  try{e.animate([{transform:`translateX(${d*W*.4}px)`,opacity:.25},{transform:'translateX(0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})}catch(_){}})
+ if(NUI&&!matchMedia('(prefers-reduced-motion:reduce)').matches)try{colEl.getAnimations().forEach(a=>a.cancel());colEl.style.transformOrigin='50% 100%';colEl.animate([{transform:'scale(1,1)'},{transform:'scale(1.08,.88)',offset:.3},{transform:'scale(.96,1.06)',offset:.6},{transform:'scale(1.02,.98)',offset:.82},{transform:'scale(1,1)'}],{duration:420,delay:170,easing:'ease-out'})}catch(_){}}
 function dragReset(){slideEls().forEach(e=>{e.style.transition='transform .22s cubic-bezier(.2,1.4,.4,1),opacity .15s';e.style.transform='';e.style.opacity=1})}
 stage.addEventListener('pointerdown',e=>{if(sliding)return;if(!NUI&&(cur()&&!inWorldList()||$('panel').classList.contains('pk'))){swipeX=null;return} // businesses are changed with the card, not by dragging the building
  swipeX=e.clientX;swipeY=e.clientY;swiped=false;dragDX=0;dragging=false});
