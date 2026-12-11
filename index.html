@@ -2041,7 +2041,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121111,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121114,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2364,7 +2364,8 @@ function advance(t,quiet){let dt=t-s.last;if(dt<0)dt=0;const from=s.last;s.last=
 /* ================= stage rendering ================= */
 const stage=$('stage'),artEl=$('art'),colEl=$('column'),layer=$('layer'),panel=$('panel');
 // Painted city backgrounds (day and night): one wide image per world, sized to cover the view with the central plaza under the building.
-const BGP={0:{w:2048,h:1150,px:.5,py:.635}}; // px/py: where the plaza's centre is in the image
+// Downtown's plain sky background (day and night) is used on every island
+const BG_DT={w:2048,h:1150,px:.5,py:.635},BGP={0:BG_DT,1:BG_DT,2:BG_DT,3:BG_DT,4:BG_DT}; // px/py: where the plaza's centre is in the image
 const BG_ANCHOR=34; // the spot on the ground (in stage units) that sits on the plaza centre
 function paintCity(w){const c=$('city');if(BGP[w]){c.classList.add('photo');c.dataset.w=w;c.innerHTML='';bgKey='';placeBG()}else{c.classList.remove('photo');c.innerHTML=citySVG(w)}}
 let bgRAF=0,bgKey='';
