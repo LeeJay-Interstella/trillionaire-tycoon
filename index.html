@@ -383,6 +383,23 @@ html.nui.dark .st-pack{background:#1E2526;border-color:#2C3536;box-shadow:0 4px 
 html.nui.dark .st-pack h4{color:#ECEFE9}html.nui.dark .st-pack h4 small{color:#9AA39D}
 html.nui.dark .st-pack .st-buy.off{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
 html.nui.dark .st-rate{background:#0B0F10}
+/* Store perks: rounded cards with icon tiles, Bungee titles and prices; day and night */
+html.nui .st-perk{grid-template-columns:56px 1fr 108px;gap:12px;margin:10px 14px 0;padding:12px;background:#FBF8F1;border:4px solid #fff;border-radius:18px;border-bottom:4px solid #fff;box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui .st-perk:first-of-type{margin-top:14px}
+html.nui .st-perk .pki{width:56px;height:56px;border-radius:14px;background:#EFE8D8;display:grid;place-items:center}
+html.nui .st-perk .pki img.ic{width:46px;height:46px}
+html.nui .st-perk b{font-family:Bungee,var(--font);font-weight:400;font-size:13.5px;line-height:1.15;color:#2B2422;letter-spacing:.2px;margin-bottom:2px}
+html.nui .st-perk>div>small{font-size:11.5px;color:#7A746B}
+html.nui .st-perk>div>i{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:8px;background:#E3F3D4;color:#2E7D14;font-size:10.5px}
+html.nui .st-perk .st-buy{border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:14px;letter-spacing:.2px;box-shadow:0 3px 0 #1F6B0E;padding:9px 6px}
+html.nui .st-perk .st-buy.gem{box-shadow:0 3px 0 #1F5F86}html.nui .st-perk .st-buy.off{box-shadow:0 3px 0 #9C9C95}
+html.nui .st-perk .st-buy small{font-family:var(--font);font-weight:800;font-size:9.5px}
+html.nui .st-note{margin:14px 16px}
+html.nui.dark .st-perk{background:#1E2526;border-color:#2C3536;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+html.nui.dark .st-perk .pki{background:#2B3536}
+html.nui.dark .st-perk b{color:#ECEFE9}html.nui.dark .st-perk>div>small{color:#9AA39D}
+html.nui.dark .st-perk>div>i{background:#24391C;color:#8BE04E}
+html.nui.dark .st-perk .st-buy.off{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2369,7 +2386,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121190,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121192,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5242,7 +5259,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'tapearn':tapEarn(e);break;
   case'collect':collect();break;
   case'store':case'openstore':openStore();break;
-  case'storetab':storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
+  case'storetab':if(NUI){storeGo(el.dataset.v);break}storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
   case'stask':stAsk(el.dataset.v);break;
   case'stbuy':stBuy(el.dataset.v,+el.dataset.c);break;
   case'aerial':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop(NUI||s.owned.some(o=>(B[o.bid].w|0)===(s.world|0))?'mine':kindF);break;
@@ -5876,6 +5893,7 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 // Buying the same item again on the same day costs 25% more each time, up to 3 a day; counts reset at midnight.
 const ST_RATE=4.8,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
+const PK_IMG={boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
 const ST_PERKS=[['boost',40,'2× boost · 30 min','Double all income for 30 minutes, whenever you choose.'],
  ['tap2',0,'Double taps · 30 min','For 30 minutes, taps earn twice as much, and taps on a building that\'s being built or upgraded take off twice as much time.'],
  ['crew',75,"Builder's crew",'Your next 3 builds or upgrades finish twice as fast.'],
@@ -5936,10 +5954,22 @@ function storeBody(){
   <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
   <p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
  if(storeTab==='perks')return tabs+ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
-  return`<div class="st-perk">${k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
+  return`<div class="st-perk">${NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
   `<p class="st-note">Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
  return tabs+`<div class="st-soon">Coming with the app: crystal packs for real money. These prices are a preview and can't be bought yet.</div><div class="st-grid st-real">${ST_REAL.map(([n,p],i)=>`<div class="st-pack">${i===3?'<span class="rib best">BEST VALUE</span>':''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n>=1200?1000:n>=550?250:25)}</div><h4 class="num">${n.toLocaleString('en-US')}<small>crystals</small></h4><button class="st-buy off">${p}<small>In the app</small></button></div>`).join('')}</div>`}
-function openStore(){if(!storeOpen()){sheet('Store',storeLocked(),'store');return addBal()}s.storeSeen=true;stTag();sheet('Store',storeBody(),'store');addBal()}
+function openStore(){if(!storeOpen()){sheet('Store',storeLocked(),'store');return addBal()}s.storeSeen=true;stTag();sheet('Store',storeBody(),'store');addBal();if(NUI)storeSwipe($('sb'))}
+// new layout: swipe left/right through the Store tabs; the content slides across and the tabs stay put
+const ST_TABS=['gems','perks','real'];
+function storeGo(v){const sb=$('sb');if(!sb||v===storeTab)return;const d=ST_TABS.indexOf(v)>ST_TABS.indexOf(storeTab)?1:-1;storeTab=v;vib&&vib(8);
+ const tmp=document.createElement('div');tmp.innerHTML=storeBody();const nt=tmp.querySelector('.sr-tabs'),ot=sb.querySelector('.sr-tabs');if(ot&&nt)ot.replaceWith(nt);else nt&&nt.remove();
+ const old=[...sb.children].filter(e=>!e.classList.contains('sr-tabs')),pane=document.createElement('div');pane.className='swpane';while(tmp.firstChild)pane.appendChild(tmp.firstChild);
+ if(!old.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!pane.animate){old.forEach(e=>e.remove());sb.appendChild(pane);sb.scrollTop=0;return}
+ const tabsH=sb.querySelector('.sr-tabs')?.offsetHeight||0,y=sb.scrollTop,out=document.createElement('div');out.className='swpane swout';old.forEach(e=>out.appendChild(e));
+ sb.style.position='relative';sb.style.overflowX='hidden';sb.appendChild(out);sb.appendChild(pane);out.style.cssText=`position:absolute;left:0;right:0;top:${tabsH}px;margin-top:${-y}px;pointer-events:none`;sb.scrollTop=0;
+ const e={duration:300,easing:'cubic-bezier(.2,.8,.2,1)'};out.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-d*35}%)`,opacity:0}],e).onfinish=()=>out.remove();pane.animate([{transform:`translateX(${d*35}%)`,opacity:0},{transform:'translateX(0)',opacity:1}],e)}
+function storeSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
+ const st=(x,y,tg)=>{x0=tg.closest('button,.st-buy')&&false?null:x;y0=y;t0=Date.now()},en=(x,y)=>{if(x0==null||ovKind!=='store')return;const dx=x-x0,dy=y-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700){const i=ST_TABS.indexOf(storeTab)+(dx<0?1:-1);if(i>=0&&i<ST_TABS.length)storeGo(ST_TABS[i])}};
+ sb.addEventListener('touchstart',e=>{const t=e.touches[0];st(t.clientX,t.clientY,e.target)},{passive:true});sb.addEventListener('touchend',e=>{const t=e.changedTouches[0];en(t.clientX,t.clientY)},{passive:true})}
 function stItem(v){if(v[0]==='g'&&v.length===2){const[n,bon]=ST_PACKS[+v[1]];return{n:`${n+Math.round(n*bon/100)} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n+Math.round(n*bon/100);gemLog(n+Math.round(n*bon/100),'Bought with cash')}}}
  const p=ST_PERKS.find(x=>x[0]===v);if(!p)return null;return{n:p[2],min:pMin(v,p[1]),give:()=>{if(v==='mgr8')s.perks.mgr.push(8);else s.perks[v]=(s.perks[v]||0)+1}}}
 function stAsk(v){if(!storeOpen())return openStore();const it=stItem(v);if(!it)return;const c=stPrice(v,it.min);if(s.jail)return jailNag();if(stFull(v))return toast(`You can hold ${ST_HOLD[v]} managers at a time. Use one to buy another`,'bad');if(stOut(v))return toast(`Sold out today. Back at midnight`,'bad');
