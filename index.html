@@ -1904,7 +1904,7 @@ const bimgTop=()=>WIDEQ.matches?-250:-205; // framing for painted art: a higher 
 // for the drawn ones. So every building, painted or drawn, lines up the same way.
 // all painted images share one scale, set so Arms Exporter's base matches a drawn plot. The art is painted at relative
 // size on a shared 1024 canvas (a stand is small, a tier-8 complex fills the frame), so keeping one scale keeps those sizes.
-const BIMG_PLOT=218,BIMG_REF=802; // Arms Exporter's painted width on its canvas
+const BIMG_PLOT=266,BIMG_REF=802; // Arms Exporter's painted width on its canvas (266, up from 218, shows the painted buildings about 22% bigger)
 const bimgK=m=>BIMG_PLOT/BIMG_REF;
 const bimgTopOf=b=>{const m=BIMG[b.code];return Math.round(69-(m[3]-m[1])*bimgK(m))};
 // the on-duty briefcase stands on the ground just in front of the building's front-left edge (clear of the base), in stage units, so it scales with every screen.
@@ -2036,7 +2036,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121106,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121107,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
