@@ -287,7 +287,7 @@ html.nui .bnav #empireBtn .n{position:absolute;top:-6px;right:2px;left:auto;bott
 html.nui .bnav #empireBtn .n[hidden]{display:none}
 html.nui .bnav>button{width:56px}
 /* compact right-hand column so up to seven buttons fit above the card; labels sit above their timers */
-html.nui #stage .rside{top:8px;gap:5px;width:auto;max-height:calc(100% - 14px);flex-wrap:wrap-reverse;align-content:flex-start;column-gap:2px} /* on short screens a second column opens to the left */
+html.nui #stage .rside{top:24px;gap:5px;width:auto;max-height:calc(100% - 30px);flex-wrap:wrap-reverse;align-content:flex-start;column-gap:2px} /* on short screens a second column opens to the left */
 html.nui #stage .rside img.ic,html.nui #stage .rside .nupg img.ic,html.nui #stage .rside .ngild img.ic{width:34px;height:34px}
 html.nui #stage .rside b.lb,html.nui #stage .nupg b,html.nui #stage .ngild b{font-size:11px;margin-top:-2px}
 html.nui #stage .rside .tool b.lb,html.nui #stage .rside #dealBtn b.lb,html.nui #stage .rside .nluck b.lb{order:1}
@@ -2279,7 +2279,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121150,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121151,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
