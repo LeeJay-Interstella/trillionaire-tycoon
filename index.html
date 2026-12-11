@@ -2415,7 +2415,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121196,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121197,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2864,7 +2864,7 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
    colEl.lastElementChild.animate?.([{transform:'translateY(-22px) rotate(-6deg)',opacity:0},{transform:'translateY(0) scale(1.06,.86)',opacity:1,offset:.7},{transform:'translateY(-2px) scale(.98,1.04)',offset:.85},{transform:'none'}],{duration:320,easing:'ease-in'})}
   stackN=n}}
-function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(o.stored>=x.hold-1e-9)return;
+function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
  const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18,dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
  const d=document.createElement('div');d.className='fall';d.innerHTML=curBill();d.style.top=(colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
