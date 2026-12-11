@@ -362,12 +362,12 @@ html.nui .sheet.nemp .shopbal .sbal{display:none} /* Your Empire: the purse show
 html.nui .sheet.nemp .shopbal.bot{grid-template-columns:1fr}
 /* Store: the purse shows your money, so no money strip; tabs in the same underline style as Businesses / Causes */
 html.nui .sheet.drawer.nd .shopbal:not(.bot){display:none}
-html.nui .sheet.drawer.nd .sr-tabs{display:flex;gap:0;padding:0;margin:0;background:none;border-bottom:1px solid #E2DACA}
+html.nui .sheet.drawer.nd .sr-tabs{display:flex;gap:0;padding:0;margin:0;background:#F3EEE2;position:sticky;top:0;z-index:5;border-bottom:1px solid #E2DACA}
 html.nui .sheet.drawer.nd .sr-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 2px 9px;background:none!important;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:#8A938F;font-family:var(--font);font-weight:800;font-size:13px;text-transform:none;letter-spacing:0;box-shadow:none;white-space:nowrap}
 html.nui .sheet.drawer.nd .sr-tabs button.on{color:#14191A;border-bottom-color:var(--lime)}
 html.nui .sheet.drawer.nd .sr-tabs button img.ic{width:26px;height:26px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 html.nui .sheet.drawer.nd .sr-tabs button:not(.on) img.ic{opacity:.75}
-html.nui.dark .sheet.drawer.nd .sr-tabs{border-bottom-color:#2B3637}html.nui.dark .sheet.drawer.nd .sr-tabs button{color:#7F8A86}html.nui.dark .sheet.drawer.nd .sr-tabs button.on{color:#ECEFE9}
+html.nui.dark .sheet.drawer.nd .sr-tabs{border-bottom-color:#2B3637;background:#14191A}html.nui.dark .sheet.drawer.nd .sr-tabs button{color:#7F8A86}html.nui.dark .sheet.drawer.nd .sr-tabs button.on{color:#ECEFE9}
 /* crystal packs: cream cards like the Empire tiles, new gem art, Bungee numbers; day and night */
 html.nui .st-grid{gap:12px;padding:14px}
 html.nui .st-pack{background:#FBF8F1;border:5px solid #fff;border-radius:20px;box-shadow:0 4px 14px rgba(43,36,34,.14);padding:14px 10px 10px;gap:4px}
@@ -2386,7 +2386,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121192,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121193,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
