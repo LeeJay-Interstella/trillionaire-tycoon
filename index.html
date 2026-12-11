@@ -298,7 +298,7 @@ html.nui #stage .lside{position:absolute;left:6px;top:24px;width:86px;display:fl
 html.nui #stage .lside>*{pointer-events:auto;position:relative;left:auto;right:auto;top:auto;bottom:auto;width:86px;height:auto;display:flex;flex-direction:column;align-items:center;background:none;border:0;box-shadow:none;padding:0;cursor:pointer}
 html.nui #stage .lside img.ic{width:34px;height:34px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 html.nui #stage .lside b.lb{display:block;margin-top:-2px;font-family:Bungee,var(--font);font-weight:400;font-size:11px;text-transform:uppercase;white-space:nowrap;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,2px 2px 0 #000;position:static;background:none;padding:0;width:auto;height:auto;border:0}
-html.nui #stage .lside .mapbtn b.lb{color:#FFE08A}html.nui #stage .lside .nfs b.lb{color:#FF8F7A}
+html.nui #stage .lside .mapbtn b.lb{color:#FFE08A}html.nui #stage .rside .nfs{order:6}html.nui #stage .rside .nfs b.lb{color:#FF8F7A}
 html.nui #stage .lside .mapbtn .dot{top:-2px;left:54px;right:auto}
 /* upgrade always shows: greyed with how close you are (%) until you can afford it */
 html.nui #stage .nupg:not(.can){animation:none}
@@ -312,6 +312,10 @@ html.nui .bnav>button{flex:1 1 0;width:auto}
 html.nui .bnav .grp1{margin-left:10px;position:relative}
 html.nui .bnav .grp1::before{content:"";position:absolute;left:-6px;top:4px;bottom:16px;width:2px;border-radius:1px;background:rgba(20,25,26,.15)}
 html.nui.dark .bnav .grp1::before{background:rgba(255,255,255,.18)}
+html.nui .srow .si.bk{background:none}html.nui .srow .si.bk img{width:30px;height:30px;object-fit:contain}
+html.nui .bnav #forSaleBtn b.lb{white-space:nowrap}
+html.nui #stage .lside .mapbtn img.ic{width:46px;height:46px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+html.nui #stage .lside .mapbtn b.lb{white-space:normal;text-align:center;line-height:1.05;max-width:86px;margin-top:1px;color:#fff}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2298,7 +2302,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121160,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121163,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2636,12 +2640,14 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
  const nav=document.createElement('nav');nav.className='bnav';nav.setAttribute('aria-label','Menu');$('panel').after(nav);
  const put=(b,l)=>{if(!b)return;if(!b.querySelector('b.lb'))b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);nav.appendChild(b)};
  const gl=$('globeTool');if(gl)gl.classList.remove('allbtn');nav.insertAdjacentHTML('beforeend',`<button type="button" class="tool allbtn" id="empireBtn" data-act="aerial" aria-label="Your empire: businesses and the shop">${UIC('biz')}</button>`); // the globe stays (hidden) in the tool rail, where the Business Book button looks for it
- const lsd=document.createElement('div');lsd.className='lside';lsd.innerHTML=`<button type="button" class="nfs" data-act="forsale" aria-label="Businesses for sale">${UIC('forsale')}<b class="lb">For sale</b></button>`;stage.appendChild(lsd);
- const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('ranks'),'Ranks');put($('empireBtn'),'Empire');const bk=document.getElementById('bookTool');if(bk){swap(bk);put(bk,'Book')}put(q('store'),'Store');put(q('perks'),'Perks');{const st=q('store');if(st)st.classList.add('grp1')}{const ls=stage.querySelector('.lside');const mb=document.querySelector('.mapbtn');if(ls&&mb&&mb.parentNode!==ls){if(!mb.querySelector('b.lb'))mb.insertAdjacentHTML('beforeend','<b class="lb">Map</b>');ls.prepend(mb)}}};
+ const lsd=document.createElement('div');lsd.className='lside';stage.appendChild(lsd);
+ const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('ranks'),'Ranks');put($('empireBtn'),'Empire');{let fs=$('forSaleBtn');if(!fs){nav.insertAdjacentHTML('beforeend',`<button type="button" class="tool" id="forSaleBtn" data-act="forsale" aria-label="Businesses for sale">${UIC('forsale')}</button>`);fs=$('forSaleBtn')}put(fs,'For sale')}put(q('store'),'Store');put(q('perks'),'Perks');{const st=q('store');if(st)st.classList.add('grp1')}{const ls=stage.querySelector('.lside');const mb=document.querySelector('.mapbtn');if(ls&&mb&&mb.parentNode!==ls){if(!mb.querySelector('b.lb'))mb.insertAdjacentHTML('beforeend','<b class="lb"></b>');ls.prepend(mb);nuiWorldBadge()}}};
  slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true});
  const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[T.querySelector('[data-act=free]'),'Gift'],[T.querySelector('[data-act=boost]'),'Boost'],[$('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)})}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
-function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck').forEach(e=>e.remove());const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(g)rs.prepend(g);if(u)rs.prepend(u);
+// the map button shows a badge of the island you're on, with its name
+function nuiWorldBadge(){const mb=document.querySelector('.lside .mapbtn');if(!mb)return;const w=s.world|0;if(mb.dataset.w==w)return;mb.dataset.w=w;const im=mb.querySelector('img.ic');if(im)im.src=`img/ui/w${w}.webp`;const l=mb.querySelector('b.lb');if(l)l.textContent=WN[w];mb.setAttribute('aria-label',`${WN[w]}: open the map`)}
+function nuiDockToggle(){if(!NUI)return;nuiWorldBadge();const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck').forEach(e=>e.remove());const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(g)rs.prepend(g);if(u)rs.prepend(u);
   // when you land on a different business the column pops back in, one button after another
   const k=(s.world|0)+':'+s.cur;if(nuiDockToggle.k!==undefined&&nuiDockToggle.k!==k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;[...rs.children].forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;try{e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.55},{transform:'scale(.94)',offset:.8},{transform:'scale(1)',opacity:1}],{duration:380,delay:60+i*45,easing:'ease-out',fill:'backwards'})}catch(_){}i++})}nuiDockToggle.k=k}}{const g=$('empireBtn');if(g){let b=g.querySelector('.n');if(!b){b=document.createElement('span');b.className='n';g.insertBefore(b,g.querySelector('b.lb'))}b.textContent=nuiPos;b.hidden=!nuiPos}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
 nuiInit();
@@ -2670,7 +2676,7 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  BW=Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
  VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',Math.round(hh*.04)+'px');
- try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=NUI?Math.max(12,Math.min(90,Math.floor((hh*.96-hh*.04-150-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
+ try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=NUI?Math.max(12,Math.min(90,Math.floor((hh*.96-hh*.04-96-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
@@ -3426,6 +3432,7 @@ function bossMain(){const pic=s.avatar?`<img src="${s.avatar}" alt="">`:BOSS_SVG
   <div class="srow" data-act="bossview" data-v="acct" role="button">${sico('user')}<span class="st"><b>Account details</b><small>${signed?esc(cloudUser.email||'Signed in')+' · <span id="syncst">'+syncText()+'</span>':cloudOn()?'Not signed in · progress stays on this device':'Name and photo'}</small></span>${signed?'<button type="button" class="mini" data-act="syncnow">Sync now</button>':''}${CHEV}</div>
   ${nst==='off'?'':`<div class="srow" data-act="${nst==='ask'?'notifon':nst==='on'?'notifask':'notifinfo'}" role="button">${sico('bell')}<span class="st"><b>Notifications</b><small>${ntx}</small></span>${CHEV}</div>`}
   <div class="switch"><span>Day &amp; night<small>${lookMode==='auto'?'Auto follows your clock: night from 7pm to 7am':lookMode==='dark'?'Always night':'Always day'}</small></span><span class="seg">${[['auto','Auto'],['light','Day'],['dark','Night']].map(([k,l])=>`<button type="button" data-act="look" data-look="${k}" aria-pressed="${lookMode===k}">${l}</button>`).join('')}</span></div>
+  ${NUI?`<div class="srow" data-mact="book" id="bossBook" role="button"><span class="si bk"><img src="img/ui/book.webp" alt=""></span><span class="st"><b>Business Book</b><small>Lessons and quizzes from your mentor</small></span>${CHEV}</div>`:''}
   <div class="srow" data-act="howto" role="button">${sico('help')}<span class="st"><b>How to play</b><small>The basics in six steps</small></span>${CHEV}</div>
   <div class="srow" data-act="bossview" data-v="data" role="button">${sico('box')}<span class="st"><b>Save &amp; progress</b><small>Back up, move or reset your game</small></span>${CHEV}</div>
  </div>
@@ -5008,7 +5015,7 @@ const Mentor=(()=>{
  const HAND=["....KK......","...KWWK.....","...KWWK.....","...KWWK.....","...KWWKKK...","...KWWKWWKK.",".KKKWWKWWKWK","KWWKWWWWWWWK","KWWWWWWWWWWK",".KWWWWWWWWWK",".KWWWWWWWWK.","..KWWWWWWWK.","...KWWWWWK..","...KKKKKKK.."];
  const HANDSVG=(()=>{let p='';HAND.forEach((r,y)=>{for(let x=0;x<12;x++){const c=r[x]==='K'?'#1E1E1E':r[x]==='W'?'#FFFFFF':null;if(c)p+=`<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${c}"/>`}});return`<svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true">${p}</svg>`})();
  let hand=null,coach=null,raf=0;
- function point(sel,text){unpoint(true);hand=document.createElement('div');hand.className='mhand';hand.innerHTML=`<div class="mh-i">${HANDSVG}</div>`;document.body.appendChild(hand);hand.sel=sel;
+ function point(sel,text){if(sel==='#bookTool'&&document.documentElement.classList.contains('nui')){sel='.t-boss';if(text)text='Your Business Book is in your Boss menu'}unpoint(true);hand=document.createElement('div');hand.className='mhand';hand.innerHTML=`<div class="mh-i">${HANDSVG}</div>`;document.body.appendChild(hand);hand.sel=sel;
   if(text){coach=document.createElement('div');coach.className='mcoach';coach.innerHTML=`<span class="mc-f">${F('n')}</span><span class="mc-t">${text}</span>${M().tut!=null&&M().tut!=='done'?'<button type="button" class="mc-s" data-mact="tutskip">Skip</button>':''}`;document.body.appendChild(coach)}
   const loop=()=>{raf=requestAnimationFrame(loop);place()};loop()}
  function place(){if(!hand)return;const el=typeof hand.sel==='function'?hand.sel():document.querySelector(hand.sel),A=app().getBoundingClientRect();
@@ -5018,7 +5025,7 @@ const Mentor=(()=>{
   let x=cx,y=r.top+r.height*.7,rot=0;if(cx>A.right-90){x=r.left+r.width*.25;y=cy;rot=90}else if(cy>A.top+A.height*.68){y=r.top+r.height*.3;rot=180}
   hand.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`}
  function unpoint(keep){cancelAnimationFrame(raf);hand&&hand.remove();hand=null;coach&&coach.remove();coach=null}
- let pbT=0;function pointBook(){point('#bookTool','Your Business Book lives here');hand.soft=1;clearTimeout(pbT);pbT=setTimeout(()=>{if(hand&&hand.sel==='#bookTool')unpoint()},8000)}
+ let pbT=0;function pointBook(){point('#bookTool','Your Business Book lives here');hand.soft=1;clearTimeout(pbT);pbT=setTimeout(()=>{if(hand&&(hand.sel==='#bookTool'||hand.sel==='.t-boss'))unpoint()},8000)}
 
  // ---- step-by-step onboarding for a brand-new player ----
  const lem=()=>own(0)||own(B.find(b=>b.code==='lem')?.id),bizEl=()=>document.querySelector('#sb [data-act=ask][data-bid="'+(B.find(b=>b.code==='lem')?.id??0)+'"]')||document.querySelector('#sb [data-act=ask]');
