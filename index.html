@@ -1883,9 +1883,11 @@ let VB=setTop(-118);
 // The numbers are the box the building actually fills inside the image (left, top, right, bottom), so each one is sized and placed the same way.
 // Each also has a night version, img/<code>-n.webp, drawn to the same framing; it shows whenever the game is dark.
 const BIMG={abd:[111,118,913,915],lem:[238,201,787,815],clf:[111,79,911,919],ffr:[108,101,910,916],mdc:[112,132,911,922],plp:[121,60,906,938],mnm:[54,30,946,969],skm:[26,246,954,979],ssb:[105,82,921,933],dtb:[109,72,917,931],
+ // Diamond Canyon
+ dc01:[49,62,978,956],dc02:[54,28,970,979],dc03:[86,46,938,962],dc04:[61,66,963,962],dc05:[72,40,949,978],dc06:[77,18,948,987],dc07:[35,32,989,978],dc08:[33,31,993,991],dc09:[50,34,973,980],dc10:[36,38,990,978],dc11:[76,27,950,987],dc12:[16,38,1008,982],dc13:[25,38,998,982],dc14:[21,23,1004,992],dc15:[58,56,969,970],dc16:[31,42,993,975],dc17:[26,34,1003,985],dc18:[123,14,901,992],dc19:[34,36,991,979],dc20:[22,15,1002,985],
  // Black Gold Coast
  gc01:[24,44,999,969],gc02:[62,10,962,964],gc03:[23,29,1003,982],gc04:[53,102,971,948],gc05:[31,82,998,959],gc06:[9,88,1015,949],gc07:[64,76,977,946],gc08:[52,46,973,966],gc09:[105,23,920,983],gc10:[63,0,961,975],gc11:[25,72,998,947],gc12:[26,40,999,967],gc13:[53,21,973,987],gc14:[48,69,975,962],gc15:[21,70,1005,966],gc16:[34,79,990,974],gc17:[26,48,998,964],gc18:[28,24,996,979],gc19:[44,25,980,983],gc20:[37,16,985,986]};
-const BIMG_N={abd:1,lem:1,clf:1,ffr:1,mdc:1,plp:1,mnm:1,skm:1,ssb:1,dtb:1,gc01:1,gc02:1,gc03:1,gc04:1,gc05:1,gc06:1,gc07:1,gc08:1,gc09:1,gc10:1,gc11:1,gc12:1,gc13:1,gc14:1,gc15:1,gc16:1,gc17:1,gc18:1,gc19:1,gc20:1};
+const BIMG_N={abd:1,lem:1,clf:1,ffr:1,mdc:1,plp:1,mnm:1,skm:1,ssb:1,dtb:1,dc01:1,dc02:1,dc03:1,dc04:1,dc05:1,dc06:1,dc07:1,dc08:1,dc09:1,dc10:1,dc11:1,dc12:1,dc13:1,dc14:1,dc15:1,dc16:1,dc17:1,dc18:1,dc19:1,dc20:1,gc01:1,gc02:1,gc03:1,gc04:1,gc05:1,gc06:1,gc07:1,gc08:1,gc09:1,gc10:1,gc11:1,gc12:1,gc13:1,gc14:1,gc15:1,gc16:1,gc17:1,gc18:1,gc19:1,gc20:1};
 const bimgUrl=c=>`img/${c}${BIMG_N[c]&&document.documentElement.classList.contains('dark')?'-n':''}.webp`;
 const BIMG_W=258; // the widest a painted building shows, in stage units (the drawn buildings are about 214 wide)
 const BIMG_H=BIMG_W*797/802; // and the tallest (so tall, narrow buildings aren't blown up past the others)
@@ -2026,7 +2028,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121101,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121102,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
