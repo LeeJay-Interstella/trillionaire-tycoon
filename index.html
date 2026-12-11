@@ -459,6 +459,30 @@ html.nui.dark .lst .lfx{border-top-color:#2C3536}
 html.nui.dark .lst .lfx>div{background:#2B3536;border-color:#2B3536}
 html.nui.dark .lst .lfx small,html.nui.dark .lst .lloc,html.nui.dark .dlg .lst p.lnote,html.nui.dark .lst .lask{color:#9AA39D}
 html.nui.dark .lst .lpr{color:#8BE04E}
+/* Perks drawer: wallet and shifts as rounded cards like the Store perks */
+html.nui .nperks .dc-sec,html.nui .nperks .sr-dh{margin:14px 14px 6px;padding:0;background:none;color:#8A847B;font-family:Bungee,var(--font);font-weight:400;font-size:12px;letter-spacing:.4px}
+html.nui .nperks .dc-perk{grid-template-columns:56px 1fr auto;margin:8px 14px 0;padding:12px;background:#FBF8F1;border:4px solid #fff;border-radius:18px;box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui .nperks .dc-perk .pki{width:56px;height:56px;border-radius:14px;background:#EFE8D8;display:grid;place-items:center}
+html.nui .nperks .dc-perk .pki img.ic{width:46px;height:46px}
+html.nui .nperks .dc-perk b{font-family:Bungee,var(--font);font-weight:400;font-size:13.5px;line-height:1.15;color:#2B2422;letter-spacing:.2px;margin-bottom:2px}
+html.nui .nperks .dc-perk .n{display:inline-block;margin-left:6px;padding:0 6px;border-radius:8px;background:#E3F3D4;color:#2E7D14;font-family:var(--font);font-weight:900;font-size:10.5px;vertical-align:2px}
+html.nui .nperks .dc-perk small{color:#7A746B;font-size:11.5px}
+html.nui .nperks .dc-use{border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:12.5px;letter-spacing:.3px;padding:10px 12px;box-shadow:0 3px 0 #8FB52A}
+html.nui .nperks .dc-use.g{box-shadow:0 3px 0 #1F6B0E}html.nui .nperks .dc-use.n{box-shadow:0 3px 0 #0F2440}html.nui .nperks .dc-use.off{box-shadow:none}
+html.nui .nperks .dc-tm{border-radius:4px;overflow:hidden}
+html.nui .nperks .dc-hint{padding:14px 18px}
+html.nui .nperks .dc-bb{border-radius:14px;font-family:Bungee,var(--font);font-weight:400;letter-spacing:.3px;font-size:16px}
+html.nui .nperks .sr-me,html.nui .nperks .sr-sum,html.nui .nperks .sr-row{margin-left:14px;margin-right:14px;border-radius:16px}
+html.nui .nperks .sr-row{width:calc(100% - 28px);margin-bottom:8px;background:#FBF8F1;border:4px solid #fff;border-left:6px solid var(--gold);box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui .nperks .sr-me{background:#FBF8F1;border:4px solid #fff}
+html.nui .nperks .sr-sum{border:4px solid #fff}
+html.nui.dark .nperks .dc-perk,html.nui.dark .nperks .sr-row,html.nui.dark .nperks .sr-me{background:#1E2526;border-color:#2C3536;box-shadow:none;color:#ECEFE9}
+html.nui.dark .nperks .sr-row{border-left-color:var(--gold)}html.nui.dark .nperks .sr-sum{border-color:#2C3536}
+html.nui.dark .nperks .dc-perk .pki{background:#2B3536}
+html.nui.dark .nperks .dc-perk b{color:#ECEFE9}html.nui.dark .nperks .dc-perk small{color:#9AA39D}
+html.nui.dark .nperks .dc-perk .n{background:#24391C;color:#8BE04E}
+html.nui.dark .nperks .dc-use.off{background:#2C3536;color:#7F8A86}
+html.nui.dark .nperks .dc-sec,html.nui.dark .nperks .sr-dh{color:#9AA39D}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2445,7 +2469,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121200,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121201,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3732,21 +3756,21 @@ function dcConfetti(){const c=$('dcconf');if(!c)return;const cols=['#F5B946','#3
 function openDaily(){s.dcSeen=true;sheet('Daily chance',dailyBody(),'daily')}
 function perksBody(){return`<div class="sr-tabs"><button data-act="perkstab" data-v="wallet" class="${perksTab==='wallet'?'on':''}">Wallet${perkCount()?` <i>${perkCount()}</i>`:''}</button><button data-act="perkstab" data-v="shifts" class="${perksTab==='shifts'?'on':''}">Manager shifts</button></div>`+(perksTab==='shifts'?shiftsBody():walletBody())}
 function walletBody(){let a='',w='';const t=now();
- if(cleanOn())a+=`<div class="dc-perk">${PICON.clean}<div><b>Clean record</b><small>Threat −20% · <span id="pt-clean" class="num">${dur((s.cleanUntil-t)/1000)}</span> left</small><div class="dc-tm"><i id="pb-clean" style="width:${Math.max(0,(s.cleanUntil-t)/(CLEAN_H*36e5)*100)}%"></i></div></div><div></div></div>`;
- if(boostOn())a+=`<div class="dc-perk">${PICON.boost}<div><b>${s.boostX||2}× income</b><small><span id="pt-boost" class="num">${dur((s.boostUntil-t)/1000)}</span> left</small></div><div></div></div>`;
- if(tapMul()>1)a+=`<div class="dc-perk">${PICON.tap2}<div><b>Double taps</b><small><span id="pt-tap2" class="num">${dur((s.tapUntil-t)/1000)}</span> left</small></div><div></div></div>`;
- if(s.crew>0)a+=`<div class="dc-perk">${PICON.crew}<div><b>Builder's crew</b><small>Your next ${s.crew} build${s.crew>1?'s or upgrades finish':' or upgrade finishes'} twice as fast</small></div><div></div></div>`;
+ if(cleanOn())a+=`<div class="dc-perk">${PKI('clean')}<div><b>Clean record</b><small>Threat −20% · <span id="pt-clean" class="num">${dur((s.cleanUntil-t)/1000)}</span> left</small><div class="dc-tm"><i id="pb-clean" style="width:${Math.max(0,(s.cleanUntil-t)/(CLEAN_H*36e5)*100)}%"></i></div></div><div></div></div>`;
+ if(boostOn())a+=`<div class="dc-perk">${PKI('boost')}<div><b>${s.boostX||2}× income</b><small><span id="pt-boost" class="num">${dur((s.boostUntil-t)/1000)}</span> left</small></div><div></div></div>`;
+ if(tapMul()>1)a+=`<div class="dc-perk">${PKI('tap2')}<div><b>Double taps</b><small><span id="pt-tap2" class="num">${dur((s.tapUntil-t)/1000)}</span> left</small></div><div></div></div>`;
+ if(s.crew>0)a+=`<div class="dc-perk">${PKI('crew')}<div><b>Builder's crew</b><small>Your next ${s.crew} build${s.crew>1?'s or upgrades finish':' or upgrade finishes'} twice as fast</small></div><div></div></div>`;
  const hs={};s.perks.mgr.forEach(h=>hs[h]=(hs[h]||0)+1);
  {const g=s.dc.got,p=g&&g.cards&&g.cards[g.pick];if(p&&p.k==='mgr'&&!p.streak&&g.spin===false&&hs[p.v]){if(!--hs[p.v])delete hs[p.v];
-  w+=`<div class="dc-perk">${MGR}<div><b>Manager</b><small>Shift length not revealed yet. Spin in Daily chance to find out.</small></div><button class="dc-use g" data-act="daily">SPIN</button></div>`}}
- Object.keys(hs).map(Number).sort((x,y)=>y-x).forEach(h=>w+=`<div class="dc-perk">${MGR}<div><b>${mgrName(h)}<span class="n">×${hs[h]}</span></b><small>${h}-hour shift · Lv ${s.mgr.level} · ${Math.round(commission()*100)}% commission${s.mgr.train&&!mgrOn()?' · training resumes on shift':''}</small></div><button class="dc-use g" data-act="perkuse" data-v="mgr:${h}">${mgrOn()?'ADD SHIFT':'START SHIFT'}</button></div>`);
- if(s.perks.jail)w+=`<div class="dc-perk">${PICON.jail}<div><b>Get out of jail free<span class="n">×${s.perks.jail}</span></b><small>Use it on the busted screen to walk free instantly. If you're raided while a manager is on shift, it's used for you.</small></div><span class="dc-use off">READY</span></div>`;
- if(s.perks.tap2)w+=`<div class="dc-perk">${PICON.tap2}<div><b>Double taps · 30 min<span class="n">×${s.perks.tap2}</span></b><small>Taps earn twice as much, and taps on a building that's being built or upgraded take off twice as much time.</small></div><button class="dc-use" data-act="perkuse" data-v="tap2">USE</button></div>`;
- if(s.perks.boost)w+=`<div class="dc-perk">${PICON.boost}<div><b>2× boost · 30 min<span class="n">×${s.perks.boost}</span></b><small>Double all income for 30 minutes.</small></div><button class="dc-use" data-act="perkuse" data-v="boost">USE</button></div>`;
- if(s.perks.boost4)w+=`<div class="dc-perk">${PICON.boost}<div><b>4× boost · 30 min<span class="n">×${s.perks.boost4}</span></b><small>Four times all income for 30 minutes.</small></div><button class="dc-use" data-act="perkuse" data-v="boost4">USE</button></div>`;
- if(s.perks.crew)w+=`<div class="dc-perk">${PICON.crew}<div><b>Builder's crew<span class="n">×${s.perks.crew}</span></b><small>Your next 3 builds or upgrades finish twice as fast.</small></div><button class="dc-use" data-act="perkuse" data-v="crew">USE</button></div>`;
- if(s.perks.manual)w+=`<div class="dc-perk">${PICON.manual}<div><b>Training manual<span class="n">×${s.perks.manual}</span></b><small>Instantly trains your manager one level.</small></div><button class="dc-use" data-act="perkuse" data-v="manual">USE</button></div>`;
- if(s.perks.clean)w+=`<div class="dc-perk">${PICON.clean}<div><b>Clean record<span class="n">×${s.perks.clean}</span></b><small>Lowers your threat by 20% for 12 hours.</small></div><button class="dc-use" data-act="perkuse" data-v="clean">USE</button></div>`;
+  w+=`<div class="dc-perk">${PKI('mgr8')}<div><b>Manager</b><small>Shift length not revealed yet. Spin in Daily chance to find out.</small></div><button class="dc-use g" data-act="daily">SPIN</button></div>`}}
+ Object.keys(hs).map(Number).sort((x,y)=>y-x).forEach(h=>w+=`<div class="dc-perk">${PKI('mgr8')}<div><b>${mgrName(h)}<span class="n">×${hs[h]}</span></b><small>${h}-hour shift · Lv ${s.mgr.level} · ${Math.round(commission()*100)}% commission${s.mgr.train&&!mgrOn()?' · training resumes on shift':''}</small></div><button class="dc-use g" data-act="perkuse" data-v="mgr:${h}">${mgrOn()?'ADD SHIFT':'START SHIFT'}</button></div>`);
+ if(s.perks.jail)w+=`<div class="dc-perk">${PKI('jail')}<div><b>Get out of jail free<span class="n">×${s.perks.jail}</span></b><small>Use it on the busted screen to walk free instantly. If you're raided while a manager is on shift, it's used for you.</small></div><span class="dc-use off">READY</span></div>`;
+ if(s.perks.tap2)w+=`<div class="dc-perk">${PKI('tap2')}<div><b>Double taps · 30 min<span class="n">×${s.perks.tap2}</span></b><small>Taps earn twice as much, and taps on a building that's being built or upgraded take off twice as much time.</small></div><button class="dc-use" data-act="perkuse" data-v="tap2">USE</button></div>`;
+ if(s.perks.boost)w+=`<div class="dc-perk">${PKI('boost')}<div><b>2× boost · 30 min<span class="n">×${s.perks.boost}</span></b><small>Double all income for 30 minutes.</small></div><button class="dc-use" data-act="perkuse" data-v="boost">USE</button></div>`;
+ if(s.perks.boost4)w+=`<div class="dc-perk">${PKI('boost')}<div><b>4× boost · 30 min<span class="n">×${s.perks.boost4}</span></b><small>Four times all income for 30 minutes.</small></div><button class="dc-use" data-act="perkuse" data-v="boost4">USE</button></div>`;
+ if(s.perks.crew)w+=`<div class="dc-perk">${PKI('crew')}<div><b>Builder's crew<span class="n">×${s.perks.crew}</span></b><small>Your next 3 builds or upgrades finish twice as fast.</small></div><button class="dc-use" data-act="perkuse" data-v="crew">USE</button></div>`;
+ if(s.perks.manual)w+=`<div class="dc-perk">${PKI('manual')}<div><b>Training manual<span class="n">×${s.perks.manual}</span></b><small>Instantly trains your manager one level.</small></div><button class="dc-use" data-act="perkuse" data-v="manual">USE</button></div>`;
+ if(s.perks.clean)w+=`<div class="dc-perk">${PKI('clean')}<div><b>Clean record<span class="n">×${s.perks.clean}</span></b><small>Lowers your threat by 20% for 12 hours.</small></div><button class="dc-use" data-act="perkuse" data-v="clean">USE</button></div>`;
  a=(mgrOn()?mgrCard():'')+a;return(a?`<div class="dc-sec">Active now</div>${a}`:'')+`<div class="dc-sec">In your wallet</div>`+(w||`<div class="dc-perk" style="grid-template-columns:1fr"><div><b>No perks saved</b><small>Pick a card in Daily chance every day to win managers, boosts and more.</small></div></div>`)+
  `<div class="dc-hint">Perks never expire until you use them</div>`+(dcReady()?`<div class="dc-btns" style="padding-top:0"><button class="dc-bb" data-act="daily">Pick today's card</button></div>`:'')}
 function openPerks(){perksTab='wallet';sheet('Your perks',perksBody(),'perks')}
@@ -5953,6 +5977,7 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 const ST_RATE=4.8,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
 const PK_IMG={boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
+const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]; // new layout: the Store's perk art in the wallet too
 const ST_PERKS=[['boost',40,'2× boost · 30 min','Double all income for 30 minutes, whenever you choose.'],
  ['tap2',0,'Double taps · 30 min','For 30 minutes, taps earn twice as much, and taps on a building that\'s being built or upgraded take off twice as much time.'],
  ['crew',75,"Builder's crew",'Your next 3 builds or upgrades finish twice as fast.'],
