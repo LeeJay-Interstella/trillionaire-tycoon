@@ -275,6 +275,24 @@ html.nui #stage .rside .dot{z-index:2}
 html.nui #stage .rside .nluck b.lb{color:#8FDcFF}
 html.nui #stage .rside .nluck i{margin-top:2px;height:18px;padding:0 6px;border-radius:9px;border:2px solid #fff;background:#14191A;color:#fff;font-style:normal;font-weight:900;font-size:10.5px;line-height:14px;font-variant-numeric:tabular-nums}
 html.nui #stage .rside .nluck img.ic{filter:drop-shadow(0 0 6px rgba(91,199,245,.8)) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+/* top row is gone: everything lives in the right-hand column or the bottom bar */
+html.nui #stage .tools{display:none}
+html.nui #stage .rside{top:12px;gap:8px}
+html.nui #stage .rside .tool .tag,html.nui #stage .rside .tool .ttim{position:static;transform:none;margin-top:2px;height:18px;padding:0 6px;border-radius:9px;border:2px solid #fff;background:#14191A;color:#fff;font-style:normal;font-weight:900;font-size:10.5px;line-height:14px;white-space:nowrap;box-shadow:none}
+html.nui #stage .rside .tool .tag{background:var(--red)}html.nui #stage .rside .tool .ttim.rdy{background:var(--red)}html.nui #stage .rside .tool .ttim.run{background:var(--lime);color:var(--green-d)}
+html.nui #stage .rside .tool .tag[hidden],html.nui #stage .rside .tool .ttim[hidden]{display:none}
+html.nui #stage .rside [data-act=free] b.lb{color:#FF8F7A}html.nui #stage .rside [data-act=boost] b.lb{color:#FFE066}
+html.nui #stage .rside [data-act=free],html.nui #stage .rside [data-act=boost]{order:4}html.nui #stage .rside #dailyTool,html.nui #stage .rside #dealBtn{order:5}
+html.nui .bnav #empireBtn .n{position:absolute;top:-6px;right:2px;left:auto;bottom:auto;transform:none;min-width:20px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;border:2px solid #fff;background:var(--green);color:#fff;font-weight:900;font-size:10px;line-height:14px;text-align:center;white-space:nowrap}
+html.nui .bnav #empireBtn .n[hidden]{display:none}
+html.nui .bnav>button{width:56px}
+/* compact right-hand column so up to seven buttons fit above the card; labels sit above their timers */
+html.nui #stage .rside{top:8px;gap:5px;width:auto;max-height:calc(100% - 14px);flex-wrap:wrap-reverse;align-content:flex-start;column-gap:2px} /* on short screens a second column opens to the left */
+html.nui #stage .rside img.ic,html.nui #stage .rside .nupg img.ic,html.nui #stage .rside .ngild img.ic{width:34px;height:34px}
+html.nui #stage .rside b.lb,html.nui #stage .nupg b,html.nui #stage .ngild b{font-size:11px;margin-top:-2px}
+html.nui #stage .rside .tool b.lb,html.nui #stage .rside #dealBtn b.lb,html.nui #stage .rside .nluck b.lb{order:1}
+html.nui #stage .rside .tool .tag,html.nui #stage .rside .tool .ttim,html.nui #stage .rside #dealBtn .tag,html.nui #stage .rside .nluck i{order:2;height:16px;line-height:12px;font-size:9.5px;margin-top:1px}
+html.nui #stage .rside #dealBtn .tag{position:static;transform:none}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2261,7 +2279,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121148,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121150,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2598,12 +2616,14 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
  document.querySelectorAll('.tools .tool,.mapbtn,.dealbtn').forEach(swap);
  const nav=document.createElement('nav');nav.className='bnav';nav.setAttribute('aria-label','Menu');$('panel').after(nav);
  const put=(b,l)=>{if(!b)return;if(!b.querySelector('b.lb'))b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);nav.appendChild(b)};
- const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('store'),'Store');put(q('ranks'),'Ranks');put(document.querySelector('.mapbtn'),'Map');put(q('perks'),'Perks');const bk=document.getElementById('bookTool');if(bk){swap(bk);put(bk,'Book')}
-  const g=$('globeTool');if(g&&T.firstElementChild!==g)T.prepend(g)};
+ const gl=$('globeTool');if(gl)gl.classList.remove('allbtn');nav.insertAdjacentHTML('beforeend',`<button type="button" class="tool allbtn" id="empireBtn" data-act="aerial" aria-label="Your empire: businesses and the shop">${UIC('biz')}</button>`); // the globe stays (hidden) in the tool rail, where the Business Book button looks for it
+ const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('store'),'Store');put(q('ranks'),'Ranks');put($('empireBtn'),'Empire');put(document.querySelector('.mapbtn'),'Map');put(q('perks'),'Perks');const bk=document.getElementById('bookTool');if(bk){swap(bk);put(bk,'Book')}};
  slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true});
- const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[ $('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)})}
+ const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[T.querySelector('[data-act=free]'),'Gift'],[T.querySelector('[data-act=boost]'),'Boost'],[$('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)})}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
-function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck').forEach(e=>e.remove());const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(g)rs.prepend(g);if(u)rs.prepend(u)}}{const g=$('globeTool');if(g){const w=s.world|0,n=s.owned.filter(o=>B[o.bid]&&(B[o.bid].w|0)===w).length;let b=g.querySelector('.n');if(!b){b=document.createElement('span');b.className='n';g.appendChild(b)}b.textContent=n;b.hidden=!n}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
+function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck').forEach(e=>e.remove());const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(g)rs.prepend(g);if(u)rs.prepend(u);
+  // when you land on a different business the column pops back in, one button after another
+  const k=(s.world|0)+':'+s.cur;if(nuiDockToggle.k!==undefined&&nuiDockToggle.k!==k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;[...rs.children].forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;try{e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.55},{transform:'scale(.94)',offset:.8},{transform:'scale(1)',opacity:1}],{duration:380,delay:60+i*45,easing:'ease-out',fill:'backwards'})}catch(_){}i++})}nuiDockToggle.k=k}}{const g=$('empireBtn');if(g){let b=g.querySelector('.n');if(!b){b=document.createElement('span');b.className='n';g.insertBefore(b,g.querySelector('b.lb'))}b.textContent=nuiPos;b.hidden=!nuiPos}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
 nuiInit();
 // new layout: swiping the card changes business too (the card itself doesn't drag)
 if(NUI){const pn=$('panel');let x0=null,y0=0,sw=false;
@@ -2634,6 +2654,7 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
+let nuiPos='';
 const nuiScale=b=>b.w?1:[1,.9,.98,1.04,1.08,1.12,1.12,1.12,1.12][b.tier]||1.12; // Downtown grows with its tier; the painted island art stays as drawn
 // card top: tier and level side by side above the name (tap to upgrade; the arrow lights up when you can afford it), and a flip icon that turns the card over to sell
 const FLIPI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6M4 20v-4.5h4.5"/></svg>';
@@ -2649,7 +2670,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
  {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
  if(NUI){const WL0=inWorldList()?wList():null;let pos='';if(WL0&&WL0.length>1){const i=WL0.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)pos=(i+1)+'/'+WL0.length}else if(o&&G.length>1)pos=(G.indexOf(s.cur)+1)+'/'+G.length; // the new layout shows where you are (e.g. 16/18) on the businesses / causes icon instead of a separate counter
   const bt=(on,act,k,n,lab)=>`<button data-act="${act}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${lab} (${n})">${UIC(k)}<span class="n">${on&&pos?pos:n}</span></button>`;
-  if(nb||ng)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes">${nb?bt(!!o&&!g,'vbiz','biz',nb,'Businesses'):''}${ng?bt(!!o&&g,'vgood','cause',ng,'Good causes'):''}</div>`}
+  {const A=nuiAll(),i=A.indexOf(s.cur);nuiPos=o&&i>=0&&A.length>1?(i+1)+'/'+A.length:String(A.length||'')}}
  else if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})">${NUI?UIC('biz')+`<span class="n">${nb}</span>`:`<svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}`}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})">${NUI?UIC('cause')+`<span class="n">${ng}</span>`:`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}`}</button></div>`;
  const WL=inWorldList()?wList():null,cnt=WL?WL.length:G.length;
  if(cnt>1)L+=``;
@@ -2885,9 +2906,10 @@ function mineGrid(w){const mine=g=>s.owned.map((o,i)=>i).filter(i=>(B[s.owned[i]
  const mg=mgrOn(),safeT=biz.reduce((a,i)=>a+(s.owned[i].safe||0),0);let h=kindF==='good'?'':`<div class="aer-h"><b>${biz.length} business${biz.length===1?'':'es'}</b><span>${safeT>0?`<i class="sfc num"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.4.9M6 19v2M18 19v2"/></svg>${$m(safeT)} in the safe</i>`:nFull&&!mg?`<i class="nf">${nFull} full</i>`:nFull?`${nFull} full`:'None full'}</span></div>`;
  const L=kindF==='good'?good:biz;h+=L.length?`<div class="agrid">${L.map(mineTile).join('')}</div>`:`<div class="tdone muted">No ${kindF==='good'?'good causes':'businesses'} here yet</div>`;
  return h}
-function wList(){const w=s.world|0;return grp(false).map(b=>({b}))}
+const nuiAll=()=>grp(false).concat(grp(true)); // new layout: businesses then good causes, all in one swipe
+function wList(){const w=s.world|0;return(NUI?nuiAll():grp(false)).map(b=>({b}))}
 function step(d){if(inWorldList()){const L=wList();if(L.length<2)return;let i=L.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i<0)i=0;const e=L[(i+d+L.length)%L.length];if(e.p!=null)plotSel=e.p;else{plotSel=null;s.cur=e.b}stageSig='';upd();return}
- const o=cur();if(!o)return;const L=grp(isGood(o));if(L.length<2)return;const p=Math.max(0,L.indexOf(s.cur));s.cur=L[(p+d+L.length)%L.length];upd()}
+ const o=cur();if(!o)return;const L=NUI?nuiAll():grp(isGood(o));if(L.length<2)return;const p=Math.max(0,L.indexOf(s.cur));s.cur=L[(p+d+L.length)%L.length];upd()}
 function showGroup(g){const o=cur();if(o&&isGood(o)===g)return;if(o){s.vLast=s.vLast||{};s.vLast[isGood(o)?'g':'b']=o.bid}const L=grp(g);if(!L.length)return;const w=(s.vLast||{})[g?'g':'b'];const i=s.owned.findIndex(x=>x.bid===w);s.cur=L.includes(i)?i:L[0];vib(8);upd()}
 
 /* ================= overlays ================= */
@@ -5088,7 +5110,7 @@ function welcome(r,arr){dialog('Welcome back, boss',`<p>You were away for <span 
 // Swiping between properties: the building and its cash stack follow your finger, then slide out while the next one slides in.
 let swipeX=null,swipeY=0,swiped=false,dragDX=0,dragging=false,sliding=false;
 const slideEls=()=>NUI?[artEl]:[artEl,colEl]; // new layout: the cash stack stays put and bounces when the new business lands
-const canStep=()=>{if(inWorldList())return wList().length>1;const o=cur();return!!o&&grp(isGood(o)).length>1};
+const canStep=()=>{if(inWorldList())return wList().length>1;const o=cur();return!!o&&(NUI?nuiAll():grp(isGood(o))).length>1};
 function slideStep(d){if(!canStep())return step(d);step(d);const W=stage.clientWidth||400; // switch straight away, then slide the new one in (no waiting, rapid taps just keep going)
  slideEls().forEach(e=>{try{e.getAnimations().forEach(a=>a.cancel())}catch(_){}e.style.transition='none';e.style.transform='';e.style.opacity=1;
   try{e.animate([{transform:`translateX(${d*W*.4}px)`,opacity:.25},{transform:'translateX(0)',opacity:1}],{duration:200,easing:'cubic-bezier(.2,.9,.3,1)'})}catch(_){}})
