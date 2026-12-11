@@ -178,6 +178,13 @@ html.nui #stage .tools{flex-direction:row;left:max(10px,env(safe-area-inset-left
 html.nui #stage .tools .vtog{display:contents}
 html.nui #stage .tools>*,html.nui #stage .tools .vtog button{flex:1 1 0}
 html.nui #stage .tools>.tool,html.nui #stage .tools .vtog button{width:auto;height:var(--tsz)}
+/* every badge and tag in the top row is the same pill, centred under its icon */
+html.nui #stage .tools .vtog button .n,html.nui #stage .tools .tool .tag,html.nui #stage .tools .tool .ttim{position:absolute;left:50%;right:auto;top:auto;bottom:-15px;transform:translateX(-50%);min-width:22px;height:20px;padding:0 7px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;background:#14191A;color:#fff;font-weight:900;font-size:11.5px;line-height:16px;letter-spacing:.2px;text-align:center;white-space:nowrap;box-shadow:none;z-index:3}
+html.nui #stage .tools .vtog button.on .n{background:var(--green)}
+html.nui #stage .tools .tool .tag{background:var(--red)}
+html.nui #stage .tools .tool .ttim.rdy{background:var(--red);color:#fff}
+html.nui #stage .tools .tool .ttim.run{background:var(--lime);color:var(--green-d)}
+html.nui #stage .tools{padding-bottom:16px}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2164,7 +2171,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121135,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121136,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
