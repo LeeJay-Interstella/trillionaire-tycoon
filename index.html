@@ -429,6 +429,36 @@ html.nui .nshift .sr-tip{margin:12px 14px 0;border-radius:14px}
 html.nui.dark .nshift .sr-top{border-color:#2C3536;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 html.nui.dark .nshift .sr-hero,html.nui.dark .nshift .sr-tl,html.nui.dark .nshift .sr-stats div,html.nui.dark .nshift .sr-key,html.nui.dark .nshift .sr-biz,html.nui.dark .nshift .sr-more{background:#1E2526;border-color:#2C3536;box-shadow:none}
 html.nui.dark .nshift .sr-biz{border-bottom-color:#2C3536}
+/* pop-ups in the card style: rounded cream card with a white rim by day, charcoal with a slate rim at night */
+html.nui .dim .dlg:not(:has(.rglow)){background:#F3EEE2;border:6px solid #fff;border-radius:26px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden}
+html.nui .dim .dlg:not(:has(.rglow)) h3{color:#2B2422;font-size:clamp(17px,5vw,21px);padding:14px 12px 4px;letter-spacing:.2px}
+html.nui .dim .dlg:not(:has(.rglow)) .body{background:transparent;padding:10px 12px 14px}
+html.nui .dim .dlg:not(:has(.rglow)) p.s{color:#8A847B}
+html.nui .dim .dlg .btns{gap:10px}
+html.nui .dim .dlg .btns button{border-radius:14px;padding:13px 8px;font-size:clamp(15px,4.6vw,18px);letter-spacing:.04em}
+html.nui .dim .dlg .btns .yes{background:var(--green);box-shadow:0 3px 0 #1F6B0E}
+html.nui .dim .dlg .btns .no{background:#E4DED0;color:#2B2422;box-shadow:0 3px 0 #C4BCA8}
+html.nui .dim .dlg .btns .ok{box-shadow:0 3px 0 #1F5F86}
+html.nui .dim .dlg .btns button:active{transform:translateY(3px);box-shadow:none}
+html.nui .dim .dlg .btns .yes:disabled{background:#BDBDB6;box-shadow:0 3px 0 #9C9C95}
+html.nui.dark .dim .dlg:not(:has(.rglow)){background:#1E2526;border-color:#3A4546}
+html.nui.dark .dim .dlg:not(:has(.rglow)) h3{color:#ECEFE9}
+html.nui.dark .dim .dlg:not(:has(.rglow)) .body{background:transparent;color:#ECEFE9}
+html.nui.dark .dim .dlg:not(:has(.rglow)) p.s{color:#9AA39D}
+html.nui.dark .dim .dlg .btns .no{background:#2C3536;color:#ECEFE9;box-shadow:0 3px 0 #11171A}
+html.nui.dark .dim .dlg .btns .yes:disabled{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
+/* the sell card (For Sale sign) in the same card style */
+html.nui .lst{background:#F3EEE2;border:6px solid #fff;border-radius:26px}
+html.nui .lst .lbd h4{font-family:Bungee,var(--font);font-weight:400;font-size:19px;letter-spacing:.2px}
+html.nui .lst .lpr{font-family:Bungee,var(--font);font-weight:400}
+html.nui .lst .lfx>div{background:#FBF8F1;border:2px solid #fff;border-radius:12px}
+html.nui.dark .lst{background:#1E2526;border-color:#3A4546;color:#ECEFE9}
+html.nui.dark .lst .lph{background:linear-gradient(180deg,#2B3F6B 0%,#3B3F78 60%,#4A3F6E 100%)}
+html.nui.dark .lst .lbd h4,html.nui.dark .lst .lfx b{color:#ECEFE9}
+html.nui.dark .lst .lfx{border-top-color:#2C3536}
+html.nui.dark .lst .lfx>div{background:#2B3536;border-color:#2B3536}
+html.nui.dark .lst .lfx small,html.nui.dark .lst .lloc,html.nui.dark .dlg .lst p.lnote,html.nui.dark .lst .lask{color:#9AA39D}
+html.nui.dark .lst .lpr{color:#8BE04E}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2415,7 +2445,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121197,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121199,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
