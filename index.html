@@ -2041,7 +2041,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121115,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121116,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2382,6 +2382,10 @@ function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classLi
  const x=Math.min(0,Math.max(w-W,ax-b.px*W)),y=Math.min(0,Math.max(H2-H,ay-b.py*H));
  c.style.setProperty('--bgw',W.toFixed(0)+'px');c.style.setProperty('--bgh',H.toFixed(0)+'px');c.style.setProperty('--bgx',x.toFixed(0)+'px');c.style.setProperty('--bgy',y.toFixed(0)+'px')}
 paintCity(s.world|0);
+// iPhone: typing in a box (name, friend code, sign-in) can leave the whole page scrolled up after the keyboard closes, which pushes the top bar under the clock and leaves a gap at the bottom. The game never scrolls as a page, so put it straight back.
+{const unscroll=()=>{const se=document.scrollingElement||document.documentElement;if(window.scrollY||window.scrollX||se.scrollTop||document.body.scrollTop){window.scrollTo(0,0);se.scrollTop=0;document.body.scrollTop=0}};
+ addEventListener('scroll',unscroll,{passive:true});addEventListener('focusout',()=>setTimeout(unscroll,60));addEventListener('resize',()=>setTimeout(unscroll,60));addEventListener('orientationchange',()=>setTimeout(unscroll,300));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(unscroll,60)});
+ try{visualViewport.addEventListener('resize',()=>setTimeout(unscroll,60))}catch(_){}}
 function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;
  const sc=Math.max(w/VWc,hh/VHc),ox=w/2,oy=(hh-VHc*sc)/2-VY*sc;
  BW=Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
