@@ -70,6 +70,73 @@ html.dark #panel .lines>span:nth-child(3n+1),html.dark #panel .lines>span:nth-ch
 html.dark #panel .lines>span.g:nth-child(3n){color:#7BDB4F}html.dark #panel .lines>span.k:nth-child(3n){color:#F3EEE2}html.dark #panel .lines>span.r:nth-child(3n){color:#FF6F64}html.dark #panel .lines>span.gl:nth-child(3n){color:#F2BE45}html.dark #panel .lines>span.b:nth-child(3n){color:#4DB8FF}
 html.dark #panel .pib{border-color:#0E1314;box-shadow:0 3px 0 #0E1314}
 
+/* ===== new layout (visual preview only: html.nui) ===== */
+@font-face{font-family:Bungee;src:url(fonts/bungee.woff2) format("woff2");font-display:swap}
+html.nui .tools{gap:12px;align-items:center}
+html.nui .tools>.tool,html.nui .tools .vtog button{width:var(--tsz,42px);height:var(--tsz,42px);padding:0;display:grid;place-items:center;background:none;border-color:transparent;box-shadow:none;overflow:visible}
+html.nui .dark .tools .tool,html.nui.dark .tools .tool{border-color:transparent}
+html.nui .tools .tool::before,html.nui .tools .tool::after{display:none}
+html.nui img.ic{display:block;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+html.nui .tools img.ic{width:calc(var(--tsz,42px)*1.05);height:calc(var(--tsz,42px)*1.05);max-width:none}
+html.nui .tools #dailyTool{background:none;border-color:transparent;box-shadow:none;animation:nuibob 1.6s ease-in-out infinite}
+html.nui .tools #dailyTool img.ic{filter:drop-shadow(0 0 6px #FF5DB8) drop-shadow(0 0 10px #FF5DB8AA) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+@keyframes nuibob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){html.nui .tools #dailyTool{animation:none}}
+html.nui .tools .tag,html.nui .tools .ttim{z-index:2}
+/* businesses / causes toggle, moved into the right column */
+html.nui .tools .vtog{position:static;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;box-shadow:none;margin:0}
+html.nui .tools .vtog button{position:relative;min-width:0;height:var(--tsz,42px);font-size:12px;color:#fff;gap:0}
+html.nui .tools .vtog button:not(.on){opacity:.6;filter:saturate(.5)}
+html.nui .tools .vtog button .n{position:absolute;right:-4px;bottom:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#14191A;color:#fff;font-weight:900;font-size:12px;line-height:16px;text-align:center;border:2px solid #fff;font-variant-numeric:tabular-nums}
+html.nui .tools .vtog button.on .n{background:var(--green)}
+html.nui .tools .vtog button.on::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:4px;border-radius:4px;background:var(--lime);box-shadow:0 0 0 2px #14191A}
+html.nui .dealbtn{background:none;border-color:transparent;box-shadow:none}
+html.nui .dealbtn img.ic{width:118%;height:118%}
+/* bottom bar */
+html.nui .bnav{display:flex;justify-content:space-around;align-items:flex-end;padding:2px 10px calc(8px + env(safe-area-inset-bottom,0px));position:relative;z-index:5;background:transparent}
+html.nui .bnav>button{position:relative;width:62px;height:auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;box-shadow:none;padding:0;left:auto;top:auto;color:inherit}
+html.nui .bnav>button::before,html.nui .bnav>button::after{display:none}
+html.nui .bnav img.ic{width:40px;height:40px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
+html.nui .bnav b.lb{display:block;position:static;width:auto;min-width:0;height:auto;margin:0;padding:0;border:0;box-shadow:none;background:none;font-family:var(--font);font-weight:900;font-size:10px;line-height:1.2;letter-spacing:.04em;color:#3A3F3C;text-transform:uppercase;white-space:nowrap;text-align:center}
+html.nui #stage #globeTool{background:none;border-color:transparent;box-shadow:none}
+html.nui.dark .bnav b.lb,html.nui .dark .bnav b.lb{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+html.nui .bnav .tag{top:-6px;left:auto;right:-2px;bottom:auto}
+html.nui .bnav .dot{top:-4px;right:4px}
+/* the day sky fades to white at the bottom; keep it pink behind the card and the bar */
+html.nui:not(.dark) #city.photo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--pov,0px) + 140px);background:linear-gradient(rgba(255,233,240,0),#FFE9F0 140px);pointer-events:none}
+/* business: bigger (scaled by tier), a little lower */
+html.nui #art{transform:translateY(calc(34px * var(--asc,1))) scale(var(--asc,1));transform-origin:50% 62%}
+/* name and level above the business */
+html.nui #stage .bhead{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:6;pointer-events:none;width:calc(100% - 150px);max-width:260px}
+html.nui #stage .bhead .ribbon{flex:none;display:flex;flex-direction:column;align-items:center;width:36px;filter:drop-shadow(2px 0 0 #14191A) drop-shadow(-2px 0 0 #14191A) drop-shadow(0 2px 0 #14191A) drop-shadow(0 -2px 0 #14191A) drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+html.nui #stage .bhead .ribbon small{width:100%;text-align:center;background:#B6E52A;color:#2B2422;font-weight:900;font-size:7.5px;padding:2px 0 1px;white-space:nowrap}
+html.nui #stage .bhead .ribbon b{width:100%;text-align:center;background:#26A3AA;color:#fff;font-family:Bungee,var(--font);font-weight:400;font-size:16px;line-height:1;padding:3px 0 10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,2px 2px 0 #000}
+html.nui #stage .bhead.gilded .ribbon small,html.nui #stage .bhead.gilded .ribbon b{background:linear-gradient(115deg,#B7791F,#F0B83A 25%,#FFF1B8 45%,#F0B83A 60%,#B7791F 80%,#F0B83A);background-size:300% 100%;animation:holoband 6s linear infinite}
+html.nui #stage .bhead .ribbon.holo small,html.nui #stage .bhead .ribbon.holo b{background:linear-gradient(115deg,#FFC8E6,#C9A6F2 25%,#9BE7FF 50%,#C8FFE4 70%,#FFC8E6);background-size:300% 100%;animation:holoband 5s linear infinite}
+html.nui #stage .bhead h2{margin:0;text-align:center;text-wrap:balance;overflow-wrap:break-word;font-family:Bungee,var(--font);font-weight:400;font-size:20px;line-height:1.1;letter-spacing:1px;color:#fff;text-transform:uppercase;-webkit-text-stroke:3.4px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,2px 2px 0 #000,3px 3px 0 #000}
+/* upgrade / sell / gild under the business */
+html.nui #stage .acts{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:22px;z-index:6}
+html.nui #stage .acts button{position:relative;width:44px;height:48px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center}
+html.nui #stage .acts img.ic{width:42px;height:42px}
+html.nui #stage .acts i{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);background:#14191A;color:#fff;font-style:normal;font-weight:900;font-size:11px;line-height:13px;padding:1px 5px;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+html.nui #stage .acts i .gemi{width:9px;height:9px;fill:#9BE0FF;vertical-align:-1px;margin-right:2px}
+html.nui #stage .acts button.off img.ic{opacity:.55;filter:grayscale(.5) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+/* the card: no banner, name or info button; details as boxes */
+html.nui #panel .info .ribbon,html.nui #panel .info h2,html.nui #panel .pib{display:none!important}
+html.nui body #panel,html.nui #panel{padding-top:22px;gap:12px}
+html.nui #panel .info{gap:0}
+html.nui #panel .info>div{flex:1;min-width:0}
+html.nui #panel .stats{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+html.nui #panel .stats .sc{flex:1 1 calc(33.3% - 6px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 9px 6px;border-radius:10px;background:rgba(43,36,34,.06)}
+html.nui #panel .stats .sc small{font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#8A847B;white-space:nowrap}
+html.nui #panel .stats .sc b{font-size:15px;font-weight:900;color:#2B2422;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+html.nui #panel .stats .sc.g b{color:#2E9415}html.nui #panel .stats .sc.r b{color:#E5483E}html.nui #panel .stats .sc.gl b{color:#C98A1E}html.nui #panel .stats .sc.cl b,html.nui #panel .stats .sc.sk b{color:#2F8DC0}
+html.nui.dark #panel .stats .sc{background:rgba(255,255,255,.07)}html.nui.dark #panel .stats .sc small{color:#9AA39D}html.nui.dark #panel .stats .sc b{color:#ECEFE9}
+html.nui.dark #panel .stats .sc.g b{color:#8BE04E}html.nui.dark #panel .stats .sc.r b{color:#FF7A70}html.nui.dark #panel .stats .sc.gl b{color:#F0B83A}html.nui.dark #panel .stats .sc.cl b,html.nui.dark #panel .stats .sc.sk b{color:#6CC8F5}
+html.nui #panel .stats .sc.gw{flex-basis:100%}html.nui #panel .stats .sc.gw .gwrow{width:100%;margin:2px 0 0}html.nui #panel .stats .sc.gw .gwbar{flex:1 1 auto;width:auto}
+html.nui #panel .stats .gwmax{font-size:10px}
+/* Empire tab icons */
+html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
 .mt{position:absolute;inset:0;z-index:38;font-family:Montserrat,'Arial Black',sans-serif;-webkit-tap-highlight-color:transparent}
 .mt-dim{position:absolute;inset:0;background:#14141480;opacity:0;transition:opacity .25s}
@@ -1894,6 +1961,9 @@ function citySVG(w=0){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;ret
  return`<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice">${s}<rect x="-700" y="-700" width="1400" height="1400" fill="${T.veil}" opacity="${T.vo}"/></svg>`}
 const TOPS=[-118,-100,-160,-225,-268,-160,-210,-205];
 const VW=600,VH=500;let VY=-300,VWc=VW,VHc=VH;const WIDEQ=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4)');let wideNow=WIDEQ.matches;
+// New layout (frameless icons, bottom bar, name above the business). Only on the visual preview, or with ?nui=1, and never in the wide desktop layout.
+const NUI=!WIDEQ.matches&&(/git-visual/.test(location.hostname)||/[?&]nui=1/.test(location.search));if(NUI)document.documentElement.classList.add('nui');
+const UIC=k=>`<img class="ic" src="img/ui/${k}.webp" alt="" draggable="false">`;
 // centre the drawing (top of building to front of plot) in the stage, horizontally on the plot's centre
 function setTop(top,bot=69){const wide=WIDEQ.matches,Z=wide?1.25:1;VWc=VW*Z;VHc=VH*Z;let cy=(top+bot)/2;if(wide){const st=document.getElementById('stage'),w=st?st.clientWidth:0,h=st?st.clientHeight:0;if(w&&h)cy+=.15*h/Math.max(w/VWc,h/VHc)}VY=Math.round(cy-VHc/2);const v=`${-VWc/2} ${VY} ${VWc} ${VHc}`;const c=document.querySelector('#city svg');if(c)c.setAttribute('viewBox',v);return v}
 let VB=setTop(-118);
@@ -2051,7 +2121,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121120,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121121,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2382,7 +2452,19 @@ let bgRAF=0,bgKey='';
 // measured once the screen has settled (next frame), and again only if the view really changes size, so switching business never moves it
 function placeBG(){cancelAnimationFrame(bgRAF);bgRAF=requestAnimationFrame(()=>placeBGnow(stage.clientWidth,stage.clientHeight))}
 try{new ResizeObserver(()=>placeBG()).observe(stage)}catch(e){}
-try{const pn=$('panel'),pv=()=>{stage.style.setProperty('--pov',pn.offsetHeight+'px');placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
+// New layout: icons instead of the tile buttons, a bottom bar under the card, the rest in one column on the right
+function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={store:'shop',free:'gift',boost:'boost',ranks:'stats',daily:'daily',perks:'wallet',aerial:'globe',map:'map',deals:'deals'};
+ const swap=b=>{const k=b.id==='bookTool'?'book':ic[b.dataset.act];const sv=b.querySelector(':scope>svg');if(k&&sv)sv.outerHTML=UIC(k)};
+ document.querySelectorAll('.tools .tool,.mapbtn,.dealbtn').forEach(swap);
+ const nav=document.createElement('nav');nav.className='bnav';nav.setAttribute('aria-label','Menu');$('panel').after(nav);
+ const put=(b,l)=>{if(!b)return;if(!b.querySelector('b.lb'))b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);nav.appendChild(b)};
+ const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('store'),'Store');put(q('ranks'),'Ranks');put(document.querySelector('.mapbtn'),'Map');put(q('perks'),'Perks');const bk=document.getElementById('bookTool');if(bk){swap(bk);put(bk,'Book')}
+  const g=$('globeTool');if(g&&T.firstElementChild!==g)T.prepend(g)};
+ slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true})}
+// the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
+function nuiDockToggle(){if(!NUI)return;const T=document.querySelector('.tools');if(!T)return;T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
+nuiInit();
+try{const pn=$('panel'),nav=document.querySelector('.bnav'),pv=()=>{stage.style.setProperty('--pov',(pn.offsetHeight+(nav?nav.offsetHeight:0))+'px');placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
  const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
  const key=w+'x'+hh+'p'+pv+(WIDEQ.matches?'w':'')+c.dataset.w;if(key===bgKey)return;bgKey=key;
@@ -2404,10 +2486,18 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));try{stackN=-1}catch(e){}}
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
-function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';$('tube').hidden=true;artEl.dataset.p='';
+// New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
+const nuiScale=b=>b.w?1:[1,.9,.98,1.04,1.08,1.12,1.12,1.12,1.12][b.tier]||1.12; // Downtown grows with its tier; the painted island art stays as drawn
+function nuiHead(o){const b=B[o.bid],x=st(o);return`<div class="bhead${isGild(b)?' gilded':''}"><div class="ribbon${isGood(o)&&x.maxed?' holo':''}"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><h2>${esc(b.name)}</h2></div>`}
+function nuiActs(o){const b=B[o.bid],x=st(o);let h='';
+ if(!x.maxed)h+=`<button type="button" class="nup${canPay(b,x.up)?'':' off'}" data-act="upgrade" aria-label="Upgrade">${UIC('up')}<i>${gemPay(b)?GEM+money(x.up):$m(x.up)}</i></button>`;
+ if(sellable(o))h+=`<button type="button" class="nsl" data-act="sell" aria-label="Sell">${UIC('sell')}<i id="nsellv">${$m(sellValue(o))}</i></button>`;
+ if(canGild(b)&&goldOn())h+=`<button type="button" class="ngd${(s.gold||0)>=gildCost(b)?'':' off'}" data-act="gild" aria-label="Gild">${UIC('gild')}<i>${gildCost(b).toLocaleString('en-US')}</i></button>`;
+ return h?`<div class="acts">${h}</div>`:''}
+function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
  {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
- if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}</button></div>`;
+ if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})">${NUI?UIC('biz')+`<span class="n">${nb}</span>`:`<svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}`}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})">${NUI?UIC('cause')+`<span class="n">${ng}</span>`:`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}`}</button></div>`;
  const WL=inWorldList()?wList():null,cnt=WL?WL.length:G.length;
  if(cnt>1)L+=``;
  if(WL&&cnt>1){const i=WL.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)L+=`<div class="pager num">${i+1} / ${cnt}</div>`}
@@ -2432,13 +2522,13 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
   L+=`<div class="callout"><div class="timer num" id="ctimer"></div><div class="lbl">TAP TO SPEED UP</div></div>`;
   panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat when ${o.busy==='up'?'done':d<0?'built':'it opens'}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">${(()=>{const a=thrShown(),z=thrAfter(d);return dealHeat()>0&&d<0&&z>=a?'During your shady deal, good causes can\'t lower your threat. They kick in once it pays out.':`You'll go from ${a}% → <b style="color:${z<a?'var(--green)':z>a?'var(--red)':'inherit'}">${z}%</b>${dealHeat()>0?' while your deal runs':''}`})()}</p>`})()}</div></div>
    <button class="finish${s.gems<skipCost(o)?' off':''}" data-act="finish"><svg class="ff" viewBox="0 0 38 30"><polygon points="0,2 16,15 0,28"/><polygon points="16,2 32,15 16,28"/><rect x="32" y="2" width="5" height="26"/></svg><div><small id="fsm">${s.gems<skipCost(o)?'NOT ENOUGH CRYSTALS':'FINISH NOW'}</small><b class="num">${GEM}<span id="fcost"></span></b></div></button>`;
- }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';
+ }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';if(NUI){L+=nuiHead(o)+nuiActs(o);stage.style.setProperty('--asc',nuiScale(b))}
   L+=`<div class="getmore" id="getmore" data-act="shop" hidden><span>GET MORE<br>BUSINESS HERE</span><i></i></div><div class="fullflag" id="fullflag" hidden>FULL!</div><div class="safeb num" id="safeb" hidden></div><div class="mgrfig" id="mgrfig" data-act="mgrtap" hidden><div class="tcall" id="tcall" hidden><b class="num" id="tcallT"></b><small>TRAINING · TAP TO SPEED UP</small></div><b class="mgrt num" id="mgrT"></b><svg class="mgrsd" viewBox="0 0 240 223" aria-hidden="true"><defs><filter id="bcsdb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M4 196 L78 236 L250 186 L176 146Z" fill="#000" opacity=".5" filter="url(#bcsdb)"/></svg><div class="mgrbx" role="button" aria-label="Manager on duty: open the shift"><img class="mgrbc" src="img/briefcase.webp" alt="" draggable="false"><i class="mgrsh"></i></div></div>
    <div class="rounds"><span class="rhid" hidden><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
    <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></span></div>`;
   panel.innerHTML=bizPanelHTML(o)}
- {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
-function updStage(){if(gliding)return;const o=cur();{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
+ {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;nuiDockToggle();layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
+function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nup');if(u)u.classList.toggle('off',!canPay(b,st(o).up));const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngd');if(g)g.classList.toggle('off',(s.gold||0)<gildCost(b))}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
  if(o.busy){if(o.dig)return;const l=(o.end-now())/1000,t=$('ctimer');if(t)t.textContent=dur(l);const f=$('fcost');if(f){const c=skipCost(o),no=s.gems<c;f.textContent=c;const fb=f.closest('.finish');if(fb&&fb.classList.contains('off')!==no){fb.classList.toggle('off',no);const sm=$('fsm');if(sm)sm.textContent=no?'NOT ENOUGH CRYSTALS':'FINISH NOW'}}
@@ -2794,7 +2884,7 @@ const isSale=()=>['all','biz','good'].includes(shopF);
 // one filter bar for Owned and For sale, styled like the Businesses / Good causes switch on the main screen
 let kindF='biz';
 const shopCounts=w=>{const mine=g=>s.owned.filter(o=>(B[o.bid].w|0)===w&&isGood(o)===g).length,sale=g=>B.filter(b=>(b.w|0)===w&&!own(b.id)&&!(b.rate>0)===g&&(w?wtOpen(w,wTierOf(b)):b.tier<=s.tier)).length;return shopF==='mine'?[mine(false),mine(true)]:[sale(false),sale(true)]};
-const saleRow=()=>{const w=shopW!=null?shopW:s.world|0,[nb,ng]=shopCounts(w);return`<div class="sfbar"><div class="sft" role="group" aria-label="Show businesses or good causes" style="--k:${kindF==='good'?1:0}"><button type="button" data-act="kindf" data-v="biz" class="${kindF==='biz'?'on':''}" aria-pressed="${kindF==='biz'}"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>Businesses <i>${nb}</i></button><button type="button" data-act="kindf" data-v="good" class="${kindF==='good'?'on':''}" aria-pressed="${kindF==='good'}"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Causes <i>${ng}</i></button></div></div>`};
+const saleRow=()=>{const w=shopW!=null?shopW:s.world|0,[nb,ng]=shopCounts(w);return`<div class="sfbar"><div class="sft" role="group" aria-label="Show businesses or good causes" style="--k:${kindF==='good'?1:0}"><button type="button" data-act="kindf" data-v="biz" class="${kindF==='biz'?'on':''}" aria-pressed="${kindF==='biz'}">${NUI?UIC('biz'):'<svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>'}Businesses <i>${nb}</i></button><button type="button" data-act="kindf" data-v="good" class="${kindF==='good'?'on':''}" aria-pressed="${kindF==='good'}">${NUI?UIC('cause'):'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>'}Causes <i>${ng}</i></button></div></div>`};
 const shopTabs2=()=>{const n=wishList().length,w=shopW!=null?shopW:s.world|0,no=s.owned.filter(o=>(B[o.bid].w|0)===w).length;return`<div class="tabs2">${[['mine',`Owned <span class="oc">${no}</span>`],['sale','For sale'],['wish',`<svg class="wh" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>Wish${n?`<span class="wn">${n}</span>`:''}`]].map(([k,l])=>`<button type="button" data-act="shopf" data-v="${k}" class="${(k==='sale'?isSale():shopF===k)?'on':''}" aria-pressed="${k==='sale'?isSale():shopF===k}" ${k==='wish'?'aria-label="Wishlist"':''}>${l}</button>`).join('')}</div>`};
 const shopTabs=()=>`<div class="shoptabs">${shopTabs2()}${isSale()||shopF==='mine'?saleRow():''}</div>`;
 function tierSpy(){const sb=$('sb');if(!sb)return;const st=sb.querySelector('.shoptabs'),top=sb.getBoundingClientRect().top+(st?st.offsetHeight:0)+6;let cur=0;sb.querySelectorAll('.tierh[data-t]').forEach(h=>{if(h.getBoundingClientRect().top<=top)cur=+h.dataset.t});if(!cur){const f=sb.querySelector('.tierh[data-t]');cur=f?+f.dataset.t:0}sb.querySelectorAll('.tierjump button').forEach(b=>b.classList.toggle('on',+b.dataset.t===cur))}
@@ -2912,9 +3002,14 @@ function mgrMenu(){{const tm=document.getElementById('tmenu');if(tm&&tm.dataset.
  const max=s.mgr.level>=MGR_MAX;it.push({k:'train',fn:trainDlg,icon:TI.train,label:'Train',tag:max?'MAX':COIN+' '+money(trainCost()),tagc:max||s.cash<trainCost()?'off':''});
  tileMenu(`Manager <span>(Level ${s.mgr.level})</span>`,it,$('panel'));{const tm=document.getElementById('tmenu');if(tm)tm.dataset.k='mgr'}}
 // the business card's contents (also used, with live ids removed, for the cards peeking in at the sides)
+function nuiCause(o){const x=st(o),c=(k,l,v)=>`<div class="sc ${k}"><small>${l}</small><b>${v}</b></div>`;
+ return gwFull(o)?`<div class="stats num">${c('g','Threat',pct(x.threat-gwAtO(o))+' <b class="gwmax">MAX</b>')}</div>`:`<div class="stats num">${c('g','Threat',pct(x.threat))}${c('sk','Goodwill','<span id="lgw">0%</span>')}<div class="sc gw"><small>Tap goodwill</small><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div></div>`}
+// new layout: the card's details as boxes that share the full width (two rows of three at most)
+function nuiStats(o){const b=B[o.bid],x=st(o),c=(k,l,v,id)=>`<div class="sc ${k}"><small>${l}</small><b${id?` id="${id}"`:''}>${v}</b></div>`;
+ return`<div class="stats num">${c('g','Earning','','lrate')}${c('k','Holds',$m(x.hold))}${c('r','Threat',pct(x.threat))}${GOLDM[b.code]?c('gl','Gold rate',(+goldRate(o).toFixed(2))+'/h'):''}${CRYM[b.code]?c('cl','Crystals rate',(+gemRateO(o).toFixed(2))+'/h'):''}${isGild(b)?c('gl','Gilded','2× earnings'):''}${gemTapBiz(b)?c('sk','Lucky taps',`<span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY}`):''}</div>`}
 function bizPanelHTML(o){const b=B[o.bid],x=st(o);return `<button class="round ib pib" id="infoBtn" data-act="bizmenu" aria-label="Business options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.2" r="2.3"/><path d="M9 10h4.6v8.3H16V21H8v-2.7h2.4v-5.6H9z"/></svg></button><div class="info${isGild(b)?' gilded':''}"><div class="ribbon${isGood(o)&&x.maxed&&!o.busy?' holo':''}"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><div style="min-width:0"><h2 class="h2l">${twoLines(b.name)}</h2>
-   ${b.rate>0?`<div class="lines num"><span class="g">Earning Rate</span><span class="g">:</span><span class="g" id="lrate"></span><span class="k">Max Capacity</span><span class="k">:</span><span class="k">${$m(x.hold)}</span><span class="r">Threat</span><span class="r">:</span><span class="r">${pct(x.threat)}</span>${GOLDM[b.code]?`<span class="gl">Gold</span><span class="gl">:</span><span class="gl"><i class="gbar"></i><span id="lgold">0</span> ready · ${(+goldRate(o).toFixed(2))}/h</span>`:''}${CRYM[b.code]?`<span class="cl">Crystals</span><span class="cl">:</span><span class="cl">${GEM} <span id="lcry">0</span> ready · ${(+gemRateO(o).toFixed(2))}/h</span>`:''}${isGild(b)?`<span class="gl">Gilded</span><span class="gl">:</span><span class="gl">2× forever</span>`:''}${gemTapBiz(b)?`<span style="color:var(--sky)">Lucky taps</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)">${GEM} <span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY} today</span>`:''}</div>`:
-    (gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
+   ${b.rate>0&&NUI?nuiStats(o):b.rate>0?`<div class="lines num"><span class="g">Earning Rate</span><span class="g">:</span><span class="g" id="lrate"></span><span class="k">Max Capacity</span><span class="k">:</span><span class="k">${$m(x.hold)}</span><span class="r">Threat</span><span class="r">:</span><span class="r">${pct(x.threat)}</span>${GOLDM[b.code]?`<span class="gl">Gold</span><span class="gl">:</span><span class="gl"><i class="gbar"></i><span id="lgold">0</span> ready · ${(+goldRate(o).toFixed(2))}/h</span>`:''}${CRYM[b.code]?`<span class="cl">Crystals</span><span class="cl">:</span><span class="cl">${GEM} <span id="lcry">0</span> ready · ${(+gemRateO(o).toFixed(2))}/h</span>`:''}${isGild(b)?`<span class="gl">Gilded</span><span class="gl">:</span><span class="gl">2× forever</span>`:''}${gemTapBiz(b)?`<span style="color:var(--sky)">Lucky taps</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)">${GEM} <span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY} today</span>`:''}</div>`:
+    (NUI?nuiCause(o):gwFull(o)?`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat-gwAtO(o))} <b class="gwmax">MAX</b></span></div>`:`<div class="lines num"><span class="b">Threat</span><span class="b">:</span><span class="b">${pct(x.threat)}</span><span style="color:var(--sky)">Tap goodwill</span><span style="color:var(--sky)">:</span><span style="color:var(--sky)"><span id="lgw">0%</span></span><span class="gwrow" id="lgwr"><i class="gwbar"><i id="lgwf" style="width:${gwEn(o)/GW_DAY*100}%"></i></i><span id="lgwn">${gwLeft(o)}</span></span></div>`)}</div></div>
    ${b.rate>0?`<div class="collect" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"><div class="amt num">${COIN}<div class="amtw"><span id="camt">0</span><small id="csafe" hidden></small></div></div><button data-act="collect" id="cbtn"><i class="coin"></i>COLLECT</button></div>`:
     ''}`}
 // neighbouring business cards peeking in at either side; swipe the card to move between them
@@ -2927,7 +3022,7 @@ function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>
  pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`);
  // every card in the swipe gets the height of the tallest one, so the card doesn't change size (and jump) when you swipe
  const hk=L.map(i=>s.owned[i].bid+':'+s.owned[i].level).join(',')+'|'+pn.style.zoom+'|'+innerWidth;let h=addPeeks.hk===hk?addPeeks.h:0;if(!h){const m=document.createElement('div');m.className='peek';m.style.cssText='visibility:hidden;top:0;bottom:auto;left:0';pn.appendChild(m);L.forEach(i=>{m.innerHTML=peekCard(i);h=Math.max(h,m.offsetHeight)});m.remove();addPeeks.hk=hk;addPeeks.h=h}
- if(h)pn.style.minHeight=`calc(${h+16}px + env(safe-area-inset-bottom,0px))`}
+ if(h&&!NUI)pn.style.minHeight=`calc(${h+16}px + env(safe-area-inset-bottom,0px))`}
 {const pn=$('panel');let x0=null,y0=0,dx=0,drag=false,swallow=false,trail=[],spinT=0;
  const cardW=()=>{const nxp=pn.querySelector('.peek.nx');return nxp?nxp.offsetLeft-30:pn.offsetWidth-48};
  // a bit of resistance: the card follows your finger less and less the further you pull
