@@ -42,6 +42,10 @@ body #panel.pk{padding-left:48px;padding-right:48px;touch-action:pan-y}#panel.pk
 }
 #panel .ribbon{width:60px}#panel .ribbon small{background:#B6E52A;color:#2B2422;font-size:13px;padding:4px 0 3px;border-radius:6px 6px 0 0}
 #panel .ribbon b{background:#26A3AA;font-size:32px;padding:6px 0 16px}
+/* gilded business: the level banner is polished gold with a shine sweeping across */
+#panel .info.gilded .ribbon small,#panel .info.gilded .ribbon b{background:linear-gradient(115deg,#B7791F,#F0B83A 25%,#FFF1B8 45%,#F0B83A 60%,#B7791F 80%,#F0B83A);background-size:300% 100%;animation:holoband 6s linear infinite}
+#panel .info.gilded .ribbon small{color:#4A2E05}#panel .info.gilded .ribbon b{color:#fff;text-shadow:0 2px 0 #8A5A0E;position:relative;overflow:hidden}
+#panel .info.gilded .ribbon b::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-80%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:holoshine 2.6s ease-in-out infinite}
 /* maxed good cause: the level banner turns holographic (shifting pearly foil with a shine sweeping across) */
 #panel .ribbon.holo small,#panel .ribbon.holo b{background:linear-gradient(115deg,#FFC8E6,#C9A6F2 25%,#9BE7FF 50%,#C8FFE4 70%,#FFC8E6);background-size:300% 100%;animation:holoband 5s linear infinite}
 #panel .ribbon.holo small{color:#3C2F6B}#panel .ribbon.holo b{color:#4A3590;text-shadow:0 1px 0 rgba(255,255,255,.7);position:relative;overflow:hidden}
@@ -1856,6 +1860,7 @@ function lotArt(){let s=box(-60,-60,-7,120,120,7,'#C5DFA3')+box(-56,-56,0,112,11
 let PILE=30,SP=6,BW=62,BH=37;const JIT=[0,0,0,0];
 const BILL=`<svg viewBox="0 0 64 38"><polygon points="2,17 34,1 62,15 30,31" fill="#2F8F3A"/><polygon points="2,17 30,31 30,35 2,21" fill="#1E6B28"/><polygon points="30,31 62,15 62,19 30,35" fill="#175A21"/><polyline points="2,19 30,33 62,17" fill="none" stroke="#E8F5E0" stroke-width=".8" opacity=".55"/><polygon points="2,17 34,1 62,15 30,31" fill="#43B14F"/><polygon points="8,17 34,4.2 56,15 30,27.8" fill="none" stroke="#9BE08F" stroke-width="1.2"/><ellipse cx="32" cy="16" rx="9.5" ry="5.2" fill="#B9EBAF" transform="rotate(-2 32 16)"/><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="#2E7D32" transform="translate(32 16) scale(1.35 .75)">$</text><circle cx="14" cy="17" r="1.6" fill="#9BE08F"/><circle cx="50" cy="15" r="1.6" fill="#9BE08F"/></svg>`;
 const BILLG=BILL.replace(/#2F8F3A/g,'#C98A1E').replace(/#1E6B28/g,'#9A6410').replace(/#175A21/g,'#82520C').replace(/#E8F5E0/g,'#FFF3C8').replace(/#43B14F/g,'#F0B83A').replace(/#9BE08F/g,'#FFE58A').replace(/#B9EBAF/g,'#FFEFB0').replace(/#2E7D32/g,'#8A5A0E')
+const curBill=()=>{const o=cur();return o&&isGild(B[o.bid])?BILLG:BILL}; // the notes in the stack are gold for a gilded business
 // scenery: Downtown's city blocks; the bay has sea and white villas, the canyon red mesas, the coast tanks and rigs on a dark sea, Stardust a night city
 const SCN=[{base:'#E9E5D9',road:'#F8F6F1',cols:['#F4C7A1','#F7E0A3','#BFE3E8','#D7C4EE','#F6B7B0','#CDE6B0','#E8E0D2'],win:'#ffffff',hi:110,lo:60,veil:'#fff',vo:.52},
  {base:'#EFE6CC',road:'#F7F1DE',cols:['#FFFFFF','#F5EBD3','#BFE3E8','#F2D58A','#E8E3D6'],win:'#9ED6F0',hi:80,lo:40,veil:'#fff',vo:.42,sea:'#7FC8E8'},
@@ -2036,7 +2041,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121108,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121109,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2161,7 +2166,7 @@ function gildSvg(svg){return svg.replace(/#([0-9a-fA-F]{6})\b/g,(m,h)=>{const r=
   let i=0;while(i<S.length-2&&L>S[i+1][0])i++;const[a,ca]=S[i],[z,cz]=S[i+1],t=Math.max(0,Math.min(1,(L-a)/(z-a)));
   return'#'+ca.map((c,k)=>Math.round(c+(cz[k]-c)*t).toString(16).padStart(2,'0')).join('')})
  .replace(/<image /g,'<image filter="url(#gildf)" ')}
-const gw=(b,svg)=>isGild(b)?gildSvg(svg):svg;
+const gw=(b,svg)=>svg; // gilded businesses keep their normal colours: their money and level banner turn gold instead
 // holographic version of a picture, for good causes at their top level: every colour becomes pearly foil (violet, sky, lilac, pink, pearl by brightness)
 function holoSvg(svg){return svg.replace(/#([0-9a-fA-F]{6})\b/g,(m,h)=>{const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),bl=parseInt(h.slice(4,6),16);
   const L=(.3*r+.59*g+.11*bl)/255,S=[[0,[70,58,130]],[.35,[110,182,232]],[.6,[201,166,242]],[.8,[255,200,230]],[1,[244,255,249]]];
@@ -2432,14 +2437,14 @@ function updStage(){if(gliding)return;const o=cur();{const lg=$('lgold');if(lg&&
  const n=full?PILE:Math.max(o.stored>=1?1:0,Math.floor(o.stored/x.hold*PILE)); // any cash at all shows at least one note, so falling bills always land on something
  const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(n!==stackN){const h=colEl.clientHeight||200;
-  const billAt=i=>`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${BILL}</div>`;
+  const bn=curBill(),billAt=i=>`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
   if(n<stackN||stackN<0){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',billAt(i))}
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
    colEl.lastElementChild.animate?.([{transform:'translateY(-22px) rotate(-6deg)',opacity:0},{transform:'translateY(0) scale(1.06,.86)',opacity:1,offset:.7},{transform:'translateY(-2px) scale(.98,1.04)',offset:.85},{transform:'none'}],{duration:320,easing:'ease-in'})}
   stackN=n}}
 function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(o.stored>=x.hold-1e-9)return;
  const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18,dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
- const d=document.createElement('div');d.className='fall';d.innerHTML=BILL;d.style.top=(colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
+ const d=document.createElement('div');d.className='fall';d.innerHTML=curBill();d.style.top=(colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
   k.push({transform:`translate(${sway.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scaleY(${fl.toFixed(2)})`,opacity:t<.1?t*10:t>.92?(1-t)*12:1})}
  const a=d.animate?.(k,{duration:1250,easing:'linear'});if(a)a.onfinish=()=>d.remove();else d.remove()}
@@ -2490,7 +2495,7 @@ function jailNag(){toast("You can't buy or upgrade while on community service. D
 function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
  bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
  const tgt=$('cash').getBoundingClientRect(),bills=[...colEl.children].reverse(),last=bills.length-1;
- bills.forEach((bEl,i)=>{const r=bEl.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=BILL;f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);bEl.style.visibility='hidden';
+ bills.forEach((bEl,i)=>{const r=bEl.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=curBill();f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);bEl.style.visibility='hidden';
   const dx=tgt.left+tgt.width*.25-r.left,dy=tgt.top-r.top,lift=-60-Math.random()*40,side=(Math.random()-.5)*60;
   const an=f.animate?.([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx*.35+side}px,${dy*.35+lift}px) rotate(${-20+Math.random()*40}deg) scale(1.05)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*30-15}deg) scale(.35)`,opacity:.3}],{duration:560,delay:i*28,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
   const done=()=>{f.remove();if(i===last){const t=$('cash').closest('.t');t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),160)}};if(an)an.onfinish=done;else done()});
