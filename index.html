@@ -89,7 +89,7 @@ html.nui .tools .vtog button{position:relative;min-width:0;height:var(--tsz,42px
 html.nui .tools .vtog button:not(.on){opacity:.6;filter:saturate(.5)}
 html.nui .tools .vtog button .n{position:absolute;right:-4px;bottom:-6px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#14191A;color:#fff;font-weight:900;font-size:12px;line-height:16px;text-align:center;border:2px solid #fff;font-variant-numeric:tabular-nums}
 html.nui .tools .vtog button.on .n{background:var(--green)}
-html.nui .tools .vtog button.on::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:4px;border-radius:4px;background:var(--lime);box-shadow:0 0 0 2px #14191A}
+
 html.nui .dealbtn{background:none;border-color:transparent;box-shadow:none}
 html.nui .dealbtn img.ic{width:118%;height:118%}
 /* bottom bar */
@@ -2159,7 +2159,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121133,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121134,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2536,10 +2536,13 @@ function nuiActs(o){const b=B[o.bid],x=st(o);let h='';const lv=nuiHead(o);
 function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
  {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
- if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})">${NUI?UIC('biz')+`<span class="n">${nb}</span>`:`<svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}`}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})">${NUI?UIC('cause')+`<span class="n">${ng}</span>`:`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}`}</button></div>`;
+ if(NUI){const WL0=inWorldList()?wList():null;let pos='';if(WL0&&WL0.length>1){const i=WL0.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)pos=(i+1)+'/'+WL0.length}else if(o&&G.length>1)pos=(G.indexOf(s.cur)+1)+'/'+G.length; // the new layout shows where you are (e.g. 16/18) on the businesses / causes icon instead of a separate counter
+  const bt=(on,act,k,n,lab)=>`<button data-act="${act}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${lab} (${n})">${UIC(k)}<span class="n">${on&&pos?pos:n}</span></button>`;
+  if(nb||ng)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes">${nb?bt(!!o&&!g,'vbiz','biz',nb,'Businesses'):''}${ng?bt(!!o&&g,'vgood','cause',ng,'Good causes'):''}</div>`}
+ else if(both)L+=`<div class="vtog" role="group" aria-label="Show businesses or good causes"><button data-act="vbiz" class="${g?'':'on'}" aria-pressed="${!g}" aria-label="Businesses (${nb})">${NUI?UIC('biz')+`<span class="n">${nb}</span>`:`<svg viewBox="0 0 24 24"><path d="M3 21V9l6-3v15M9 21V4l8 3v14M3 21h18"/></svg>${nb}`}</button><button data-act="vgood" class="${g?'on':''}" aria-pressed="${g}" aria-label="Good causes (${ng})">${NUI?UIC('cause')+`<span class="n">${ng}</span>`:`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${ng}`}</button></div>`;
  const WL=inWorldList()?wList():null,cnt=WL?WL.length:G.length;
  if(cnt>1)L+=``;
- if(WL&&cnt>1){const i=WL.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)L+=`<div class="pager num">${i+1} / ${cnt}</div>`}
+ if(NUI){}else if(WL&&cnt>1){const i=WL.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)L+=`<div class="pager num">${i+1} / ${cnt}</div>`}
  else if(o&&!both&&G.length>1)L+=`<div class="pager num">${G.indexOf(s.cur)+1} / ${G.length}</div>`;}
  L+=`<div class="boost num" id="boostChip" hidden></div>`;
  if(false){const w=s.world|0,ps=wPlots(w),pi=plotSel!=null&&ps.includes(plotSel)?plotSel:ps[0];
