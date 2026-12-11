@@ -351,6 +351,10 @@ html.nui .sheet.drawer.nd .shopbal:not(.bot){animation:baldown .45s cubic-bezier
 @keyframes baldown{from{transform:translateY(-60%);opacity:0}to{transform:none;opacity:1}}
 html.nui .sheet.drawer.nd .npurse{animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){html.nui .sheet.drawer.nd .shopbal{animation:none}}
+html.nui .npurse b{display:inline-block;text-align:left}
+html.nui .npurse .pt{display:flex;flex-direction:column;align-items:center;line-height:1;padding-left:10px;border-left:2px solid #E2DACA}
+html.nui .npurse .pt small{font-size:8px}html.nui .npurse .pt b{font-family:Bungee,var(--font);font-size:15px;color:#E5483E;text-align:center}
+html.nui.dark .npurse .pt{border-left-color:#3A4546}html.nui.dark .npurse .pt b{color:#FF7A70}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2337,7 +2341,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121184,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121185,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2718,6 +2722,7 @@ let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
 let nuiPos='';
+const nuiThr=()=>{const v=Math.round(threatRaw()-(cleanOn()?20:0));return(v<0?'−'+(-v):v)+'%'};
 const nuiUpPct=(b,x)=>{const have=gemPay(b)?s.gems:s.cash;return Math.max(0,Math.min(99,Math.floor(have/Math.max(1,x.up)*100)))}; // how close you are to affording the next upgrade
 const nuiScale=b=>b.w?1:[1,.9,.98,1.04,1.08,1.12,1.12,1.12,1.12][b.tier]||1.12; // Downtown grows with its tier; the painted island art stays as drawn
 // card top: tier and level side by side above the name (tap to upgrade; the arrow lights up when you can afford it), and a flip icon that turns the card over to sell
@@ -2815,7 +2820,7 @@ function ratePulse(){const r=$('nwrate');if(!r||!r.textContent)return;
    sp.style.cssText=`position:absolute;left:${cx+(Math.random()-.5)*b.width*.7}px;top:${cy}px;width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px`;
    sp.innerHTML=`<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 0L12.4 7.6 20 10 12.4 12.4 10 20 7.6 12.4 0 10 7.6 7.6z" fill="${i%2?'#FFFFFF':'#D7F542'}"/></svg>`;L.appendChild(sp);
    sp.animate([{transform:'translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1) rotate(120deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.3}px,${Math.sin(a)*d*1.3+8}px) scale(.2) rotate(200deg)`,opacity:0}],{duration:520+Math.random()*180,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>sp.remove()}}catch(e){}}
-function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[data-done]');if(pu){const [c,g]=pu.querySelectorAll('b[data-v]');const tc=money(s.cash),tg=(s.gems|0).toLocaleString('en-US');if(c.textContent!==tc)c.textContent=tc;if(g.textContent!==tg)g.textContent=tg}}{const gt=$('goldT'),on=goldOn();if(gt){if(gt.hidden===on){gt.hidden=!on;document.querySelector('.hud').classList.toggle('hasgold',on)}$('gd').textContent=(g=>g>=1e4?money(g):g.toLocaleString('en-US'))(Math.floor(s.gold||0))}}{const im=$('bossPic'),sv=im&&im.previousElementSibling;if(im){const a=s.avatar||'';if(im.getAttribute('src')!==a){if(a)im.src=a;else im.removeAttribute('src')}im.hidden=!a;if(sv)sv.style.display=a?'none':''}}$('nw').textContent=money(nw());{const l=$('nwlab'),h=s.tril?'Net worth<i class="tclub g" data-act="plaque" role="button" aria-label="Your Trillionaire badge">'+(s.tril.n?'T#'+s.tril.n:'T')+'</i>':'Net worth';if(l&&l.innerHTML!==h)l.innerHTML=h}
+function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[data-done]');if(pu){const [c,g]=pu.querySelectorAll('b[data-v]');const tc=money(s.cash),tg=(s.gems|0).toLocaleString('en-US');if(c.textContent!==tc)c.textContent=tc;if(g.textContent!==tg)g.textContent=tg;const pt=$('pthr'),tt=nuiThr();if(pt&&pt.textContent!==tt)pt.textContent=tt}}{const gt=$('goldT'),on=goldOn();if(gt){if(gt.hidden===on){gt.hidden=!on;document.querySelector('.hud').classList.toggle('hasgold',on)}$('gd').textContent=(g=>g>=1e4?money(g):g.toLocaleString('en-US'))(Math.floor(s.gold||0))}}{const im=$('bossPic'),sv=im&&im.previousElementSibling;if(im){const a=s.avatar||'';if(im.getAttribute('src')!==a){if(a)im.src=a;else im.removeAttribute('src')}im.hidden=!a;if(sv)sv.style.display=a?'none':''}}$('nw').textContent=money(nw());{const l=$('nwlab'),h=s.tril?'Net worth<i class="tclub g" data-act="plaque" role="button" aria-label="Your Trillionaire badge">'+(s.tril.n?'T#'+s.tril.n:'T')+'</i>':'Net worth';if(l&&l.innerHTML!==h)l.innerHTML=h}
  {const r=$('nwrate'),inc=income(),jailed=!!(s.jail&&s.jail.until>now());
   const tr=jailed?0:tapRate(),tot=inc+tr,tapping=tr>inc*.002;
   rateT={v:tot,base:inc,on:!jailed&&tot>0,sfx:boostOn()?` · ${s.boostX||2}×`:''};if(rateV===null||jailed)rateV=tot;
@@ -3179,7 +3184,9 @@ let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
 function stackDialog(title,body,btns,kind){ovKind=kind;const d=document.createElement('div');d.className='dim stack';d.dataset.act='dimclose';d.innerHTML=`<div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div>`;ovl.appendChild(d);if(NUI&&kind==='askbuy'&&!ovl.querySelector('.npurse'))nuiPurse(d)}
 // new layout: when you look at something to buy, your spending money drops in from the top and counts up
-function nuiPurse(host){const w=document.createElement('div');w.className='npurse';w.setAttribute('aria-hidden','true');w.innerHTML=`<small>To spend</small><span class="pc"><i class="coin">$</i><b class="num" data-v="${s.cash}">0</b></span><span class="pg">${GEM}<b class="num" data-v="${s.gems}">0</b></span>`;host.appendChild(w);
+function nuiPurse(host){const w=document.createElement('div');w.className='npurse';w.setAttribute('aria-hidden','true');w.innerHTML=`<small>To spend</small><span class="pc"><i class="coin">$</i><b class="num" data-v="${s.cash}">0</b></span><span class="pg">${GEM}<b class="num" data-v="${s.gems}">0</b></span><span class="pt"><small>Threat</small><b class="num" id="pthr">${nuiThr()}</b></span>`;host.appendChild(w);
+ // size each number to its final value first, so the pill doesn't grow (and shift sideways) while it counts up
+ w.querySelectorAll('b[data-v]').forEach((b,i)=>{b.textContent=i?(+b.dataset.v).toLocaleString('en-US'):money(+b.dataset.v);b.style.minWidth=b.getBoundingClientRect().width+'px';b.textContent='0'});
  const t0=performance.now(),D=900,ease=x=>1-Math.pow(1-x,3),bs=[...w.querySelectorAll('b[data-v]')];const step=t=>{const k=Math.min(1,(t-t0)/D);bs.forEach((b,i)=>{const v=+b.dataset.v*ease(k);b.textContent=i?Math.round(v).toLocaleString('en-US'):money(k<1?v:+b.dataset.v)});if(k<1&&w.isConnected)requestAnimationFrame(step);else w.dataset.done=1};if(matchMedia('(prefers-reduced-motion:reduce)').matches)step(t0+D);else setTimeout(()=>requestAnimationFrame(step),250)}
 function backToShop(){const y=shopBack;shopBack=null;const st=ovl.querySelector('.dim.stack');if(st&&$('sb')){st.remove();ovKind='shop';sbThr();return}openShop();const sb=$('sb');if(sb&&y!=null)sb.scrollTop=y}
 function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))return;if(!hasSite(b))return needLand(b);const p=buyPrice(b);
