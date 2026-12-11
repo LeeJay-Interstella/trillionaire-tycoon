@@ -105,7 +105,7 @@ html.nui .bnav .dot{top:-4px;right:4px}
 /* the day sky fades to white at the bottom; keep it pink behind the card and the bar */
 html.nui:not(.dark) #city.photo::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--pov,0px) + 140px);background:linear-gradient(rgba(255,233,240,0),#FFE9F0 140px);pointer-events:none}
 /* business: bigger (scaled by tier), a little lower */
-html.nui #art{transform:translateY(calc(34px * var(--asc,1))) scale(var(--asc,1));transform-origin:50% 62%}
+html.nui #art>svg{translate:0 calc(34px * var(--asc,1));scale:var(--asc,1);transform-origin:50% 62%} /* on the picture, not #art, so the tap squash and shake (which animate #art) don't knock it out of place */
 /* name and level above the business */
 html.nui #stage .bhead{position:absolute;left:50%;top:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:6;pointer-events:none;width:calc(100% - 150px);max-width:260px}
 html.nui #stage .bhead .ribbon{flex:none;display:flex;flex-direction:column;align-items:center;width:36px;filter:drop-shadow(2px 0 0 #14191A) drop-shadow(-2px 0 0 #14191A) drop-shadow(0 2px 0 #14191A) drop-shadow(0 -2px 0 #14191A) drop-shadow(0 3px 0 rgba(0,0,0,.2))}
@@ -122,7 +122,8 @@ html.nui #stage .acts i{position:absolute;bottom:-6px;left:50%;transform:transla
 html.nui #stage .acts i .gemi{width:9px;height:9px;fill:#9BE0FF;vertical-align:-1px;margin-right:2px}
 html.nui #stage .acts button.off img.ic{opacity:.55;filter:grayscale(.5) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 /* the card: no banner, name or info button; details as boxes */
-html.nui #panel .info .ribbon,html.nui #panel .info h2,html.nui #panel .pib{display:none!important}
+html.nui #panel .info .ribbon,html.nui #panel .pib{display:none!important}
+html.nui body #panel .info h2{min-height:0;padding:0;margin:0 0 8px;display:block;text-align:center;white-space:nowrap;font-size:20px!important} /* one size for every name: the longest (Pandemic Preparedness Fund) still fits on one line on a small phone */html.nui body #panel .info h2 .nl{display:inline}html.nui body #panel .info h2 .nl+.nl::before{content:" "}
 html.nui body #panel,html.nui #panel{padding-top:22px;gap:12px}
 html.nui #panel .info{gap:0}
 html.nui #panel .info>div{flex:1;min-width:0}
@@ -139,7 +140,8 @@ html.nui #panel .stats .gwmax{font-size:10px}
 html.nui body #panel{padding-bottom:16px}
 html.nui #panel::before{bottom:6px}
 html.nui #panel .peek{bottom:6px}
-html.nui .bnav{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+html.nui .bnav{padding-top:6px;padding-bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 14px))}
+html.nui .bnav img.ic{width:32px;height:32px}html.nui .bnav b.lb{font-size:9px}html.nui .bnav>button{gap:1px}
 html.nui body,html.nui #app{background:#FFE9F0}
 html.nui.dark body,html.nui.dark #app{background:#9097D8}
 /* gilded: 2x at the base of the cash stack; lucky taps: a floating crystal beside the business */
@@ -148,6 +150,29 @@ html.nui #stage .ltap{position:absolute;left:calc(50% - 150px);top:40%;z-index:4
 html.nui #stage .ltap svg{width:34px;height:31px;filter:drop-shadow(0 0 6px rgba(91,199,245,.8)) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
 html.nui #stage .ltap i{margin-top:2px;background:#14191A;color:#fff;font-style:normal;font-weight:900;font-size:11px;line-height:13px;padding:1px 5px;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){html.nui #stage .ltap,html.nui #stage .gx2{animation:none}}
+/* slimmer second row in the header (gold, crystals, cash, threat, chest) */
+html.nui .hud .t:not(.t-nw):not(.t-boss){padding-top:4px;padding-bottom:4px;gap:0}
+html.nui .hud .t:not(.t-nw):not(.t-boss) small{font-size:8.5px;letter-spacing:.4px;line-height:1.2}
+html.nui .hud .t:not(.t-nw):not(.t-boss):not(.t-chest) b{font-size:clamp(14px,4.3vw,19px);line-height:1.15}
+html.nui .hud .t:not(.t-nw):not(.t-boss) b svg,html.nui .hud .t:not(.t-nw):not(.t-boss) b .coin,html.nui .hud .t:not(.t-nw):not(.t-boss) b .gbar{transform:scale(.85)}
+html.nui .hud .t-chest svg{width:30px;height:24px}
+/* level banner = upgrade button, with a small arrow beside it */
+html.nui #stage .bhead{pointer-events:none}
+html.nui #stage .lvup{pointer-events:auto;position:relative;display:flex;align-items:flex-start;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.nui #stage .lvup .upa{position:absolute;left:calc(100% + 6px);top:4px;width:26px;height:26px}
+html.nui #stage .lvup .upa img.ic{width:26px;height:26px;filter:grayscale(1) brightness(1.05) opacity(.75) drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+html.nui #stage .lvup.can .upa{animation:nuibob 2.4s ease-in-out infinite}
+html.nui #stage .lvup.can .upa img.ic{filter:drop-shadow(0 0 4px #A57BFF) drop-shadow(0 2px 1px rgba(0,0,0,.3));animation:upglow 1.6s ease-in-out infinite}
+@keyframes upglow{0%,100%{filter:drop-shadow(0 0 2px #A57BFF) drop-shadow(0 2px 1px rgba(0,0,0,.3))}50%{filter:drop-shadow(0 0 9px #B48CFF) drop-shadow(0 0 16px #8A5CFF) drop-shadow(0 2px 1px rgba(0,0,0,.3))}}
+html.nui #stage .lvup:active .ribbon{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){html.nui #stage .lvup.can .upa,html.nui #stage .lvup.can .upa img.ic{animation:none}}
+/* the level banner sits in the row under the business, between Sell and Gild */
+html.nui #stage .acts{align-items:flex-end}
+html.nui #stage .acts .bhead{position:static;transform:none;width:auto;max-width:none;gap:0;align-self:flex-end;margin-bottom:-4px}
+html.nui #stage .acts .lvup{width:auto;height:auto;flex-direction:column;align-items:center}
+html.nui #stage .acts .lvup .upa{position:static;order:-1;margin:0 0 2px;width:24px;height:24px}
+html.nui #stage .acts .lvup .upa img.ic{width:24px;height:24px}
+html.nui #stage .acts .bhead .ribbon{width:40px}html.nui #stage .acts .bhead .ribbon small{font-size:8px}html.nui #stage .acts .bhead .ribbon b{font-size:18px}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2134,7 +2159,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121124,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121133,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2501,12 +2526,13 @@ let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
 const nuiScale=b=>b.w?1:[1,.9,.98,1.04,1.08,1.12,1.12,1.12,1.12][b.tier]||1.12; // Downtown grows with its tier; the painted island art stays as drawn
-function nuiHead(o){const b=B[o.bid],x=st(o);return`<div class="bhead${isGild(b)?' gilded':''}"><div class="ribbon${isGood(o)&&x.maxed?' holo':''}"><small>${b.w?(b.w===4?SDG[b.tier].toUpperCase():WS[b.w].split(' ').pop()):'TIER '+b.tier}</small><b class="num">${o.level}</b></div><h2>${esc(b.name)}</h2></div>`}
-function nuiActs(o){const b=B[o.bid],x=st(o);let h='';
- if(!x.maxed)h+=`<button type="button" class="nup${canPay(b,x.up)?'':' off'}" data-act="upgrade" aria-label="Upgrade">${UIC('up')}<i>${gemPay(b)?GEM+money(x.up):$m(x.up)}</i></button>`;
+function nuiHead(o){const b=B[o.bid],x=st(o),rib=`<div class="ribbon${isGood(o)&&x.maxed?' holo':''}"><small>${b.w===4?SDG[b.tier].toUpperCase():'TIER '+wTierOf(b)}</small><b class="num">${o.level}</b></div>`;
+ return`<div class="bhead${isGild(b)?' gilded':''}">${x.maxed?rib:`<button type="button" class="lvup${canPay(b,x.up)?' can':''}" data-act="upgrade" aria-label="Upgrade to level ${o.level+1}">${rib}<span class="upa">${UIC('up')}</span></button>`}</div>`} // the level banner is the upgrade button; the arrow beside it lights up when you can afford it
+function nuiActs(o){const b=B[o.bid],x=st(o);let h='';const lv=nuiHead(o);
  if(sellable(o))h+=`<button type="button" class="nsl" data-act="sell" aria-label="Sell">${UIC('sell')}<i id="nsellv">${$m(sellValue(o))}</i></button>`;
+ h+=lv;
  if(canGild(b)&&goldOn())h+=`<button type="button" class="ngd${(s.gold||0)>=gildCost(b)?'':' off'}" data-act="gild" aria-label="Gild">${UIC('gild')}<i>${gildCost(b).toLocaleString('en-US')}</i></button>`;
- return h?`<div class="acts">${h}</div>`:''}
+ return`<div class="acts">${h}</div>`}
 function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
  {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
@@ -2535,13 +2561,13 @@ function renderStage(){stageSig=sigNow();const o=cur();stackN=-1;colEl.innerHTML
   L+=`<div class="callout"><div class="timer num" id="ctimer"></div><div class="lbl">TAP TO SPEED UP</div></div>`;
   panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat when ${o.busy==='up'?'done':d<0?'built':'it opens'}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">${(()=>{const a=thrShown(),z=thrAfter(d);return dealHeat()>0&&d<0&&z>=a?'During your shady deal, good causes can\'t lower your threat. They kick in once it pays out.':`You'll go from ${a}% → <b style="color:${z<a?'var(--green)':z>a?'var(--red)':'inherit'}">${z}%</b>${dealHeat()>0?' while your deal runs':''}`})()}</p>`})()}</div></div>
    <button class="finish${s.gems<skipCost(o)?' off':''}" data-act="finish"><svg class="ff" viewBox="0 0 38 30"><polygon points="0,2 16,15 0,28"/><polygon points="16,2 32,15 16,28"/><rect x="32" y="2" width="5" height="26"/></svg><div><small id="fsm">${s.gems<skipCost(o)?'NOT ENOUGH CRYSTALS':'FINISH NOW'}</small><b class="num">${GEM}<span id="fcost"></span></b></div></button>`;
- }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';if(NUI){L+=nuiHead(o)+nuiActs(o)+(isGild(b)?'<div class="gx2" aria-label="Gilded: earns 2×">2×</div>':'')+(gemTapBiz(b)?`<div class="ltap" aria-label="Lucky taps: tap the business to find crystals"><svg viewBox="0 0 40 36" aria-hidden="true"><polygon points="9,3 31,3 38,13 20,33 2,13" fill="#5BC7F5"/><polygon points="2,13 38,13 20,33" fill="#2F8DC0"/><polygon points="9,3 15,13 20,3" fill="#BDEBFF"/><polygon points="9,3 31,3 38,13 20,33 2,13" fill="none" stroke="#14191A" stroke-width="2.5" stroke-linejoin="round"/></svg><i><span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY}</i></div>`:'');stage.style.setProperty('--asc',nuiScale(b))}
+ }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';if(NUI){L+=nuiActs(o)+(isGild(b)?'<div class="gx2" aria-label="Gilded: earns 2×">2×</div>':'')+(gemTapBiz(b)?`<div class="ltap" aria-label="Lucky taps: tap the business to find crystals"><svg viewBox="0 0 40 36" aria-hidden="true"><polygon points="9,3 31,3 38,13 20,33 2,13" fill="#5BC7F5"/><polygon points="2,13 38,13 20,33" fill="#2F8DC0"/><polygon points="9,3 15,13 20,3" fill="#BDEBFF"/><polygon points="9,3 31,3 38,13 20,33 2,13" fill="none" stroke="#14191A" stroke-width="2.5" stroke-linejoin="round"/></svg><i><span id="lgem">${gemTapToday()}</span>/${GEM_TAP_DAY}</i></div>`:'');stage.style.setProperty('--asc',nuiScale(b))}
   L+=`<div class="getmore" id="getmore" data-act="shop" hidden><span>GET MORE<br>BUSINESS HERE</span><i></i></div><div class="fullflag" id="fullflag" hidden>FULL!</div><div class="safeb num" id="safeb" hidden></div><div class="mgrfig" id="mgrfig" data-act="mgrtap" hidden><div class="tcall" id="tcall" hidden><b class="num" id="tcallT"></b><small>TRAINING · TAP TO SPEED UP</small></div><b class="mgrt num" id="mgrT"></b><svg class="mgrsd" viewBox="0 0 240 223" aria-hidden="true"><defs><filter id="bcsdb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M4 196 L78 236 L250 186 L176 146Z" fill="#000" opacity=".5" filter="url(#bcsdb)"/></svg><div class="mgrbx" role="button" aria-label="Manager on duty: open the shift"><img class="mgrbc" src="img/briefcase.webp" alt="" draggable="false"><i class="mgrsh"></i></div></div>
    <div class="rounds"><span class="rhid" hidden><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
    <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></span></div>`;
   panel.innerHTML=bizPanelHTML(o)}
  {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;nuiDockToggle();layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
-function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nup');if(u)u.classList.toggle('off',!canPay(b,st(o).up));const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngd');if(g)g.classList.toggle('off',(s.gold||0)<gildCost(b))}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
+function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .lvup');if(u)u.classList.toggle('can',canPay(b,st(o).up));const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngd');if(g)g.classList.toggle('off',(s.gold||0)<gildCost(b))}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
  if(o.busy){if(o.dig)return;const l=(o.end-now())/1000,t=$('ctimer');if(t)t.textContent=dur(l);const f=$('fcost');if(f){const c=skipCost(o),no=s.gems<c;f.textContent=c;const fb=f.closest('.finish');if(fb&&fb.classList.contains('off')!==no){fb.classList.toggle('off',no);const sm=$('fsm');if(sm)sm.textContent=no?'NOT ENOUGH CRYSTALS':'FINISH NOW'}}
@@ -3030,7 +3056,7 @@ function peekCard(i){const o=s.owned[i];if(!o)return'';const x=st(o),sf=o.safe||
  return bizPanelHTML(o).replace('id="lrate"></span>','>'+$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'')+'</span>').replace('<span id="camt">0</span>','<span>'+money((o.stored||0)+sf)+'</span>')
   .replace('<span id="lgold">0</span>','<span>'+Math.floor(goldPend(o))+'</span>').replace('<span id="lcry">0</span>','<span>'+Math.floor(gemPend(o))+'</span>').replace(/ id="[^"]*"/g,'').replace(/ data-act="[^"]*"/g,'')}
 function addPeeks(){const pn=$('panel');pn.querySelectorAll('.peek').forEach(e=>e.remove());pn.classList.remove('pk');pn.style.transform='';pn.style.minHeight='';
- if(WIDEQ.matches||plotSel!=null)return;const o=cur();if(!o||o.busy||!pn.querySelector('.collect,.lines'))return;const L=inWorldList()?wList().map(e=>e.b):grp(isGood(o));if(L.length<2)return;
+ if(WIDEQ.matches||plotSel!=null)return;const o=cur();if(!o||o.busy||!pn.querySelector('.collect,.lines,.stats'))return;const L=inWorldList()?wList().map(e=>e.b):grp(isGood(o));if(L.length<2)return;
  const p=Math.max(0,L.indexOf(s.cur)),pv=L[(p-1+L.length)%L.length],nx=L[(p+1)%L.length];
  pn.classList.add('pk');pn.insertAdjacentHTML('beforeend',`<div class="peek pv" aria-hidden="true">${peekCard(pv)}</div><div class="peek nx" aria-hidden="true">${peekCard(nx)}</div>`);
  // every card in the swipe gets the height of the tallest one, so the card doesn't change size (and jump) when you swipe
@@ -3104,7 +3130,7 @@ fitCard();addEventListener('resize',()=>{fitCard();requestAnimationFrame(fitTool
 function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matches)return;const room=stage.clientHeight-t.offsetTop-10,fk=room+'|'+t.children.length+'|'+t.textContent.length;if(fitTools.k===fk&&t.scrollHeight<=room)return;fitTools.k=fk;let sz=44,n=0;stage.style.setProperty('--tsz','44px');
  while(t.scrollHeight>room&&sz>24&&n++<24){sz-=1;stage.style.setProperty('--tsz',sz+'px')}}
 // shrink the panel's business name until both lines fit
-function fitName(){document.querySelectorAll('#panel h2.h2l').forEach(h=>{h.style.fontSize='';const ls=h.querySelectorAll('.nl');if(!ls.length)return;
+function fitName(){if(NUI)return;document.querySelectorAll('#panel h2.h2l').forEach(h=>{h.style.fontSize='';const ls=h.querySelectorAll('.nl');if(!ls.length)return;
  // measured on screen (getBoundingClientRect), so it works the same whether or not the browser scales the card
  const cs=getComputedStyle(h),r=h.getBoundingClientRect(),k=h.offsetWidth?r.width/h.offsetWidth:1,room=(h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*k;
  const wide=()=>Math.max(...[...ls].map(l=>l.getBoundingClientRect().width));let f=parseFloat(cs.fontSize),n=0;while(wide()>room+.5&&f>14&&n++<24){f-=1;h.style.fontSize=f+'px'}})}
