@@ -2612,7 +2612,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121209,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121210,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3135,6 +3135,7 @@ function plPlace(o,n,sf){const t=$('pltap'),l=$('pllbl');if(!t||!l)return;const 
  const am=$('plamt'),sb=$('plsub'),sx=$('plsf'),has=a>=1;am.hidden=!has;if(has)am.textContent=$m(a);sb.textContent=has?'Tap to collect':'Filling up…';sb.classList.toggle('idle',!has);
  const pend=!!s.pm;sx.hidden=!(pend||(has&&sf>=1));if(!sx.hidden)sx.textContent=pend?(sf>=1?'Pending · incl. safe':'Pending'):'incl. '+$m(sf)+' from the safe';
  l.style.left=Math.max(l.offsetWidth/2+6,cx)+'px';const h=$('plhand');if(h){const on=has&&(s.collects||0)<3;h.hidden=!on;if(on){h.style.left=(cx+6)+'px';h.style.top=(bot-118)+'px'}}}
+let collectFrom=null;
 function plBurst(){const t=$('pltap');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=t.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+30,cr=$('cash').getBoundingClientRect(),tx=cr.left+cr.width*.3,ty=cr.top+cr.height/2;
  colEl.classList.add('pr');setTimeout(()=>colEl.classList.remove('pr'),130);
  for(let i=0;i<22;i++){const e=document.createElement('div');e.className='plb'+(i%3===0?' cn':'');if(i%3)e.innerHTML=UIC('tcash');e.style.left=(x0-20)+'px';e.style.top=(y0-20)+'px';document.body.appendChild(e);
@@ -3147,25 +3148,27 @@ function tagInfo(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),r
  dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p><div class="bi-rows">${rows}</div>`,
   `${sellable(o)?'<button class="no" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
 function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
- if(NUI)plBurst();bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
+ if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
  const tgt=$('cash').getBoundingClientRect(),bills=[...colEl.children].reverse(),last=bills.length-1;
  bills.forEach((bEl,i)=>{const r=bEl.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=curBill();f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);bEl.style.visibility='hidden';
   const dx=tgt.left+tgt.width*.25-r.left,dy=tgt.top-r.top,lift=-60-Math.random()*40,side=(Math.random()-.5)*60;
   const an=f.animate?.([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx*.35+side}px,${dy*.35+lift}px) rotate(${-20+Math.random()*40}deg) scale(1.05)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*30-15}deg) scale(.35)`,opacity:.3}],{duration:560,delay:i*28,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
   const done=()=>{f.remove();if(i===last){const t=$('cash').closest('.t');t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),160)}};if(an)an.onfinish=done;else done()});
- setTimeout(()=>{bills.forEach(b=>b.remove())},bills.length*28+40);stackN=0;cashTween=performance.now();const cb=$('cbtn').getBoundingClientRect();floaty(cb.left+cb.width/2,cb.top,'+'+$m(a));upd()}
+ setTimeout(()=>{bills.forEach(b=>b.remove())},bills.length*28+40);stackN=0;cashTween=performance.now();if(!NUI){const cb=$('cbtn').getBoundingClientRect();floaty(cb.left+cb.width/2,cb.top,'+'+$m(a))}upd()}
 // tap a building to earn: each tap adds TAP_SEC seconds of that building's earnings (doubled while a boost runs), up to max capacity
 const TAP_SEC=1,TAP_GAP=90;let tapLast=0;
 const TAP2_MIN=30,tapMul=()=>now()<(s.tapUntil||0)?2:1; // Double taps perk: every earning tap is worth twice as much
 const tapFmt=v=>v<10?'$'+v.toFixed(2):$m(v);
-function claimFx(c,g,why){const btn=$('claimBtn'),r=btn?btn.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2,width:80,height:0};
- bank(c,1);s.earned+=c;s.gems+=g;gemLog(g,why);vib(12);closeOv();save();
- const tgt=$('cash').getBoundingClientRect(),n=10,sx=r.left+r.width/2-31,sy=r.top;
+// banknotes fly up from a spot to your cash, with a +amount float (the free gift's animation; Collect uses it too)
+function billFly(r,c){const tgt=$('cash').getBoundingClientRect(),n=10,sx=r.left+r.width/2-31,sy=r.top;
  for(let i=0;i<n;i++){const f=document.createElement('div');f.className='fly';f.innerHTML=BILL;f.style.left=(sx+(Math.random()*50-25))+'px';f.style.top=(sy+(Math.random()*10-5))+'px';f.style.zIndex=90;document.body.appendChild(f);
   const dx=tgt.left+tgt.width*.25-sx,dy=tgt.top-sy,lift=-60-Math.random()*40,side=(Math.random()-.5)*80;
   const an=f.animate?.([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx*.35+side}px,${dy*.35+lift}px) rotate(${-20+Math.random()*40}deg) scale(1.05)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*30-15}deg) scale(.35)`,opacity:.3}],{duration:620,delay:i*40,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
   const done=()=>{f.remove();if(i===n-1){const t=$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),160)}}};if(an)an.onfinish=done;else done()}
- cashTween=performance.now();floaty(r.left+r.width/2,r.top,'+'+$m(c));
+ cashTween=performance.now();floaty(r.left+r.width/2,r.top,'+'+$m(c))}
+function claimFx(c,g,why){const btn=$('claimBtn'),r=btn?btn.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2,width:80,height:0};
+ bank(c,1);s.earned+=c;s.gems+=g;gemLog(g,why);vib(12);closeOv();save();
+ billFly(r,c);
  const gm=$('gm');if(gm){const gr=gm.getBoundingClientRect();setTimeout(()=>tapFloat(gr.left+gr.width/2,gr.top+10,'+'+g+' 💎','#9FE3FF'),300)}upd()}
 function tapFloat(x,y,txt,col){const f=document.createElement('div');f.className='tapfloat num';f.textContent=txt;if(col)f.style.color=col;f.style.left=(x+(Math.random()*24-12))+'px';f.style.top=(y-28)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100)}
 
@@ -5521,7 +5524,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'close':if(['invite','addfriend','unfriend'].includes(ovKind)){lbF='friends';sheet('Rich list',ranksBody(lbF),'ranks')}else closeOv();break;
   case'site':tapSite(e);break;
   case'tapearn':tapEarn(e);break;
-  case'collect':collect();break;
+  case'collect':collectFrom=el;collect();break;
   case'taginfo':tagInfo();break;
   case'store':case'openstore':openStore();break;
   case'storetab':if(NUI){storeGo(el.dataset.v);break}storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
