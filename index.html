@@ -332,6 +332,18 @@ html.nui.dark .sheet.drawer.nd .sheet-in,html.nui.dark .sheet.drawer.nd .sheet-h
 html.nui.dark .sheet.drawer.nd .sheet-h{border-bottom-color:#2B3637}html.nui.dark .sheet.drawer.nd .sheet-h h3{color:#fff}html.nui.dark .sheet.drawer.nd .sheet-h:before{background:#4A5557}
 html.nui.dark .sheet.drawer.nd .dav{background:#2B3637;box-shadow:none}html.nui.dark .sheet.drawer.nd .sheet-h button[data-act=close]{background:#2B3637}html.nui.dark .sheet.drawer.nd .sheet-h button[data-act=close] svg{stroke:#fff}
 html.nui.dark .st-pack h4{color:#14191A} /* crystal pack numbers stayed white on the white cards at night */
+html.nui .sheet.drawer .sheet-in,html.nui .sheet.drawer.nd .sheet-in{max-height:calc(100% - var(--hudb,0px) - 6px)}
+html.nui .sheet.nsale .shopbal{display:none} /* For Sale: no cash/crystals strip or Collect All; the header shows your money */
+/* the "to spend" purse that drops in over the buy pop-up */
+html.nui .npurse{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 12px;border:3px solid #14191A;border-radius:18px;background:#fff;box-shadow:0 4px 0 #14191A,0 10px 24px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;animation:purse .7s cubic-bezier(.2,1.4,.4,1) both}
+html.nui .npurse small{font-family:Bungee,var(--font);font-size:10px;color:#8A847B;letter-spacing:.3px;writing-mode:horizontal-tb}
+html.nui .npurse .pc,html.nui .npurse .pg{display:flex;align-items:center;gap:5px;font-family:Bungee,var(--font);font-size:18px;color:#2E9415}
+html.nui .npurse .pg{color:#2F8DC0}html.nui .npurse .pg svg{width:18px;height:18px}
+html.nui .npurse .coin{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#F0B83A;border:2px solid #14191A;color:#14191A;font-style:normal;font-size:11px;font-family:var(--font);font-weight:900;animation:coinspin 1s ease-out .3s}
+@keyframes purse{0%{transform:translate(-50%,-140%) rotate(-4deg)}60%{transform:translate(-50%,8px) rotate(2deg)}80%{transform:translate(-50%,-3px) rotate(-1deg)}100%{transform:translate(-50%,0)}}
+@keyframes coinspin{0%{transform:rotateY(0)}100%{transform:rotateY(720deg)}}
+html.nui.dark .npurse{background:#1E2526;border-color:#000}html.nui.dark .npurse .pc{color:#8BE04E}html.nui.dark .npurse .pg{color:#6CC8F5}
+@media (prefers-reduced-motion:reduce){html.nui .npurse,html.nui .npurse .coin{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2318,7 +2330,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121166,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121182,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2667,6 +2679,8 @@ function nuiDockToggle(){if(!NUI)return;nuiWorldBadge();const T=document.querySe
   // when you land on a different business the column pops back in, one button after another
   const k=(s.world|0)+':'+s.cur;if(nuiDockToggle.k!==undefined&&nuiDockToggle.k!==k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;[...rs.children].forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;try{e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.55},{transform:'scale(.94)',offset:.8},{transform:'scale(1)',opacity:1}],{duration:380,delay:60+i*45,easing:'ease-out',fill:'backwards'})}catch(_){}i++})}nuiDockToggle.k=k}}{const g=$('empireBtn');if(g){let b=g.querySelector('.n');if(!b){b=document.createElement('span');b.className='n';g.insertBefore(b,g.querySelector('b.lb'))}b.textContent=nuiPos;b.hidden=!nuiPos}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
 nuiInit();
+// drawers stop just under the header's money row, so your cash stays in view
+if(NUI){const hb=()=>{const h=document.querySelector('header.hud');if(h)document.documentElement.style.setProperty('--hudb',Math.round(h.getBoundingClientRect().bottom)+'px')};hb();addEventListener('resize',hb);try{new ResizeObserver(hb).observe(document.querySelector('header.hud'))}catch(_){}}
 // new layout: swiping the card changes business too (the card itself doesn't drag)
 if(NUI){const pn=$('panel');let x0=null,y0=0,sw=false;
  pn.addEventListener('pointerdown',e=>{if(pn.classList.contains('flipped')||e.target.closest('.cflip,.cback')){x0=null;return}x0=e.clientX;y0=e.clientY;sw=false});
@@ -2963,7 +2977,7 @@ function dialog(title,body,btns,kind){ovKind=kind||'dlg';ovl.innerHTML=`<div cla
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
 const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;const [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;const [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
@@ -3156,7 +3170,10 @@ function openShop(v){shopW=null;if(v)shopF=v;else if(!isSale()&&shopF!=='wish')s
 // saying No to a purchase made from Select business goes back to the shop, where you were
 let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
-function stackDialog(title,body,btns,kind){ovKind=kind;const d=document.createElement('div');d.className='dim stack';d.dataset.act='dimclose';d.innerHTML=`<div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div>`;ovl.appendChild(d)}
+function stackDialog(title,body,btns,kind){ovKind=kind;const d=document.createElement('div');d.className='dim stack';d.dataset.act='dimclose';d.innerHTML=`<div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div>`;ovl.appendChild(d);if(NUI&&kind==='askbuy')nuiPurse(d)}
+// new layout: when you look at something to buy, your spending money drops in from the top and counts up
+function nuiPurse(host){const w=document.createElement('div');w.className='npurse';w.setAttribute('aria-hidden','true');w.innerHTML=`<small>To spend</small><span class="pc"><i class="coin">$</i><b class="num" data-v="${s.cash}">0</b></span><span class="pg">${GEM}<b class="num" data-v="${s.gems}">0</b></span>`;host.appendChild(w);
+ const t0=performance.now(),D=900,ease=x=>1-Math.pow(1-x,3),bs=[...w.querySelectorAll('b[data-v]')];const step=t=>{const k=Math.min(1,(t-t0)/D);bs.forEach((b,i)=>{const v=+b.dataset.v*ease(k);b.textContent=i?Math.round(v).toLocaleString('en-US'):money(k<1?v:+b.dataset.v)});if(k<1&&w.isConnected)requestAnimationFrame(step)};if(matchMedia('(prefers-reduced-motion:reduce)').matches)step(t0+D);else setTimeout(()=>requestAnimationFrame(step),250)}
 function backToShop(){const y=shopBack;shopBack=null;const st=ovl.querySelector('.dim.stack');if(st&&$('sb')){st.remove();ovKind='shop';sbThr();return}openShop();const sb=$('sb');if(sb&&y!=null)sb.scrollTop=y}
 function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))return;if(!hasSite(b))return needLand(b);const p=buyPrice(b);
  shopBack=ovKind==='shop'?(($('sb')||{}).scrollTop||0):null;
