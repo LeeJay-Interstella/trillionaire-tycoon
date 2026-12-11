@@ -528,6 +528,23 @@ html.nui.dark .gm-bd{background:#1E2526}html.nui.dark .gm-bd p{color:#ECEFE9}
 @keyframes gmpop{0%{opacity:0;transform:scale(.6) translateY(30px)}60%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
 @keyframes gmic{0%{transform:scale(0) rotate(-25deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.gmsg,.gm-card,.gm-ic img.ic{animation:none}}
+/* Pop-ups with a picture (new layout): same card as the messages */
+html.nui .dim .dlg.gmc.gmc{position:relative;max-width:340px;background:#fff;border:0;border-radius:30px;padding:8px;margin-top:44px;overflow:visible;box-shadow:0 18px 40px rgba(0,0,0,.4);animation:gmpop .42s cubic-bezier(.2,1.5,.4,1) both}
+html.nui .dim .dlg.gmc.gmc h3{position:relative;z-index:1;margin:0;border-radius:22px 22px 0 0;padding:54px 30px 16px;background:#F5F0E3;box-shadow:0 4px 0 rgba(120,100,60,.14);font-family:Bungee,var(--font);font-weight:400;font-size:23px;line-height:1.12;letter-spacing:.3px;color:#2E2838;text-wrap:balance}
+html.nui .dim .dlg.gmc.gmc h3::before,html.nui .dim .dlg.gmc.gmc h3::after{content:"";position:absolute;top:0;width:30px;height:30px;background:#fff}
+html.nui .dim .dlg.gmc.gmc h3::before{left:0;border-radius:0 0 30px 0}html.nui .dim .dlg.gmc.gmc h3::after{right:0;border-radius:0 0 0 30px}
+html.nui .dim .dlg.gmc.gmc .body{background:#E3D096;border-radius:0 0 22px 22px;padding:18px 16px 16px;text-align:center;color:#2B2422;overflow:auto}
+html.nui .dim .dlg.gmc.gmc .body p{margin:0 4px 12px;font-weight:800;font-size:16px;line-height:1.35;text-wrap:pretty}
+html.nui .dim .dlg.gmc.gmc .body p.s{font-size:13.5px;font-weight:700;color:#6E5B2C}html.nui .dim .dlg.gmc.gmc .body p.s b{color:#2B2422}
+html.nui .dim .dlg.gmc.gmc .wb-amt{padding:10px 8px 8px;border-radius:16px;background:rgba(255,255,255,.45)}
+html.nui .dim .dlg.gmc.gmc .hl{color:#1C6E8C}html.nui .dim .dlg.gmc.gmc .hlg{color:#22801A;font-family:Bungee,var(--font);font-weight:400}
+html.nui .dim .dlg.gmc.gmc ul.wnew{display:inline-flex;width:auto;max-width:100%;margin:0 auto 14px;font-size:15px;font-weight:800}
+html.nui .dim .dlg.gmc.gmc ul.wnew li::marker{color:#22801A}
+html.nui .dim .dlg.gmc.gmc .btns{margin-top:6px}html.nui .dim .dlg.gmc.gmc .btns button{white-space:nowrap}
+html.nui.dark .dim .dlg.gmc.gmc{background:#3A4546}
+html.nui.dark .dim .dlg.gmc.gmc h3{background:#2A3334;color:#ECEFE9;box-shadow:0 4px 0 rgba(0,0,0,.2)}html.nui.dark .dim .dlg.gmc.gmc h3::before,html.nui.dark .dim .dlg.gmc.gmc h3::after{background:#3A4546}
+html.nui.dark .dim .dlg.gmc.gmc .body{background:#1E2526;color:#ECEFE9}html.nui.dark .dim .dlg.gmc.gmc .body p.s{color:#9AA39D}html.nui.dark .dim .dlg.gmc.gmc .body p.s b{color:#ECEFE9}
+html.nui.dark .dim .dlg.gmc.gmc .wb-amt{background:rgba(255,255,255,.05)}html.nui.dark .dim .dlg.gmc.gmc .hl{color:#4CC3E0}html.nui.dark .dim .dlg.gmc.gmc .hlg{color:#6FD35A}html.nui.dark .dim .dlg.gmc.gmc ul.wnew li::marker{color:#6FD35A}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2514,7 +2531,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121205,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121206,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3174,7 +3191,7 @@ function showGroup(g){const o=cur();if(o&&isGood(o)===g)return;if(o){s.vLast=s.v
 const ovl=$('ovl');let ovKind=null;
 let nextUp=null;
 function closeOv(){if(ovKind==='deals'){dealChat=null;if((s.dealPaid||[]).length)collectDeals(true);const dr=ovl.querySelector('.sheet.drawer');if(dr){dr.classList.add('out');dr.removeAttribute('data-act');ovl.parentNode.insertBefore(dr,ovl.nextSibling);setTimeout(()=>dr.remove(),260)}}ovl.innerHTML='';ovKind=null;if(nextUp){const f=nextUp;nextUp=null;setTimeout(f,250)}}
-function dialog(title,body,btns,kind){ovKind=kind||'dlg';ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
+function dialog(title,body,btns,kind,ic){ovKind=kind||'dlg';const cd=NUI&&ic;ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg${cd?' gmc':''}">${cd?`<div class="gm-ic">${UIC(ic)}</div>`:''}<h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
 const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing']};
@@ -5371,8 +5388,8 @@ function splash(){ovKind='splash';const rain=billRain(38);
  const tc=document.querySelector('meta[name=theme-color]');if(tc){tc.dataset.was=tc.dataset.was||tc.content;tc.content='#96BCF9'}
  ovl.innerHTML=`<div class="fullscreen" id="splash" data-act="begin">${rain}<img class="splogo" src="img/tt-logo.webp" alt="Trillionaire Tycoon" decoding="async" fetchpriority="high"><div class="tap">${s.name?'TAP TO CONTINUE':'TAP TO START'}</div><div class="spbuild">Build ${BUILD}${window.VISUAL_PREVIEW?' (Visual)':''}</div></div>`}
 function askName(){dialog("What's your name, boss?",`<p class="s">It goes on the rich list next to the competition.</p><input class="nm" id="on" maxlength="20" placeholder="Your name" autocomplete="off">`,`<button class="yes" data-act="named">Start</button>`,'name');setTimeout(()=>$('on')?.focus(),60)}
-function welcome(r,arr){dialog('Welcome back, boss',`<p>You were away for <span class="hl">${dur(r.dt/1000)}</span></p><p>Your businesses made<br><span class="hlg num" style="font-size:26px">${COIN} ${money(r.gained)}</span></p>${r.done?`<p class="s">${r.done} construction job${r.done>1?'s':''} finished.</p>`:''}${arr?'<p class="s" style="color:var(--red)">The authorities paid you a visit while you were gone.</p>':''}${(()=>{const m=mgrOn()||(s.mgrUntil||0)>now()-r.dt,sf=s.owned.reduce((a,o)=>a+(o.safe||0),0);
-  return m?`<p class="s">${mgrOn()?'Your manager is still on duty':'Your manager was on duty'}, so full businesses kept earning.${sf>=1?` <b class="num">${$m(sf)}</b> is waiting in the safes.`:''}</p>`:'<p class="s">Businesses stop earning once they hit max capacity. A manager keeps them earning past full.</p>'})()}`,`<button class="yes" data-act="close">Nice!</button>`)}
+function welcome(r,arr){dialog('Welcome back, boss',`<p>You were away for <span class="hl">${dur(r.dt/1000)}</span></p><p class="wb-amt">Your businesses made<br><span class="hlg num" style="font-size:26px">${COIN} ${money(r.gained)}</span></p>${r.done?`<p class="s">${r.done} construction job${r.done>1?'s':''} finished.</p>`:''}${arr?'<p class="s" style="color:var(--red)">The authorities paid you a visit while you were gone.</p>':''}${(()=>{const m=mgrOn()||(s.mgrUntil||0)>now()-r.dt,sf=s.owned.reduce((a,o)=>a+(o.safe||0),0);
+  return m?`<p class="s">${mgrOn()?'Your manager is still on duty':'Your manager was on duty'}, so full businesses kept earning.${sf>=1?` <b class="num">${$m(sf)}</b> is waiting in the safes.`:''}</p>`:'<p class="s">Businesses stop earning once they hit max capacity. A manager keeps them earning past full.</p>'})()}`,`<button class="yes" data-act="close">Nice!</button>`,null,'tcash')}
 
 /* ================= events ================= */
 // Swiping between properties: the building and its cash stack follow your finger, then slide out while the next one slides in.
@@ -5952,7 +5969,7 @@ async function checkUpdate(){if(document.hidden||$('updOv')||!/^https?:$/.test(l
 let updNotes=[];
 const notesHTML=n=>n&&n.length?`<ul class="wnew">${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
 function showUpdate(forced){const d=document.createElement('div');d.id='updOv';d.className='dim';d.style.zIndex=10000;
- d.innerHTML=`<div class="dlg"><h3>Update ready</h3><div class="body"><p>A new version of Trillionaire Tycoon is here.</p>${updNotes.length?`<p class="s" style="margin-bottom:-4px"><b>What's new</b></p>${notesHTML(updNotes)}`:''}<p class="s">${forced?'You need it to keep playing. ':''}Your progress is saved.</p><div class="btns">${forced?'':'<button class="no" id="updLater">Later</button>'}<button class="ok" id="updGo">Update now</button></div></div></div>`;
+ d.innerHTML=`<div class="dlg${NUI?' gmc':''}">${NUI?`<div class="gm-ic">${UIC('mbell')}</div>`:''}<h3>Update ready</h3><div class="body"><p>A new version of Trillionaire Tycoon is here.</p>${updNotes.length?`<p class="s" style="margin-bottom:-4px"><b>What's new</b></p>${notesHTML(updNotes)}`:''}<p class="s">${forced?'You need it to keep playing. ':''}Your progress is saved.</p><div class="btns">${forced?'':'<button class="no" id="updLater">Later</button>'}<button class="ok" id="updGo">Update now</button></div></div></div>`;
  document.body.appendChild(d);$('updGo').onclick=()=>{save();$('updGo').textContent='Updating…';location.reload()};
  const l=$('updLater');if(l)l.onclick=()=>{updSnooze=Date.now()+30*6e4;d.remove()}}
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*6e4);
@@ -5971,7 +5988,7 @@ function checkAch(){dayTick();const got=[];for(const[id,t,,f]of ACH){if(!s.ach[i
  const r=myRank();if(lastRank&&r<lastRank){const below=board()[r];toast(`You passed ${below?below[1]:'a rival'}. Now #${r} on the rich list!`,'good')}lastRank=r}
 function upd(){hud();mapBtnUpd();try{stTag()}catch(e){}if(sigNow()!==stageSig)renderStage();else updStage();
  try{wishTick()}catch(e){}if(ovKind==='boss'||ovKind==='shop'){const w=$('cAllW');if(w){const a=colAllAmt(),b=w.querySelector('b');if(b){const t=$m(a);if(b.textContent!==t)b.textContent=t}const c=w.firstChild;if(c)c.classList.toggle('off',a<1);const sl=$('sbSafe');if(sl){const h=safeLine();sl.hidden=!h;if(sl.textContent!==h)sl.textContent=h}}}try{gwUi()}catch(e){}if(ovKind==='shop'||ovKind==='store'){sbThr();const c=$('sbCash'),g=$('sbGem');if(c)c.textContent=money(s.cash);if(g)g.textContent=Math.floor(s.gems).toLocaleString('en-US');const sb=$('sb');if(sb&&ovKind==='shop')sb.querySelectorAll('[data-act=ask]').forEach(el=>{const b=B[+el.dataset.bid];el.classList.toggle('off',!canPay(b,buyPrice(b)))})}}
-function whatsNew(){if(s.seenBuild===BUILD)return false;const fresh=s.seenBuild==null&&!(s.earned>0)&&s.owned.length<2;s.seenBuild=BUILD;save();if(fresh||!NOTES.length)return false;dialog("What's new",`<p>Your game just updated.</p>${notesHTML(NOTES)}`,`<button class="yes" data-act="close">Nice</button>`);return true}
+function whatsNew(){if(s.seenBuild===BUILD)return false;const fresh=s.seenBuild==null&&!(s.earned>0)&&s.owned.length<2;s.seenBuild=BUILD;save();if(fresh||!NOTES.length)return false;dialog("What's new",`<p>Your game just updated.</p>${notesHTML(NOTES)}`,`<button class="yes" data-act="close">Nice</button>`,null,'mparty');return true}
 // Trillionaire: celebrate the first time you reach $1T, and claim your place in the club (#1 is the first ever)
 async function trilClaim(push){if(!supa||!cloudUser||!s.tril||s.tril.n||trilBusy)return;trilBusy=true;
  try{if(push)await cloudPush(true);const{data,error}=await supa.rpc('claim_trillion');if(!error&&data){const had=s.tril.n;s.tril.n=+data;save();hud();if(!had&&trilShown)toast(s.tril.n===1?'You are the first ever Trillionaire!':'You are Trillionaire #'+s.tril.n,'good')}}catch(e){}trilBusy=false}
