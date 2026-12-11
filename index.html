@@ -608,24 +608,24 @@ html.nui .bi-r b{font-family:Bungee,var(--font);font-weight:400;font-size:16px;c
 html.nui .bi-r b.g{color:#22801A}html.nui .bi-r b.r{color:#C7372E}html.nui .bi-r b.gl{color:#B07A10}html.nui .bi-r b.cl{color:#1C6E8C}
 html.nui.dark .bi-r{background:rgba(255,255,255,.06);color:#9AA39D}html.nui.dark .bi-r b{color:#ECEFE9}html.nui.dark .bi-r b.g{color:#6FD35A}html.nui.dark .bi-r b.r{color:#FF7A6B}html.nui.dark .bi-r b.gl{color:#F0B83A}html.nui.dark .bi-r b.cl{color:#4CC3E0}
 /* the earning details as a small card under the building: label : value rows */
-html.nui #panel.npile .ncard{position:fixed;left:50%;bottom:calc(var(--navh,60px) + 12px);transform:translateX(-50%);z-index:5;width:max-content;min-width:170px;max-width:calc(100% - 180px);padding:10px 12px 12px;border-radius:18px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 4px 12px rgba(43,36,34,.18);pointer-events:auto;box-sizing:border-box}
-html.nui #panel.npile .ncard .lines{display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:6px;font-size:12.5px;line-height:1.45;font-weight:800;text-align:left;margin:0 0 9px}
-html.nui #panel.npile .ncard .lines>span{text-align:left;white-space:nowrap}
-html.nui #panel.npile .ncard .collect{height:auto;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:5px 8px 6px;border-radius:12px;background:var(--green);box-shadow:0 3px 0 var(--green-d)}
-html.nui #panel.npile .ncard .collect::before{content:"Collect";font-family:Bungee,var(--font);font-size:15px;line-height:1.1;letter-spacing:.4px;color:#fff;text-transform:uppercase}
-html.nui #panel.npile .ncard .collect:active{transform:translateY(3px);box-shadow:none}
-html.nui #panel.npile .ncard .collect .amt{flex:none;background:none;padding:0;gap:4px;justify-content:center;font-size:12px;font-weight:900;color:#E9FFD9}
-html.nui #panel.npile .ncard .collect .amt>.coin,html.nui #panel.npile .ncard .collect #cbtn{display:none}
-html.nui #panel.npile .ncard .collect .amtw{display:flex;flex-direction:column;align-items:center;line-height:1.1}html.nui #panel.npile .ncard .collect #camt::before{content:"$"}
-html.nui #panel.npile .ncard .collect #csafe{font-weight:800;font-size:10px;opacity:.85;white-space:nowrap}
-html.nui.dark #panel.npile .ncard{background:#1E2526;border-color:#3A4546;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+html.nui #app>.ncard{position:absolute;left:50%;bottom:calc(var(--navh,60px) + 12px);transform:translateX(-50%);z-index:5;width:max-content;min-width:170px;max-width:calc(100% - 180px);padding:10px 12px 12px;border-radius:18px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 4px 12px rgba(43,36,34,.18);pointer-events:auto;box-sizing:border-box}
+html.nui #app>.ncard .lines{display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:6px;font-size:12.5px;line-height:1.45;font-weight:800;text-align:left;margin:0 0 9px}
+html.nui #app>.ncard .lines>span{text-align:left;white-space:nowrap}
+html.nui #app>.ncard .collect{height:auto;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:5px 8px 6px;border-radius:12px;background:var(--green);box-shadow:0 3px 0 var(--green-d)}
+html.nui #app>.ncard .collect::before{content:"Collect";font-family:Bungee,var(--font);font-size:15px;line-height:1.1;letter-spacing:.4px;color:#fff;text-transform:uppercase}
+html.nui #app>.ncard .collect:active{transform:translateY(3px);box-shadow:none}
+html.nui #app>.ncard .collect .amt{flex:none;background:none;padding:0;gap:4px;justify-content:center;font-size:12px;font-weight:900;color:#E9FFD9}
+html.nui #app>.ncard .collect .amt>.coin,html.nui #app>.ncard .collect #cbtn{display:none}
+html.nui #app>.ncard .collect .amtw{display:flex;flex-direction:column;align-items:center;line-height:1.1}html.nui #app>.ncard .collect #camt::before{content:"$"}
+html.nui #app>.ncard .collect #csafe{font-weight:800;font-size:10px;opacity:.85;white-space:nowrap}
+html.nui.dark #app>.ncard{background:#1E2526;border-color:#3A4546;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 html.nui #app:has(#panel.npile) .pllbl{display:none!important}
-html.nui #panel.npile .lines>span:nth-child(3n+1),html.nui #panel.npile .lines>span:nth-child(3n+2){color:#5E564C}
-html.nui #panel.npile .lines>span:nth-child(3n){white-space:nowrap}
-html.nui #panel.npile .lines .g:nth-child(3n){color:#22801A}html.nui #panel.npile .lines .k:nth-child(3n){color:#2B2422}html.nui #panel.npile .lines .r:nth-child(3n){color:#C7372E}html.nui #panel.npile .lines .gl:nth-child(3n){color:#B07A10}html.nui #panel.npile .lines .cl:nth-child(3n){color:#1C6E8C}
-html.nui.dark #panel.npile .lines>span:nth-child(3n+1),html.nui.dark #panel.npile .lines>span:nth-child(3n+2){color:#C9CFCB}
-html.nui.dark #panel.npile .lines .g:nth-child(3n){color:#6FD35A}html.nui.dark #panel.npile .lines .k:nth-child(3n){color:#fff}html.nui.dark #panel.npile .lines .r:nth-child(3n){color:#FF7A6B}html.nui.dark #panel.npile .lines .gl:nth-child(3n){color:#F0B83A}html.nui.dark #panel.npile .lines .cl:nth-child(3n){color:#4CC3E0}
-html.nui #panel.npile .lines .gwrow{grid-column:1/-1}
+html.nui #app>.ncard .lines>span:nth-child(3n+1),html.nui #app>.ncard .lines>span:nth-child(3n+2){color:#5E564C}
+html.nui #app>.ncard .lines>span:nth-child(3n){white-space:nowrap}
+html.nui #app>.ncard .lines .g:nth-child(3n){color:#22801A}html.nui #app>.ncard .lines .k:nth-child(3n){color:#2B2422}html.nui #app>.ncard .lines .r:nth-child(3n){color:#C7372E}html.nui #app>.ncard .lines .gl:nth-child(3n){color:#B07A10}html.nui #app>.ncard .lines .cl:nth-child(3n){color:#1C6E8C}
+html.nui.dark #app>.ncard .lines>span:nth-child(3n+1),html.nui.dark #app>.ncard .lines>span:nth-child(3n+2){color:#C9CFCB}
+html.nui.dark #app>.ncard .lines .g:nth-child(3n){color:#6FD35A}html.nui.dark #app>.ncard .lines .k:nth-child(3n){color:#fff}html.nui.dark #app>.ncard .lines .r:nth-child(3n){color:#FF7A6B}html.nui.dark #app>.ncard .lines .gl:nth-child(3n){color:#F0B83A}html.nui.dark #app>.ncard .lines .cl:nth-child(3n){color:#4CC3E0}
+html.nui #app>.ncard .lines .gwrow{grid-column:1/-1}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2612,7 +2612,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121208,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121209,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2985,7 +2985,7 @@ if(NUI){const pn=$('panel');let x0=null,y0=0,sw=false;
  pn.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&canStep()){sw=true;slideStep(dx<0?1:-1)}});
  pn.addEventListener('pointercancel',()=>{x0=null});
  pn.addEventListener('click',e=>{if(sw){sw=false;e.stopPropagation();e.preventDefault()}},true)}
-try{const pn=$('panel'),nav=document.querySelector('.bnav'),pv=()=>{stage.style.setProperty('--pov',((pn.classList.contains('npile')?0:pn.offsetHeight)+(nav?nav.offsetHeight:0))+'px');$('app').style.setProperty('--stt',stage.offsetTop+'px');$('app').style.setProperty('--navh',(nav?nav.offsetHeight:0)+'px');try{fitName()}catch(_){};placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
+try{const pn=$('panel'),nav=document.querySelector('.bnav'),pv=()=>{stage.style.setProperty('--pov',((pn.classList.contains('npile')?0:pn.offsetHeight)+(nav?nav.offsetHeight:0))+'px');$('app').style.setProperty('--stt',stage.offsetTop+'px');nvH();try{fitName()}catch(_){};placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
  const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
  const key=w+'x'+hh+'p'+pv+(WIDEQ.matches?'w':'')+c.dataset.w;if(key===bgKey)return;bgKey=key;
@@ -3057,7 +3057,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
    <div class="rounds"><span class="rhid" hidden><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
    <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></span></div>`;
   panel.innerHTML=bizPanelHTML(o);if(NUI)panel.insertAdjacentHTML('afterbegin',nuiActs(o))}
- panel.classList.toggle('npile',!!(NUI&&o&&!o.busy&&B[o.bid].rate>0));if(panel.classList.contains('npile')){const c=document.createElement('div');c.className='ncard';const l=panel.querySelector('.lines'),k=panel.querySelector('.collect');if(l)c.appendChild(l);if(k)c.appendChild(k);panel.appendChild(c)}
+ panel.classList.toggle('npile',!!(NUI&&o&&!o.busy&&B[o.bid].rate>0));document.querySelectorAll('#app>.ncard').forEach(e=>e.remove());if(panel.classList.contains('npile')){const c=document.createElement('div');c.className='ncard';const l=panel.querySelector('.lines'),k=panel.querySelector('.collect');if(l)c.appendChild(l);if(k)c.appendChild(k);$('app').appendChild(c);try{nvH()}catch(_){}}
  {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;nuiDockToggle();layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
 function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nupg');if(u){const x=st(o),c=canPay(b,x.up);if(u.classList.contains('can')!==c)u.classList.toggle('can',c);const pp=$('nupp');if(pp)pp.textContent=nuiUpPct(b,x)+'%'}const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngild');if(g){const h=(s.gold||0)<gildCost(b);if(g.hidden!==h)g.hidden=h}}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
@@ -3651,6 +3651,8 @@ function fitTools(){const t=document.querySelector('.tools');if(!t||WIDEQ.matche
  while(t.scrollHeight>room&&sz>24&&n++<24){sz-=1;stage.style.setProperty('--tsz',sz+'px')}}
 // shrink the panel's business name until both lines fit
 try{document.fonts&&document.fonts.ready.then(()=>{try{fitName()}catch(_){}})}catch(_){}
+function nvH(){const a=$('app'),n=document.querySelector('.bnav');if(a&&n)a.style.setProperty('--navh',Math.max(0,a.clientHeight-n.offsetTop)+'px')}
+if(NUI)setTimeout(()=>{try{const ro=new ResizeObserver(()=>nvH());ro.observe($('app'));ro.observe(stage);const n=document.querySelector('.bnav');if(n)ro.observe(n,{box:'border-box'});addEventListener('resize',nvH);document.fonts&&document.fonts.ready.then(nvH)}catch(_){}},0); // keep the details card above the bar whenever the bar or the screen changes size
 function fitName(){if(NUI){const h=document.querySelector('#panel.npile h2');if(h){let f=26;h.style.setProperty('font-size',f+'px','important');const lh=()=>parseFloat(getComputedStyle(h).lineHeight)||f*1.05;while(f>15&&h.offsetHeight>lh()*2.3){f--;h.style.setProperty('font-size',f+'px','important')}}return}document.querySelectorAll('#panel h2.h2l').forEach(h=>{h.style.fontSize='';const ls=h.querySelectorAll('.nl');if(!ls.length)return;
  // measured on screen (getBoundingClientRect), so it works the same whether or not the browser scales the card
  const cs=getComputedStyle(h),r=h.getBoundingClientRect(),k=h.offsetWidth?r.width/h.offsetWidth:1,room=(h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*k;
