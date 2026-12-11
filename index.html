@@ -431,19 +431,19 @@ html.nui .dim .dlg:not(:has(.rglow)){background:#F3EEE2;border:6px solid #fff;bo
 html.nui .dim .dlg:not(:has(.rglow)) h3{color:#2B2422;font-size:clamp(17px,5vw,21px);padding:14px 12px 4px;letter-spacing:.2px}
 html.nui .dim .dlg:not(:has(.rglow)) .body{background:transparent;padding:10px 12px 14px}
 html.nui .dim .dlg:not(:has(.rglow)) p.s{color:#8A847B}
-html.nui .dim .dlg .btns{gap:10px}
-html.nui .dim .dlg .btns button{border-radius:14px;padding:13px 8px;font-size:clamp(15px,4.6vw,18px);letter-spacing:.04em}
-html.nui .dim .dlg .btns .yes{background:var(--green);box-shadow:0 3px 0 #1F6B0E}
-html.nui .dim .dlg .btns .no{background:#E4DED0;color:#2B2422;box-shadow:0 3px 0 #C4BCA8}
-html.nui .dim .dlg .btns .ok{box-shadow:0 3px 0 #1F5F86}
-html.nui .dim .dlg .btns button:active{transform:translateY(3px);box-shadow:none}
-html.nui .dim .dlg .btns .yes:disabled{background:#BDBDB6;box-shadow:0 3px 0 #9C9C95}
+html.nui .dim .dlg .btns,html.nui .gmsg .btns{gap:10px}
+html.nui .dim .dlg .btns button,html.nui .gmsg .btns button{border-radius:14px;padding:13px 8px;font-size:clamp(15px,4.6vw,18px);letter-spacing:.04em}
+html.nui .dim .dlg .btns .yes,html.nui .gmsg .btns .yes{background:var(--green);box-shadow:0 3px 0 #1F6B0E}
+html.nui .dim .dlg .btns .no,html.nui .gmsg .btns .no{background:#E4DED0;color:#2B2422;box-shadow:0 3px 0 #C4BCA8}
+html.nui .dim .dlg .btns .ok,html.nui .gmsg .btns .ok{box-shadow:0 3px 0 #1F5F86}
+html.nui .dim .dlg .btns button:active,html.nui .gmsg .btns button:active{transform:translateY(3px);box-shadow:none}
+html.nui .dim .dlg .btns .yes:disabled,html.nui .gmsg .btns .yes:disabled{background:#BDBDB6;box-shadow:0 3px 0 #9C9C95}
 html.nui.dark .dim .dlg:not(:has(.rglow)){background:#1E2526;border-color:#3A4546}
 html.nui.dark .dim .dlg:not(:has(.rglow)) h3{color:#ECEFE9}
 html.nui.dark .dim .dlg:not(:has(.rglow)) .body{background:transparent;color:#ECEFE9}
 html.nui.dark .dim .dlg:not(:has(.rglow)) p.s{color:#9AA39D}
-html.nui.dark .dim .dlg .btns .no{background:#2C3536;color:#ECEFE9;box-shadow:0 3px 0 #11171A}
-html.nui.dark .dim .dlg .btns .yes:disabled{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
+html.nui.dark .dim .dlg .btns .no,html.nui.dark .gmsg .btns .no{background:#2C3536;color:#ECEFE9;box-shadow:0 3px 0 #11171A}
+html.nui.dark .dim .dlg .btns .yes:disabled,html.nui.dark .gmsg .btns .yes:disabled{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
 /* the sell card (For Sale sign) in the same card style */
 html.nui .lst{background:#F3EEE2;border:6px solid #fff;border-radius:26px}
 html.nui .lst .lbd h4{font-family:Bungee,var(--font);font-weight:400;font-size:19px;letter-spacing:.2px}
@@ -506,6 +506,28 @@ html.nui .stinf .pr{font-family:Bungee,var(--font);font-size:20px;display:flex;f
 html.nui .stinf .pr>span{display:inline-flex;align-items:center;gap:6px}html.nui .stinf .pr svg{width:20px;height:20px}
 html.nui .stinf .pr small{font-family:var(--font);font-weight:800;font-size:11px;opacity:.7}
 html.nui.dark .stinf .pki{background:#2B3536}html.nui.dark .stinf i{background:#24391C;color:#8BE04E}
+/* Message card (new layout): cream header and tan panel in a white rim, using the pop-up buttons */
+.gmsg{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:24px;background:rgba(14,18,20,.55);animation:gmfade .2s ease-out both}
+.gmsg.out{animation:gmfadeout .18s ease-in forwards}
+.gm-card{position:relative;width:min(340px,100%);padding:8px;border-radius:30px;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4);margin-top:44px;animation:gmpop .42s cubic-bezier(.2,1.5,.4,1) both}
+.gm-hd{position:relative;border-radius:22px 22px 0 0;padding:54px 30px 16px;background:#F5F0E3;text-align:center;box-shadow:0 4px 0 rgba(120,100,60,.14);z-index:1}
+.gm-hd::before,.gm-hd::after{content:"";position:absolute;top:0;width:30px;height:30px;background:#fff;pointer-events:none}
+.gm-hd::before{left:0;border-radius:0 0 30px 0}.gm-hd::after{right:0;border-radius:0 0 0 30px}
+.gm-hd h3{margin:0;font-family:Bungee,var(--font);font-weight:400;font-size:23px;line-height:1.12;letter-spacing:.3px;color:#2E2838;text-wrap:balance}
+.gmsg.bad .gm-hd h3{color:#C7372E}
+.gm-bd{border-radius:0 0 22px 22px;padding:20px 16px 16px;background:#E3D096;text-align:center}
+.gm-bd p{margin:0 4px 18px;font-weight:800;font-size:17px;line-height:1.35;color:#2B2422;text-wrap:pretty}
+.gm-ic{position:absolute;left:50%;top:-48px;transform:translateX(-50%);z-index:2;width:96px;height:96px;display:grid;place-items:center}
+.gm-ic img.ic{width:96px;height:96px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18)) drop-shadow(0 8px 10px rgba(0,0,0,.25));animation:gmic .6s .12s cubic-bezier(.2,1.8,.4,1) both}
+.gmsg .btns button{white-space:nowrap}.gmsg .btns button:focus{outline:none}.gmsg .btns button:focus-visible{outline:3px solid #2B2422;outline-offset:2px}
+html.nui.dark .gm-card{background:#3A4546}
+html.nui.dark .gm-hd{background:#2A3334;box-shadow:0 4px 0 rgba(0,0,0,.2)}html.nui.dark .gm-hd::before,html.nui.dark .gm-hd::after{background:#3A4546}
+html.nui.dark .gm-hd h3{color:#ECEFE9}html.nui.dark .gmsg.bad .gm-hd h3{color:#FF7A6B}
+html.nui.dark .gm-bd{background:#1E2526}html.nui.dark .gm-bd p{color:#ECEFE9}
+@keyframes gmfade{from{opacity:0}}@keyframes gmfadeout{to{opacity:0}}
+@keyframes gmpop{0%{opacity:0;transform:scale(.6) translateY(30px)}60%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes gmic{0%{transform:scale(0) rotate(-25deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.gmsg,.gm-card,.gm-ic img.ic{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2492,7 +2514,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121203,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121205,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2685,7 +2707,23 @@ const tapCut=o=>Math.max(1300,o.total*.005);
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let plotSel=null; // when set, the main screen is showing an empty plot in a new world instead of a business
 const cur=()=>{if(plotSel!=null&&(s.world|0))return null;const o=s.owned[s.cur];return o&&B[o.bid].w===(s.world|0)?o:null};
-function toast(m,c){const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;$('toasts').appendChild(t);setTimeout(()=>t.remove(),2600)}
+// new layout: messages become a glossy card you dismiss (or act on), one at a time
+const TST_IC=[[/crystal|vault|quiz/i,'tcry'],[/gold/i,'gild'],[/rich list|trillionaire/i,'mtrophy'],[/is open!|welcome to|unlocked in|travel there/i,'map'],[/goals?|business book/i,'book'],[/double taps/i,'ptap'],[/crew/i,'pcrew'],[/clean record/i,'pclean'],[/jail|police|community service|sentence/i,'pjail'],[/manager|training|shift/i,'pmgr'],[/boost|income for|income active/i,'boost'],[/level \d|now level/i,'up'],[/open for business|businesses unlocked/i,'biz'],[/gift/i,'gift'],[/deal/i,'deals'],[/plot|land/i,'forsale'],[/added$/i,'wallet'],[/collected|cash|sold|need \$|\$/i,'tcash']];
+const GM_TTL={tcry:'Crystals!',gild:'Gold!',mtrophy:'Rich list',map:'New island!',book:'Goals',ptap:'Double taps!',pcrew:"Builder's crew",pclean:'Clean record',pjail:'Jail',pmgr:'Your manager',boost:'Boost on!',up:'Level up!',biz:'Open for business!',gift:'Free gift',deals:'Deals',forsale:'Land',wallet:'Added to wallet',tcash:'Cha-ching!'};
+// a button that takes you where the message points
+const GM_GO=[[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
+let gmNow=null,gmWait=[];
+function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function gmMsg(m,c){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
+ if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||''};
+ if(!gmNow)return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
+function gmShow(it){const{m,c}=it,k=(TST_IC.find(([r])=>r.test(m))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
+ const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=c==='bad'?null:GM_GO.find(([r])=>r.test(m));
+ const d=document.createElement('div');d.className='gmsg '+(c||'neu');d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${go[1]}">${go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
+ d.querySelector('h3').textContent=h1;d.querySelector('p').textContent=h2;gmNow={m,el:d};
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vib&&vib(8);d.classList.add('out');setTimeout(()=>{d.remove();gmNow=null;const n=gmWait.shift();if(n)gmShow(n)},b.dataset.act?0:180)});
+ document.body.appendChild(d);vib&&vib(c==='bad'?[30,40,30]:12)}
 function goldFx(n){const c=document.querySelector('#panel .collect')||stage,r=c.getBoundingClientRect(),t=$('goldT'),tr=t&&!t.hidden?t.getBoundingClientRect():null;floaty(r.left+r.width*.35,r.top,'+'+n+' gold','#F5B946');
  if(tr)for(let k=0;k<Math.min(8,2+n);k++){const f=document.createElement('i');f.className='gfly';f.style.left=(r.left+r.width*.3+k*6)+'px';f.style.top=r.top+'px';document.body.appendChild(f);
   const an=f.animate?.([{transform:'translate(0,0)'},{transform:`translate(${tr.left+tr.width/2-r.left-r.width*.3-k*6}px,${tr.top+10-r.top}px) scale(.7)`}],{duration:600+k*60,easing:'cubic-bezier(.5,-.3,.6,1)'});if(an)an.onfinish=()=>f.remove();else setTimeout(()=>f.remove(),700)}
