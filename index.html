@@ -331,7 +331,6 @@ html.nui .sheet.drawer.nd .sheet-b{background:#F3EEE2;padding-bottom:calc(10px +
 html.nui.dark .sheet.drawer.nd .sheet-in,html.nui.dark .sheet.drawer.nd .sheet-h,html.nui.dark .sheet.drawer.nd .sheet-b{background:#14191A}
 html.nui.dark .sheet.drawer.nd .sheet-h{border-bottom-color:#2B3637}html.nui.dark .sheet.drawer.nd .sheet-h h3{color:#fff}html.nui.dark .sheet.drawer.nd .sheet-h:before{background:#4A5557}
 html.nui.dark .sheet.drawer.nd .dav{background:#2B3637;box-shadow:none}html.nui.dark .sheet.drawer.nd .sheet-h button[data-act=close]{background:#2B3637}html.nui.dark .sheet.drawer.nd .sheet-h button[data-act=close] svg{stroke:#fff}
-html.nui.dark .st-pack h4{color:#14191A} /* crystal pack numbers stayed white on the white cards at night */
 html.nui .sheet.drawer .sheet-in,html.nui .sheet.drawer.nd .sheet-in{max-height:calc(100% - env(safe-area-inset-top,0px) - 66px)} /* up to just under the To spend purse; each drawer shows your money itself */
 html.nui .sheet.nsale .shopbal{display:none} /* For Sale: no cash/crystals strip or Collect All; the header shows your money */
 /* the "to spend" purse that drops in over the buy pop-up */
@@ -361,6 +360,29 @@ html.nui .sheet.drawer.nd:not(.nperks) .sheet-in{height:calc(100% - env(safe-are
 html.nui .sheet.drawer.nd .sheet-b{flex:1 1 auto}
 html.nui .sheet.nemp .shopbal .sbal{display:none} /* Your Empire: the purse shows your money; keep only Collect All at the bottom */
 html.nui .sheet.nemp .shopbal.bot{grid-template-columns:1fr}
+/* Store: the purse shows your money, so no money strip; tabs in the same underline style as Businesses / Causes */
+html.nui .sheet.drawer.nd .shopbal:not(.bot){display:none}
+html.nui .sheet.drawer.nd .sr-tabs{display:flex;gap:0;padding:0;margin:0;background:none;border-bottom:1px solid #E2DACA}
+html.nui .sheet.drawer.nd .sr-tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 2px 9px;background:none!important;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:#8A938F;font-family:var(--font);font-weight:800;font-size:13px;text-transform:none;letter-spacing:0;box-shadow:none;white-space:nowrap}
+html.nui .sheet.drawer.nd .sr-tabs button.on{color:#14191A;border-bottom-color:var(--lime)}
+html.nui .sheet.drawer.nd .sr-tabs button img.ic{width:26px;height:26px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+html.nui .sheet.drawer.nd .sr-tabs button:not(.on) img.ic{opacity:.75}
+html.nui.dark .sheet.drawer.nd .sr-tabs{border-bottom-color:#2B3637}html.nui.dark .sheet.drawer.nd .sr-tabs button{color:#7F8A86}html.nui.dark .sheet.drawer.nd .sr-tabs button.on{color:#ECEFE9}
+/* crystal packs: cream cards like the Empire tiles, new gem art, Bungee numbers; day and night */
+html.nui .st-grid{gap:12px;padding:14px}
+html.nui .st-pack{background:#FBF8F1;border:5px solid #fff;border-radius:20px;box-shadow:0 4px 14px rgba(43,36,34,.14);padding:14px 10px 10px;gap:4px}
+html.nui .st-pack .gm{height:78px;align-items:center}
+html.nui .st-pack .gm img{max-height:78px;max-width:96px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+html.nui .st-pack h4{font-family:Bungee,var(--font);font-weight:400;font-size:24px;color:#2B2422;letter-spacing:.3px}
+html.nui .st-pack h4 small{font-family:var(--font);font-weight:800;color:#8A847B;font-size:11.5px;letter-spacing:0}
+html.nui .st-pack .rib{border-radius:9px;top:-12px;font-family:Bungee,var(--font);font-weight:400;font-size:10.5px;letter-spacing:.2px}
+html.nui .st-pack .st-buy{border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:15px;letter-spacing:.3px;box-shadow:0 3px 0 #1F6B0E}
+html.nui .st-pack .st-buy.off{box-shadow:0 3px 0 #9C9C95}
+html.nui .st-rate{border-radius:16px;margin:14px 14px 2px}
+html.nui.dark .st-pack{background:#1E2526;border-color:#2C3536;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+html.nui.dark .st-pack h4{color:#ECEFE9}html.nui.dark .st-pack h4 small{color:#9AA39D}
+html.nui.dark .st-pack .st-buy.off{background:#3A4546;color:#9AA39D;box-shadow:0 3px 0 #11171A}
+html.nui.dark .st-rate{background:#0B0F10}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2347,7 +2369,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121188,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121190,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2995,7 +3017,7 @@ function dialog(title,body,btns,kind){ovKind=kind||'dlg';ovl.innerHTML=`<div cla
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
 const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;const [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;const [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
@@ -5907,16 +5929,16 @@ const stLine=(v,min)=>stFull(v)?'Wallet full':ST_GEM_UP[v]&&stCount(v)?`${stCoun
 const stMins=min=>{min=Math.round(min);return min>=60?(min%60?`${Math.floor(min/60)}h ${min%60}m`:`${min/60}h`):min+'m'};
 const gemStack=n=>(n>=250?PICON.gems:'')+PICON.gems+(n>=80?PICON.gems:'');
 function storeBody(){
- const tabs=`<div class="sr-tabs"><button data-act="storetab" data-v="gems" class="${storeTab==='gems'?'on':''}">Crystals</button><button data-act="storetab" data-v="perks" class="${storeTab==='perks'?'on':''}">Perks</button><button data-act="storetab" data-v="real" class="${storeTab==='real'?'on':''}">Real money</button></div>`;
+ const ti=k=>NUI?UIC(k):'',tabs=`<div class="sr-tabs"><button data-act="storetab" data-v="gems" class="${storeTab==='gems'?'on':''}">${ti('tcry')}Crystals</button><button data-act="storetab" data-v="perks" class="${storeTab==='perks'?'on':''}">${ti('tperk')}Perks</button><button data-act="storetab" data-v="real" class="${storeTab==='real'?'on':''}">${ti('tcash')}Real money</button></div>`;
  const rate=`<div class="st-rate">${PICON.gems}<div><b>1 crystal = <em class="num">${$m(stCost(ST_RATE))}</em></b><small>Prices grow with your income, so they're just as steep at every stage.</small></div></div>`;
  if(storeTab==='gems')return tabs+rate+`<div class="st-grid">${ST_PACKS.map(([n,bon,tag],i)=>{const c=stPrice('g'+i,n*ST_RATE),got=n+Math.round(n*bon/100);
-  return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
+  return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
   <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
   <p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
  if(storeTab==='perks')return tabs+ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
   return`<div class="st-perk">${k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
   `<p class="st-note">Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
- return tabs+`<div class="st-soon">Coming with the app: crystal packs for real money. These prices are a preview and can't be bought yet.</div><div class="st-grid st-real">${ST_REAL.map(([n,p],i)=>`<div class="st-pack">${i===3?'<span class="rib best">BEST VALUE</span>':''}<div class="gm">${gemStack(n>=1200?1000:n>=550?250:25)}</div><h4 class="num">${n.toLocaleString('en-US')}<small>crystals</small></h4><button class="st-buy off">${p}<small>In the app</small></button></div>`).join('')}</div>`}
+ return tabs+`<div class="st-soon">Coming with the app: crystal packs for real money. These prices are a preview and can't be bought yet.</div><div class="st-grid st-real">${ST_REAL.map(([n,p],i)=>`<div class="st-pack">${i===3?'<span class="rib best">BEST VALUE</span>':''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n>=1200?1000:n>=550?250:25)}</div><h4 class="num">${n.toLocaleString('en-US')}<small>crystals</small></h4><button class="st-buy off">${p}<small>In the app</small></button></div>`).join('')}</div>`}
 function openStore(){if(!storeOpen()){sheet('Store',storeLocked(),'store');return addBal()}s.storeSeen=true;stTag();sheet('Store',storeBody(),'store');addBal()}
 function stItem(v){if(v[0]==='g'&&v.length===2){const[n,bon]=ST_PACKS[+v[1]];return{n:`${n+Math.round(n*bon/100)} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n+Math.round(n*bon/100);gemLog(n+Math.round(n*bon/100),'Bought with cash')}}}
  const p=ST_PERKS.find(x=>x[0]===v);if(!p)return null;return{n:p[2],min:pMin(v,p[1]),give:()=>{if(v==='mgr8')s.perks.mgr.push(8);else s.perks[v]=(s.perks[v]||0)+1}}}
