@@ -265,7 +265,7 @@ html.nui #stage .rside #dealBtn{width:86px!important;height:auto!important;left:
 html.nui #stage .rside .nupg,html.nui #stage .rside .ngild{position:relative;top:auto;right:auto}
 html.nui #stage .rside img.ic,html.nui #stage .rside .nupg img.ic,html.nui #stage .rside .ngild img.ic{width:40px;height:40px}
 html.nui #stage .rside b.lb{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:nowrap;margin-top:-3px;font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:0;text-transform:uppercase;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:1px 1px 0 #000,2px 2px 0 #000;position:static;background:none;padding:0;width:auto;height:auto;border:0}
-html.nui #stage .rside #mtTool .mtav{width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 50% 35%,#FFE79A,#E9A92B);box-shadow:0 0 0 2px #14191A,0 3px 0 2px #14191A;overflow:hidden;display:block}html.nui #stage .rside #mtTool .mtav img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.25);transform-origin:50% 20%}html.nui #stage .rside #mtTool:active .mtav{transform:translateY(2px)}html.nui #stage .rside #mtTool b.lb{color:#FFD35A;margin-top:3px}html.nui #stage .rside #mtTool .dot{position:absolute;top:-2px;right:20px;width:14px;height:14px;border-radius:50%;background:#FF4D3D;border:2px solid #fff}html.nui #stage .rside #mtTool .dot[hidden]{display:none}
+html.nui #stage .rside #mtTool img.mth{width:46px;height:46px;filter:drop-shadow(0 2px 0 #14191A) drop-shadow(0 3px 3px rgba(0,0,0,.3))}html.nui #stage .rside #mtTool:active img.mth{transform:translateY(2px)}html.nui #stage .rside #mtTool b.lb{color:#FFD35A}html.nui #stage .rside #mtTool .dot{position:absolute;top:-2px;right:20px;width:14px;height:14px;border-radius:50%;background:#FF4D3D;border:2px solid #fff}html.nui #stage .rside #mtTool .dot[hidden]{display:none}
 html.nui #stage .rside #dailyTool b.lb{color:#FF9AD5}html.nui #stage .rside #dealBtn b.lb{color:#9BF0B0}
 html.nui #stage .rside #dailyTool{animation:nuibob 1.8s ease-in-out infinite}
 html.nui #stage .rside #dailyTool img.ic{filter:drop-shadow(0 0 6px #FF5DB8) drop-shadow(0 0 10px #FF5DB8AA) drop-shadow(0 3px 2px rgba(0,0,0,.3))}
@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121232,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121233,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3120,7 +3120,7 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
  slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true});
  const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[T.querySelector('[data-act=free]'),'Gift'],[T.querySelector('[data-act=boost]'),'Boost'],[$('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)});
   // Mr Tycoon on the main screen: tap him for advice on what to do next
-  rs.insertAdjacentHTML('beforeend','<button type="button" id="mtTool" data-mact="advise" aria-label="Ask Mr Tycoon"><span class="mtav"><img src="mentor/n.webp" alt=""></span><i class="dot" hidden></i><b class="lb">Advice</b></button>')}
+  rs.insertAdjacentHTML('beforeend','<button type="button" id="mtTool" data-mact="advise" aria-label="Ask Mr Tycoon"><img class="ic mth" src="img/ui/mthead.webp" alt=""><i class="dot" hidden></i><b class="lb">Mentor</b></button>')}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
 function nuiWorldBadge(){const mb=document.querySelector('.lside .mapbtn');if(!mb)return;const w=s.world|0;if(mb.dataset.w==w)return;mb.dataset.w=w;const im=mb.querySelector('img.ic');if(im)im.src=`img/ui/w${w}.webp`;const l=mb.querySelector('b.lb');if(l)l.textContent=WN[w];mb.setAttribute('aria-label',`${WN[w]}: open the map`)}
