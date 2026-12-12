@@ -5142,7 +5142,10 @@ const Mentor=(()=>{
    if(best&&sc(best)>sc(cashL[0])*1.5&&best.gain*(cashL[0].cost/inc)>cashL[0].gain*H){best.cur='cash';best.need='save';best.vs=cashL[0];cashL.unshift(best)}}
   return dealL.concat(goldL,cashL,gemL).slice(0,3)}
  // nothing worth buying yet: something useful to do instead (each points at where to tap)
- function todo(){const t=now(),full=!mgrOn()&&s.owned.find(o=>B[o.bid].rate>0&&!o.busy&&o.stored>=st(o).hold*.999);
+ function todo(){const t=now(),vn=typeof Vault!=='undefined'&&Vault.count?Vault.count():0,tap=sel=>()=>{const e=document.querySelector(sel);if(e)e.click();else hint(sel)};
+  if(vn)return{t:`You've got ${vn===1?'a reward':vn+' rewards'} waiting in the Net Worth Vault. Go and claim ${vn===1?'it':'them'}.`,e:'happy',go:tap('[data-act=vault]')};
+  if(s.chestAt<=t&&document.querySelector('[data-act=chest]'))return{t:`The treasure chest is open, with about ${$m(Math.max(500,income()*15))} inside. Grab it.`,e:'happy',go:tap('[data-act=chest]')};
+  const full=!mgrOn()&&s.owned.find(o=>B[o.bid].rate>0&&!o.busy&&o.stored>=st(o).hold*.999);
   if(full)return{t:`${B[full.bid].name} is full and has stopped earning. Collect it so it starts again.`,e:'worried',go:()=>{const i=s.owned.indexOf(full);if(i>=0){if((B[full.bid].w|0)!==(s.world|0)&&worldOpen(B[full.bid].w|0))travel(B[full.bid].w|0);s.cur=s.owned.indexOf(full);save();upd();hint(document.getElementById('pltap')?'#pltap':'#panel .collect')}}};
   if(!boostOn()&&!(s.boostReady>t)&&document.querySelector('[data-act=boost]'))return{t:"Your boost is ready. Fire it up and everything earns double for 3 minutes.",e:'wink',go:()=>hint('[data-act=boost]')};
   if(!(s.freeAt>t)&&document.querySelector('[data-act=free]'))return{t:"There's a free gift waiting for you. Go and grab it.",e:'happy',go:()=>hint('[data-act=free]')};
@@ -5204,7 +5207,8 @@ const Mentor=(()=>{
    else if(auto)return false;
    else{e='thinking';page="Nothing to do right now, boss. Keep collecting, and I'll tell you the moment there's a good move."}}
   m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
-  show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?(bt?[{l:'Show me',a:go},{l:bt.l,p:1,a:bt.a}]:[{l:'Later'},{l:'Show me',p:1,a:go}]):null});return true}
+  show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?(bt?[{l:'Show me',a:go},{l:bt.l,p:1,a:bt.a}]:[{l:'Later',a:later},{l:'Show me',p:1,a:go}]):null});return true}
+ function later(){setTimeout(()=>{if(document.getElementById('mentor'))return;const td=todo();if(td){M().todoAt=Date.now();show({id:'plan2',pages:[`Fair enough. In the meantime: ${td.t.charAt(0).toLowerCase()+td.t.slice(1)}`],e:td.e||'wink',ruleTag:'WHILE YOU WAIT',btns:[{l:'No thanks'},{l:'Show me',p:1,a:td.go}]})}else tipNow()},450)}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
  function planCheck(){const m=M(),t=Date.now();
   // you just bought or upgraded something yourself: give you room to think
