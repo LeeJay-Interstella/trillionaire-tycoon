@@ -578,8 +578,8 @@ html.nui #column{transition:transform .1s;transform-origin:bottom}html.nui #colu
 .plb{position:fixed;z-index:60;pointer-events:none;width:40px;height:40px}.plb img.ic{width:40px;height:40px}
 .plb.cn{width:26px;height:26px;margin:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3A8,#FFD23F 45%,#E8A50C);border:3px solid #B9650A}
 /* map button bottom right; the right-hand buttons stack up from just above it, evenly spaced */
-html.nui #stage .lside{left:auto;right:6px;top:auto;bottom:40px}
-html.nui #stage .rside{top:auto;bottom:112px;gap:14px;flex-direction:column-reverse;flex-wrap:wrap-reverse;max-height:calc(100% - 142px)}
+html.nui #stage .lside{left:auto;right:6px;top:auto;bottom:14px}
+html.nui #stage .rside{top:auto;bottom:82px;gap:14px;flex-direction:column-reverse;flex-wrap:wrap-reverse;max-height:calc(100% - 142px)}
 @media (prefers-reduced-motion:reduce){html.nui .plhand{animation:none}html.nui #column{transition:none}}
 /* Floating name tag, stacked: the tier and level badges with the info button, then the name (two lines at most), then the stats */
 html.nui #panel.npile{padding:0 98px!important;align-items:center}
@@ -608,7 +608,7 @@ html.nui .bi-r b{font-family:Bungee,var(--font);font-weight:400;font-size:16px;c
 html.nui .bi-r b.g{color:#22801A}html.nui .bi-r b.r{color:#C7372E}html.nui .bi-r b.gl{color:#B07A10}html.nui .bi-r b.cl{color:#1C6E8C}
 html.nui.dark .bi-r{background:rgba(255,255,255,.06);color:#9AA39D}html.nui.dark .bi-r b{color:#ECEFE9}html.nui.dark .bi-r b.g{color:#6FD35A}html.nui.dark .bi-r b.r{color:#FF7A6B}html.nui.dark .bi-r b.gl{color:#F0B83A}html.nui.dark .bi-r b.cl{color:#4CC3E0}
 /* the earning details as a small card under the building: label : value rows */
-html.nui #app>.ncard{position:absolute;left:50%;bottom:calc(var(--navh,60px) + 12px);transform:translateX(-50%);z-index:5;width:max-content;min-width:170px;max-width:calc(100% - 180px);padding:10px 12px 12px;border-radius:18px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 4px 12px rgba(43,36,34,.18);pointer-events:auto;box-sizing:border-box}
+html.nui #app>.ncard{position:absolute;left:50%;bottom:calc(var(--navh,60px) + 14px);transform:translateX(-50%);z-index:5;width:max-content;min-width:170px;max-width:calc(100% - 180px);padding:10px 12px 12px;border-radius:18px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 4px 12px rgba(43,36,34,.18);pointer-events:auto;box-sizing:border-box}
 html.nui #app>.ncard .lines{display:grid;grid-template-columns:auto auto auto;justify-content:start;column-gap:6px;font-size:12.5px;line-height:1.45;font-weight:800;text-align:left;margin:0 0 9px}
 html.nui #app>.ncard .lines>span{text-align:left;white-space:nowrap}
 html.nui #app>.ncard .collect{height:auto;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:5px 8px 6px;border-radius:12px;background:var(--green);box-shadow:0 3px 0 var(--green-d)}
@@ -2612,7 +2612,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121210,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121211,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3003,8 +3003,8 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  const sc=Math.max(w/VWc,hh/VHc),ox=w/2,oy=(hh-VHc*sc)/2-VY*sc;
  BW=NUI?Math.round(Math.min(78,Math.max(54,w*.19))):Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
- VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',(NUI?26:Math.round(hh*.04))+'px');
- try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-26-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
+ VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',(NUI?14:Math.round(hh*.04))+'px');
+ try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-14-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
