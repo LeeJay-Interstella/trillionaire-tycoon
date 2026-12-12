@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121233,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121234,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5160,20 +5160,15 @@ const Mentor=(()=>{
   if(x.k==='gild')return`${lead} It costs ${cost} and doubles what it earns forever: ${$m(x.gain)} more a minute.`;
   if(x.cur==='gems')return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, for good.`;
   return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute. It pays for itself in about ${dur(x.be*60)}.`}
- function advise(auto){const L=picks(),h=horizon(),m=M(),top=L[0],pages=[];let e='thinking';
-  if(top){e=top.need==='save'?'thinking':'wink';pages.push(say(top,true));const nx=L.slice(1);
-   if(nx.length)pages.push(`Then: ${nx.map(x=>x.need==='save'?`save for ${mvShort(x)}`:mvShort(x)).join(', then ')}.`)}
-  const td=(!top||top.need==='save')?todo():null;
-  if(!top&&td){if(auto&&Date.now()-(m.todoAt||0)<12*6e4)return false;m.todoAt=Date.now();e=td.e;pages.push(`Nothing's worth buying yet, boss. Here's something to do: ${td.t}`)}
-  else if(td&&!auto)pages.push(`Meanwhile, here's something to do: ${td.t}`);
-  else if(!top&&auto)return false;
-  else if(!top)pages.push("Nothing's worth buying yet, boss. Keep collecting, and I'll tell you the moment there's a good move.");
-  if(auto&&top&&top.need==='save')return false;
-  if(h.world&&h.world.eta>0)pages.push(`${h.world.name} opens at ${$m(h.world.need)} net worth. At your pace that's about ${dur(h.world.eta*60)}. Every upgrade gets you there sooner.`);
-  else if(h.lock&&h.lock.eta>0)pages.push(`${h.lock.b.name} unlocks at ${$m(h.lock.need)} net worth, about ${dur(h.lock.eta*60)} away.`);
+ // one recommendation, one button that takes you to it
+ function advise(auto){const top=picks()[0],m=M();let page,e='wink',go=null;
+  if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top)}
+  else{const td=todo();
+   if(td){if(auto&&Date.now()-(m.todoAt||0)<12*6e4)return false;m.todoAt=Date.now();e=td.e;page=td.t;go=td.go}
+   else if(auto)return false;
+   else{e='thinking';page="Nothing to do right now, boss. Keep collecting, and I'll tell you the moment there's a good move."}}
   m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
-  const btns=top?[{l:'Later'},{l:'Show me',p:1,a:()=>goMove(top)}]:td?[{l:'Later'},{l:'Show me',p:1,a:td.go}]:null;
-  show({id:'plan',pages,e,ruleTag:"TYCOON'S PLAN",btns});return true}
+  show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?[{l:'Later'},{l:'Show me',p:1,a:go}]:null});return true}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
  function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=picks()[0];if(!top||top.need==='save'||(top.cur==='cash'&&!top.why&&top.be<1))return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
  function nextBiz(){const w=s.world|0;return B.filter(b=>(b.w|0)===w&&b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&(typeof available!=='function'||available(b))).sort((a,c)=>a.price-c.price)[0]}
