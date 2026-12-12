@@ -709,6 +709,10 @@ html.nui .gwm.full .gwl b{font-size:20px}html.nui .gwm.full .gwl small{font-size
 html.nui #app:has(#panel.npile):has(#gwm.full) #art>svg{translate:0 calc(-80px * var(--asc,1))}
 @media (max-height:740px){html.nui .gwm.full .gwo{width:60px;height:60px}html.nui #app:has(#panel.npile):has(#gwm.full) #art>svg{translate:0 calc(-64px * var(--asc,1))}}
 @media (prefers-reduced-motion:reduce){html.nui .gwm.full .gwo{animation:none}}
+/* maxed level badge on the floating tag: holographic instead of yellow */
+html.nui #panel.npile .lvs.hl b{background:linear-gradient(115deg,#FFC8E6,#C9A6F2 25%,#9BE7FF 50%,#C8FFE4 70%,#FFC8E6);background-size:300% 100%;animation:holoband 5s linear infinite;color:#4A3590;position:relative;overflow:hidden}
+html.nui #panel.npile .lvs.hl b::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-80%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:holoshine 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html.nui #panel.npile .lvs.hl b,html.nui #panel.npile .lvs.hl b::after{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3108,7 +3112,7 @@ const nuiUpPct=(b,x)=>{const have=gemPay(b)?s.gems:s.cash;return Math.max(0,Math
 const nuiScale=b=>b.w?1:[1,.9,.98,1.04,1.08,1.12,1.12,1.12,1.12][b.tier]||1.12; // Downtown grows with its tier; the painted island art stays as drawn
 // card top: tier and level side by side above the name (tap to upgrade; the arrow lights up when you can afford it), and a flip icon that turns the card over to sell
 const FLIPI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6M4 20v-4.5h4.5"/></svg>';
-function nuiActs(o){const b=B[o.bid],x=st(o),lv=`<span class="lvs${isGild(b)?' gd':''}"><small>${b.w===4?SDG[b.tier].toUpperCase():'TIER '+wTierOf(b)}</small><b class="num">${x.maxed?'MAX':'LV '+o.level}</b></span>`;
+function nuiActs(o){const b=B[o.bid],x=st(o),lv=`<span class="lvs${isGild(b)?' gd':''}${x.maxed?' hl':''}"><small>${b.w===4?SDG[b.tier].toUpperCase():'TIER '+wTierOf(b)}</small><b class="num">${x.maxed&&!NUI?'MAX':'LV '+o.level}</b></span>`;
  const top=`<div class="ctop">${b.rate>0||isGood(o)?`<button type="button" class="cinf" data-act="taginfo" aria-label="Business details">i</button>`:''}${x.maxed?`<span class="lvup max">${lv}</span>`:`<button type="button" class="lvup" data-act="upgrade" aria-label="Upgrade to level ${o.level+1}">${lv}</button>`}${sellable(o)?(b.rate>0||isGood(o)?'':`<button type="button" class="cflip" data-act="nflip" aria-label="Flip the card to sell">${FLIPI}</button>`):''}</div>`;
  return top+(sellable(o)?`<div class="cback"><small>Sell this business</small><b>${esc(b.name)}</b><p>You get <span class="num" id="nsellv">${$m(sellValue(o))}</span></p><div class="cbb"><button type="button" class="cbk" data-act="nflip">Keep it</button><button type="button" class="csell" data-act="sell">${UIC('sell')}<span>Sell</span></button></div><button type="button" class="cflip" data-act="nflip" aria-label="Flip the card back">${FLIPI}</button></div>`:'')}
 function nuiFlip(){const pn=$('panel');if(!pn.querySelector('.cback'))return;const on=!pn.classList.contains('flipped');vib(8);
