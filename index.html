@@ -694,12 +694,21 @@ html.nui .mdots i.on{background:#14191A}html.nui.dark .mdots i.on{background:#FF
 /* goodwill (new layout): the cross stack's label sits on top of it */
 html.nui .gwm{position:absolute;z-index:6;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:auto}
 html.nui .gwl{display:flex;flex-direction:column;align-items:center;line-height:1.05}
-html.nui .gwl b{font-family:Bungee,var(--font);font-weight:400;font-size:22px;color:#9CFFC0;-webkit-text-stroke:6px #14191A;paint-order:stroke fill;text-shadow:0 3px 0 #14191A;animation:gwbob 1.4s ease-in-out infinite}
+html.nui .gwl b{font-family:Bungee,var(--font);font-weight:400;font-size:19px;color:#9CFFC0;-webkit-text-stroke:6px #14191A;paint-order:stroke fill;text-shadow:0 3px 0 #14191A;animation:gwbob 1.4s ease-in-out infinite}
 @keyframes gwbob{50%{transform:translateY(-4px) scale(1.06)}}
-html.nui .gwm.wait .gwl b{color:#fff;animation:none}html.nui .gwm.full .gwl b{animation:none}
+html.nui .gwm.wait .gwl b{font-size:15px;-webkit-text-stroke:5px #14191A}html.nui .gwm.wait .gwl b{color:#fff;animation:none}
+html.nui .gwm.wait .gwl small{font-size:9.5px;padding:1px 6px}html.nui .gwm.full .gwl b{animation:none}
 html.nui .gwl small{margin-top:3px;padding:1px 8px;border-radius:8px;background:rgba(20,25,26,.6);color:#fff;font-weight:900;font-size:10.5px;white-space:nowrap}
+html.nui #column.gwwait .bill.gwx{opacity:.4;filter:grayscale(.5)}
 html.nui .bill.gwx svg{filter:drop-shadow(0 0 3px rgba(111,240,166,.35))}
 @media (prefers-reduced-motion:reduce){html.nui .gwl b{animation:none}}
+html.nui .gwm .gwo{display:none}
+html.nui .gwm.full .gwo{display:block;width:78px;height:78px;filter:drop-shadow(0 4px 0 rgba(20,25,26,.25)) drop-shadow(0 0 12px rgba(111,240,166,.7));animation:gwpulse 1.6s ease-in-out infinite}
+@keyframes gwpulse{50%{transform:scale(1.07);filter:drop-shadow(0 4px 0 rgba(20,25,26,.25)) drop-shadow(0 0 18px rgba(111,240,166,.95))}}
+html.nui .gwm.full .gwl b{font-size:20px}html.nui .gwm.full .gwl small{font-size:10.5px}
+html.nui #app:has(#panel.npile):has(#gwm.full) #art>svg{translate:0 calc(-80px * var(--asc,1))}
+@media (max-height:740px){html.nui .gwm.full .gwo{width:60px;height:60px}html.nui #app:has(#panel.npile):has(#gwm.full) #art>svg{translate:0 calc(-64px * var(--asc,1))}}
+@media (prefers-reduced-motion:reduce){html.nui .gwm.full .gwo{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3314,13 +3323,15 @@ function gemTapRoll(px,py){if(gemTapToday()>=GEM_TAP_DAY||Math.random()>=GEM_TAP
   if(s.tapGem.n>=GEM_TAP_DAY)toast(`That's today's ${GEM_TAP_DAY} lucky crystals. More tomorrow!`);save()},120)}
 // new layout: good causes get a goodwill meter where the cash pile would be. Tap it (or the building) to give goodwill; it fills towards the cause's max
 const CROSSP=`<svg viewBox="0 0 64 38"><polygon points="44.8,8.4 57.6,14.8 44.8,21.2 57.6,27.6 44.8,34.0 32.0,27.6 19.2,34.0 6.4,27.6 19.2,21.2 6.4,14.8 19.2,8.4 32.0,14.8" fill="#0B4F3A"/><polygon points="44.8,5.9 57.6,12.3 44.8,18.7 57.6,25.1 44.8,31.5 32.0,25.1 19.2,31.5 6.4,25.1 19.2,18.7 6.4,12.3 19.2,5.9 32.0,12.3" fill="#14805A"/><polygon points="44.8,2.4 57.6,8.8 44.8,15.2 57.6,21.6 44.8,28.0 32.0,21.6 19.2,28.0 6.4,21.6 19.2,15.2 6.4,8.8 19.2,2.4 32.0,8.8" fill="#22AD72"/><polygon points="41.7,5.5 51.5,10.3 41.7,15.2 51.5,20.1 41.7,24.9 32.0,20.1 22.3,24.9 12.5,20.1 22.3,15.2 12.5,10.3 22.3,5.5 32.0,10.3" fill="#B8FFC8"/><polygon points="38.4,8.3 44.8,11.5 38.4,14.7 44.8,17.9 38.4,21.1 32.0,17.9 25.6,21.1 19.2,17.9 25.6,14.7 19.2,11.5 25.6,8.3 32.0,11.5" fill="#EAFFEE" opacity=".75"/></svg>`;
-function gwMeter(o){return`<div class="gwm${gwFull(o)?' full':gwEn(o)<1?' wait':''}" id="gwm" data-act="tapearn" role="button" aria-label="Tap to give goodwill"><div class="gwl"><b id="gwmt">${gwHead(o)}</b><small class="num" id="gwmn">${gwSub(o)}</small></div></div>`}
+function gwMeter(o){return`<div class="gwm${gwFull(o)?' full':gwEn(o)<1?' wait':''}" id="gwm" data-act="tapearn" role="button" aria-label="Tap to give goodwill"><img class="gwo" src="img/ui/gwcross.webp" alt="" draggable="false"><div class="gwl"><b id="gwmt">${gwHead(o)}</b><small class="num" id="gwmn">${gwSub(o)}</small></div></div>`}
 const gwFill=o=>gwFull(o)?100:Math.max(0,Math.min(100,(1-gwEn(o)/GW_DAY)*100)),gwSub=o=>gwFull(o)?'Full':gwEn(o)<1?'+1 in '+Math.max(1,Math.ceil(gwNext(o)/6e4))+'m':Math.floor(gwEn(o))+' left',gwHead=o=>gwFull(o)?'MAX':gwEn(o)<1?'WAIT':'TAP!';
 // new layout: a good cause shows a stack of goodwill crosses where the cash pile goes, one layer per tap left. Tapping takes the top cross up into your threat
-const gwN=o=>gwFull(o)?0:Math.min(PILE,Math.max(gwEn(o)>=1?1:0,Math.round(gwEn(o)/GW_DAY*PILE)));
-function gwStack(o){const n=gwN(o);if(n!==stackN){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',`<div class="bill gwx" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${CROSSP}</div>`);stackN=n}gwPlace(n)}
-function gwPlace(n){const m=$('gwm'),t=$('gwtap');if(!m)return;const o=cur();if(n==null)n=o?gwN(o):0;const bot=colEl.offsetTop+colEl.clientHeight,top=bot-n*SP-BH,cx=colEl.offsetLeft+colEl.offsetWidth/2;
- m.style.left=Math.max(m.offsetWidth/2+6,cx)+'px';m.style.top=(Math.min(top,bot-40)-m.offsetHeight-4)+'px';if(t){const tt=Math.min(top,bot-120)-14;t.style.top=tt+'px';t.style.height=(bot-tt+14)+'px'}}
+const gwN=o=>gwFull(o)?0:Math.min(PILE,Math.max(1,Math.round(gwEn(o)/GW_DAY*PILE))); // waiting still shows one faded cross
+function gwStack(o){const n=gwN(o);colEl.classList.toggle('gwwait',!gwFull(o)&&gwEn(o)<1);if(n!==stackN){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',`<div class="bill gwx" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${CROSSP}</div>`);stackN=n}gwPlace(n)}
+function gwPlace(n){const m=$('gwm'),t=$('gwtap');if(!m)return;const o=cur();if(n==null)n=o?gwN(o):0;
+ if(o&&gwFull(o)){const a=artEl.querySelector('svg')||artEl,r=a.getBoundingClientRect(),sr=stage.getBoundingClientRect(),cd=document.querySelector('#app>.ncard'),lim=cd?cd.getBoundingClientRect().top-sr.top-m.offsetHeight-8:sr.height-m.offsetHeight-14;m.style.left='50%';m.style.top=Math.max(130,Math.min(r.top-sr.top+r.height*.86,lim))+'px';return} /* maxed: a front-facing cross with MAX, centred under the building */
+const bot=colEl.offsetTop+colEl.clientHeight,top=bot-n*SP-BH,cx=colEl.offsetLeft+colEl.offsetWidth/2;
+ const sr=stage.getBoundingClientRect(),cd=document.querySelector('#app>.ncard'),cl=cd?cd.getBoundingClientRect().left-sr.left:1e4,w=m.offsetWidth;m.style.left=Math.max(w/2+4,Math.min(cx,cl-w/2-6))+'px';m.style.top=(Math.min(top,bot-40)-m.offsetHeight-4)+'px';if(t){const tt=Math.min(top,bot-120)-14;t.style.top=tt+'px';t.style.height=(bot-tt+14)+'px'}}
 function gwFly(){const top=colEl.lastElementChild,tg=$('thrT');if(!top||!tg||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=top.getBoundingClientRect(),q=tg.getBoundingClientRect(),f=top.cloneNode(true);
  f.className='fly gwfly';f.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;z-index:90;pointer-events:none;bottom:auto`;document.body.appendChild(f);
  const dx=q.left+q.width/2-(r.left+r.width/2),dy=q.top+q.height/2-(r.top+r.height/2);
