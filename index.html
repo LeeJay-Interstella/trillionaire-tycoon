@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121235,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121236,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5133,6 +5133,13 @@ const Mentor=(()=>{
   const d=s.deal,dealL=[];let risk=1;try{risk=dealRisk(d,dealTh(now())+d.add)}catch(_){}
   // only when it's clearly worth it: caught at most 1 time in 3, and expected profit at least a quarter of the stake
   if(d&&!s.jail&&risk<=.34&&(1-risk)*d.pay-d.cost>=d.cost*.25&&d.cost<=cap&&now()<d.exp)dealL.push({k:'deal',d,risk,b:{id:'deal'+d.at,name:d.who,w:s.world|0},cost:d.cost,gain:d.pay-d.cost,cur:'cash',need:d.cost<=s.cash?'now':'collect',be:0});
+  // longer term: a bigger move you can save for soon can beat the best one you can buy now.
+  // Score = extra income it brings over the next 12 hours, after the time it takes to save for it
+  const H=12*60,sc=x=>x.gain*Math.max(0,H-(x.need==='save'?x.w:0));
+  if(cashL.length&&cashL[0].need!=='save'&&inc>0){const best=all.filter(x=>x.cost>cap).map(x=>Object.assign(x,{w:(x.cost-cap)/inc})).sort((a,c)=>sc(Object.assign(c,{need:'save'}))-sc(Object.assign(a,{need:'save'})))[0];
+   // only hold off if spending now would push the bigger move back by more than the small one is worth:
+   // buying the small one delays the big one by (its cost / your income) minutes
+   if(best&&sc(best)>sc(cashL[0])*1.5&&best.gain*(cashL[0].cost/inc)>cashL[0].gain*H){best.cur='cash';best.need='save';best.vs=cashL[0];cashL.unshift(best)}}
   return dealL.concat(goldL,cashL,gemL).slice(0,3)}
  // nothing worth buying yet: something useful to do instead (each points at where to tap)
  function todo(){const t=now(),full=!mgrOn()&&s.owned.find(o=>B[o.bid].rate>0&&!o.busy&&o.stored>=st(o).hold*.999);
@@ -5158,25 +5165,37 @@ const Mentor=(()=>{
   if(m.k==='up'||m.k==='gild'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd();hint(m.k==='gild'?(document.querySelector('.ngild')?'.ngild':'[data-act=gild]'):document.querySelector('.nupg')?'.nupg':'[data-act=upgrade]')}}
   else{try{bizInfo(m.b.id)}catch(e){try{openShop(m.b.rate>0?'biz':'good')}catch(_){}}}}
  // one line for a pick, worded for how soon you can do it and what it's for
- function say(x,first){const what=mvDo(x),cost=mvCost(x),tap=x.k==='up'||x.k==='buy'?' Tap the site while it builds to finish it in a minute or two.':'';
-  if(x.need==='save')return`${first?"Nothing's worth buying with what you have, boss. ":''}Next up: save for ${what}. It costs ${cost}, about ${dur(Math.max(60,x.w*60))} of earnings, and adds ${$m(x.gain)} a minute.`;
-  const lead=x.need==='now'?(first?`My pick, boss: ${what}.`:`${what.charAt(0).toUpperCase()+what.slice(1)}.`):x.need==='collect'?`Collect your cash piles, then ${what}.`:`Collect your piles, and within a minute you can ${what}.`;
+ const SAY={
+  save:["Hold your cash, boss. Save for {what}: it costs {cost}, about {wait} of earnings, and adds {gain} a minute.{vs}","Here's a bigger play: {what}. Save for about {wait} ({cost}) and it adds {gain} a minute.{vs}","Patience pays. In about {wait} you can {what} for {cost}, adding {gain} a minute.{vs}"],
+  none:["Nothing's worth buying with what you have. Next up: save for {what}. It costs {cost}, about {wait} of earnings, and adds {gain} a minute.","Keep collecting, boss. Your next big move is to {what}: {cost}, about {wait} away. It adds {gain} a minute."],
+  now:["My pick, boss: {what}. It costs {cost} and adds {gain} a minute, the most growth for your money.{tap}","If I were you, I'd {what}. {cost} for {gain} more a minute. Best value going.{tap}","Best bang for your buck right now: {what}. {cost}, and you earn {gain} more a minute.{tap}"]};
+ function say(x,first){const what=mvDo(x),cost=mvCost(x),tap=x.k==='up'||x.k==='buy'?' Tap the site while it builds to finish it fast.':'';
+  const fillS=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]==null?'':o[k]);
+  const ctx={what,cost,gain:$m(x.gain),wait:dur(Math.max(60,(x.w||0)*60)),tap,vs:x.vs?` That beats ${mvDo(x.vs)} by a long way.`:''};
+  if(x.need==='save')return fillS(pick(x.vs?SAY.save:SAY.none,x.vs?'psave':'pnone'),ctx);
+  const lead=x.need==='now'?`My pick, boss: ${what}.`:x.need==='collect'?`Collect your cash piles, then ${what}.`:`Collect your piles, and within a minute you can ${what}.`;
   if(x.k==='deal')return`${lead} Put in ${cost} and get ${$m(x.d.pay)} back in ${Math.round(x.d.sec/60)} minutes. That's the quickest money you'll make, with about a ${Math.max(1,Math.round(x.risk*100))}% chance of getting caught.`;
-  if(x.why==='threat')return`${first?"Nothing big to grow right now, so let's keep the police away. ":''}${lead} It costs ${cost} and cuts your threat by ${(+x.cut.toFixed(1))}%.`;
+  if(x.why==='threat')return`Nothing big to grow right now, so let's keep the police away. ${lead} It costs ${cost} and cuts your threat by ${(+x.cut.toFixed(1))}%.`;
   if(x.k==='gild')return`${lead} It costs ${cost} and doubles what it earns forever: ${$m(x.gain)} more a minute.`;
   if(x.cur==='gems')return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, for good.`;
+  if(x.need==='now')return fillS(pick(SAY.now,'pnow'),ctx);
   return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, the most growth for your money.${tap}`}
  // one recommendation, one button that takes you to it
  function advise(auto){const top=picks()[0],m=M();let page,e='wink',go=null;
   if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top)}
   else{const td=todo();
-   if(td){if(auto&&Date.now()-(m.todoAt||0)<12*6e4)return false;m.todoAt=Date.now();e=td.e;page=td.t;go=td.go}
+   if(td){if(auto&&Date.now()-(m.todoAt||0)<30*6e4)return false;m.todoAt=Date.now();e=td.e;page=td.t;go=td.go}
    else if(auto)return false;
    else{e='thinking';page="Nothing to do right now, boss. Keep collecting, and I'll tell you the moment there's a good move."}}
   m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
   show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?[{l:'Later'},{l:'Show me',p:1,a:go}]:null});return true}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
- function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=picks()[0];if(!top||top.need==='save'||(top.cur==='cash'&&!top.why&&top.k!=='deal'&&top.be<1))return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
+ function planCheck(){const m=M(),t=Date.now();
+  // you just bought or upgraded something yourself: give you room to think
+  const sig=s.owned.length+':'+s.owned.reduce((a,o)=>a+(o.level||0),0);if(sig!==m.actSig){if(m.actSig)m.actAt=t;m.actSig=sig}
+  if(t-(m.actAt||0)<10*6e4)return false;
+  if(t-(m.planAt||0)<30*6e4)return false;
+  if((m.planSeen||{})[(picks()[0]&&mvKey(picks()[0]))]>t-3*36e5)return false;const top=picks()[0];if(!top||top.need==='save'||(top.cur==='cash'&&!top.why&&top.k!=='deal'&&top.be<1))return false;(m.planSeen||(m.planSeen={}))[mvKey(top)]=t;for(const k in m.planSeen)if(m.planSeen[k]<t-6*36e5)delete m.planSeen[k];return advise(true)}
  function nextBiz(){const w=s.world|0;return B.filter(b=>(b.w|0)===w&&b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&(typeof available!=='function'||available(b))).sort((a,c)=>a.price-c.price)[0]}
 
  // conditions checked as you play
