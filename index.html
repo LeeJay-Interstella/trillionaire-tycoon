@@ -755,6 +755,9 @@ html.nui .sheet.nd .lb.top .pos{color:#14191A;width:30px;height:30px;border-radi
 html.nui .sheet.nd .lb.p2 .pos{background:linear-gradient(180deg,#EEF1F4,#B9C1C8);box-shadow:0 2px 0 #848D96}
 html.nui .sheet.nd .lb.p3 .pos{background:linear-gradient(180deg,#F4C49A,#C9814A);box-shadow:0 2px 0 #8F5426}
 html.nui .sheet.nd .lb .av{width:46px;height:46px;border-radius:14px;font-family:Bungee,var(--font);font-weight:400;font-size:15px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+html.nui .sheet.nd .lb .av.pic{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))!important;overflow:hidden;align-items:end}html.nui .sheet.nd .lb .av.pic img{width:112%;height:112%;object-fit:cover;object-position:50% 100%;margin-bottom:-4%}
+/* drawers don't bounce or pull down when you reach the top */
+html.nui .sheet.drawer #sb{overscroll-behavior:none}
 html.nui .sheet.nd .lb .who b{font-family:Bungee,var(--font);font-weight:400;font-size:14.5px;letter-spacing:.2px;color:#2B2422}
 html.nui .sheet.nd .lb .who small{font-size:10.5px;color:#8A847B;letter-spacing:.04em}
 html.nui .sheet.nd .lb .v{font-family:Bungee,var(--font);font-weight:400;font-size:15px;color:#22801A}
@@ -2753,7 +2756,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121223,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121224,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3897,7 +3900,8 @@ function threatDlg(){const th=threatRaw()-(cleanOn()?20:0),t=now(),n=nw(),row=BU
 const ago=t=>{const d=(now()-new Date(t).getTime())/1000;return d<120?'playing now':d<3600?Math.floor(d/60)+'m ago':d<86400?Math.floor(d/3600)+'h ago':Math.floor(d/86400)+'d ago'};
 function lbRow([p,id,n,c,v,col],showRemove){const fr=friends.find(x=>'@f:'+x.user_id===id);
  const sub=fr?`Friend · ${ago(fr.last_played)}`:c;
- const row=`<div class="lb${id==='@me'?' you':''}${fr?' fr':''}${p<=3?' top p'+p:''}"><div class="pos">${p}</div><div class="av" style="background:${col}">${(()=>{const a=id==='@me'?s.avatar:fr&&fr.avatar;return a&&/^data:image\/(jpeg|png|webp);base64,/.test(a)?`<img src="${a}" alt="">`:esc(n.replace(/["']/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())})()}</div><div class="who"><b>${esc(n)}</b><small>${esc(sub)}</small></div><div class="v num">${$m(v)}</div></div>`;
+ const ri=NUI&&!fr&&id!=='@me'?RIVALS.findIndex(x=>x[0]===id):-1;
+ const row=`<div class="lb${id==='@me'?' you':''}${fr?' fr':''}${p<=3?' top p'+p:''}"><div class="pos">${p}</div><div class="av${ri>=0?' pic':''}" style="background:${col}">${(()=>{const a=id==='@me'?s.avatar:fr&&fr.avatar;return ri>=0?`<img src="img/av/r${String(ri).padStart(2,'0')}.webp" alt="" loading="lazy">`:a&&/^data:image\/(jpeg|png|webp);base64,/.test(a)?`<img src="${a}" alt="">`:esc(n.replace(/["']/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())})()}</div><div class="who"><b>${esc(n)}</b><small>${esc(sub)}</small></div><div class="v num">${$m(v)}</div></div>`;
  return showRemove&&fr?`<div class="wsw lbsw"><button type="button" class="wdel" data-act="unfriend" data-v="${fr.user_id}" tabindex="-1" aria-label="Remove ${esc(n)}"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Remove</button>${row}</div>`:row}
 function friendsBody(){
  if(!cloudOn())return`<div class="pad"><p>Friends need online saves, which aren't set up for this game.</p></div>`;
