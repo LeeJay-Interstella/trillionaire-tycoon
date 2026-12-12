@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121237,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121238,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5166,8 +5166,8 @@ const Mentor=(()=>{
   else{try{bizInfo(m.b.id)}catch(e){try{openShop(m.b.rate>0?'biz':'good')}catch(_){}}}}
  // one line for a pick, worded for how soon you can do it and what it's for
  const SAY={
-  save:["Hold your cash, boss. Save for {what}: it costs {cost}, about {wait} of earnings, and adds {gain} a minute.{vs}","Here's a bigger play: {what}. Save for about {wait} ({cost}) and it adds {gain} a minute.{vs}","Patience pays. In about {wait} you can {what} for {cost}, adding {gain} a minute.{vs}"],
-  none:["Nothing's worth buying with what you have. Next up: save for {what}. It costs {cost}, about {wait} of earnings, and adds {gain} a minute.","Keep collecting, boss. Your next big move is to {what}: {cost}, about {wait} away. It adds {gain} a minute."],
+  save:["Hold your cash, boss, and save up to {what}: it costs {cost}, about {wait} of earnings, and adds {gain} a minute.{vs}","Here's a bigger play: {what}. Save for about {wait} ({cost}) and it adds {gain} a minute.{vs}","Patience pays. In about {wait} you can {what} for {cost}, adding {gain} a minute.{vs}"],
+  none:["Nothing's worth buying with what you have. Next up: save up to {what}. It costs {cost}, about {wait} of earnings, and adds {gain} a minute.","Keep collecting, boss. Your next big move is to {what}: {cost}, about {wait} away. It adds {gain} a minute."],
   now:["My pick, boss: {what}. It costs {cost} and adds {gain} a minute, the most growth for your money.{tap}","If I were you, I'd {what}. {cost} for {gain} more a minute. Best value going.{tap}","Best bang for your buck right now: {what}. {cost}, and you earn {gain} more a minute.{tap}"]};
  function say(x,first){const what=mvDo(x),cost=mvCost(x),tap=x.k==='up'||x.k==='buy'?' Tap the site while it builds to finish it fast.':'';
   const fillS=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]==null?'':o[k]);
@@ -5180,15 +5180,24 @@ const Mentor=(()=>{
   if(x.cur==='gems')return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, for good.`;
   if(x.need==='now')return fillS(pick(SAY.now,'pnow'),ctx);
   return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, the most growth for your money.${tap}`}
+ // while you're saving up: a boost gets you there sooner (one in your wallet, the free one, or one from the Store for crystals)
+ function boostTip(W){if(typeof boostOn!=='function'||boostOn()||!(W>2))return null;const P=s.perks||{},sav=(x,D)=>Math.round(W<=x*D?W*(1-1/x):(x-1)*D),ab=m=>m<60?`${m} minutes`:dur(m*60);
+  if(P.boost4)return{t:`You've got a 4× boost in your wallet. Use it now and you'll get there about ${ab(sav(4,30))} sooner.`,l:'Use 4× boost',a:()=>usePerk('boost4')};
+  if(P.boost)return{t:`You've got a 2× boost in your wallet. Use it now and you'll get there about ${ab(sav(2,30))} sooner.`,l:'Use boost',a:()=>usePerk('boost')};
+  let c=0;try{c=stPrice('boost',30)}catch(_){}
+  if(W>=20&&c&&(s.gems||0)>=c&&typeof openStore==='function')return{t:`Want it sooner? A 2× boost from the Store costs ${c} crystals and gets you there about ${ab(sav(2,30))} sooner.`,l:'Get a boost',a:()=>{try{storeTab='perks';openStore();setTimeout(()=>{try{stInfo('boost')}catch(_){}},200)}catch(_){}}};
+  if(!(s.boostReady>now())&&document.querySelector('[data-act=boost]'))return{t:`Your free boost is ready too: fire it for a few minutes of double income.`,l:'Boost',a:()=>document.querySelector('[data-act=boost]')?.click()};
+  return null}
  // one recommendation, one button that takes you to it
  function advise(auto){const top=picks()[0],m=M();let page,e='wink',go=null;
-  if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top)}
+  let bt=null;if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top);
+   if(top.need==='save'&&top.cur==='cash'){bt=boostTip(Math.max(0,top.cost-s.cash)/Math.max(1e-9,income()));if(bt)page+=' '+bt.t}}
   else{const td=todo();
    if(td){if(auto&&Date.now()-(m.todoAt||0)<30*6e4)return false;m.todoAt=Date.now();e=td.e;page=td.t;go=td.go}
    else if(auto)return false;
    else{e='thinking';page="Nothing to do right now, boss. Keep collecting, and I'll tell you the moment there's a good move."}}
   m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
-  show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?[{l:'Later'},{l:'Show me',p:1,a:go}]:null});return true}
+  show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?(bt?[{l:'Show me',a:go},{l:bt.l,p:1,a:bt.a}]:[{l:'Later'},{l:'Show me',p:1,a:go}]):null});return true}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
  function planCheck(){const m=M(),t=Date.now();
   // you just bought or upgraded something yourself: give you room to think
