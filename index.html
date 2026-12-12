@@ -350,7 +350,7 @@ html.nui .sheet.drawer.nd .npurse{animation-delay:.18s}
 @media (prefers-reduced-motion:reduce){html.nui .sheet.drawer.nd .shopbal{animation:none}}
 html.nui .npurse b{display:inline-block;text-align:left}
 html.nui .npurse .pt{display:flex;flex-direction:column;align-items:center;line-height:1;padding-left:10px;border-left:2px solid #E2DACA}
-html.nui .npurse .pt small{font-size:8px}html.nui .npurse .pt b{font-family:Bungee,var(--font);font-size:15px;color:#E5483E;text-align:center}
+html.nui .npurse .pt small{font-size:8px}html.nui .npurse.only-cash .pg,html.nui .npurse.only-cash .pt,html.nui .npurse.only-gems .pc,html.nui .npurse.only-gems .pt{display:none}html.nui .npurse .pt b{font-family:Bungee,var(--font);font-size:15px;color:#E5483E;text-align:center}
 html.nui.dark .npurse .pt{border-left-color:#3A4546}html.nui.dark .npurse .pt b{color:#FF7A70}
 /* drawers cover the whole screen down to the very bottom, and For Sale / Empire / Store stay fully open even when a tab has only a few cards */
 html.nui .sheet.drawer{position:fixed;inset:0}
@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121240,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121241,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3680,10 +3680,12 @@ let shopBack=null;
 // the buy confirmation sits on top of the shop, so No just lifts it off and the shop is still there underneath
 function stackDialog(title,body,btns,kind){ovKind=kind;const d=document.createElement('div');d.className='dim stack';d.dataset.act='dimclose';d.innerHTML=`<div class="dlg"><h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div>`;ovl.appendChild(d);if(NUI&&kind==='askbuy'&&!ovl.querySelector('.npurse'))nuiPurse(d)}
 // new layout: when you look at something to buy, your spending money drops in from the top and counts up
-function nuiPurse(host){const w=document.createElement('div');w.className='npurse';w.setAttribute('aria-hidden','true');w.innerHTML=`<small>To spend</small><span class="pc"><i class="coin">$</i><b class="num" data-v="${s.cash}">0</b></span><span class="pg">${GEM}<b class="num" data-v="${s.gems}">0</b></span><span class="pt"><small>Threat</small><b class="num" id="pthr">${nuiThr()}</b></span>`;host.appendChild(w);
+function nuiPurse(host,only){const w=document.createElement('div');w.className='npurse'+(only?' only-'+only:'');w.setAttribute('aria-hidden','true');w.innerHTML=`<small>To spend</small><span class="pc"><i class="coin">$</i><b class="num" data-v="${s.cash}">0</b></span><span class="pg">${GEM}<b class="num" data-v="${s.gems}">0</b></span><span class="pt"><small>Threat</small><b class="num" id="pthr">${nuiThr()}</b></span>`;host.appendChild(w);
  // size each number to its final value first, so the pill doesn't grow (and shift sideways) while it counts up
  w.querySelectorAll('b[data-v]').forEach((b,i)=>{b.textContent=i?(+b.dataset.v).toLocaleString('en-US'):money(+b.dataset.v);b.style.minWidth=b.getBoundingClientRect().width+'px';b.textContent='0'});
- const t0=performance.now(),D=900,ease=x=>1-Math.pow(1-x,3),bs=[...w.querySelectorAll('b[data-v]')];const step=t=>{const k=Math.min(1,(t-t0)/D);bs.forEach((b,i)=>{const v=+b.dataset.v*ease(k);b.textContent=i?Math.round(v).toLocaleString('en-US'):money(k<1?v:+b.dataset.v)});if(k<1&&w.isConnected)requestAnimationFrame(step);else w.dataset.done=1};if(matchMedia('(prefers-reduced-motion:reduce)').matches)step(t0+D);else setTimeout(()=>requestAnimationFrame(step),250)}
+ const t0=performance.now(),D=900,ease=x=>1-Math.pow(1-x,3),bs=[...w.querySelectorAll('b[data-v]')];const step=t=>{const k=Math.min(1,(t-t0)/D);bs.forEach((b,i)=>{const v=+b.dataset.v*ease(k);b.textContent=i?Math.round(v).toLocaleString('en-US'):money(k<1?v:+b.dataset.v)});if(k<1&&w.isConnected)requestAnimationFrame(step);else{w.dataset.done=1;
+  // on the upgrade blueprint the purse keeps up with your money while you wait
+  if(only&&w.isConnected){const iv=setInterval(()=>{if(!w.isConnected)return clearInterval(iv);bs[0].textContent=money(s.cash);bs[1].textContent=(s.gems|0).toLocaleString('en-US')},500)}}};if(matchMedia('(prefers-reduced-motion:reduce)').matches)step(t0+D);else setTimeout(()=>requestAnimationFrame(step),250)}
 function backToShop(){const y=shopBack;shopBack=null;const st=ovl.querySelector('.dim.stack');if(st&&$('sb')){st.remove();ovKind='shop';sbThr();return}openShop();const sb=$('sb');if(sb&&y!=null)sb.scrollTop=y}
 function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))return;if(!hasSite(b))return needLand(b);const p=buyPrice(b);
  shopBack=ovKind==='shop'?(($('sb')||{}).scrollTop||0):null;
@@ -3704,6 +3706,8 @@ function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o
    +`<span class="l ut">Upgrade time</span><span class="t"><b class="utp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>${dur(x.upTime)}</b></span>`})()}</div><div class="rpay${canPay(b,x.up)?'':' off'}" id="rpay"><span>PRICE</span><b class="num">${priceHTML(b,x.up)}</b></div>${canPay(b,x.up)?'':upBarHTML(b,x.up)}</div></div>`,
  `<button class="yes upy" data-act="doupgrade" ${canPay(b,x.up)?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg><span class="ubl">Upgrade</span></button>`);
  {const u=document.getElementById('upbar');if(u)u.innerHTML=upBarInner(b,x.up)}
+ // the same To spend purse as the Empire drawer, showing the money this upgrade is paid with
+ if(NUI){const d=[...document.querySelectorAll('#ovl>.dim')].pop();if(d)nuiPurse(d,gemPay(b)?'gems':'cash')}
  // the help note sits under the buttons
  document.querySelector('#ovl .rcpt')?.insertAdjacentHTML('beforeend',`<p class="rsp">Your stored ${GOLDM[b.code]?'cash and gold are':CRYM[b.code]?'cash and crystals are':'cash is'} collected first. The business stops earning while the work happens.</p>`);rcptDrag()}
 // drag the receipt down to close it
