@@ -2760,7 +2760,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121230,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121231,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5097,7 +5097,7 @@ const Mentor=(()=>{
   out.push({k:'buffett',e:'n',t:"Warren Buffett bought his first shares when he was 11. He says his only regret is not starting sooner."});
   out.push({k:'comp',e:'thinking',t:"Small upgrades add up. Growth on top of growth is how empires get big."});
   return out}
- function tipNow(){const m0=M();if(Date.now()-(m0.planAt||0)>5*6e4&&advise())return;const m=M(),L=tips(),fresh=L.filter(x=>!m.recent.includes(x.k)),t=(fresh.length?fresh:L)[Math.floor(Math.random()*(fresh.length||L.length))];
+ function tipNow(){const m0=M();if(Date.now()-(m0.planAt||0)>5*6e4&&advise(true))return;const m=M(),L=tips(),fresh=L.filter(x=>!m.recent.includes(x.k)),t=(fresh.length?fresh:L)[Math.floor(Math.random()*(fresh.length||L.length))];
   m.recent=[t.k,...m.recent].slice(0,6);show({tip:t})}
  // ---- the plan: every upgrade and every business you could buy, ranked by how soon it has paid for itself ----
  // score = minutes to save up for it + build/upgrade time + minutes to earn the cost (and any earnings lost while it's shut) back
@@ -5107,7 +5107,21 @@ const Mentor=(()=>{
    const T=x.upTime/60,be=T+(x.up+x.rate*T)/g;out.push({k:'up',o,b,cost:x.up,gain:g,lv:o.level+1,be,w:wait(x.up),sc:wait(x.up)+be})}
   for(const b of B){if(!(b.rate>0)||b.secret||gemPay(b)||own(b.id)||!available(b))continue;const c=buyPrice(b),T=b.time/60,be=T+c/b.rate;out.push({k:'buy',b,cost:c,gain:b.rate,be,w:wait(c),sc:wait(c)+be})}
   // tiny moves (under 1% more income) aren't worth a mention once the empire is big
-  const big=out.filter(m=>m.gain>=inc*.01);return(big.length?big:out).sort((a,c)=>a.sc-c.sc)}
+  const big=out.filter(m=>m.gain>=inc*.01);return(big.length?big:out).sort((a,c)=>a.be-c.be)}
+ // only what you can do right now: the fastest payers you can afford with the cash you have, one per business, up to 3
+ // what counts as "can do now": cash in hand, plus the piles you can collect, plus about a minute of earnings
+ function picks(){const inc=s.owned.reduce((a,o)=>a+(o.busy?0:st(o).rate),0),pile=s.owned.reduce((a,o)=>a+(o.busy?0:(o.stored||0)+(o.safe||0)),0),cap=s.cash+pile+inc;let used=0;const out=[];
+  for(const m of moves()){if(out.length>=3)break;if(used+m.cost>cap||out.some(x=>x.b===m.b))continue;used+=m.cost;m.need=used<=s.cash?'now':used<=s.cash+pile?'collect':'soon';out.push(m)}return out}
+ // nothing worth buying yet: something useful to do instead (each points at where to tap)
+ function todo(){const t=now(),full=!mgrOn()&&s.owned.find(o=>B[o.bid].rate>0&&!o.busy&&o.stored>=st(o).hold*.999);
+  if(full)return{t:`${B[full.bid].name} is full and has stopped earning. Collect it so it starts again.`,e:'worried',go:()=>{const i=s.owned.indexOf(full);if(i>=0){if((B[full.bid].w|0)!==(s.world|0)&&worldOpen(B[full.bid].w|0))travel(B[full.bid].w|0);s.cur=s.owned.indexOf(full);save();upd();hint(document.getElementById('pltap')?'#pltap':'#panel .collect')}}};
+  if(!boostOn()&&!(s.boostReady>t)&&document.querySelector('[data-act=boost]'))return{t:"Your boost is ready. Fire it up and everything earns double for 3 minutes.",e:'wink',go:()=>hint('[data-act=boost]')};
+  if(!(s.freeAt>t)&&document.querySelector('[data-act=free]'))return{t:"There's a free gift waiting for you. Go and grab it.",e:'happy',go:()=>hint('[data-act=free]')};
+  if(typeof dcReady==='function'&&dcReady()&&document.getElementById('dailyTool'))return{t:"Today's daily card is waiting. Flip it for a prize.",e:'happy',go:()=>hint('#dailyTool')};
+  if(threat()>=50)return{t:`Your threat is ${Math.round(threat())}%. Put some money into a good cause before the police come knocking.`,e:'worried',go:()=>{try{openShop('good')}catch(e){}}};
+  return null}
+ // a pointing hand on something for a few seconds (or until you tap)
+ function hint(sel){setTimeout(()=>{if(!document.querySelector(sel))return;point(sel);const off=()=>{if(hand&&hand.sel===sel)unpoint()};setTimeout(off,6000);document.addEventListener('click',off,{once:true,capture:true})},350)}
  // the next island, and the next business still locked behind net worth on the islands you've opened
  function horizon(){const inc=s.owned.reduce((a,o)=>a+(o.busy?0:st(o).rate),0),w=nw(),wn=(s.wopen|0)+1,o={};
   if(wn<WU.length&&inc>0)o.world={name:WN[wn],need:WU[wn],eta:(WU[wn]-w)/inc};
@@ -5117,19 +5131,23 @@ const Mentor=(()=>{
  const mvDo=m=>m.k==='up'?`upgrade ${m.b.name} to level ${m.lv}`:`buy ${m.b.name}`;
  // jump straight to the business (or the shop) the plan points at
  function goMove(m){if(!m)return;const w=m.b.w|0;if(w!==(s.world|0)&&typeof travel==='function'&&worldOpen(w))travel(w);
-  if(m.k==='up'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd()}}
+  if(m.k==='up'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd();hint(document.querySelector('.nupg')?'.nupg':'[data-act=upgrade]')}}
   else{try{openShop('biz')}catch(e){}}}
- function advise(auto){const L=moves(),h=horizon();if(!L.length&&!h.world)return false;const m=M(),top=L[0],pages=[];let e='thinking';
-  if(top){const pb=dur(top.be*60);
-   if(top.w<=0){e='wink';pages.push(`My pick, boss: ${mvDo(top)}. It costs ${$m(top.cost)} and adds ${$m(top.gain)} a minute. It's paid for itself in about ${pb}.`)}
-   else pages.push(`Your best move is to ${mvDo(top)}. It costs ${$m(top.cost)} and adds ${$m(top.gain)} a minute. Save up for about ${dur(top.w*60)}, then it pays for itself in about ${pb}.`);
-   const nx=L.filter(x=>x.b!==top.b).slice(0,2);if(nx.length)pages.push(`After that: ${nx.map(x=>`${x.k==='up'?'level '+x.lv+' for '+x.b.name:x.b.name} (${$m(x.cost)})`).join(', then ')}. Upgrade what pays back fastest first.`)}
-  if(h.world&&h.world.eta>0){pages.push(`${h.world.name} opens at ${$m(h.world.need)} net worth. At your pace that's about ${dur(h.world.eta*60)}. Every upgrade gets you there sooner.`);if(!top)e='n'}
+ function advise(auto){const L=picks(),h=horizon(),m=M(),top=L[0],pages=[];let e='thinking';
+  if(top){const pb=dur(top.be*60);e='wink';
+   const lead=top.need==='now'?`My pick, boss: ${mvDo(top)}.`:top.need==='collect'?`Collect your cash piles, then ${mvDo(top)}.`:`Collect your piles, and within a minute you can ${mvDo(top)}.`;
+   pages.push(`${lead} It costs ${$m(top.cost)} and adds ${$m(top.gain)} a minute. It's paid for itself in about ${pb}.`);
+   const nx=L.slice(1);if(nx.length)pages.push(`${nx.every(x=>x.need==='now')?'You can afford more. ':''}After that, ${nx.map(x=>x.k==='up'?`level ${x.lv} for ${x.b.name} (${$m(x.cost)})`:`${x.b.name} (${$m(x.cost)})`).join(', then ')}. Upgrade what pays back fastest first.`)}
+  const td=top?null:todo();
+  if(!top&&td){if(auto&&Date.now()-(m.todoAt||0)<12*6e4)return false;m.todoAt=Date.now();e=td.e;pages.push(`Nothing's worth buying yet, boss. Here's something to do: ${td.t}`)}
+  else if(!top&&auto)return false;
+  else if(!top)pages.push("Nothing's worth buying yet, boss. Keep collecting, and I'll tell you the moment there's a good move.");
+  if(h.world&&h.world.eta>0)pages.push(`${h.world.name} opens at ${$m(h.world.need)} net worth. At your pace that's about ${dur(h.world.eta*60)}. Every upgrade gets you there sooner.`);
   else if(h.lock&&h.lock.eta>0)pages.push(`${h.lock.b.name} unlocks at ${$m(h.lock.need)} net worth, about ${dur(h.lock.eta*60)} away.`);
-  if(!pages.length)return false;m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
-  show({id:'plan',pages,e,ruleTag:"TYCOON'S PLAN",btns:top?[{l:'Later'},{l:top.k==='up'?'Show me':'Go to shop',p:1,a:()=>goMove(top)}]:null});return true}
+  m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
+  show({id:'plan',pages,e,ruleTag:"TYCOON'S PLAN",btns:top?[{l:'Later'},{l:top.k==='up'?'Show me':'Go to shop',p:1,a:()=>goMove(top)}]:td?[{l:'Later'},{l:'Show me',p:1,a:td.go}]:null});return true}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
- function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=moves()[0];if(!top||top.w>0||top.be<1)return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
+ function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=picks()[0];if(!top||top.be<1)return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
  function nextBiz(){const w=s.world|0;return B.filter(b=>(b.w|0)===w&&b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&(typeof available!=='function'||available(b))).sort((a,c)=>a.price-c.price)[0]}
 
  // conditions checked as you play
