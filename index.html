@@ -752,15 +752,15 @@ html.nui .bpw .bproll::before{left:0}html.nui .bpw .bproll::after{right:0}
 html.nui .sheet.nd .lb{grid-template-columns:30px 46px 1fr auto;margin:8px 12px 0;padding:10px 12px;border:4px solid #fff;border-radius:18px;background:#FBF8F1;box-shadow:0 3px 10px rgba(43,36,34,.1)}
 html.nui .sheet.nd .lb .pos{font-family:Bungee,var(--font);font-weight:400;font-size:17px;color:#A39C90}
 html.nui .sheet.nd .lb.top .pos{color:#14191A;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:linear-gradient(180deg,#FFE27A,#F0B83A);box-shadow:0 2px 0 #B07A10}
-html.nui .sheet.nd .lb:nth-child(3).top .pos{background:linear-gradient(180deg,#EEF1F4,#B9C1C8);box-shadow:0 2px 0 #848D96}
-html.nui .sheet.nd .lb:nth-child(4).top .pos{background:linear-gradient(180deg,#F4C49A,#C9814A);box-shadow:0 2px 0 #8F5426}
+html.nui .sheet.nd .lb.p2 .pos{background:linear-gradient(180deg,#EEF1F4,#B9C1C8);box-shadow:0 2px 0 #848D96}
+html.nui .sheet.nd .lb.p3 .pos{background:linear-gradient(180deg,#F4C49A,#C9814A);box-shadow:0 2px 0 #8F5426}
 html.nui .sheet.nd .lb .av{width:46px;height:46px;border-radius:14px;font-family:Bungee,var(--font);font-weight:400;font-size:15px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
 html.nui .sheet.nd .lb .who b{font-family:Bungee,var(--font);font-weight:400;font-size:14.5px;letter-spacing:.2px;color:#2B2422}
 html.nui .sheet.nd .lb .who small{font-size:10.5px;color:#8A847B;letter-spacing:.04em}
 html.nui .sheet.nd .lb .v{font-family:Bungee,var(--font);font-weight:400;font-size:15px;color:#22801A}
 html.nui .sheet.nd .lb.you{background:#EEF7D6;border-color:#C9E48A}
 html.nui .sheet.nd .lb.fr{background:#FFF3E6;border-color:#fff}
-html.nui .sheet.nd .lbsw{margin:8px 12px 0}html.nui .sheet.nd .lbsw .lb{margin:0}
+html.nui .sheet.nd .lbsw{margin:8px 12px 0;border-radius:18px;background:transparent}html.nui .sheet.nd .lbsw:has(.lb[style*=translate]){background:#E5484D}html.nui .sheet.nd .lbsw .lb{margin:0}
 html.nui .sheet.nd .bigbtn{border-radius:14px;font-family:Bungee,var(--font);font-weight:400;letter-spacing:.3px;box-shadow:0 4px 0 var(--lime-d)}
 html.nui.dark .sheet.nd .lb{background:#1E2526;border-color:#2C3536;box-shadow:none}
 html.nui.dark .sheet.nd .lb .who b{color:#ECEFE9}html.nui.dark .sheet.nd .lb .who small{color:#9AA39D}html.nui.dark .sheet.nd .lb .v{color:#6FD35A}
@@ -2753,7 +2753,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121222,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121223,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3897,7 +3897,7 @@ function threatDlg(){const th=threatRaw()-(cleanOn()?20:0),t=now(),n=nw(),row=BU
 const ago=t=>{const d=(now()-new Date(t).getTime())/1000;return d<120?'playing now':d<3600?Math.floor(d/60)+'m ago':d<86400?Math.floor(d/3600)+'h ago':Math.floor(d/86400)+'d ago'};
 function lbRow([p,id,n,c,v,col],showRemove){const fr=friends.find(x=>'@f:'+x.user_id===id);
  const sub=fr?`Friend · ${ago(fr.last_played)}`:c;
- const row=`<div class="lb${id==='@me'?' you':''}${fr?' fr':''}${p<=3?' top':''}"><div class="pos">${p}</div><div class="av" style="background:${col}">${(()=>{const a=id==='@me'?s.avatar:fr&&fr.avatar;return a&&/^data:image\/(jpeg|png|webp);base64,/.test(a)?`<img src="${a}" alt="">`:esc(n.replace(/["']/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())})()}</div><div class="who"><b>${esc(n)}</b><small>${esc(sub)}</small></div><div class="v num">${$m(v)}</div></div>`;
+ const row=`<div class="lb${id==='@me'?' you':''}${fr?' fr':''}${p<=3?' top p'+p:''}"><div class="pos">${p}</div><div class="av" style="background:${col}">${(()=>{const a=id==='@me'?s.avatar:fr&&fr.avatar;return a&&/^data:image\/(jpeg|png|webp);base64,/.test(a)?`<img src="${a}" alt="">`:esc(n.replace(/["']/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())})()}</div><div class="who"><b>${esc(n)}</b><small>${esc(sub)}</small></div><div class="v num">${$m(v)}</div></div>`;
  return showRemove&&fr?`<div class="wsw lbsw"><button type="button" class="wdel" data-act="unfriend" data-v="${fr.user_id}" tabindex="-1" aria-label="Remove ${esc(n)}"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Remove</button>${row}</div>`:row}
 function friendsBody(){
  if(!cloudOn())return`<div class="pad"><p>Friends need online saves, which aren't set up for this game.</p></div>`;
@@ -3912,7 +3912,7 @@ function ranksBody(f){const cats={all:null,famous:['Celebrity','Pop star','Pro a
  if(f==='friends')return tabs+friendsBody();
  const rows=board().map((r,i)=>[i+1,...r]).filter(r=>!cats[f]||cats[f].includes(r[3]));
  return tabs+rows.map(r=>lbRow(r,false)).join('')}
-async function loadFriends(){if(!supa||!cloudUser)return;try{const {data,error}=await supa.rpc('my_friends');if(!error){friends=data||[];friendsLoaded=true}}catch(e){}if(ovKind==='ranks'){const el=$('sb');if(el)el.innerHTML=ranksBody(lbF)}}
+async function loadFriends(){if(!supa||!cloudUser)return;try{const {data,error}=await supa.rpc('my_friends');if(!error){friends=data||[];friendsLoaded=true}}catch(e){}if(ovKind==='ranks'){const el=$('sb');if(el&&!el.querySelector('.swout'))el.innerHTML=ranksBody(lbF)}}
 const shareText=c=>`Play Trillionaire Tycoon with me! Open the game, go to the Rich list › Friends › Add friend, and enter my code: ${c}\n${location.origin}`;
 async function inviteDlg(regen){if(!supa||!cloudUser)return;dialog('Invite a friend','<p class="s">Getting your code…</p>','<button class="no" data-act="close">Close</button>','invite');
  try{const {data,error}=await supa.rpc('my_invite_code',{regenerate:!!regen});if(error)throw error;const c=data;
@@ -5743,7 +5743,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'nflip':nuiFlip();break;case'forsale':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop(kindF==='good'?'good':'biz');break;case'luckinfo':{const o=cur(),n=gemTapToday();dialog('Lucky taps',`<div class="pic"><img src="img/ui/lucky.webp" alt="" style="width:96px;height:96px"></div><p>Keep tapping <span class="hl">${o?esc(B[o.bid].name.toUpperCase()):'this business'}</span> to earn.</p><p class="s">Every tap has a small chance (about 1 in ${Math.round(1/GEM_TAP_P)}) of turning up a crystal. You can find up to ${GEM_TAP_DAY} a day across all your lucky businesses.</p><p class="s"><b>Found today: ${n}/${GEM_TAP_DAY}</b>${n>=GEM_TAP_DAY?' · more tomorrow':''}</p>`,`<button class="yes" data-act="close">Got it</button>`)}break;case'sell':askSell();break;case'dosell':sell();break;
   case'prev':case'next':{el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap');slideStep(a==='prev'?-1:1);break}case'vbiz':showGroup(false);break;case'vgood':showGroup(true);break;
   case'threat':threatDlg();break;
-  case'ranks':sheet('Rich list',ranksBody(lbF),'ranks');loadFriends();break;
+  case'ranks':sheet('Rich list',ranksBody(lbF),'ranks');loadFriends();if(NUI)lbSwipe($('sb'));break;
   case'kindf':{const nk=el.dataset.v;if(nk===kindF)break;kindF=nk;if(isSale())shopF=kindF;kindSwap(nk==='good'?1:-1);break}
   case'shopf':{if(NUI&&nuiShop==='empire'&&el.dataset.v!=='mine'){openShop(el.dataset.v==='sale'||el.dataset.v==='all'?(kindF==='good'?'good':'biz'):el.dataset.v);break}shopF=el.dataset.v==='sale'?kindF:el.dataset.v;if(shopW!=null){shopW=null;shopHead()}const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=shopBody();sb.scrollTop=shopF==='all'?y:0;tierSpy();wishTease()}break}
   case'tierjump':tierGo(+el.dataset.t);break;
@@ -5753,7 +5753,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'infobuy':{const st=ovl.querySelector('.dim.stack');if(st&&$('sb')){st.remove();ovKind='shop'}askBuy(bid);break}
   case'wishsee':{document.querySelector('.wtoast')?.remove();if(typeof closeMap==='function')closeMap();if(ovKind!=='shop'){if(ovKind)closeOv();openShop()}wishGo(bid);break}
   case'wishbuy':{document.querySelector('.wtoast')?.remove();if(ovKind)closeOv();openShop();askBuy(bid);break}
-  case'lbf':lbF=el.dataset.v;$('sb').innerHTML=ranksBody(lbF);if(lbF==='friends')loadFriends();break;
+  case'lbf':if(NUI){lbGo(el.dataset.v);break}lbF=el.dataset.v;$('sb').innerHTML=ranksBody(lbF);if(lbF==='friends')loadFriends();break;
   case'invite':inviteDlg(false);break;
   case'newcode':inviteDlg(true);break;
   case'copyinvite':{const c=el.dataset.v;try{navigator.clipboard.writeText(shareText(c)).then(()=>toast('Invite copied. Paste it into a message.','good'),()=>toast('Copy the code: '+c))}catch(e){toast('Copy the code: '+c)}break}
@@ -6410,13 +6410,20 @@ function storeBody(){
 function openStore(){if(!storeOpen()){sheet('Store',storeLocked(),'store');return addBal()}s.storeSeen=true;stTag();sheet('Store',storeBody(),'store');addBal();if(NUI)storeSwipe($('sb'))}
 // new layout: swipe left/right through the Store tabs; the content slides across and the tabs stay put
 const ST_TABS=['gems','perks','real'];
-function storeGo(v){const sb=$('sb');if(!sb||v===storeTab)return;const d=ST_TABS.indexOf(v)>ST_TABS.indexOf(storeTab)?1:-1;storeTab=v;vib&&vib(8);
- const tmp=document.createElement('div');tmp.innerHTML=storeBody();const nt=tmp.querySelector('.sr-tabs'),ot=sb.querySelector('.sr-tabs');if(ot&&nt)ot.replaceWith(nt);else nt&&nt.remove();
+function storeGo(v){const sb=$('sb');if(!sb||v===storeTab)return;const d=ST_TABS.indexOf(v)>ST_TABS.indexOf(storeTab)?1:-1;storeTab=v;tabSlide(sb,storeBody(),d)}
+// slide a drawer's content to a new tab (Store and Rich list)
+function tabSlide(sb,html,d){vib&&vib(8);
+ const tmp=document.createElement('div');tmp.innerHTML=html;const nt=tmp.querySelector('.sr-tabs'),ot=sb.querySelector('.sr-tabs');if(ot&&nt)ot.replaceWith(nt);else nt&&nt.remove();
  const old=[...sb.children].filter(e=>!e.classList.contains('sr-tabs')),pane=document.createElement('div');pane.className='swpane';while(tmp.firstChild)pane.appendChild(tmp.firstChild);
  if(!old.length||matchMedia('(prefers-reduced-motion: reduce)').matches||!pane.animate){old.forEach(e=>e.remove());sb.appendChild(pane);sb.scrollTop=0;return}
  const tabsH=sb.querySelector('.sr-tabs')?.offsetHeight||0,y=sb.scrollTop,out=document.createElement('div');out.className='swpane swout';old.forEach(e=>out.appendChild(e));
  sb.style.position='relative';sb.style.overflowX='hidden';sb.appendChild(out);sb.appendChild(pane);out.style.cssText=`position:absolute;left:0;right:0;top:${tabsH}px;margin-top:${-y}px;pointer-events:none`;sb.scrollTop=0;
  const e={duration:300,easing:'cubic-bezier(.2,.8,.2,1)'};out.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${-d*35}%)`,opacity:0}],e).onfinish=()=>out.remove();pane.animate([{transform:`translateX(${d*35}%)`,opacity:0},{transform:'translateX(0)',opacity:1}],e)}
+const LB_TABS=['all','friends','famous','legends'];
+function lbGo(v){const sb=$('sb');if(!sb||v===lbF)return;const d=LB_TABS.indexOf(v)>LB_TABS.indexOf(lbF)?1:-1;lbF=v;tabSlide(sb,ranksBody(lbF),d);if(lbF==='friends')loadFriends()}
+function lbSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
+ sb.addEventListener('touchstart',e=>{const t=e.touches[0];x0=e.target.closest('.lbsw')?null:t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ sb.addEventListener('touchend',e=>{if(x0==null||ovKind!=='ranks')return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700){const i=LB_TABS.indexOf(lbF)+(dx<0?1:-1);if(i>=0&&i<LB_TABS.length)lbGo(LB_TABS[i])}},{passive:true})}
 function storeSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
  const st=(x,y,tg)=>{x0=tg.closest('button,.st-buy')&&false?null:x;y0=y;t0=Date.now()},en=(x,y)=>{if(x0==null||ovKind!=='store')return;const dx=x-x0,dy=y-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700){const i=ST_TABS.indexOf(storeTab)+(dx<0?1:-1);if(i>=0&&i<ST_TABS.length)storeGo(ST_TABS[i])}};
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];st(t.clientX,t.clientY,e.target)},{passive:true});sb.addEventListener('touchend',e=>{const t=e.changedTouches[0];en(t.clientX,t.clientY)},{passive:true})}
