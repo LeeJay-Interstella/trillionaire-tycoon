@@ -604,6 +604,9 @@ html.nui #panel.npile .cinf:active{transform:translateY(3px);box-shadow:none}
 /* a smaller building, sitting a little lower, so the name and details have room */
 html.nui #app:has(#panel.npile) #art>svg{scale:calc(var(--asc,1) * .72);translate:0 calc(-40px * var(--asc,1))}
 @media (max-height:740px){html.nui #app:has(#panel.npile) #art>svg{scale:calc(var(--asc,1) * .58);translate:0 calc(-40px * var(--asc,1))}}
+/* good causes have a shorter details card, so the building gets the extra room: bigger and centred in the space */
+html.nui #app:has(#panel.npile):has(#gwm) #art>svg{scale:calc(var(--asc,1) * .86);translate:0 calc(14px * var(--asc,1))}
+@media (max-height:740px){html.nui #app:has(#panel.npile):has(#gwm) #art>svg{scale:calc(var(--asc,1) * .8);translate:0 calc(18px * var(--asc,1))}html.nui #app:has(#panel.npile):has(#gwm:not(.full)) #art>svg{translate:0 calc(-4px * var(--asc,1))}}
 /* info pop-up: the business picture on top and its numbers in rows */
 html.nui .dim .dlg.gmc.gmc .gm-ic img.big{width:112px;height:112px;object-fit:contain}
 html.nui .dim .dlg.gmc.gmc .bi-rows{display:flex;flex-direction:column;gap:6px;margin:4px 2px 14px;align-self:stretch;width:calc(100% - 4px)}
@@ -2763,7 +2766,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121243,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121244,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
