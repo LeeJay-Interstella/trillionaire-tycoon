@@ -713,6 +713,32 @@ html.nui #app:has(#panel.npile):has(#gwm.full) #art>svg{translate:0 calc(-80px *
 html.nui #panel.npile .lvs.hl b{background:linear-gradient(115deg,#FFC8E6,#C9A6F2 25%,#9BE7FF 50%,#C8FFE4 70%,#FFC8E6);background-size:300% 100%;animation:holoband 5s linear infinite;color:#4A3590;position:relative;overflow:hidden}
 html.nui #panel.npile .lvs.hl b::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-80%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:holoshine 2.6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html.nui #panel.npile .lvs.hl b,html.nui #panel.npile .lvs.hl b::after{animation:none}}
+/* upgrade card as a builder's blueprint (new layout): blue grid paper, white ink, taped corners */
+html.nui .rcpt.bp{-webkit-mask:none;mask:none;overflow:visible;border-radius:6px;padding:22px 18px 16px;color:#EAF4FF;font-family:var(--font);
+ background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/22px 100%,linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/100% 5.5px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/5.5px 100%,radial-gradient(120% 90% at 50% 0%,#2F7FD0,#1D5AA6 70%,#174C8F);
+ box-shadow:0 0 0 3px #fff inset,0 0 0 6px #1D5AA6 inset,0 14px 30px rgba(0,0,0,.4)}
+html.dark.nui .rcpt.bp{background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/22px 100%,radial-gradient(120% 90% at 50% 0%,#2F7FD0,#1D5AA6 70%,#174C8F)}
+html.nui .rcpt.bp .bpt{position:absolute;top:-10px;width:62px;height:22px;background:rgba(255,236,170,.85);box-shadow:0 2px 4px rgba(0,0,0,.2);z-index:3}
+html.nui .rcpt.bp .bpt.l{left:-14px;transform:rotate(-32deg)}html.nui .rcpt.bp .bpt.r{right:-14px;transform:rotate(32deg)}
+html.nui .rcpt.bp .rh{border-bottom:2px dashed rgba(255,255,255,.5)}
+html.nui .rcpt.bp .rh em{background:none;border:2px solid #fff;border-radius:4px;color:#fff;font-family:Bungee,var(--font);font-weight:400;letter-spacing:3px;font-size:11px;padding:2px 10px}
+html.nui .rcpt.bp .rh b{font-family:Bungee,var(--font);font-weight:400;font-size:21px;color:#fff;letter-spacing:.3px;line-height:1.15}
+html.nui .rcpt.bp .lrb{background:none!important;border:2px solid #fff;color:#fff!important;border-radius:6px;clip-path:none}
+html.nui .rcpt.bp .lrb small{background:rgba(255,255,255,.18)!important;color:#fff!important}
+html.nui .rcpt.bp .lrb.was{opacity:.85;border-style:dashed}
+html.nui .rcpt.bp .lrbs svg{color:#FFE14A}
+html.nui .rcpt.bp .ucmp>*{border-top-color:rgba(255,255,255,.28)!important}
+html.nui .rcpt.bp .ucmp .l{color:#fff!important;font-weight:800}html.nui .rcpt.bp .ucmp .a{color:#D2E6FF!important;font-weight:800}html.nui .rcpt.bp .ucmp i{color:#FFE14A!important}html.nui .rcpt.bp .ucmp .b{color:#9CFFC0!important}html.nui .rcpt.bp .ucmp .t{color:#fff!important}
+html.nui .rcpt.bp .utp{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.6)}html.nui .rcpt.bp .utp svg{stroke:#FFE14A}
+html.nui .rcpt.bp .rpay{border-top:2px dashed rgba(255,255,255,.5)}
+html.nui .rcpt.bp .ucmp,html.nui .rcpt.bp .rh{text-shadow:0 1px 2px rgba(0,0,0,.3)}
+html.nui .rcpt.bp .rpay span{font-family:Bungee,var(--font);font-weight:400;color:#fff;letter-spacing:2px}
+html.nui .rcpt.bp .rpay b{color:#7BF05A;font-family:Bungee,var(--font);font-weight:400;-webkit-text-stroke:5px #123E73;paint-order:stroke fill}
+html.nui .rcpt.bp .rpay.off b{color:#7BF05A;opacity:.75}
+html.nui .rcpt.bp .rx{background:#fff}html.nui .rcpt.bp .rx svg{stroke:#1D5AA6}
+html.nui .rcpt.bp .rt,html.nui .rcpt.bp .upbar,html.nui .rcpt.bp p{color:#EAF4FF}
+html.nui .rcpt.bp .rf,html.nui .rcpt.bp .rsp,html.nui.dark .rcpt.bp .rf,html.nui.dark .rcpt.bp .rsp{color:#fff!important;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.35);font-family:var(--font);font-weight:700;letter-spacing:.2px}
+html.nui .rcpt.bp .lrb{padding-bottom:8px;width:60px}html.nui .rcpt.bp .lrb small{margin-bottom:4px}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2700,7 +2726,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121219,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121220,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3635,7 +3661,7 @@ setInterval(()=>{const u=document.getElementById('upbar');if(!u)return;const b=B
  if(canPay(b,c)){const y=document.querySelector('#ovl .yes[data-act="doupgrade"]');if(y)y.disabled=false;document.getElementById('rpay')?.classList.remove('off');const l=document.querySelector('#ovl .ubl');if(l){l.textContent='Upgrade';l.parentNode.classList.remove('cd')}u.remove();return}u.innerHTML=upBarInner(b,c)},1000);
 function askUpgrade(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);
  if(x.maxed)return dialog('Max level',`<div class="pic">${picArt(b)}</div><p><span class="hl">${esc(b.name.toUpperCase())}</span> is already at its highest level.</p>`,`<button class="ok" data-act="close">OK</button>`);
- dialog('Upgrade',`<div class="rglow"><div class="rcpt"><button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rh"><em>UPGRADE</em><b>${esc(b.name)}</b><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
+ dialog('Upgrade',`<div class="rglow"><div class="rcpt${NUI?' bp':''}">${NUI?'<i class="bpt l"></i><i class="bpt r"></i>':''}<button class="rx" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="rh"><em>UPGRADE</em><b>${esc(b.name)}</b><div class="lrbs"><div class="lrb was"><small>LEVEL</small>${o.level}</div><svg viewBox="0 0 24 24"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="lrb"><small>LEVEL</small>${o.level+1}</div></div></div><div class="ucmp num">${(()=>{const r=(l,a,b,c='')=>`<span class="l"${c?` style="color:${c}"`:''}>${l}</span><span class="a"${c?` style="color:${c}"`:''}>${a}</span><i aria-hidden="true">→</i><span class="b"${c?` style="color:${c}"`:''}>${b}</span>`;
   return (b.rate?r('Earning rate',$m(x.rate),$m(x.nRate))+r('Max capacity',$m(x.hold),$m(x.nHold)):'')+(GOLDM[b.code]?r('Gold',(+goldRate(o).toFixed(2))+'/h',(+(GOLDM[b.code]*(1+.05*o.level)).toFixed(2))+'/h','#D69E2E'):'')+(CRYM[b.code]?r('Crystals',(+gemRateO(o).toFixed(2))+'/h',(+(CRYM[b.code]*(1+.05*o.level)).toFixed(2))+'/h','#2F8DC0'):'')
    +`<span class="l">Threat</span><span class="a">${pct(x.threat)}</span><i aria-hidden="true">→</i><span class="b"${x.nThreat>x.threat?' style="color:var(--red)"':''}>${pct(x.nThreat)}</span>`
    +`<span class="l ut">Upgrade time</span><span class="t"><b class="utp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg>${dur(x.upTime)}</b></span>`})()}</div><div class="rpay${canPay(b,x.up)?'':' off'}" id="rpay"><span>PRICE</span><b class="num">${priceHTML(b,x.up)}</b></div>${canPay(b,x.up)?'':upBarHTML(b,x.up)}</div></div>`,
