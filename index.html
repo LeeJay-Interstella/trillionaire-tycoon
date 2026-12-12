@@ -2758,7 +2758,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121227,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121228,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3978,6 +3978,7 @@ function bossMain(){const pic=s.avatar?`<img src="${s.avatar}" alt="">`:BOSS_SVG
   <div class="srow" data-act="bossview" data-v="acct" role="button">${sico('user')}<span class="st"><b>Account details</b><small>${signed?esc(cloudUser.email||'Signed in')+' · <span id="syncst">'+syncText()+'</span>':cloudOn()?'Not signed in · progress stays on this device':'Name and photo'}</small></span>${signed?'<button type="button" class="mini" data-act="syncnow">Sync now</button>':''}${CHEV}</div>
   ${nst==='off'?'':`<div class="srow" data-act="${nst==='ask'?'notifon':nst==='on'?'notifask':'notifinfo'}" role="button">${sico('bell')}<span class="st"><b>Notifications</b><small>${ntx}</small></span>${CHEV}</div>`}
   <div class="switch"><span>Day &amp; night<small>${lookMode==='auto'?'Auto follows your clock: night from 7pm to 7am':lookMode==='dark'?'Always night':'Always day'}</small></span><span class="seg">${[['auto','Auto'],['light','Day'],['dark','Night']].map(([k,l])=>`<button type="button" data-act="look" data-look="${k}" aria-pressed="${lookMode===k}">${l}</button>`).join('')}</span></div>
+  ${NUI?`<div class="srow" data-mact="advise" role="button"><span class="si bk"><img src="mentor/thinking.webp" alt=""></span><span class="st"><b>Ask Mr Tycoon</b><small>What to spend on next to grow your income</small></span>${CHEV}</div>`:''}
   ${NUI?`<div class="srow" data-mact="book" id="bossBook" role="button"><span class="si bk"><img src="img/ui/book.webp" alt=""></span><span class="st"><b>Business Book</b><small>Lessons and quizzes from your mentor</small></span>${CHEV}</div>`:''}
   <div class="srow" data-act="howto" role="button">${sico('help')}<span class="st"><b>How to play</b><small>The basics in six steps</small></span>${CHEV}</div>
   <div class="srow" data-act="bossview" data-v="data" role="button">${sico('box')}<span class="st"><b>Save &amp; progress</b><small>Back up, move or reset your game</small></span>${CHEV}</div>
@@ -5094,8 +5095,39 @@ const Mentor=(()=>{
   out.push({k:'buffett',e:'n',t:"Warren Buffett bought his first shares when he was 11. He says his only regret is not starting sooner."});
   out.push({k:'comp',e:'thinking',t:"Small upgrades add up. Growth on top of growth is how empires get big."});
   return out}
- function tipNow(){const m=M(),L=tips(),fresh=L.filter(x=>!m.recent.includes(x.k)),t=(fresh.length?fresh:L)[Math.floor(Math.random()*(fresh.length||L.length))];
+ function tipNow(){const m0=M();if(Date.now()-(m0.planAt||0)>5*6e4&&advise())return;const m=M(),L=tips(),fresh=L.filter(x=>!m.recent.includes(x.k)),t=(fresh.length?fresh:L)[Math.floor(Math.random()*(fresh.length||L.length))];
   m.recent=[t.k,...m.recent].slice(0,6);show({tip:t})}
+ // ---- the plan: every upgrade and every business you could buy, ranked by how soon it has paid for itself ----
+ // score = minutes to save up for it + build/upgrade time + minutes to earn the cost (and any earnings lost while it's shut) back
+ function moves(){const inc=s.owned.reduce((a,o)=>a+(o.busy?0:st(o).rate),0),cash=s.cash,out=[];
+  const wait=c=>c<=cash?0:inc>0?(c-cash)/inc:1e12;
+  for(const o of s.owned){const b=B[o.bid];if(!(b.rate>0)||gemPay(b)||o.busy)continue;const x=st(o);if(x.maxed)continue;const g=x.nRate-x.rate;if(!(g>0))continue;
+   const T=x.upTime/60,be=T+(x.up+x.rate*T)/g;out.push({k:'up',o,b,cost:x.up,gain:g,lv:o.level+1,be,w:wait(x.up),sc:wait(x.up)+be})}
+  for(const b of B){if(!(b.rate>0)||b.secret||gemPay(b)||own(b.id)||!available(b))continue;const c=buyPrice(b),T=b.time/60,be=T+c/b.rate;out.push({k:'buy',b,cost:c,gain:b.rate,be,w:wait(c),sc:wait(c)+be})}
+  // tiny moves (under 1% more income) aren't worth a mention once the empire is big
+  const big=out.filter(m=>m.gain>=inc*.01);return(big.length?big:out).sort((a,c)=>a.sc-c.sc)}
+ // the next island, and the next business still locked behind net worth on the islands you've opened
+ function horizon(){const inc=s.owned.reduce((a,o)=>a+(o.busy?0:st(o).rate),0),w=nw(),wn=(s.wopen|0)+1,o={};
+  if(wn<WU.length&&inc>0)o.world={name:WN[wn],need:WU[wn],eta:(WU[wn]-w)/inc};
+  const lk=B.filter(b=>b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&b.w&&worldOpen(b.w)&&!available(b)&&wtNeed(b)>w).sort((a,c)=>wtNeed(a)-wtNeed(c))[0];
+  if(lk&&inc>0)o.lock={b:lk,need:wtNeed(lk),eta:(wtNeed(lk)-w)/inc};return o}
+ const mvName=m=>m.k==='up'?`${m.b.name} to level ${m.lv}`:m.b.name,mvKey=m=>m.k+m.b.id+(m.lv||'');
+ const mvDo=m=>m.k==='up'?`upgrade ${m.b.name} to level ${m.lv}`:`buy ${m.b.name}`;
+ // jump straight to the business (or the shop) the plan points at
+ function goMove(m){if(!m)return;const w=m.b.w|0;if(w!==(s.world|0)&&typeof travel==='function'&&worldOpen(w))travel(w);
+  if(m.k==='up'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd()}}
+  else{try{openShop('biz')}catch(e){}}}
+ function advise(auto){const L=moves(),h=horizon();if(!L.length&&!h.world)return false;const m=M(),top=L[0],pages=[];let e='thinking';
+  if(top){const pb=dur(top.be*60);
+   if(top.w<=0){e='wink';pages.push(`My pick, boss: ${mvDo(top)}. It costs ${$m(top.cost)} and adds ${$m(top.gain)} a minute. It's paid for itself in about ${pb}.`)}
+   else pages.push(`Your best move is to ${mvDo(top)}. It costs ${$m(top.cost)} and adds ${$m(top.gain)} a minute. Save up for about ${dur(top.w*60)}, then it pays for itself in about ${pb}.`);
+   const nx=L.filter(x=>x.b!==top.b).slice(0,2);if(nx.length)pages.push(`After that: ${nx.map(x=>`${x.k==='up'?'level '+x.lv+' for '+x.b.name:x.b.name} (${$m(x.cost)})`).join(', then ')}. Upgrade what pays back fastest first.`)}
+  if(h.world&&h.world.eta>0){pages.push(`${h.world.name} opens at ${$m(h.world.need)} net worth. At your pace that's about ${dur(h.world.eta*60)}. Every upgrade gets you there sooner.`);if(!top)e='n'}
+  else if(h.lock&&h.lock.eta>0)pages.push(`${h.lock.b.name} unlocks at ${$m(h.lock.need)} net worth, about ${dur(h.lock.eta*60)} away.`);
+  if(!pages.length)return false;m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
+  show({id:'plan',pages,e,ruleTag:"TYCOON'S PLAN",btns:top?[{l:'Later'},{l:top.k==='up'?'Show me':'Go to shop',p:1,a:()=>goMove(top)}]:null});return true}
+ // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
+ function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=moves()[0];if(!top||top.w>0||top.be<1)return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
  function nextBiz(){const w=s.world|0;return B.filter(b=>(b.w|0)===w&&b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&(typeof available!=='function'||available(b))).sort((a,c)=>a.price-c.price)[0]}
 
  // conditions checked as you play
@@ -5421,6 +5453,7 @@ const Mentor=(()=>{
   else if(fulls.length&&situation('full',{biz:B[fulls[0].bid].name}))return;
   const th=Math.round(threat());if(th>=40&&th>=(m.lastTh||0)+10){m.lastTh=th;if(situation('threat',{th}))return}if(th<30)m.lastTh=0;
   const gb=goldOn&&goldOn()&&s.owned.map(o=>B[o.bid]).filter(canGild).sort((a,b)=>gildCost(a)-gildCost(b))[0];if(gb&&(s.gold||0)>=gildCost(gb)&&situation('gold',{gold:Math.floor(s.gold).toLocaleString('en-US')}))return;
+  if(planCheck())return;
   const nb=nextBiz();if(nb&&s.cash>=nb.price*3&&situation('cash',{cash:$m(s.cash)}))return;
   if(t-(m.lastSay||0)>25*6e4&&m.col>=4&&situation('any',{}))return}
  function bookRulesLink(){const n=Object.keys(M().rules||{}).length;return`<button type="button" class="mbk-rl" data-act="rulesroom"><span class="ri">📜</span><span class="tx"><b>Tycoon's Rules</b><small>${n} of ${RULES.length} plaques in the Vault's Rules Room</small></span><span class="go">›</span></button>`}
@@ -5515,6 +5548,7 @@ const Mentor=(()=>{
 
  document.addEventListener('click',e=>{const el=e.target.closest('[data-mact]');if(!el)return;const a=el.dataset.mact;
   if(a==='book')openBook();
+  else if(a==='advise'){try{closeOv()}catch(_){}setTimeout(()=>{if(!advise())tipNow()},280)}
   else if(a==='lesson'){openLesson(el.dataset.l,el.dataset.lv)}
   else if(a==='mega'){openMega(el.dataset.lv)}
   else if(a==='blv'){bookLv=+el.dataset.v;rebook('top')}
@@ -5615,7 +5649,7 @@ const Mentor=(()=>{
 
  const SIT_HINT={full:'when a business fills up',collect:'when you collect',cash:'when cash piles up',bought:'when you buy a business',upgraded:'after an upgrade',deal:'around shady deals',gold:'when you deal in gold',jail:'after a spell in jail',mgr:'when you hire a manager',mgrfull:'while a manager covers you',threat:'when your threat climbs',worth:'as your net worth grows',back:'when you come back',any:'at any moment'};
  const rulesList=()=>{const got=M().rules||{};return RULES.map((r,i)=>({t:r[2],les:(LI[r[1]]||{}).t||'',hint:SIT_HINT[r[0]]||'as you play',at:+got[i]||0}))};
- return{check,rulesList,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
+ return{check,advise,moves,rulesList,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
 
 /* ===== mock-up: gold vault raids during shady deals (prototype only) ===== */
 const Raid=(()=>{
