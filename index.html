@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121234,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121235,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5110,7 +5110,9 @@ const Mentor=(()=>{
    const T=x.upTime/60,be=T+(x.up+x.rate*T)/g;out.push({k:'up',o,b,cost:x.up,gain:g,lv:o.level+1,be,w:wait(x.up),sc:wait(x.up)+be})}
   for(const b of B){if(!(b.rate>0)||b.secret||gemPay(b)||own(b.id)||!available(b))continue;const c=buyPrice(b),T=b.time/60,be=T+c/b.rate;out.push({k:'buy',b,cost:c,gain:b.rate,be,w:wait(c),sc:wait(c)+be})}
   // tiny moves (under 1% more income) aren't worth a mention once the empire is big
-  const big=out.filter(m=>m.gain>=inc*(minShare||.01));return(minShare?big:big.length?big:out).sort((a,c)=>a.be-c.be)}
+  // money spent still counts in net worth, and tapping the site finishes the build in a minute or two,
+  // so the fastest growth comes from the most extra income per dollar
+  const big=out.filter(m=>m.gain>=inc*(minShare||.01));return(minShare?big:big.length?big:out).sort((a,c)=>c.gain/c.cost-a.gain/a.cost)}
  // only what you can do right now: the fastest payers you can afford with the cash you have, one per business, up to 3
  // what counts as "can do now": cash in hand, plus the piles you can collect, plus about a minute of earnings
  function picks(){const inc=s.owned.reduce((a,o)=>a+(o.busy?0:st(o).rate),0),pile=s.owned.reduce((a,o)=>a+(o.busy?0:(o.stored||0)+(o.safe||0)),0),cap=s.cash+pile+inc;let used=0;
@@ -5121,14 +5123,17 @@ const Mentor=(()=>{
    const th=threat();if(th>0){const gc=[];for(const o of s.owned){const b=B[o.bid];if(b.rate>0||o.busy||gemPay(b))continue;const x=st(o);if(x.maxed)continue;const cut=x.threat-x.nThreat;if(cut>0&&x.up<=cap)gc.push({k:'up',o,b,cost:x.up,cut,lv:o.level+1})}
     for(const b of B){if(b.rate>0||b.secret||gemPay(b)||own(b.id)||!available(b)||!(b.threat<0))continue;const c=buyPrice(b);if(c<=cap)gc.push({k:'buy',b,cost:c,cut:-b.threat})}
     const g=gc.sort((a,c)=>c.cut-a.cut||a.cost-c.cost)[0];if(g)cashL.push(Object.assign(g,{cur:'cash',need:g.cost<=s.cash?'now':'collect',why:'threat',gain:0,be:0}))}
-   const nx=all.slice().sort((a,c)=>a.sc-c.sc)[0];if(nx)cashL.push(Object.assign(nx,{cur:'cash',need:'save'}))}
+   const nx=all.find(m=>m.cost>cap);if(nx)cashL.push(Object.assign(nx,{cur:'cash',need:'save'}))}
   // gold: gilding doubles a business's earnings forever, so the biggest earners you can afford to gild come first
-  const goldL=[];if(typeof canGild==='function'&&(typeof goldOn!=='function'||goldOn())){let g=s.gold||0;for(const o of s.owned.filter(o=>canGild(B[o.bid])&&!o.busy).sort((a,c)=>st(c).rate-st(a).rate)){const b=B[o.bid],c=gildCost(b),r=st(o).rate;if(c>g||r<inc*.001)continue;g-=c;goldL.push({k:'gild',o,b,cost:c,gain:r,cur:'gold',need:'now',be:0})}}
+  const goldL=[];if(typeof canGild==='function'&&(typeof goldOn!=='function'||goldOn())){let g=s.gold||0;for(const o of s.owned.filter(o=>canGild(B[o.bid])&&!o.busy).sort((a,c)=>st(c).rate/gildCost(B[c.bid])-st(a).rate/gildCost(B[a.bid]))){const b=B[o.bid],c=gildCost(b),r=st(o).rate;if(c>g||r<inc*.001)continue;g-=c;goldL.push({k:'gild',o,b,cost:c,gain:r,cur:'gold',need:'now',be:0})}}
   // crystals: crystal-only businesses and their upgrades, best earnings per crystal first, keeping 50 crystals spare
   const gemL=[];{let g=(s.gems||0)-50;const L=[];for(const o of s.owned){const b=B[o.bid];if(!gemPay(b)||!(b.rate>0)||o.busy)continue;const x=st(o);if(x.maxed)continue;const gn=(x.nRate-x.rate);if(gn>0)L.push({k:'up',o,b,cost:x.up,gain:gn,lv:o.level+1,cur:'gems',need:'now',be:0})}
    for(const b of B){if(!gemPay(b)||!(b.rate>0)||b.secret||own(b.id)||!available(b))continue;L.push({k:'buy',b,cost:buyPrice(b),gain:b.rate,cur:'gems',need:'now',be:0})}
    for(const m of L.filter(m=>m.gain>=inc*.005).sort((a,c)=>c.gain/c.cost-a.gain/a.cost)){if(m.cost>g||gemL.some(x=>x.b===m.b))continue;g-=m.cost;gemL.push(m)}}
-  return goldL.concat(cashL,gemL).slice(0,3)}
+  const d=s.deal,dealL=[];let risk=1;try{risk=dealRisk(d,dealTh(now())+d.add)}catch(_){}
+  // only when it's clearly worth it: caught at most 1 time in 3, and expected profit at least a quarter of the stake
+  if(d&&!s.jail&&risk<=.34&&(1-risk)*d.pay-d.cost>=d.cost*.25&&d.cost<=cap&&now()<d.exp)dealL.push({k:'deal',d,risk,b:{id:'deal'+d.at,name:d.who,w:s.world|0},cost:d.cost,gain:d.pay-d.cost,cur:'cash',need:d.cost<=s.cash?'now':'collect',be:0});
+  return dealL.concat(goldL,cashL,gemL).slice(0,3)}
  // nothing worth buying yet: something useful to do instead (each points at where to tap)
  function todo(){const t=now(),full=!mgrOn()&&s.owned.find(o=>B[o.bid].rate>0&&!o.busy&&o.stored>=st(o).hold*.999);
   if(full)return{t:`${B[full.bid].name} is full and has stopped earning. Collect it so it starts again.`,e:'worried',go:()=>{const i=s.owned.indexOf(full);if(i>=0){if((B[full.bid].w|0)!==(s.world|0)&&worldOpen(B[full.bid].w|0))travel(B[full.bid].w|0);s.cur=s.owned.indexOf(full);save();upd();hint(document.getElementById('pltap')?'#pltap':'#panel .collect')}}};
@@ -5145,21 +5150,22 @@ const Mentor=(()=>{
   const lk=B.filter(b=>b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&b.w&&worldOpen(b.w)&&!available(b)&&wtNeed(b)>w).sort((a,c)=>wtNeed(a)-wtNeed(c))[0];
   if(lk&&inc>0)o.lock={b:lk,need:wtNeed(lk),eta:(wtNeed(lk)-w)/inc};return o}
  const mvName=m=>m.k==='up'?`${m.b.name} to level ${m.lv}`:m.b.name,mvKey=m=>m.k+m.b.id+(m.lv||'');
- const mvDo=m=>m.k==='gild'?`gild ${m.b.name}`:m.k==='up'?`upgrade ${m.b.name} to level ${m.lv}`:`buy ${m.b.name}`;
+ const mvDo=m=>m.k==='deal'?`take ${m.d.who}'s deal`:m.k==='gild'?`gild ${m.b.name}`:m.k==='up'?`upgrade ${m.b.name} to level ${m.lv}`:`buy ${m.b.name}`;
  const mvCost=m=>m.cur==='gold'?`${Math.round(m.cost).toLocaleString('en-US')} gold`:m.cur==='gems'?`${Math.round(m.cost).toLocaleString('en-US')} crystals`:$m(m.cost);
  const mvShort=x=>x.k==='gild'?`gild ${x.b.name} (${mvCost(x)})`:x.k==='up'?`level ${x.lv} for ${x.b.name} (${mvCost(x)})`:`${x.b.name} (${mvCost(x)})`;
  // jump straight to the business (or the shop) the plan points at
- function goMove(m){if(!m)return;const w=m.b.w|0;if(w!==(s.world|0)&&typeof travel==='function'&&worldOpen(w))travel(w);
+ function goMove(m){if(!m)return;if(m.k==='deal'){try{openDeals()}catch(e){}return}const w=m.b.w|0;if(w!==(s.world|0)&&typeof travel==='function'&&worldOpen(w))travel(w);
   if(m.k==='up'||m.k==='gild'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd();hint(m.k==='gild'?(document.querySelector('.ngild')?'.ngild':'[data-act=gild]'):document.querySelector('.nupg')?'.nupg':'[data-act=upgrade]')}}
   else{try{bizInfo(m.b.id)}catch(e){try{openShop(m.b.rate>0?'biz':'good')}catch(_){}}}}
  // one line for a pick, worded for how soon you can do it and what it's for
- function say(x,first){const what=mvDo(x),cost=mvCost(x);
-  if(x.need==='save')return`${first?"Nothing's worth buying with what you have, boss. ":''}Next up: save for ${what}. It costs ${cost}, about ${dur(Math.max(60,x.w*60))} of earnings, and adds ${$m(x.gain)} a minute. It pays for itself in about ${dur(x.be*60)}.`;
+ function say(x,first){const what=mvDo(x),cost=mvCost(x),tap=x.k==='up'||x.k==='buy'?' Tap the site while it builds to finish it in a minute or two.':'';
+  if(x.need==='save')return`${first?"Nothing's worth buying with what you have, boss. ":''}Next up: save for ${what}. It costs ${cost}, about ${dur(Math.max(60,x.w*60))} of earnings, and adds ${$m(x.gain)} a minute.`;
   const lead=x.need==='now'?(first?`My pick, boss: ${what}.`:`${what.charAt(0).toUpperCase()+what.slice(1)}.`):x.need==='collect'?`Collect your cash piles, then ${what}.`:`Collect your piles, and within a minute you can ${what}.`;
+  if(x.k==='deal')return`${lead} Put in ${cost} and get ${$m(x.d.pay)} back in ${Math.round(x.d.sec/60)} minutes. That's the quickest money you'll make, with about a ${Math.max(1,Math.round(x.risk*100))}% chance of getting caught.`;
   if(x.why==='threat')return`${first?"Nothing big to grow right now, so let's keep the police away. ":''}${lead} It costs ${cost} and cuts your threat by ${(+x.cut.toFixed(1))}%.`;
   if(x.k==='gild')return`${lead} It costs ${cost} and doubles what it earns forever: ${$m(x.gain)} more a minute.`;
   if(x.cur==='gems')return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, for good.`;
-  return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute. It pays for itself in about ${dur(x.be*60)}.`}
+  return`${lead} It costs ${cost} and adds ${$m(x.gain)} a minute, the most growth for your money.${tap}`}
  // one recommendation, one button that takes you to it
  function advise(auto){const top=picks()[0],m=M();let page,e='wink',go=null;
   if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top)}
@@ -5170,7 +5176,7 @@ const Mentor=(()=>{
   m.planAt=Date.now();if(top)m.planKey=mvKey(top);m.lastSay=Date.now();save();
   show({id:'plan',pages:[page],e,ruleTag:"TYCOON'S PLAN",btns:go?[{l:'Later'},{l:'Show me',p:1,a:go}]:null});return true}
  // when a better move becomes affordable he says so, at most every 12 minutes and never the same pick twice in a row
- function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=picks()[0];if(!top||top.need==='save'||(top.cur==='cash'&&!top.why&&top.be<1))return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
+ function planCheck(){const m=M();if(Date.now()-(m.planAt||0)<12*6e4)return false;const top=picks()[0];if(!top||top.need==='save'||(top.cur==='cash'&&!top.why&&top.k!=='deal'&&top.be<1))return false;if(mvKey(top)===m.planKey&&Date.now()-(m.planAt||0)<60*6e4)return false;return advise(true)}
  function nextBiz(){const w=s.world|0;return B.filter(b=>(b.w|0)===w&&b.rate>0&&!b.secret&&!gemPay(b)&&!own(b.id)&&(typeof available!=='function'||available(b))).sort((a,c)=>a.price-c.price)[0]}
 
  // conditions checked as you play
@@ -5693,7 +5699,7 @@ const Mentor=(()=>{
 
  const SIT_HINT={full:'when a business fills up',collect:'when you collect',cash:'when cash piles up',bought:'when you buy a business',upgraded:'after an upgrade',deal:'around shady deals',gold:'when you deal in gold',jail:'after a spell in jail',mgr:'when you hire a manager',mgrfull:'while a manager covers you',threat:'when your threat climbs',worth:'as your net worth grows',back:'when you come back',any:'at any moment'};
  const rulesList=()=>{const got=M().rules||{};return RULES.map((r,i)=>({t:r[2],les:(LI[r[1]]||{}).t||'',hint:SIT_HINT[r[0]]||'as you play',at:+got[i]||0}))};
- return{check,advise,moves,rulesList,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
+ return{check,advise,moves,picks,rulesList,moment,openBook,show,tipNow,showPeek,point,unpoint,_tgt:()=>hand&&(typeof hand.sel==="function"?hand.sel():document.querySelector(hand.sel)),_step:()=>M().tut}})();
 
 /* ===== mock-up: gold vault raids during shady deals (prototype only) ===== */
 const Raid=(()=>{
