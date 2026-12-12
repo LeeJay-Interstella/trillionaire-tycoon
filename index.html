@@ -2779,7 +2779,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121247,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121248,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3210,6 +3210,15 @@ function tickerize(l){const all=[...l.children],sp=[],rest=[];for(let i=0;i<all.
  // anything that isn't a label/value row (the goodwill bar) stays put under the ticker
  l.classList.add('ntick');l.innerHTML=`<div class="ntt">${it(0)}<span aria-hidden="true" style="display:contents">${it(1)}</span></div>`;if(rest.length){const w=document.createElement('div');w.className='ntrest';rest.forEach(e=>w.appendChild(e));l.after(w)}
  setTimeout(()=>{const t=l.firstChild;if(t&&t.isConnected)t.style.animationDuration=Math.max(6,t.scrollWidth/2/38)+'s'},400)}
+// new layout: size and place each building from its painted box so every one fills the space between
+// the name and the details card the same way, instead of each picture's own padding deciding how big it looks
+function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySelector('image[data-bb]'),h2=panel.querySelector('h2'),cd=document.querySelector('#app>.ncard');
+ if(!sv)return;sv.style.scale='';sv.style.translate='';if(!img||!h2||!cd||!panel.classList.contains('npile'))return;
+ sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b=sv.getBoundingClientRect(),r=bimgRect(img),top=h2.getBoundingClientRect().bottom+22,bot=cd.getBoundingClientRect().top-16;
+ const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
+ const k=Math.min(aw/r.width,ah/r.height,2.2),ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
+ sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`}
+addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
  {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
@@ -3248,6 +3257,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
   panel.innerHTML=bizPanelHTML(o);if(NUI)panel.insertAdjacentHTML('afterbegin',nuiActs(o))}
  panel.classList.toggle('npile',!!(NUI&&o&&!o.busy&&(B[o.bid].rate>0||isGood(o))));panel.classList.toggle('nbusy',!!(NUI&&o&&o.busy));document.querySelectorAll('#app>.ncard').forEach(e=>e.remove());if(panel.classList.contains('nbusy')){const parts=[...panel.querySelectorAll('.ucthr,.ucthr2,.finish')];if(parts.length){const c=document.createElement('div');c.className='ncard nbc';parts.forEach(e=>c.appendChild(e));$('app').appendChild(c);try{nvH()}catch(_){}}}
  if(panel.classList.contains('npile')){const c=document.createElement('div');c.className='ncard';const l=panel.querySelector('.lines'),k=panel.querySelector('.collect');if(l)c.appendChild(l);if(k)c.appendChild(k);$('app').appendChild(c);if(l&&o)tickerize(l);try{nvH()}catch(_){}}
+ if(NUI)requestAnimationFrame(fitArt);
  {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;nuiDockToggle();layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
 function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nupg');if(u){const x=st(o),c=canPay(b,x.up);if(u.classList.contains('can')!==c)u.classList.toggle('can',c);const pp=$('nupp');if(pp)pp.textContent=nuiUpPct(b,x)+'%'}const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngild');if(g){const h=(s.gold||0)<gildCost(b);if(g.hidden!==h)g.hidden=h}}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
