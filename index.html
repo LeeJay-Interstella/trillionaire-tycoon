@@ -2779,7 +2779,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121250,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121251,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3183,10 +3183,10 @@ paintCity(s.world|0);
  try{visualViewport.addEventListener('resize',()=>setTimeout(unscroll,60))}catch(_){}}
 function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)return;
  const sc=Math.max(w/VWc,hh/VHc),ox=w/2,oy=(hh-VHc*sc)/2-VY*sc;
- BW=NUI?Math.round(Math.min(78,Math.max(54,w*.19))):Math.round(Math.min(84,Math.max(54,w*.17)));BH=Math.round(BW*37/64);
+ const BW0=NUI?Math.round(Math.min(78,Math.max(54,w*.19))):Math.round(Math.min(84,Math.max(54,w*.17)));/* new layout: the cash and cross stacks are a fifth narrower, but the layers keep their spacing so a stack is just as tall */BW=NUI?Math.round(BW0*.8):BW0;BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
  VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',(NUI?14:Math.round(hh*.04))+'px');
- try{fitTools()}catch(_){}SP=Math.max(3.5,BH*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-14-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
+ try{fitTools()}catch(_){}SP=Math.max(3.5,Math.round(BW0*37/64)*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-14-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
