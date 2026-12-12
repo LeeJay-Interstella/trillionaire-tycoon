@@ -663,6 +663,9 @@ html.nui #app>.ncard.nbc .finish small{font-family:Bungee,var(--font);font-weigh
 html.nui #app>.ncard.nbc .finish b{font-family:Bungee,var(--font);font-weight:400;font-size:18px;gap:5px}
 html.nui #app>.ncard.nbc .finish.off{box-shadow:0 3px 0 #6E7681}
 html.nui.dark #app>.ncard.nbc .ucthr2{color:#9AA39D!important}
+/* the info card's Sell button is red */
+html.nui .dim .dlg .btns button.no.sellb,html.nui.dark .dim .dlg .btns button.no.sellb{background:#E0483E;color:#fff;box-shadow:0 4px 0 #A12A22}
+html.nui .dim .dlg .btns button.no.sellb:active{box-shadow:none;transform:translateY(4px)}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2649,7 +2652,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121214,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121215,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3194,7 +3197,7 @@ function plBurst(){const t=$('pltap');if(!t||matchMedia('(prefers-reduced-motion
 function tagInfo(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),r=(l,v,c)=>`<div class="bi-r"><span>${l}</span><b class="num${c?' '+c:''}">${v}</b></div>`;
  const rows=b.rate>0?r('Earning',$m(x.rate*bMul())+'/min','g')+r('Holds',$m(x.hold))+r('Threat',pct(x.threat),'r')+(GOLDM[b.code]?r('Gold',(+goldRate(o).toFixed(2))+'/h','gl'):'')+(CRYM[b.code]?r('Crystals',(+gemRateO(o).toFixed(2))+'/h','cl'):'')+(isGild(b)?r('Gilded','2× forever','gl'):'')+(sellable(o)?r('Sells for',$m(sellValue(o))):''):r('Threat',gwFull(o)?pct(x.threat-gwAtO(o))+' MAX':pct(x.threat),'g')+(gwFull(o)?'':r('Goodwill taps',gwLeft(o),'cl'))+(sellable(o)?r('Sells for',$m(sellValue(o))):'');
  dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p><div class="bi-rows">${rows}</div>`,
-  `${sellable(o)?'<button class="no" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
+  `${sellable(o)?'<button class="no sellb" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
 function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
  if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
  const tgt=$('cash').getBoundingClientRect(),bills=[...colEl.children].reverse(),last=bills.length-1;
