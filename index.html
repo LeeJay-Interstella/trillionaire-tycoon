@@ -2779,7 +2779,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121249,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121250,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3219,7 +3219,7 @@ function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySel
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
   b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,bot=cd.getBoundingClientRect().top-16;
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
- const k=Math.min(aw/r.width,ah/r.height,2.2),ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
+ const k=Math.min(aw/r.width,ah/r.height,2.2)*.85,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
  sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`}
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
