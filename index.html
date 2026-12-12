@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121238,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121239,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5191,7 +5191,14 @@ const Mentor=(()=>{
  // one recommendation, one button that takes you to it
  function advise(auto){const top=picks()[0],m=M();let page,e='wink',go=null;
   let bt=null;if(top&&!(auto&&top.need==='save')){page=say(top,true);e=top.need==='save'?'thinking':'wink';go=()=>goMove(top);
-   if(top.need==='save'&&top.cur==='cash'){bt=boostTip(Math.max(0,top.cost-s.cash)/Math.max(1e-9,income()));if(bt)page+=' '+bt.t}}
+   if(top.need==='save'&&top.cur==='cash'){
+    // cash sitting in your businesses: collecting it puts it toward the goal, and while a boost runs it stops full businesses wasting the double income
+    const L=s.owned.filter(o=>!o.busy&&B[o.bid].rate>0),pile=L.reduce((a,o)=>a+(o.stored||0)+(o.safe||0),0),nFull=L.filter(o=>(o.stored||0)>=st(o).hold*.9).length,left=Math.max(0,top.cost-s.cash);
+    const collect=()=>{try{collectAll()}catch(_){}};
+    if(pile>0&&typeof boostOn==='function'&&boostOn()&&(nFull||pile>=left*.05)){const w=Math.max(0,left-pile)/Math.max(1e-9,income());
+     bt={t:`Your boost is running, so collect your cash now${nFull?`: ${nFull===1?'1 business is':nFull+' businesses are'} full and earning nothing`:''}. That's ${$m(pile)} toward it${w>0?`, leaving about ${dur(Math.max(60,Math.ceil(w*60)))}`:', enough to do it now'}.`,l:'Collect all',a:collect};page+=' '+bt.t}
+    else if(pile>=left*.1){const w=Math.max(0,left-pile)/Math.max(1e-9,income());bt={t:`Collect your cash piles first: that's ${$m(pile)} toward it${w>0?`, leaving about ${dur(Math.max(60,Math.ceil(w*60)))}`:', enough to do it now'}.`,l:'Collect all',a:collect};page+=' '+bt.t}
+    else{bt=boostTip(left/Math.max(1e-9,income()));if(bt)page+=' '+bt.t}}}
   else{const td=todo();
    if(td){if(auto&&Date.now()-(m.todoAt||0)<30*6e4)return false;m.todoAt=Date.now();e=td.e;page=td.t;go=td.go}
    else if(auto)return false;
