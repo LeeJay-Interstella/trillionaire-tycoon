@@ -673,7 +673,8 @@ html.nui.dark .mback,html.nui.dark .marrow{background:#fff;border-color:#14191A;
 html.nui.dark .mback svg,html.nui.dark .marrow svg{stroke:#14191A}
 html.nui .mhead h2{font-family:Bungee,var(--font);font-weight:400;font-size:34px;letter-spacing:.5px;color:#FFF1DC;text-transform:uppercase;-webkit-text-stroke:7px #14191A;text-shadow:0 4px 0 #14191A}
 html.nui .mbar{height:30px;border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#fff}
-html.nui .mbar i{border-radius:0 9px 9px 0;background:linear-gradient(180deg,#7BD655,#3E9F2B)}
+html.nui .mbar i{border-radius:0 9px 9px 0;background:linear-gradient(180deg,#6CCBFF,#2C9BE0)}
+html.nui .mbar.done i{background:linear-gradient(180deg,#7BD655,#3E9F2B)}
 html.nui .mbar span{font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:.3px;color:#14191A}html.nui.dark .mbar span{color:#FFF1DC}
 html.nui .mbar.lock i{background:linear-gradient(180deg,#C9C3B6,#A9A295)}
 html.nui.dark .mbar{background:#1E2526;border-color:#14191A;box-shadow:0 3px 0 #000}
@@ -683,7 +684,12 @@ html.nui .mgo.here{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
 html.nui .mgo.locked{background:#E4DED0;color:#5E564C;box-shadow:0 5px 0 #B9B2A2;flex-direction:column}
 html.nui.dark .mgo.locked{background:#2C3536;color:#C9CFCB;border:0;box-shadow:0 5px 0 #11171A}
 html.nui .mgo:active{transform:translateY(5px);box-shadow:none}
-html.nui .mlock{border-radius:50%}
+html.nui .mlock{border-radius:0;background:none;border:0;box-shadow:none;width:104px;height:104px;transform:translate(-50%,-34%)}
+html.nui .mlock img.ic{width:104px;height:104px;filter:drop-shadow(0 5px 0 rgba(20,25,26,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.3));animation:mlk 2.4s ease-in-out infinite}
+@keyframes mlk{50%{transform:translateY(-6px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){html.nui .mlock img.ic{animation:none}}
+html.nui .mgo.locked img.ic{width:30px;height:30px;margin-bottom:2px}
+.mlock[hidden]{display:none}
 html.nui .mdots i.on{background:#14191A}html.nui.dark .mdots i.on{background:#FFF1DC}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
@@ -2672,7 +2678,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121216,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121217,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -6392,7 +6398,7 @@ function worldState(w,i){const n=nw(),bs=B.filter(b=>b.w===i),own=s.owned.filter
 function openMap(){mapIdx=s.world|0;let el=$('mapscr');if(!el){el=document.createElement('div');el.id='mapscr';$('app').appendChild(el)}
  el.innerHTML=`<div class="mstars" aria-hidden="true"></div><button class="mback" data-act="mapclose" aria-label="Back to the game"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
  <div class="mhead"><h2 id="mName"></h2><div class="mbar" id="mBar"><i></i><span></span></div></div>
- <div class="mtrack" id="mTrack"><div class="mrail" id="mRail">${WORLDS.map((w,i)=>{const lk=!!worldState(w,i).locked;return`<div class="mslide${lk?' locked':''}" data-i="${i}"><div class="dio${MAP_ART[w.id]?' art':''}">${MAP_ART[w.id]?dn(`img/map/${w.id}.webp`,`img/map/${w.id}-n.webp`,'mart'):worldLand(w,lk)}</div>${lk?`<div class="mlock">${LOCKSVG}</div>`:''}</div>`}).join('')}</div></div>
+ <div class="mtrack" id="mTrack"><div class="mrail" id="mRail">${WORLDS.map((w,i)=>{const lk=!!worldState(w,i).locked;return`<div class="mslide${lk?' locked':''}" data-i="${i}"><div class="dio${MAP_ART[w.id]?' art':''}">${MAP_ART[w.id]?dn(`img/map/${w.id}.webp`,`img/map/${w.id}-n.webp`,'mart'):worldLand(w,lk)}</div>${lk?`<div class="mlock">${NUI?UIC('mlockg'):LOCKSVG}</div>`:''}</div>`}).join('')}</div></div>
  <button class="marrow l" data-act="mapprev" aria-label="Previous world"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="marrow r" data-act="mapnext" aria-label="Next world"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  <div class="mfoot"><button class="mgo" id="mGo" data-act="mapgo"></button><div class="mdots" id="mDots">${WORLDS.map(()=>'<i></i>').join('')}</div></div>`;
  el.hidden=false;const tr=$('mTrack');
@@ -6418,9 +6424,10 @@ function mapDrag(tr){let id=null,x0=0,y0=0,t0=0,base=0,dir=0,lx=0,lt=0,v=0;
   if(d<-mapW*.22||(v<-.45&&d<-12))i++;else if(d>mapW*.22||(v>.45&&d>12))i--;mapGoTo(i)};
  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end)}
 function mapShow(){const w=WORLDS[mapIdx],st=worldState(w,mapIdx);{const ms=$('mapscr'),t=MAP_TINT[w.id]||'#ECE8DF';if(ms)ms.style.setProperty('--mtint',t);mapEdges(darkOn?'#141B33':t)}{const t=$('mName');t.textContent=w.name;t.style.fontSize=w.name.length>15?'28px':w.name.length>11?'33px':''}
- const bar=$('mBar');bar.classList.toggle('lock',!st.here);bar.querySelector('i').style.width=(st.pct*100).toFixed(1)+'%';bar.querySelector('span').textContent=st.label;
- [...$('mRail').children].forEach((d,i)=>d.classList.toggle('on',i===mapIdx));[...$('mDots').children].forEach((d,i)=>d.classList.toggle('on',i===mapIdx));
- const g=$('mGo');g.className='mgo'+(st.here?' here':st.open?'':' locked');g.innerHTML=st.here?'YOU\'RE HERE<small>Tap to play</small>':st.open?'TRAVEL<small>Go to '+w.name+'</small>':`${LOCKSVG.replace('<svg','<svg style="width:20px;height:20px;stroke:#14191A;fill:none;stroke-width:2.6"')} LOCKED<small>${w.need===1e12?'Become a Trillionaire':'Reach $'+money(w.need)+' net worth'}</small>`}
+ const bar=$('mBar');bar.classList.toggle('lock',NUI?!!st.locked:!st.here);if(NUI)bar.classList.toggle('done',!st.locked&&st.pct>=1); // new layout: grey while locked, blue while building up, green when complete
+ bar.querySelector('i').style.width=(st.pct*100).toFixed(1)+'%';bar.querySelector('span').textContent=st.label;
+ [...$('mRail').children].forEach((d,i)=>{d.classList.toggle('on',i===mapIdx);const lk=!!worldState(WORLDS[i],i).locked;d.classList.toggle('locked',lk);const m=d.querySelector('.mlock');if(m)m.hidden=!lk});[...$('mDots').children].forEach((d,i)=>d.classList.toggle('on',i===mapIdx));
+ const g=$('mGo');g.className='mgo'+(st.here?' here':st.open?'':' locked');g.innerHTML=st.here?'YOU\'RE HERE<small>Tap to play</small>':st.open?'TRAVEL<small>Go to '+w.name+'</small>':`${NUI?UIC('mlockg'):LOCKSVG.replace('<svg','<svg style="width:20px;height:20px;stroke:#14191A;fill:none;stroke-width:2.6"')} LOCKED<small>${w.need===1e12?'Become a Trillionaire':'Reach $'+money(w.need)+' net worth'}</small>`}
 // while the map is open, the status bar strip and the strip behind the home bar take the map's colour, so the background reads edge to edge
 function mapEdges(c){const tc=document.querySelector('meta[name=theme-color]'),R=document.documentElement,Bd=document.body;
  if(c){if(tc&&tc.dataset.map==null)tc.dataset.map=tc.content;if(R.dataset.mapbg==null){R.dataset.mapbg=R.style.background||'';Bd.dataset.mapbg=Bd.style.background||''}if(tc)tc.content=c;R.style.background=c;Bd.style.background=c;return}
