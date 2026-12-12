@@ -2612,7 +2612,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121211,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121212,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -2985,6 +2985,16 @@ if(NUI){const pn=$('panel');let x0=null,y0=0,sw=false;
  pn.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3&&canStep()){sw=true;slideStep(dx<0?1:-1)}});
  pn.addEventListener('pointercancel',()=>{x0=null});
  pn.addEventListener('click',e=>{if(sw){sw=false;e.stopPropagation();e.preventDefault()}},true)}
+// new layout: drag the details card left or right to move between businesses (the building slides with it)
+if(NUI){let x0=null,y0=0,dx=0,dr=false,sw=false,cd=null;
+ const app=$('app'),mv=(v,t)=>{if(!cd)return;cd.style.transition=t?'transform .22s cubic-bezier(.2,1.4,.4,1)':'none';cd.style.transform=`translateX(calc(-50% + ${v}px))`};
+ app.addEventListener('pointerdown',e=>{const c=e.target.closest('#app>.ncard');if(!c||sliding){x0=null;return}cd=c;x0=e.clientX;y0=e.clientY;dx=0;dr=false;sw=false});
+ addEventListener('pointermove',e=>{if(x0==null)return;const d=e.clientX-x0,dy=e.clientY-y0;if(!dr&&Math.abs(d)>10&&Math.abs(d)>Math.abs(dy)){dr=true;try{cd.setPointerCapture(e.pointerId)}catch(_){}}if(!dr)return;
+  dx=canStep()?d:d*.25;mv(dx);const W=stage.clientWidth||400;slideEls().forEach(el=>{el.style.transition='none';el.style.transform=`translateX(${dx}px)`;el.style.opacity=1-Math.min(.6,Math.abs(dx)/W)})});
+ const up=e=>{if(x0==null)return;const d=(e&&e.clientX!=null?e.clientX:x0)-x0;x0=null;if(!dr)return;dr=false;sw=Math.abs(d)>10;
+  if(Math.abs(d)>60&&canStep()){mv(0,1);slideStep(d<0?1:-1)}else{mv(0,1);dragReset()}};
+ addEventListener('pointerup',up);addEventListener('pointercancel',()=>{if(x0==null)return;x0=null;dr=false;mv(0,1);dragReset()});
+ app.addEventListener('click',e=>{if(sw&&e.target.closest('#app>.ncard')){sw=false;e.stopPropagation();e.preventDefault()}},true)}
 try{const pn=$('panel'),nav=document.querySelector('.bnav'),pv=()=>{stage.style.setProperty('--pov',((pn.classList.contains('npile')?0:pn.offsetHeight)+(nav?nav.offsetHeight:0))+'px');$('app').style.setProperty('--stt',stage.offsetTop+'px');nvH();try{fitName()}catch(_){};placeBG();requestAnimationFrame(()=>{try{fitTools()}catch(_){}})};new ResizeObserver(pv).observe(pn);pv()}catch(e){}
 function placeBGnow(w,hh){const c=$('city'),b=BGP[c.dataset.w];if(!b||!c.classList.contains('photo')||!w||!hh)return;
  const pv=WIDEQ.matches?0:(parseFloat(stage.style.getPropertyValue('--pov'))||0),H2=hh+pv;
