@@ -2696,7 +2696,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121218,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121219,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -6421,9 +6421,12 @@ const dn=(day,night,cls='',alt='')=>`<img class="${cls}" src="${darkOn?night:day
 const MAP_ART={downtown:1,bullion:1,canyon:1,coast:1,stardust:1};
 // daytime map background: a soft pastel taken from each island's art (Downtown's purple buildings, Bullion Bay's water, Diamond Canyon's rock, Black Gold Coast's sea, Stardust's moon dust)
 const MAP_TINT={downtown:'#E3D6EB',bullion:'#D0F1F1',canyon:'#F1D7D0',coast:'#D3ECEE',stardust:'#E0DCEF'};
-function travel(w){if(!worldOpen(w))return;plotSel=null;const o=cur();s.wlast=s.wlast||{};if(o)s.wlast[s.world|0]=o.bid;s.world=w;s.wseen=Math.max(s.wseen|0,w);
+function travel(w){if(!worldOpen(w))return;plotSel=null;const o=cur();s.wlast=s.wlast||{};if(o)s.wlast[s.world|0]=o.bid;
+ // the welcome message only shows the first time you visit an island (islands up to the furthest one seen before count as visited)
+ if(!s.wvis){s.wvis={};for(let i=0;i<=(s.wseen|0);i++)s.wvis[i]=1;s.wvis[s.world|0]=1}const first=!s.wvis[w];s.wvis[w]=1;
+ s.world=w;s.wseen=Math.max(s.wseen|0,w);
  const want=s.wlast[w];let i=s.owned.findIndex(x=>x.bid===want);if(i<0)i=s.owned.findIndex(x=>B[x.bid].w===w&&!isGood(x));if(i<0)i=s.owned.findIndex(x=>B[x.bid].w===w);if(i>=0)s.cur=i;
- paintCity(w);stageSig='';closeMap();closeOv();vib(15);save();upd();if(w)toast(`Welcome to ${WN[w]}`,'good')}
+ paintCity(w);stageSig='';closeMap();closeOv();vib(15);save();upd();if(w&&first)toast(`Welcome to ${WN[w]}`,'good')}
 function mapBtnUpd(){const b=document.querySelector('.mapbtn');if(!b)return;b.setAttribute('aria-label','World map: '+WN[s.world|0]);let d=b.querySelector('.wdot');const nu=(s.wopen|0)>(s.wseen|0);if(nu&&!d){d=document.createElement('i');d.className='wdot';b.appendChild(d)}else if(!nu&&d)d.remove()}
 function worldOpenDlg(w){mDim=0;dialog(`${WN[w]} is open!`,`<div class="pic">${'<div class="dio">'+worldLand(WORLDS[w],false)+'</div>'}</div><p>You've reached ${$m(WU[w])}. There are ${plotsIn(w)} new businesses to build in ${WN[w]}. Everything you own keeps earning while you're there.</p>`,`<button class="no" data-act="close">Later</button><button class="ok" data-act="travelto" data-w="${w}">Travel there</button>`,'wodlg');const d=document.querySelector('.dlg');if(d)d.classList.add('wodlg')}
 function buyLand(wi,pi){const w=wi==null?s.world|0:wi;if(!w||!worldOpen(w))return;if(s.jail)return jailNag();const i=pi==null||isNaN(pi)?nextPlot(w):pi;if(i<0||plotOwned(w,i))return;const p=plotPrice(w,i);if(s.cash<p)return toast(`You need ${$m(p-s.cash)} more`,'bad');
