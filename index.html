@@ -769,6 +769,8 @@ html.nui.dark .sheet.nd .lb{background:#1E2526;border-color:#2C3536;box-shadow:n
 html.nui.dark .sheet.nd .lb .who b{color:#ECEFE9}html.nui.dark .sheet.nd .lb .who small{color:#9AA39D}html.nui.dark .sheet.nd .lb .v{color:#6FD35A}
 html.nui.dark .sheet.nd .lb.you{background:#22311B;border-color:#3D5A2A}html.nui.dark .sheet.nd .lb.fr{background:#2A2219;border-color:#3A2F22}
 html.nui .sheet.nd #sb>.lb:last-child,html.nui .sheet.nd #sb>.lbsw:last-child{margin-bottom:16px}
+html.nui .dav:has(.dpic){overflow:hidden;background:none!important;border-radius:14px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}html.nui .dav.s:has(.dpic){border-radius:9px!important}html.nui .dav .dpic{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:50% 100%}
+html.nui .dav>img.ic{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2756,7 +2758,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121224,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121227,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -6109,6 +6111,9 @@ const DEAL_T=[ // tier: chance, stake (minutes of income), back, seconds, threat
  {k:'Medium',w:35,mins:30,x:2,sec:240,add:12,floor:.15,cap:.65,sz:4,szAdd:3,fine:.75},
  {k:'High',w:25,mins:60,x:3,sec:180,add:25,floor:.30,cap:.80,sz:5,szAdd:5,fine:1}];
 const DEAL_WHO=[['Margot','Accountant','👩‍💼'],['Vinnie','Knows a guy','🧔'],['Big Tony','Local legend','🕶️']];
+// new layout: the deal contacts get portraits in the same blocky style as the Rich list (Big Tony is the same man as on the Rich list)
+const DEAL_PIC={Margot:'d0',Vinnie:'d1','Big Tony':'r05'},DEAL_COL={Margot:'#7E5BD6',Vinnie:'#C2563B','Big Tony':'#D9A441'};
+const dEm=(em,who)=>NUI&&DEAL_PIC[who]?`<img class="dpic" src="img/av/${DEAL_PIC[who]}.webp" alt="" style="background:${DEAL_COL[who]}">`:em;
 const DEAL_TXT=[
  ["Quick paperwork trick. Nobody will look twice. Probably.","Got a client who pays early. Easy money.","A tax refund came through early. Don't ask whose.","I found a loophole. A tiny one, before anyone closes it.","Invoices that pay themselves. Well, almost.","A charity gala needs a donation. Wear something nice.","Currency swap at a very friendly rate. Paperwork's done.","Small creative accounting job. Keep the receipts. Actually, don't.","Offshore account needs a quick top-up. Sunny place, very quiet.","Two sets of books, one happy ending.","An auditor owes me lunch. Long lunch.","Expense claims for a yacht we don't own. Yet.","A shell company needs a shell. You'd be perfect.","Year-end bonus scheme. The year ends whenever I say.","Rounding errors add up if you round enough of them.","A pension fund wants to diversify. Into you."],
  ["A truck of lemons fell off a lorry. Keep your head down.","Front-row concert tickets, no questions asked.","Designer handbags. Very real. Mostly.","My cousin's got a van full of tellies.","Horse in the 3:15 can't lose. I know the horse.","Crate of vintage watches. Very vintage.","The parking meters downtown are broken. Mine aren't.","Bloke's selling a boat, needs cash today.","Pallet of trainers, all left feet. I've got a buyer for left feet.","Mate at the airport says a suitcase got lost. Lucky us.","Phones still in the wrapper. Box says they're phones.","A food truck that sells more than food.","Football shirts signed by someone. Definitely someone.","Scrap metal, very shiny scrap metal.","Fireworks for a wedding that isn't happening.","A warehouse is clearing out. Tonight. Bring a van."],
@@ -6173,7 +6178,7 @@ function dealUI(){const b=$('dealBtn');if(!b)return;const t=now(),run=(s.deals||
 const dealSkip=()=>dealChat&&dealChat.reply==='in'?(s.deals||[]).find(x=>x.at===dealChat.offer.at):null;
 const bandCol=t=>t<10?'#7FD0F2':t<30?'#F5A63A':t<50?'#FF6B5A':'#FF4D3D';
 function dealRunHTML(skip){const t=now(),L=(s.deals||[]).filter(d=>d.end>t&&d!==skip);if(!L.length)return'';
- return`<div class="drun"><small>RUNNING</small>${L.map(d=>`<div class="drr"><span class="dav s">${d.em}</span><span class="n">${esc(d.who)}</span><b class="g num">${$m(d.pay)}</b><span class="num t">${dur((d.end-t)/1000)}</span></div>`).join('')}</div>`}
+ return`<div class="drun"><small>RUNNING</small>${L.map(d=>`<div class="drr"><span class="dav s">${dEm(d.em,d.who)}</span><span class="n">${esc(d.who)}</span><b class="g num">${$m(d.pay)}</b><span class="num t">${dur((d.end-t)/1000)}</span></div>`).join('')}</div>`}
 function dealCard(d,th,live){const r=dealRisk(d,th),now_=Math.round(threatRaw()-(cleanOn()?20:0)),pc=v=>(v<0?'−':'')+Math.abs(v)+'%';
  return`<div class="dcard"><small>PROFIT</small><div class="dbig num">+${$m(d.pay-d.cost)}</div><div class="drows">
  <div><span>You pay</span><b class="num">${$m(d.cost)}</b></div>
@@ -6194,7 +6199,7 @@ function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div cla
  return`<div class="dthread">${dealRunHTML(run)}${h}</div>`+(c?'':`<div class="dquick"><button class="dqr no" data-act="dealno">Not this time</button><button class="dqr yes" data-act="dealyes"${busy||poor?' disabled':''}>${busy?'3 deals running':poor?'Not enough cash':`I'm in · ${$m(d.cost)}`}</button></div>`)}
 function paidBody(){const L=s.dealPaid||[],tot=L.reduce((a,d)=>a+d.pay,0),d=L[0],line=d.line||(d.line=(()=>{const w=Math.max(0,DEAL_WHO.findIndex(w=>w[0]===d.who)),b=d.band|0;return b?dPick(DEAL_PAID_SZ[b][w],'p'+b):dPick(DEAL_PAID[w],'p')})());
  let h=`<div class="dm in">${esc(line)}</div>`;
- if(L.length>1)h+=`<div class="drun">${L.map(x=>`<div class="drr"><span class="dav s">${x.em}</span><span class="n">${esc(x.who)}</span><b class="g num">${$m(x.pay)}</b></div>`).join('')}</div>`;
+ if(L.length>1)h+=`<div class="drun">${L.map(x=>`<div class="drr"><span class="dav s">${dEm(x.em,x.who)}</span><span class="n">${esc(x.who)}</span><b class="g num">${$m(x.pay)}</b></div>`).join('')}</div>`;
  h+=`<div class="dpay"><small>PAYOUT${L.length>1?' · '+L.length+' DEALS':''}</small><b class="num">${$m(tot)}</b><span>+${$m(L.reduce((a,d)=>a+d.pay-d.cost,0))} profit</span></div>`;
  return`<div class="dthread">${h}</div><div class="dquick one"><button class="dqr cash" data-act="dealcollect" id="dealCollect">COLLECT ${$m(tot)} 💰</button></div>`}
 function collectDeals(auto){const L=s.dealPaid||[];if(!L.length)return;const tot=L.reduce((a,d)=>a+d.pay,0);s.dealPaid=[];bank(tot,1);s.earned+=tot;vib([30,40,30]);
@@ -6204,9 +6209,9 @@ function collectDeals(auto){const L=s.dealPaid||[];if(!L.length)return;const tot
    const an=f.animate?.([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${(Math.random()-.5)*120}px,${-80-Math.random()*60}px) rotate(${Math.random()*60-30}deg) scale(1.1)`,offset:.35},{transform:`translate(${tg.left-r.left-r.width/2+30}px,${tg.top-r.top}px) rotate(0) scale(.35)`,opacity:.3}],{duration:700,delay:i*45,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});if(an)an.onfinish=()=>f.remove();else f.remove()}
   tapFloat(r.left+r.width/2,r.top,'+'+$m(tot));setTimeout(()=>{if(ovKind==='deals')closeOv()},650)}
  save();upd()}
-function dealHead(em,who,role){return`<span class="dav">${em}</span><span class="dwho">${esc(who)}<small>${esc(role)}</small></span>`}
+function dealHead(em,who,role){return`<span class="dav">${dEm(em,who)}</span><span class="dwho">${esc(who)}<small>${esc(role)}</small></span>`}
 function openDeals(){const paid=(s.dealPaid||[]).length,d=paid?s.dealPaid[0]:(dealChat?dealChat.offer:s.deal);if(paid)dealChat=null;
- const body=paid?paidBody():dealBody(),head=d?dealHead(d.em,d.who,d.role):dealHead('📱','Burner phone','Your contacts');
+ const body=paid?paidBody():dealBody(),head=d?dealHead(d.em,d.who,d.role):dealHead(NUI?UIC('deals'):'📱','Burner phone','Your contacts');
  let sb=ovKind==='deals'&&document.querySelector('.sheet.drawer #sb');
  if(sb){sb.innerHTML=body;document.querySelector('.sheet.drawer .sheet-h h3').innerHTML=head}
  else{sheet('',body,'deals');const sh=document.querySelector('.sheet');sh.classList.add('drawer');sh.querySelector('.sheet-in').classList.add('burner');sh.querySelector('.sheet-h h3').innerHTML=head;dragClose(sh)}
