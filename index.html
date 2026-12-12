@@ -666,6 +666,25 @@ html.nui.dark #app>.ncard.nbc .ucthr2{color:#9AA39D!important}
 /* the info card's Sell button is red */
 html.nui .dim .dlg .btns button.no.sellb,html.nui.dark .dim .dlg .btns button.no.sellb{background:#E0483E;color:#fff;box-shadow:0 4px 0 #A12A22}
 html.nui .dim .dlg .btns button.no.sellb:active{box-shadow:none;transform:translateY(4px)}
+/* Map screen (new layout): round buttons, Bungee heading, rounded progress pill and game-style Travel button */
+html.nui .mback,html.nui .marrow{border-radius:50%;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#fff}
+html.nui .mback:active,html.nui .marrow:active{transform:translateY(3px);box-shadow:none}
+html.nui.dark .mback,html.nui.dark .marrow{background:#fff;border-color:#14191A;box-shadow:0 3px 0 #000}
+html.nui.dark .mback svg,html.nui.dark .marrow svg{stroke:#14191A}
+html.nui .mhead h2{font-family:Bungee,var(--font);font-weight:400;font-size:34px;letter-spacing:.5px;color:#FFF1DC;text-transform:uppercase;-webkit-text-stroke:7px #14191A;text-shadow:0 4px 0 #14191A}
+html.nui .mbar{height:30px;border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#fff}
+html.nui .mbar i{border-radius:0 9px 9px 0;background:linear-gradient(180deg,#7BD655,#3E9F2B)}
+html.nui .mbar span{font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:.3px;color:#14191A}html.nui.dark .mbar span{color:#FFF1DC}
+html.nui .mbar.lock i{background:linear-gradient(180deg,#C9C3B6,#A9A295)}
+html.nui.dark .mbar{background:#1E2526;border-color:#14191A;box-shadow:0 3px 0 #000}
+html.nui .mgo{min-width:210px;padding:12px 26px 11px;border:0;border-radius:16px;background:var(--sky);box-shadow:0 5px 0 var(--sky-d);font-family:Bungee,var(--font);font-weight:400;font-size:22px;letter-spacing:.5px;line-height:1.1;color:#fff;gap:3px}
+html.nui .mgo small{font-family:var(--font);font-weight:800;font-size:12.5px;letter-spacing:0;opacity:.95}
+html.nui .mgo.here{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
+html.nui .mgo.locked{background:#E4DED0;color:#5E564C;box-shadow:0 5px 0 #B9B2A2;flex-direction:column}
+html.nui.dark .mgo.locked{background:#2C3536;color:#C9CFCB;border:0;box-shadow:0 5px 0 #11171A}
+html.nui .mgo:active{transform:translateY(5px);box-shadow:none}
+html.nui .mlock{border-radius:50%}
+html.nui .mdots i.on{background:#14191A}html.nui.dark .mdots i.on{background:#FFF1DC}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2052,6 +2071,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 .mtrack.drag .mrail{transition:none}
 .mslide{flex:0 0 70%;display:grid;place-items:center;position:relative;transition:transform .35s,opacity .35s;transform:scale(.72);opacity:.55}
 .mslide.on{transform:none;opacity:1}
+.mslide{cursor:pointer}
 .dio{width:240px;height:240px;transform:scale(var(--dz,1.3));perspective:900px;display:grid;place-items:center;pointer-events:none}
 .land{position:relative;width:170px;height:170px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--a,40deg));animation:turn 28s linear infinite;animation-play-state:paused}
 .mslide.on .land{animation-play-state:running}
@@ -2652,7 +2672,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121215,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121216,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -6392,7 +6412,9 @@ function mapDrag(tr){let id=null,x0=0,y0=0,t0=0,base=0,dir=0,lx=0,lt=0,v=0;
   const now=performance.now();if(now>lt){v=v*.4+.6*(e.clientX-lx)/(now-lt)}lx=e.clientX;lt=now;
   let d=dx*.62;const edge=(mapIdx===0&&d>0)||(mapIdx===WORLDS.length-1&&d<0);if(edge)d=d*.35/(1+Math.abs(d)/220);
   d=Math.max(-mapW*.9,Math.min(mapW*.9,d));mapSet(base+d)});
- const end=e=>{if(e.pointerId!==id)return;id=null;if(dir<1)return;tr.classList.remove('drag');const d=mapX-base;let i=mapIdx;
+ const end=e=>{if(e.pointerId!==id)return;id=null;
+  if(!dir&&e.type==='pointerup'){const sl=e.target.closest&&e.target.closest('.mslide');if(sl){const i=+sl.dataset.i;if(i===mapIdx){const g=$('mGo');if(g)g.click()}else mapGoTo(i)}return} // tap the island: the middle one does what the main button does; a side one slides to it
+  if(dir<1)return;tr.classList.remove('drag');const d=mapX-base;let i=mapIdx;
   if(d<-mapW*.22||(v<-.45&&d<-12))i++;else if(d>mapW*.22||(v>.45&&d>12))i--;mapGoTo(i)};
  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',end)}
 function mapShow(){const w=WORLDS[mapIdx],st=worldState(w,mapIdx);{const ms=$('mapscr'),t=MAP_TINT[w.id]||'#ECE8DF';if(ms)ms.style.setProperty('--mtint',t);mapEdges(darkOn?'#141B33':t)}{const t=$('mName');t.textContent=w.name;t.style.fontSize=w.name.length>15?'28px':w.name.length>11?'33px':''}
