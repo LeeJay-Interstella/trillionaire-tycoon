@@ -2761,7 +2761,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121236,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121237,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -5122,7 +5122,7 @@ const Mentor=(()=>{
    // nothing to grow with right now: put spare cash into cutting threat if there is any, then name the next upgrade to save for
    const th=threat();if(th>0){const gc=[];for(const o of s.owned){const b=B[o.bid];if(b.rate>0||o.busy||gemPay(b))continue;const x=st(o);if(x.maxed)continue;const cut=x.threat-x.nThreat;if(cut>0&&x.up<=cap)gc.push({k:'up',o,b,cost:x.up,cut,lv:o.level+1})}
     for(const b of B){if(b.rate>0||b.secret||gemPay(b)||own(b.id)||!available(b)||!(b.threat<0))continue;const c=buyPrice(b);if(c<=cap)gc.push({k:'buy',b,cost:c,cut:-b.threat})}
-    const g=gc.sort((a,c)=>c.cut-a.cut||a.cost-c.cost)[0];if(g)cashL.push(Object.assign(g,{cur:'cash',need:g.cost<=s.cash?'now':'collect',why:'threat',gain:0,be:0}))}
+    const g=gc.sort((a,c)=>c.cut-a.cut||a.cost-c.cost)[0];if(g)cashL.push(Object.assign(g,{cur:'cash',need:g.cost<=s.cash?'now':g.cost<=s.cash+pile?'collect':'soon',why:'threat',gain:0,be:0}))}
    const nx=all.find(m=>m.cost>cap);if(nx)cashL.push(Object.assign(nx,{cur:'cash',need:'save'}))}
   // gold: gilding doubles a business's earnings forever, so the biggest earners you can afford to gild come first
   const goldL=[];if(typeof canGild==='function'&&(typeof goldOn!=='function'||goldOn())){let g=s.gold||0;for(const o of s.owned.filter(o=>canGild(B[o.bid])&&!o.busy).sort((a,c)=>st(c).rate/gildCost(B[c.bid])-st(a).rate/gildCost(B[a.bid]))){const b=B[o.bid],c=gildCost(b),r=st(o).rate;if(c>g||r<inc*.001)continue;g-=c;goldL.push({k:'gild',o,b,cost:c,gain:r,cur:'gold',need:'now',be:0})}}
@@ -5136,7 +5136,7 @@ const Mentor=(()=>{
   // longer term: a bigger move you can save for soon can beat the best one you can buy now.
   // Score = extra income it brings over the next 12 hours, after the time it takes to save for it
   const H=12*60,sc=x=>x.gain*Math.max(0,H-(x.need==='save'?x.w:0));
-  if(cashL.length&&cashL[0].need!=='save'&&inc>0){const best=all.filter(x=>x.cost>cap).map(x=>Object.assign(x,{w:(x.cost-cap)/inc})).sort((a,c)=>sc(Object.assign(c,{need:'save'}))-sc(Object.assign(a,{need:'save'})))[0];
+  if(cashL.length&&cashL[0].need!=='save'&&!cashL[0].why&&inc>0){const best=all.filter(x=>x.cost>cap).map(x=>Object.assign(x,{w:(x.cost-cap)/inc})).sort((a,c)=>sc(Object.assign(c,{need:'save'}))-sc(Object.assign(a,{need:'save'})))[0];
    // only hold off if spending now would push the bigger move back by more than the small one is worth:
    // buying the small one delays the big one by (its cost / your income) minutes
    if(best&&sc(best)>sc(cashL[0])*1.5&&best.gain*(cashL[0].cost/inc)>cashL[0].gain*H){best.cur='cash';best.need='save';best.vs=cashL[0];cashL.unshift(best)}}
@@ -5171,7 +5171,7 @@ const Mentor=(()=>{
   now:["My pick, boss: {what}. It costs {cost} and adds {gain} a minute, the most growth for your money.{tap}","If I were you, I'd {what}. {cost} for {gain} more a minute. Best value going.{tap}","Best bang for your buck right now: {what}. {cost}, and you earn {gain} more a minute.{tap}"]};
  function say(x,first){const what=mvDo(x),cost=mvCost(x),tap=x.k==='up'||x.k==='buy'?' Tap the site while it builds to finish it fast.':'';
   const fillS=(t,o)=>t.replace(/\{(\w+)\}/g,(_,k)=>o[k]==null?'':o[k]);
-  const ctx={what,cost,gain:$m(x.gain),wait:dur(Math.max(60,(x.w||0)*60)),tap,vs:x.vs?` That beats ${mvDo(x.vs)} by a long way.`:''};
+  const ctx={what,cost,gain:$m(x.gain),wait:dur(Math.max(60,Math.ceil(Math.max(0,x.cost-s.cash)/Math.max(1e-9,income())*60))),tap,vs:x.vs?` That beats ${mvDo(x.vs)} by a long way.`:''};
   if(x.need==='save')return fillS(pick(x.vs?SAY.save:SAY.none,x.vs?'psave':'pnone'),ctx);
   const lead=x.need==='now'?`My pick, boss: ${what}.`:x.need==='collect'?`Collect your cash piles, then ${what}.`:`Collect your piles, and within a minute you can ${what}.`;
   if(x.k==='deal')return`${lead} Put in ${cost} and get ${$m(x.d.pay)} back in ${Math.round(x.d.sec/60)} minutes. That's the quickest money you'll make, with about a ${Math.max(1,Math.round(x.risk*100))}% chance of getting caught.`;
