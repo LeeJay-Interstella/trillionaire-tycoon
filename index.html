@@ -933,12 +933,11 @@ html.nui .ndaily .dn-spk.s1{top:22%;right:18%}html.nui .ndaily .dn-spk.s2{bottom
 @keyframes dnspk{50%{transform:scale(.55) rotate(45deg);opacity:.6}}
 @media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-spk{animation:none}}
 html.nui #stage .rside.nl b.lb{display:none!important}
-/* Upgrade, Gild and Manager: a row in the middle, just overlapping the bottom of the building */
-html.nui #stage .rside.nmid{top:auto;bottom:96px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;width:auto;max-height:none;zoom:1;z-index:7}
-html.nui #stage .rside.nmid[style*="top"]{bottom:auto}
-html.nui #stage .rside.nmid>*{width:64px!important;order:0}
-html.nui #stage .rside.nmid img.ic,html.nui #stage .rside.nmid .nupg img.ic,html.nui #stage .rside.nmid .ngild img.ic,html.nui #stage .rside.nmid .mgrfig .mgrbx{width:42px;height:42px}
-html.nui #stage .rside.nmid b.lb,html.nui #stage .rside.nmid .nupg b,html.nui #stage .rside.nmid .ngild b{display:block!important;font-size:11.5px;white-space:nowrap}
+/* the Manager: top left, above the stack of cash */
+html.nui #stage .rside.nmid{top:12px;bottom:auto;right:auto;left:6px;transform:none;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;max-height:none;zoom:1;z-index:7}
+html.nui #stage .rside.nmid>*{width:72px!important;order:0}
+html.nui #stage .rside.nmid img.ic,html.nui #stage .rside.nmid .mgrfig .mgrbx{width:46px;height:46px}
+html.nui #stage .rside.nmid b.lb{display:block!important;font-size:12.5px;white-space:nowrap}
 /* the i button lights up when an upgrade (purple) or gilding (gold) is ready, with a dot; gold wins when both are */
 html.nui #panel.npile .cinf{position:relative}
 html.nui #panel.npile .cinf.iup,html.nui #panel.npile .cinf.igd{animation:ciglow 1.6s ease-in-out infinite;--cg:#A57BFF}
@@ -3343,7 +3342,7 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
 // the map button shows a badge of the island you're on, with its name
 function nuiWorldBadge(){const mb=document.querySelector('.lside .mapbtn');if(!mb)return;const w=s.world|0;if(mb.dataset.w==w)return;mb.dataset.w=w;const im=mb.querySelector('img.ic');if(im)im.src=`img/ui/w${w}.webp`;const l=mb.querySelector('b.lb');if(l)l.textContent=WN[w];mb.setAttribute('aria-label',`${WN[w]}: open the map`)}
 function nuiDockToggle(){if(!NUI)return;nuiWorldBadge();const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck,.mgrfig').forEach(e=>e.remove());
-  // the Manager sits in the middle, just under the building (fitArt places it)
+  // the Manager sits top left, above the stack of cash
   let nm=stage.querySelector('.nmid');if(!nm){nm=document.createElement('div');nm.className='rside nmid';stage.appendChild(nm)}nm.querySelectorAll('.nupg,.ngild,.mgrfig').forEach(e=>e.remove());
   const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(u)u.remove();if(g)g.remove(); // Upgrade and Gild are in the info panel; the i button lights up when either is ready
   {const mf=layer.querySelector('#mgrfig');if(mf){mf.removeAttribute('style');if(!mf.querySelector('b.lb'))mf.insertAdjacentHTML('beforeend','<b class="lb">'+(s.mgr.train?'Training':'Manager')+'</b>');nm.appendChild(mf)}}
@@ -3420,11 +3419,10 @@ function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySel
  sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect(img),
   // the picture may be mid-slide (switching business) or mid-squash: measure where it sits without that, from #art's layout position
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
-  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,nm=stage.querySelector('.nmid'),nh=nm&&[...nm.children].some(e=>e.offsetParent)?nm.offsetHeight:0,OV=18,bot=cd.getBoundingClientRect().top-16-Math.max(0,nh-OV);
+  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,bot=cd.getBoundingClientRect().top-16;
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
  const k=Math.min(aw/r.width,ah/r.height,2.2)*.85,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
- sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;
- if(nm)nm.style.top=Math.round(ty+k*r.height/2-OV-st.top)+'px'}
+ sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;}
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
