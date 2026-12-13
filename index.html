@@ -1015,7 +1015,7 @@ html.nui .gv-hero small{font-family:Bungee,var(--font);font-size:12px;color:#FFE
 html.nui .gv-hero b{display:flex;align-items:center;gap:8px;font-family:Bungee,var(--font);font-weight:400;font-size:46px;line-height:1.05;color:#FFE08A;-webkit-text-stroke:7px #2B1A10;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #2B1A10)}
 html.nui .gv-hero b .gbar{width:38px;height:22px}
 html.nui .gv-hero span{margin-top:4px;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(43,26,16,.78);color:#EEF2F8}
-html.nui .gv-col{display:flex;width:100%;max-width:440px;margin:6px auto 16px;height:58px;padding:0;border-radius:16px;overflow:hidden;border:3px solid #14191A;box-shadow:0 5px 0 #14191A;cursor:pointer;font:inherit}
+html.nui .gv-col{display:flex;align-items:stretch;box-sizing:border-box;width:100%;max-width:440px;margin:6px auto 16px;height:58px;padding:0;user-select:none;-webkit-user-select:none;border-radius:16px;overflow:hidden;border:3px solid #14191A;box-shadow:0 5px 0 #14191A;cursor:pointer;font:inherit}
 html.nui .gv-col span{flex:1;display:flex;align-items:center;gap:8px;padding:0 16px;background:linear-gradient(#F7C548,#E5A322);color:#fff;font-family:Bungee,var(--font);font-size:19px;text-shadow:0 2px 0 rgba(140,90,10,.45)}
 html.nui .gv-col b{flex:0 0 120px;display:grid;place-items:center;border-left:3px solid #14191A;background:radial-gradient(circle at 50% 36%,#FFFBE0,#FFE58A 40%,#F5C842 78%);color:#7A4B10;font-family:Bungee,var(--font);font-weight:400;font-size:15px}
 html.nui .gv-col:not(.off){animation:vcolg 2.2s ease-in-out infinite}
@@ -3359,7 +3359,7 @@ function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(
  h+=`</div></div>`;
  const tk=[`Golden Empire <b class="num">${gilded}/${earners.length}</b> gilded`];for(let w=0;w<WN.length;w++){const bs=earners.filter(b=>(b.w|0)===w);if(!bs.length||(w&&!worldOpen(w)&&!bs.some(isGild)))continue;tk.push(`${esc(WN[w])} <b class="num">${bs.filter(isGild).length}/${bs.length}</b>`)}tk.push(`Gilded businesses earn <b>2×</b> forever`);
  const tt=tk.map(x=>`<span>${x}</span>`).join('<i>•</i>');
- h+=`<div class="gv-foot"><div class="gv-tick"><div class="gt-t"><span class="gt-h">${tt}<i>•</i></span><span class="gt-h" aria-hidden="true">${tt}<i>•</i></span></div></div><button type="button" class="gv-col${ready>=1?'':' off'}" data-act="vaultcollect"><span class="num">${gb} ${ready.toLocaleString('en-US')}</span><b>COLLECT</b></button></div></div>`;
+ h+=`<div class="gv-foot"><div class="gv-tick"><div class="gt-t"><span class="gt-h">${tt}<i>•</i></span><span class="gt-h" aria-hidden="true">${tt}<i>•</i></span></div></div><div class="gv-col${ready>=1?'':' off'}" data-act="vaultcollect" role="button" tabindex="0" aria-label="Collect gold"><span class="num">${gb} ${ready.toLocaleString('en-US')}</span><b>COLLECT</b></div></div></div>`;
  gvDrops.on=rate>0;setTimeout(gvDrops,60);return h}
 function stR(o){return st(o).rate}
 // an isometric stack of gold bars: two bars a layer, each layer turned a quarter to the last, like a real bullion stack
