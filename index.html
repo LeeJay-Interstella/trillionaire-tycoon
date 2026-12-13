@@ -966,6 +966,8 @@ html.nui #stage .rside:not(.nmid) .tool .tag,html.nui #stage .rside:not(.nmid) .
 /* the island button matches the right-hand buttons: same icon and label size, its name on two lines */
 html.nui #stage .lside .mapbtn img.ic{width:48px!important;height:48px!important}
 html.nui #stage .lside .mapbtn b.lb{width:min-content;max-width:86px;font-size:13.5px;line-height:1.05;margin-top:1px}
+/* Lucky goes at the top of the column, so the other buttons keep their places when it shows */
+html.nui #stage .rside .nluck{order:7}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3333,15 +3335,18 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   // keep every icon in one column: if they'd wrap (and a column would land behind the card), shrink them a step at a time
   // one column above the map button: the icon size and spacing depend only on the screen height, never on how many icons are showing.
   // The size is worked out for a full column (6 icons); with fewer, the column is just shorter. Very short screens drop the words first.
-  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.zoom='';S.bottom='';S.right='';{const m=stage.querySelector('.lside');if(m){m.style.zoom='';m.style.bottom='';m.style.right=''}}S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='16px';
-   // stand clear of the island button and its name, then size for a full column of 5 (Deals, Daily, Boost, Gift, Mentor): fewer just makes it shorter
-   const mb=stage.querySelector('.lside'),sr=stage.getBoundingClientRect(),gap=mb&&mb.offsetParent?Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14):82,A0=stage.clientHeight-gap-8;
-   // size it for the shorter scene of a cash business (its card has the Collect bar), so good causes and businesses match
-   const cb=document.querySelector('#app>.ncard .collect');if(cb&&cb.offsetHeight)fit.cbh=cb.offsetHeight+10;const A=A0-(cb?0:(fit.cbh||84));if(A<60)return;
-   // keep the words: only very short screens drop them
-   const F=(sl)=>5*sl+4*16;let z=A/F(78);if(z<.62){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);const h0=rs.offsetHeight;if(h0*z>A0)z=A0/h0;S.zoom=z;
-   // the island button gets the same scale and every button shares one centre line, 49px in from the right edge
-   const rr=((49-43*z)/z).toFixed(1)+'px';S.right=rr;let g2=gap;if(mb&&mb.offsetParent){mb.style.zoom=z;mb.style.right=rr;mb.style.bottom=(14/z).toFixed(1)+'px';g2=Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14)}S.bottom=(g2/z).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
+  // One layout for every business and good cause: the island button and the column sit where they would on a cash business
+  // (its card, with the Collect bar, is the tallest), at one fixed size per screen, on one centre line 49px in from the right edge.
+  // A sixth button (Lucky) tightens the gaps instead of shrinking everything.
+  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style,mb=stage.querySelector('.lside'),M=mb&&mb.style;S.zoom='';S.bottom='';S.right='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='16px';if(M){M.zoom='';M.bottom='';M.right=''}
+   const cd=document.querySelector('#app>.ncard'),cb=cd&&cd.querySelector('.collect');let dl=0;if(cd&&cd.offsetHeight){const ch=cd.offsetHeight;if(cb&&cb.offsetHeight)fit.bh=ch;else{const nr=cd.querySelector('.ntrest'),est=fit.bh||(ch-(nr?nr.offsetHeight+10:0)+70) /* before any cash business has been shown: the goodwill bar swapped for the 60px Collect bar and its gap */;dl=Math.max(0,est-ch)}}
+   const mh=mb&&mb.offsetParent?mb.offsetHeight:0,H=stage.clientHeight-dl,A=H-(14+mh+14)-8;if(A<60)return;
+   const F=sl=>5*sl+4*16;let z=A/F(78);if(z<.62){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);
+   const rr=z=>((49-43*z)/z).toFixed(1)+'px',gz=14+dl+mh*z+14,Ac=stage.clientHeight-gz-8;
+   if(M){M.zoom=z;M.right=rr(z);M.bottom=((14+dl)/z).toFixed(1)+'px'}
+   const n=[...rs.children].filter(e=>e.offsetParent).length,h0=rs.offsetHeight;let zc=z;
+   if(h0*z>Ac&&n>1){const g=Math.max(4,16-(h0*z-Ac)/z/(n-1));S.rowGap=g.toFixed(1)+'px';const h1=h0-(16-g)*(n-1);if(h1*z>Ac)zc=Ac/h1}
+   S.zoom=zc;S.right=rr(zc);S.bottom=(gz/zc).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
   new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
