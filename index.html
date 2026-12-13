@@ -890,6 +890,16 @@ html.nui.dark .ndaily .dn-mini{background:#232B2C;border-color:#3A4546}html.nui.
 @keyframes dnreveal{0%{transform:rotateY(90deg) scale(.55);opacity:0}55%{transform:rotateY(-14deg) scale(1.07);opacity:1}100%{transform:none}}
 @keyframes dnmini{0%{transform:rotateY(90deg);opacity:0}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-card,html.nui .ndaily .dn-shine,html.nui .ndaily .dn-rays,html.nui .ndaily .dn-tap,html.nui .ndaily .dn-d.today{animation:none}}
+/* collect: the split money bar, amount on the left and a lime COLLECT block on the right, with rounded corners */
+html.nui #app>.ncard .collect{flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;height:58px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#5A9B49;box-shadow:0 5px 0 #2F6A26}
+html.nui #app>.ncard .collect::before{content:none}
+html.nui #app>.ncard .collect .amt{flex:1;justify-content:flex-start;gap:10px;padding:0 16px;font-family:var(--font);font-size:24px;font-weight:900;color:#fff;background:none;min-width:0}
+html.nui #app>.ncard .collect .amt>.coin{display:inline-grid;font-size:22px}
+html.nui #app>.ncard .collect .amtw{align-items:flex-start;line-height:1.05}
+html.nui #app>.ncard .collect #csafe{font-size:10.5px;font-weight:700;color:#E9FFD9;white-space:nowrap}
+html.nui #app>.ncard .collect #cbtn{display:flex;flex:none;width:108px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:0;background:#D6E87A;color:#2F6A26;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.2px;box-shadow:none}
+html.nui #app>.ncard .collect #cbtn .coin{font-size:22px}
+html.nui.dark #app>.ncard .collect{background:#3E9B37;box-shadow:0 5px 0 #1F5A1A}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
