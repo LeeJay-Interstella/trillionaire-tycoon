@@ -972,72 +972,80 @@ html.nui #stage .rside .nluck{order:7}
 html.nui:has(#app>.ncard),html.nui:has(#app>.ncard) body,html.nui #app:has(>.ncard){background:#FBF8F1}
 html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark #app:has(>.ncard){background:#1E2526}
 /* Gold vault as a drawer like Empire and Store: rounded outlined cards, a gold Collect bar like the gilded one, pill chips */
-html.nui .sheet.drawer.nd.nvault .sheet-b{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
-html.nui .sheet.drawer.nd.nvault .vhead{border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;margin:0 0 12px;padding:12px 14px}
-html.nui .sheet.drawer.nd.nvault .vhead svg{width:78px;border-radius:12px}html.nui .sheet.drawer.nd.nvault .vhead .vhimg{width:84px;height:84px;flex:none;margin:-6px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
-html.nui .sheet.drawer.nd.nvault .vhead b{font-family:Bungee,var(--font);font-weight:400;font-size:32px}
-html.nui .sheet.drawer.nd.nvault .vcol{height:56px;border-radius:14px;overflow:hidden;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;margin:0 0 14px}
-html.nui .sheet.drawer.nd.nvault .vcol span{background:linear-gradient(#F7C548,#E5A322);color:#fff;text-shadow:0 2px 0 rgba(140,90,10,.45);font-family:Bungee,var(--font);font-weight:400;font-size:19px}
-html.nui .sheet.drawer.nd.nvault .vcol b{flex:0 0 128px;border-left:3px solid #14191A;background:radial-gradient(circle at 50% 36%,#FFFBE0 0,#FFE58A 40%,#F5C842 78%);color:#7A4B10;font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:.3px}
-html.nui .sheet.drawer.nd.nvault .vcol:not(.off){animation:vcolg 2.2s ease-in-out infinite}
 @keyframes vcolg{50%{box-shadow:0 4px 0 #14191A,0 0 16px 4px rgba(255,205,70,.8)}}
-html.nui .sheet.drawer.nd.nvault .vcol.off{opacity:1;filter:grayscale(.65) brightness(1.04)}
-html.nui .sheet.drawer.nd.nvault .vxch{margin:0 0 14px;border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:#FFF9EA;padding:12px}
-html.nui .sheet.drawer.nd.nvault .vxch.lock{border-style:dashed;box-shadow:none}
-html.nui .sheet.drawer.nd.nvault .vx-h b{font-family:Bungee,var(--font);font-weight:400;font-size:14px}
-html.nui .sheet.drawer.nd.nvault .vx-b{gap:10px}
-html.nui .sheet.drawer.nd.nvault .vx-b button{border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:linear-gradient(#FFD86A,#F2B53A);color:#3F2804;font-family:Bungee,var(--font);font-weight:400}
-html.nui .sheet.drawer.nd.nvault .vx-b button:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
-html.nui .sheet.drawer.nd.nvault .vx-b button small{font-family:var(--font);font-weight:900}
-html.nui .sheet.drawer.nd.nvault .vsec{margin:16px 2px 8px}
-html.nui .sheet.drawer.nd.nvault .vsec b{font-family:Bungee,var(--font);font-weight:400;font-size:14px;letter-spacing:0;color:#2B2422}
-html.nui .sheet.drawer.nd.nvault .vprog{height:12px;border-radius:6px;overflow:hidden;border:2px solid #14191A;background:#F2EBD6}
-html.nui .sheet.drawer.nd.nvault .vprog i{border-radius:4px}
-html.nui .sheet.drawer.nd.nvault .vworlds{gap:6px;margin-top:10px}
-html.nui .sheet.drawer.nd.nvault .vworlds span{border-radius:999px;border:2px solid #14191A;background:#fff;color:#5A534B;padding:4px 10px}
-html.nui .sheet.drawer.nd.nvault .vrow{border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:#fff;margin:0 0 10px;padding:8px 10px;overflow:hidden}
-html.nui .sheet.drawer.nd.nvault .vrow.lock{box-shadow:none;border-style:dashed}
-html.nui .sheet.drawer.nd.nvault .vrow h5{font-family:Bungee,var(--font);font-weight:400;letter-spacing:0}
-html.nui .sheet.drawer.nd.nvault .vcost{border-radius:10px;border:2px solid #14191A;background:linear-gradient(#FFE58A,#F5C842);color:#5A3A08}
-html.nui .sheet.drawer.nd.nvault .vcost.off{background:#ECE8DF;color:#8A847B;border-color:#B9B2A6}
-html.nui .sheet.drawer.nd.nvault .vall{display:block;width:100%;border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#fff;font-family:Bungee,var(--font);font-weight:400;padding:10px;margin:2px 0 4px}
-html.nui .sheet.drawer.nd.nvault .vhow{border-radius:14px;background:rgba(43,36,34,.05);padding:10px 12px}
-html.nui.dark .sheet.drawer.nd.nvault .vxch{background:#2A2618}
-html.nui.dark .sheet.drawer.nd.nvault .vrow,html.nui.dark .sheet.drawer.nd.nvault .vall{background:#232A2B;color:#fff}
-html.nui.dark .sheet.drawer.nd.nvault .vworlds span{background:#232A2B;color:#C9D1CE}
-html.nui.dark .sheet.drawer.nd.nvault .vsec b{color:#fff}
-html.nui.dark .sheet.drawer.nd.nvault .vhow{background:rgba(255,255,255,.05)}
-html.nui.dark .sheet.drawer.nd.nvault .vcost.off{background:#2A3133;color:#A9B3B0;border-color:#4A5355}
-@media (prefers-reduced-motion:reduce){html.nui .sheet.drawer.nd.nvault .vcol{animation:none!important}}
 /* the vault opening: the door, its dial and the gold room behind it */
-.vlt{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1C2B57,#070B1A 75%);perspective:1300px;opacity:0;transition:opacity .25s;cursor:pointer}
+.vlt{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#7A3FA8,#2A0F45 72%);perspective:1300px;opacity:0;transition:opacity .25s;cursor:pointer}
 .vlt.in{opacity:1}
-.vlt-s{position:relative;width:min(92vw,60vh,520px);aspect-ratio:1;transform:scale(.86);transform-origin:49.3% 45.9%;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.vlt-s{position:relative;width:min(92vw,60vh,520px);aspect-ratio:1;transform:scale(.86);transform-origin:49.6% 47.95%;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
 .vlt.in .vlt-s{transform:scale(1)}
-.vlt .vr,.vlt .vglow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(45.2% at 49.32% 45.9%)}
-.vlt .vglow{background:radial-gradient(circle at 49.3% 45.9%,rgba(255,226,140,.85),rgba(255,190,60,.25) 30%,rgba(0,0,0,.35) 46%);opacity:0;transition:opacity .7s}
+.vlt .vr,.vlt .vglow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(40.14% at 49.61% 47.95%)}
+.vlt .vr{display:none}.vlt .vglow{background:radial-gradient(circle at 49.6% 47.95%,#FFE9FF,#D79BFF 14%,#8E4FE0 30%,#3B1466 41%);opacity:.35;transition:opacity .7s}
 .vlt.open .vglow{opacity:1}
 .vlt .vw{position:absolute;inset:0;width:100%;height:100%}
-.vlt .vd{position:absolute;left:3.711%;top:.293%;width:91.21%;aspect-ratio:1;transform-origin:4% 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.vlt .vd{position:absolute;left:8.496%;top:6.836%;width:82.227%;aspect-ratio:1;transform-origin:1% 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
 .vlt .vd>img{display:block;width:100%;height:100%}
-.vlt .vdl{position:absolute;left:68.52%;top:40.15%;width:19.06%!important;height:auto!important}
+.vlt .vdl{position:absolute;left:67.46%;top:40.26%;width:19.48%!important;height:auto!important}
 .vlt.spin .vdl{transition:transform .72s cubic-bezier(.45,0,.3,1);transform:rotate(-540deg)}
 .vlt.thud .vlt-s{animation:vthud .26s ease-out}
 @keyframes vthud{30%{transform:translateX(-5px) scale(1)}65%{transform:translateX(4px) scale(1)}}
 .vlt.open .vd{transform:rotateY(-110deg)}
 .vlt.zoom{opacity:0;transition:opacity .4s .12s;pointer-events:none}
 .vlt.zoom .vlt-s{transform:scale(3.2);transition:transform .55s cubic-bezier(.55,0,.85,.45)}
-.vlt-t{position:absolute;left:0;right:0;bottom:max(12%,calc(env(safe-area-inset-bottom,0px) + 40px));text-align:center;font-family:Bungee,var(--font);font-size:18px;color:#FFE08A;letter-spacing:.5px;text-shadow:0 2px 0 #000}
+.vlt-t{position:absolute;left:0;right:0;bottom:max(12%,calc(env(safe-area-inset-bottom,0px) + 40px));text-align:center;font-family:Bungee,var(--font);font-size:18px;color:#FFE08A;letter-spacing:.5px;-webkit-text-stroke:4px #2A0F45;paint-order:stroke fill}
 /* inside the vault: the drawer sits on the gold room, dimmed so the cards stay easy to read */
-html.nui .sheet.drawer.nd.nvault .sheet-in{background:linear-gradient(rgba(8,13,32,.74),rgba(8,13,32,.9)),url(img/ui/vault-room.webp) center/cover #0B1226}
-html.nui .sheet.drawer.nd.nvault .sheet-h,html.nui .sheet.drawer.nd.nvault .sheet-b{background:transparent!important;border-color:rgba(255,224,138,.18)}
-html.nui .sheet.drawer.nd.nvault .sheet-h h3{color:#FFE08A}html.nui .sheet.drawer.nd.nvault .sheet-h h3 small{color:#CDBB8C}
-html.nui .sheet.drawer.nd.nvault .dav{background:#1B2547;box-shadow:0 0 0 2px #E5A322}
-html.nui .sheet.drawer.nd.nvault .sheet-h button[data-act=close]{background:#1B2547}html.nui .sheet.drawer.nd.nvault .sheet-h button[data-act=close] svg{stroke:#FFE08A}
-html.nui .sheet.drawer.nd.nvault .vsec b{color:#FFE08A}html.nui .sheet.drawer.nd.nvault .vsec span{color:#CDBB8C}
-html.nui .sheet.drawer.nd.nvault .vprog{background:rgba(255,255,255,.12)}
-html.nui .sheet.drawer.nd.nvault .vhow{background:rgba(255,255,255,.08);color:#E8DDBF}
-html.nui .sheet.drawer.nd.nvault .vnone{color:#E8DDBF}
+/* the Gold vault room: full screen, on the vault room picture */
+html.nui #ovl .sheet.nroom{background:#2A0F45;align-items:stretch}
+html.nui .sheet.nroom .sheet-in{position:fixed;inset:0;width:auto;max-width:none;max-height:none!important;height:100%;border-radius:0;border:0;box-shadow:none;background:url(img/ui/vault-room.webp) center top/cover #3A1A5C;animation:gvin .35s ease-out}
+@keyframes gvin{from{transform:scale(1.08);opacity:0}}
+html.nui .sheet.nroom .sheet-h{position:relative;background:linear-gradient(rgba(42,15,69,.75),rgba(42,15,69,0));border:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;min-height:0;justify-content:center}
+html.nui .sheet.nroom .sheet-h>svg{display:none}
+html.nui .sheet.nroom .sheet-h h3{flex:none;margin:0;font-family:Bungee,var(--font);font-weight:400;font-size:22px;letter-spacing:.5px;color:#FFE08A;-webkit-text-stroke:5px #2A0F45;paint-order:stroke fill;text-transform:uppercase}
+html.nui .sheet.nroom .sheet-h button[data-act=close]{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 8px);width:44px;height:44px;border-radius:14px;background:rgba(30,8,50,.85);border:2px solid rgba(255,224,138,.5);display:grid;place-items:center}
+html.nui .sheet.nroom .sheet-h button[data-act=close] svg{display:none}
+html.nui .sheet.nroom .sheet-h button[data-act=close]::before{content:'';width:12px;height:12px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:translateX(2px) rotate(45deg);border-radius:2px}
+html.nui .sheet.nroom .sheet-b{background:transparent!important;padding:0 14px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+html.nui .gv-hero{height:calc(38dvh - 64px - env(safe-area-inset-top,0px));min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
+html.nui .gv-hero small{font-family:Bungee,var(--font);font-size:12px;color:#FFE08A;-webkit-text-stroke:3px #2A0F45;paint-order:stroke fill}
+html.nui .gv-hero b{display:flex;align-items:center;gap:8px;font-family:Bungee,var(--font);font-weight:400;font-size:46px;line-height:1.05;color:#FFE08A;-webkit-text-stroke:7px #2A0F45;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #2A0F45)}
+html.nui .gv-hero b .gbar{width:38px;height:22px}
+html.nui .gv-hero span{margin-top:4px;font-weight:900;font-size:13px;padding:4px 12px;border-radius:999px;background:rgba(42,15,69,.75);color:#F4E3FF}
+html.nui .gv-col{display:flex;width:100%;max-width:440px;margin:6px auto 16px;height:58px;padding:0;border-radius:16px;overflow:hidden;border:3px solid #14191A;box-shadow:0 5px 0 #14191A;cursor:pointer;font:inherit}
+html.nui .gv-col span{flex:1;display:flex;align-items:center;gap:8px;padding:0 16px;background:linear-gradient(#F7C548,#E5A322);color:#fff;font-family:Bungee,var(--font);font-size:19px;text-shadow:0 2px 0 rgba(140,90,10,.45)}
+html.nui .gv-col b{flex:0 0 120px;display:grid;place-items:center;border-left:3px solid #14191A;background:radial-gradient(circle at 50% 36%,#FFFBE0,#FFE58A 40%,#F5C842 78%);color:#7A4B10;font-family:Bungee,var(--font);font-weight:400;font-size:15px}
+html.nui .gv-col:not(.off){animation:vcolg 2.2s ease-in-out infinite}
+@keyframes vcolg{50%{box-shadow:0 5px 0 #14191A,0 0 18px 5px rgba(255,205,70,.85)}}
+html.nui .gv-col.off{filter:grayscale(.6) brightness(.95);cursor:default}
+/* the cabinet: a gold-trimmed glass case with shelves */
+html.nui .gv-cab{position:relative;margin:4px 0 0;padding:14px 12px 6px;border-radius:22px;background:linear-gradient(rgba(74,30,112,.88),rgba(46,16,76,.92));box-shadow:inset 0 0 0 3px #FFD86A,inset 0 0 0 6px #A86F12,0 0 0 3px #14191A,0 8px 0 #14191A,0 0 30px rgba(255,190,90,.35)}
+html.nui .gv-shelf{position:relative;padding:10px 4px 18px;margin-bottom:14px}
+html.nui .gv-shelf::after{content:'';position:absolute;left:-6px;right:-6px;bottom:0;height:9px;border-radius:5px;background:linear-gradient(#FFE58A,#E5A322 55%,#9C6510);box-shadow:0 3px 0 #14191A,0 6px 10px rgba(0,0,0,.35)}
+html.nui .gv-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 10px}
+html.nui .gv-h b{font-family:Bungee,var(--font);font-weight:400;font-size:15px;color:#FFE08A;-webkit-text-stroke:3px #2A0F45;paint-order:stroke fill}
+html.nui .gv-h span{font-size:12px;font-weight:900;color:#E3CFF5;white-space:nowrap}
+html.nui .gv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.nui .gv-card{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:8px 8px 10px;border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:#FFFDF7;font:inherit;color:#2B2422;text-align:center;cursor:pointer}
+html.nui .gv-card:active{transform:translateY(2px);box-shadow:0 2px 0 #14191A}
+html.nui .gv-card .gc-pic{display:block;width:84px;height:72px}html.nui .gv-card .gc-pic>*{width:100%;height:100%}
+html.nui .gv-card>b{font-family:Bungee,var(--font);font-weight:400;font-size:12px;line-height:1.1;color:#1E8AA0;text-transform:uppercase}
+html.nui .gv-card small{font-size:10.5px;font-weight:800;color:#8A847B;text-transform:uppercase}
+html.nui .gv-card .gc-r{font-size:11.5px;font-weight:900;color:#2E8A1E}
+html.nui .gv-card .gc-c{display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:3px 10px;border-radius:10px;border:2px solid #14191A;background:#ECE8DF;color:#8A847B;font-weight:900;font-size:13px}
+html.nui .gv-card.ok .gc-c{background:linear-gradient(#FFE58A,#F5C842);color:#5A3A08}
+html.nui .gv-card em{font-style:normal;font-size:11px;font-weight:900;color:#B07A10}
+html.nui .gv-card.ok{box-shadow:0 4px 0 #14191A,0 0 0 3px rgba(255,216,106,.9)}
+html.nui .gv-card.lock{opacity:.75;border-style:dashed;box-shadow:none;cursor:default}html.nui .gv-card.lock .gc-pic{filter:grayscale(1)}
+html.nui .gv-card .gc-bar{display:block;width:100%;height:8px;margin-top:4px;border-radius:4px;border:2px solid #14191A;background:#ECE8DF;overflow:hidden}html.nui .gv-card .gc-bar i{display:block;height:100%;background:linear-gradient(90deg,#F5C451,#D98E16)}
+html.nui .gv-all{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#FFFDF7;font-family:Bungee,var(--font);font-weight:400;color:#2B2422}
+html.nui .gv-xch p{margin:0 2px 10px;font-size:13px;font-weight:700;color:#F4E3FF}html.nui .gv-xch p b{color:#FFE08A}
+html.nui .gv-xb{display:flex;gap:10px}
+html.nui .gv-xb button{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 6px;border-radius:14px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:linear-gradient(#FFE58A,#F2B53A);color:#3F2804;font-family:Bungee,var(--font);font-weight:400;font-size:16px;cursor:pointer}
+html.nui .gv-xb button small{font-family:var(--font);font-weight:900;font-size:12px}
+html.nui .gv-xb button.off{filter:grayscale(.7);opacity:.7}
+html.nui .gv-xch.lock{opacity:.85;cursor:pointer}
+html.nui .gv-prog{height:14px;border-radius:7px;border:2px solid #14191A;background:rgba(255,255,255,.15);overflow:hidden}html.nui .gv-prog i{display:block;height:100%;background:linear-gradient(90deg,#FFE58A,#E5A322)}
+html.nui .gv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}html.nui .gv-chips span{padding:4px 10px;border-radius:999px;border:2px solid #14191A;background:#FFFDF7;color:#5A534B;font-size:11.5px;font-weight:800}html.nui .gv-chips b{color:#B07A10}
+html.nui .gv-note{margin:0 4px 10px;font-size:12.5px;font-weight:700;line-height:1.45;color:#E3CFF5}
+@media (prefers-reduced-motion:reduce){html.nui .gv-col,html.nui .sheet.nroom .sheet-in{animation:none!important}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3260,7 +3268,7 @@ const VAULT_ART=`<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="8" y="8" 
  <circle cx="60" cy="48" r="28" fill="#C9A15A"/><circle cx="60" cy="48" r="22" fill="#E8C877"/><circle cx="60" cy="48" r="7" fill="#8A6A3A"/>
  <g stroke="#8A6A3A" stroke-width="4" stroke-linecap="round"><path d="M60 26v10M60 60v10M38 48h10M72 48h10"/></g>
  <rect x="100" y="38" width="6" height="20" rx="2" fill="#E8C877"/><rect x="22" y="70" width="18" height="9" fill="#F5C451"/><rect x="26" y="64" width="18" height="9" fill="#FFE08A"/><rect x="80" y="70" width="18" height="9" fill="#F5C451"/></svg>`;
-function vaultBody(){const t=now(),gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean);
+function vaultBody(){if(NUI)return vaultRoom();const t=now(),gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean);
  let rate=0,ready=0;for(const b of mk){const o=own(b.id);if(o){rate+=o.busy?0:goldRate(o);ready+=Math.floor(goldPend(o))}}
  const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,pct=gilded/earners.length*100;
  let h=`<div class="vhead">${NUI?'<img class="vhimg" src="img/ui/vault-door.webp" alt="">':VAULT_ART}<div><small>In the vault</small><b class="num"><i class="gbar"></i>${gold.toLocaleString('en-US')}</b><span>${rate?`Making ${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div></div>`;
@@ -3283,6 +3291,27 @@ function vaultBody(){const t=now(),gold=Math.floor(s.gold||0),mk=Object.keys(GOL
  h+=`<p class="vhow">Gold makers dig up gold as they earn and hold up to ${GOLD_CAP_H} hours of it. Upgrading them makes more. Gild a business and it turns gold and earns 2× forever.</p>`;
  return h}
 let vaultAll=false;
+// new layout: the Gold vault is a room. Your gold sits in the open vault door, Collect underneath, then a gold-trimmed cabinet:
+// businesses to gild as cards (like Empire), the Bullion Exchange, the Golden Empire tally and the gold makers.
+function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean);let rate=0,ready=0;for(const b of mk){const o=own(b.id);if(o){rate+=o.busy?0:goldRate(o);ready+=Math.floor(goldPend(o))}}
+ const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,pct=gilded/earners.length*100,gb='<i class="gbar"></i>';
+ let h=`<div class="gv-hero"><small>In the vault</small><b class="num">${gb}${gold.toLocaleString('en-US')}</b><span>${rate?`Making ${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div>`;
+ h+=`<button type="button" class="gv-col${ready>=1?'':' off'}" data-act="vaultcollect"><span class="num">${gb} ${ready.toLocaleString('en-US')} ready</span><b>COLLECT</b></button>`;
+ h+=`<div class="gv-cab">`;
+ const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>gildCost(a)-gildCost(c)||(own(c.id)?st(own(c.id)).rate:c.rate)-(own(a.id)?st(own(a.id)).rate:a.rate)),next=vaultAll?all:all.slice(0,6);
+ h+=`<div class="gv-shelf"><div class="gv-h"><b>Gild next</b><span>${all.length?`${all.length} not gold yet`:'All gold'}</span></div>`;
+ h+=next.length?`<div class="gv-grid">${next.map(b=>{const c=gildCost(b),ok=gold>=c,o=own(b.id),r=o?st(o).rate:b.rate;return`<button type="button" class="gv-card${ok?' ok':''}" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><b>${esc(b.name)}</b><small>${b.w?WN[b.w]:'Downtown'} · Tier ${wTierOf(b)}</small><span class="gc-r num">${$m(r)} → ${$m(r*2)}/min</span><span class="gc-c num">${gb}${c.toLocaleString('en-US')}</span><em>${ok?'Ready to gild':`Need ${(c-gold).toLocaleString('en-US')} more`}</em></button>`}).join('')}</div>${all.length>6?`<button type="button" class="gv-all" data-act="vaultall">${vaultAll?'Show fewer':`Show all ${all.length}`}</button>`:''}`:`<p class="gv-note">Everything you own is gold. Buy more businesses to gild.</p>`;
+ h+=`</div>`;
+ {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
+  h+=xchOn()?`<div class="gv-shelf gv-xch"><div class="gv-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} left today</span></div><p>Trade <b class="num">${XCH_RATE} ${GEM}</b> for <b class="num">1 gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p><div class="gv-xb"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>1?can+' gold':'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div></div>`
+   :`<div class="gv-shelf gv-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="gv-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (${XCH_RATE} ${GEM} = 1 gold, up to ${XCH_DAY} a day).</p></div>`}
+ h+=`<div class="gv-shelf"><div class="gv-h"><b>Golden Empire</b><span class="num">${gilded}/${earners.length} gilded</span></div><div class="gv-prog"><i style="width:${pct.toFixed(1)}%"></i></div><div class="gv-chips">`;
+ for(let w=0;w<WN.length;w++){const bs=earners.filter(b=>(b.w|0)===w);if(!bs.length||(w&&!worldOpen(w)&&!bs.some(isGild)))continue;h+=`<span>${esc(WN[w])} <b class="num">${bs.filter(isGild).length}/${bs.length}</b></span>`}
+ h+=`</div></div>`;
+ h+=`<div class="gv-shelf"><div class="gv-h"><b>Gold makers</b><span>Bullion Bay</span></div><div class="gv-grid">${mk.map(b=>{const o=own(b.id);if(!o)return`<div class="gv-card lock"><span class="gc-pic">${picArt(b)}</span><b>${esc(b.name)}</b><small>${GOLDM[b.code]} gold an hour</small><em>Not owned yet · ${$m(b.price)}</em></div>`;
+  const p=goldPend(o),r=goldRate(o),full=p>=r*GOLD_CAP_H;return`<button type="button" class="gv-card" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><b>${esc(b.name)}</b><small>Level ${o.level} · ${(+r.toFixed(2))} an hour</small><span class="gc-bar"><i style="width:${Math.min(100,p/(r*GOLD_CAP_H)*100).toFixed(1)}%"></i></span><em>${o.busy?'Busy':full?'Full':Math.floor(p)+' ready'}</em></button>`}).join('')}</div></div>`;
+ h+=`<p class="gv-note">Gold makers dig up gold as they earn and hold up to ${GOLD_CAP_H} hours of it. Gild a business and it turns gold and earns 2× forever.</p></div>`;
+ return h}
 function openVault(){vaultAll=false;sheet('Gold Vault',vaultBody(),'vault')}
 // new layout: walking into the Gold vault. The round door fills the screen, the dial spins, the bolts thud, the door swings open
 // onto the gold room and you're carried through into it, where the vault drawer is waiting. Tap to skip; skipped for reduced motion.
@@ -3825,10 +3854,10 @@ const ovl=$('ovl');let ovKind=null;
 let nextUp=null;
 function closeOv(){if(ovKind==='deals'){dealChat=null;if((s.dealPaid||[]).length)collectDeals(true);const dr=ovl.querySelector('.sheet.drawer');if(dr){dr.classList.add('out');dr.removeAttribute('data-act');ovl.parentNode.insertBefore(dr,ovl.nextSibling);setTimeout(()=>dr.remove(),260)}}ovl.innerHTML='';ovKind=null;if(nextUp){const f=nextUp;nextUp=null;setTimeout(f,250)}}
 function dialog(title,body,btns,kind,ic){ovKind=kind||'dlg';const cd=NUI&&ic;ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg${cd?' gmc':''}">${cd?`<div class="gm-ic">${String(ic).includes('/')?`<img class="ic big" src="${ic}" alt="">`:UIC(ic)}</div>`:''}<h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
-function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
+function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind);if(NUI&&kind==='vault'){const sh=document.querySelector('#ovl .sheet');if(sh)sh.classList.add('nroom')}}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
-const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds'],vault:['gild','Gold vault','Your gold, the exchange and what to gild next']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nvault',kind==='vault');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds']};
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
