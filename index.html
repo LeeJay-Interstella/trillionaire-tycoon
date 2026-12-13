@@ -3444,7 +3444,8 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
    colEl.lastElementChild.animate?.([{transform:'translateY(-22px) rotate(-6deg)',opacity:0},{transform:'translateY(0) scale(1.06,.86)',opacity:1,offset:.7},{transform:'translateY(-2px) scale(.98,1.04)',offset:.85},{transform:'none'}],{duration:320,easing:'ease-in'})}
   stackN=n}}
-function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
+function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(!(x.rate>0)||isGood(o))return; // good causes earn goodwill, not cash, so no money falls on them
+ if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
  const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18,dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
  const d=document.createElement('div');d.className='fall';d.innerHTML=curBill();d.style.top=(colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
