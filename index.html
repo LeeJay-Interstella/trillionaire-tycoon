@@ -934,7 +934,7 @@ html.nui .ndaily .dn-spk.s1{top:22%;right:18%}html.nui .ndaily .dn-spk.s2{bottom
 @media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-spk{animation:none}}
 html.nui #stage .rside.nl b.lb{display:none!important}
 /* the Manager: top left, above the stack of cash */
-html.nui #stage .rside.nmid{top:12px;bottom:auto;right:auto;left:6px;transform:none;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;max-height:none;zoom:1;z-index:7}
+html.nui #stage .rside.nmid{top:12px;bottom:auto;right:auto;left:calc(var(--colcx,42px) - 36px);transform:none;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;max-height:none;zoom:1;z-index:7}
 html.nui #stage .rside.nmid>*{width:72px!important;order:0}
 html.nui #stage .rside.nmid img.ic,html.nui #stage .rside.nmid .mgrfig .mgrbx{width:46px;height:46px}
 html.nui #stage .rside.nmid b.lb{display:block!important;font-size:12.5px;white-space:nowrap}
@@ -3452,7 +3452,8 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   // The right-hand column: one icon size per screen (about the Manager's), worked out for a cash business's scene with five buttons,
   // so every business and good cause matches. It sits above the island button, which stays just above the card, so the column
   // can sit a little lower when the card is shorter. Gaps are a fixed 6px; a sixth button (Lucky) tightens them instead of shrinking things.
-  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style,mb=stage.querySelector('.lside'),M=mb&&mb.style;S.zoom='';S.bottom='';S.right='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='6px';if(M){M.zoom='';M.bottom='';M.right=''}
+  const fit=()=>{if(typeof colEl!=='undefined'&&colEl&&colEl.offsetParent)stage.style.setProperty('--colcx',(colEl.getBoundingClientRect().left+colEl.offsetWidth/2-stage.getBoundingClientRect().left).toFixed(1)+'px'); // the Manager sits centred over the cash stack
+  rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style,mb=stage.querySelector('.lside'),M=mb&&mb.style;S.zoom='';S.bottom='';S.right='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='6px';if(M){M.zoom='';M.bottom='';M.right=''}
    const cd=document.querySelector('#app>.ncard'),cb=cd&&cd.querySelector('.collect');let dl=0;if(cd&&cd.offsetHeight){const ch=cd.offsetHeight;if(cb&&cb.offsetHeight)fit.bh=ch;else{const nr=cd.querySelector('.ntrest'),est=fit.bh||(ch-(nr?nr.offsetHeight+10:0)+70) /* before any cash business has been shown: the goodwill bar swapped for the 60px Collect bar and its gap */;dl=Math.max(0,est-ch)}}
    const mh=mb&&mb.offsetParent?mb.offsetHeight:0,H=stage.clientHeight-dl,REF=372+4*6; // five buttons with names and timers, plus their gaps, at full size
    let z=Math.min(.96,(H-8-28)/(REF+mh));if(z<.62){rs.classList.add('nl');z=Math.min(.96,(H-8-28)/(REF*.78+mh))}
