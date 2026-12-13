@@ -1102,6 +1102,8 @@ html.nui .gt-h{display:flex;align-items:center;gap:12px;padding-right:12px;white
 html.nui .gv2 .gv-col{margin:0 auto}
 html.nui.dark .gv-foot{background:#1E2526}html.nui.dark .gt-h{color:#A9B3B0}html.nui.dark .gv-row{background:#232A2B;color:#fff}html.nui.dark .gv-right .gv-h span{background:rgba(255,255,255,.12);color:#fff}html.nui.dark .gv-right .gv-note{color:#D8E0EE}
 @media (prefers-reduced-motion:reduce){html.nui .gt-t{animation:none}}
+html.nui .gv-iso .bars{transform-box:fill-box;transform-origin:50% 100%;transition:transform .42s cubic-bezier(.5,0,.75,0),opacity .42s ease-in}
+html.nui .gv-iso.gone .bars{transform:translateY(-70px) scale(.85);opacity:0}html.nui .gv-iso.gone .glow{opacity:1}
 /* vault cards sized like the Empire cards */
 html.nui .gv-row .gr-l{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px;min-width:0}html.nui .gv-row .gr-l small{min-width:0}
 html.nui .gv-left{flex-basis:31%!important}
@@ -3423,7 +3425,8 @@ function vaultExit(){if(vaultQuiet()){closeOv();return}
  at(780,()=>v.classList.add('shrink'));
  at(1300,()=>v.remove())}
 function vaultRefresh(){const sb=$('sb');if(sb&&ovKind==='vault'){const y=sb.scrollTop,rr=sb.querySelector('.gv-right'),ry=rr?rr.scrollTop:0;sb.innerHTML=vaultBody();sb.scrollTop=y;const r2=sb.querySelector('.gv-right');if(r2)r2.scrollTop=ry}}
-function vaultCollect(){let n=0;for(const c of Object.keys(GOLDM)){const b=BY[c],o=b&&own(b.id);if(o)n+=goldTake(o)}if(!n)return toast('No gold to collect yet');save();hud();toast(`Collected ${n} gold`,'good');const gt=$('goldT');if(gt){gt.classList.add('bump');setTimeout(()=>gt.classList.remove('bump'),400)}vaultRefresh()}
+function vaultCollect(){if(NUI&&ovKind==='vault'){const sv=document.querySelector('#ovl .gv-iso:not(.ghost)');if(sv&&!sv.classList.contains('gone')){sv.classList.add('gone');vib(15);setTimeout(vaultCollectNow,430);return}}vaultCollectNow()} // the stack lifts away into the vault first, then the screen updates
+function vaultCollectNow(){let n=0;for(const c of Object.keys(GOLDM)){const b=BY[c],o=b&&own(b.id);if(o)n+=goldTake(o)}if(!n)return toast('No gold to collect yet');save();hud();toast(`Collected ${n} gold`,'good');const gt=$('goldT');if(gt){gt.classList.add('bump');setTimeout(()=>gt.classList.remove('bump'),400)}vaultRefresh()}
 // the gilding moment: full screen, the business fills with gold from the ground up, then GILDED
 let holoQ=0;
 function gildCeremony(b,holo){document.getElementById('gildfx')?.remove();let before,after;if(holo){before=picArt(b);after=before}else{const tmp=s.gild||(s.gild={}),had=!!tmp[b.code];delete tmp[b.code];before=picArt(b);tmp[b.code]=1;after=picArt(b);if(!had&&!isGild(b))delete tmp[b.code]}
