@@ -896,8 +896,8 @@ html.nui .bnav svg.nvg{width:23px;height:23px;margin:0 0 2px;overflow:visible;fi
 html.nui .bnav>button:active svg.nvg{transform:translateY(2px);filter:none}
 /* collect: the split money bar, amount on the left and a lime COLLECT block on the right, with rounded corners */
 html.nui #app>.ncard>.collect{width:100%;max-width:440px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
-html.nui #app>.ncard .collect{flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;height:60px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#4DBA3F;box-shadow:0 5px 0 #2B8A22,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}
-@keyframes colglow{50%{box-shadow:0 5px 0 #2B8A22,0 0 26px 8px rgba(214,255,74,.95)}}
+html.nui #app>.ncard .collect{flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;height:60px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#4DBA3F;box-shadow:0 5px 0 #2B8A22,0 0 12px 2px rgba(214,255,74,.45);animation:colglow 2.2s ease-in-out infinite}
+@keyframes colglow{50%{box-shadow:0 5px 0 #2B8A22,0 0 16px 4px rgba(214,255,74,.6)}}
 @media (prefers-reduced-motion:reduce){html.nui #app>.ncard .collect{animation:none}}
 html.nui #app>.ncard .collect::before{content:none}
 html.nui #app>.ncard .collect .amt{flex:1;justify-content:flex-start;gap:10px;padding:0 16px;font-family:var(--font);font-size:24px;font-weight:900;color:#fff;background:none;min-width:0}
@@ -905,7 +905,7 @@ html.nui #app>.ncard .collect .amt>.coin{display:inline-grid;font-size:22px}
 html.nui #app>.ncard .collect .amtw{align-items:flex-start;line-height:1.05}
 html.nui #app>.ncard .collect #csafe{font-size:10.5px;font-weight:700;color:#E9FFD9;white-space:nowrap}
 html.nui #app>.ncard .collect #cbtn{display:flex;flex:none;width:108px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:0;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%);color:#2B7A20;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.2px;box-shadow:none}
-html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22}
+html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 12px 2px rgba(214,255,74,.45);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22}
 html.nui #app>.ncard .collect #cbtn .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}
 
 /* store locked: the map's padlock, and text that reads in dark mode */
@@ -919,11 +919,11 @@ html.nui.dark .st-inside{background:#1E2526;border-color:#2C3536}html.nui.dark .
 /* the COLLECT block doesn't flash when the business is full (the glow already draws the eye) */
 html.nui #app>.ncard .collect #cbtn,html.nui #app>.ncard .collect #cbtn.full{animation:none}
 /* gilded businesses: the Collect bar turns gold to match the 2× badge and gold level */
-html.nui #app>.ncard .collect.gold{background:linear-gradient(#F7C548,#E5A322);box-shadow:0 5px 0 #A86F12,0 0 0 3px #FFF1B0,0 0 18px 4px rgba(255,205,70,.8);animation:colglowg 2.2s ease-in-out infinite}
+html.nui #app>.ncard .collect.gold{background:linear-gradient(#F7C548,#E5A322);box-shadow:0 5px 0 #A86F12,0 0 0 3px #FFF1B0,0 0 12px 2px rgba(255,205,70,.45);animation:colglowg 2.2s ease-in-out infinite}
 html.nui #app>.ncard .collect.gold .amt{color:#fff;text-shadow:0 2px 0 rgba(140,90,10,.45)}
 html.nui #app>.ncard .collect.gold #cbtn{background:radial-gradient(circle at 50% 36%,#FFFBE0 0,#FFE58A 36%,#F5C842 72%);color:#7A4B10}
 html.nui #app>.ncard .collect.gold #cbtn .coin{color:#B87A12}
-@keyframes colglowg{50%{box-shadow:0 5px 0 #A86F12,0 0 0 3px #FFF8D2,0 0 26px 8px rgba(255,205,70,.95)}}
+@keyframes colglowg{50%{box-shadow:0 5px 0 #A86F12,0 0 0 3px #FFF8D2,0 0 16px 4px rgba(255,205,70,.6)}}
 @media (prefers-reduced-motion:reduce){html.nui #app>.ncard .collect.gold{animation:none}}
 /* daily card backs match the Daily chance icon: magenta card, pale pink frame, big gold ? with sparkles */
 html.nui .ndaily .dn-bk{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 7px,transparent 7px 14px),radial-gradient(120% 85% at 40% 22%,#F4508A,#D61477 48%,#9A0058);box-shadow:inset 0 0 0 5px #FFB8D2,inset 0 0 0 7px #8E0050,0 6px 0 #14191A,0 12px 18px rgba(0,0,0,.28)}
@@ -972,7 +972,7 @@ html.nui #stage .rside .nluck{order:7}
 html.nui:has(#app>.ncard),html.nui:has(#app>.ncard) body,html.nui #app:has(>.ncard){background:#FBF8F1}
 html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark #app:has(>.ncard){background:#1E2526}
 /* Gold vault as a drawer like Empire and Store: rounded outlined cards, a gold Collect bar like the gilded one, pill chips */
-@keyframes vcolg{50%{box-shadow:0 4px 0 #14191A,0 0 16px 4px rgba(255,205,70,.8)}}
+@keyframes vcolg{50%{box-shadow:0 4px 0 #14191A,0 0 12px 3px rgba(255,205,70,.5)}}
 /* the Gold vault opening: full-screen steel mint doors with the T medallion on a spinning cog; they part to show the mint */
 .vlt{position:fixed;inset:0;z-index:300;perspective:1400px;opacity:0;cursor:pointer;overflow:hidden;transform-origin:var(--ox) var(--oy)}
 .vlt.in{opacity:1}
@@ -1025,7 +1025,7 @@ html.nui .gv-col{display:flex;align-items:stretch;box-sizing:border-box;width:10
 html.nui .gv-col span{flex:1;display:flex;align-items:center;gap:8px;padding:0 16px;background:linear-gradient(#F7C548,#E5A322);color:#fff;font-family:Bungee,var(--font);font-size:19px;text-shadow:0 2px 0 rgba(140,90,10,.45)}
 html.nui .gv-col b{flex:0 0 120px;display:grid;place-items:center;border-left:3px solid #14191A;background:radial-gradient(circle at 50% 36%,#FFFBE0,#FFE58A 40%,#F5C842 78%);color:#7A4B10;font-family:Bungee,var(--font);font-weight:400;font-size:15px}
 html.nui .gv-col:not(.off){animation:vcolg 2.2s ease-in-out infinite}
-@keyframes vcolg{50%{box-shadow:0 5px 0 #14191A,0 0 18px 5px rgba(255,205,70,.85)}}
+@keyframes vcolg{50%{box-shadow:0 5px 0 #14191A,0 0 12px 3px rgba(255,205,70,.5)}}
 html.nui .gv-col.off{filter:grayscale(.6) brightness(.95);cursor:default}
 /* the cabinet: a gold-trimmed glass case with shelves */
 html.nui .gv-cab{position:relative;margin:4px 0 0;padding:14px 12px 6px;border-radius:22px;background:radial-gradient(circle,rgba(20,25,38,.5) 0 2px,transparent 3px) 0 0/30px 30px,linear-gradient(rgba(86,100,130,.95),rgba(58,68,94,.96));box-shadow:inset 0 0 0 3px #FFD86A,inset 0 0 0 6px #A86F12,0 0 0 3px #14191A,0 8px 0 #14191A,0 0 30px rgba(255,190,90,.35)}
