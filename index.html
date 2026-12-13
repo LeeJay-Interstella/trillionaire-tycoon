@@ -896,8 +896,8 @@ html.nui .bnav svg.nvg{width:23px;height:23px;margin:0 0 2px;overflow:visible;fi
 html.nui .bnav>button:active svg.nvg{transform:translateY(2px);filter:none}
 /* collect: the split money bar, amount on the left and a lime COLLECT block on the right, with rounded corners */
 html.nui #app>.ncard>.collect{width:100%;max-width:440px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
-html.nui #app>.ncard .collect{flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;height:60px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#4DBA3F;box-shadow:0 5px 0 #2B8A22,0 0 0 3px #EEFF7A,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}
-@keyframes colglow{50%{box-shadow:0 5px 0 #2B8A22,0 0 0 3px #F6FFA8,0 0 26px 8px rgba(214,255,74,.95)}}
+html.nui #app>.ncard .collect{flex-direction:row;align-items:stretch;justify-content:stretch;gap:0;height:60px;min-height:0;padding:0;border-radius:14px;overflow:hidden;background:#4DBA3F;box-shadow:0 5px 0 #2B8A22,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}
+@keyframes colglow{50%{box-shadow:0 5px 0 #2B8A22,0 0 26px 8px rgba(214,255,74,.95)}}
 @media (prefers-reduced-motion:reduce){html.nui #app>.ncard .collect{animation:none}}
 html.nui #app>.ncard .collect::before{content:none}
 html.nui #app>.ncard .collect .amt{flex:1;justify-content:flex-start;gap:10px;padding:0 16px;font-family:var(--font);font-size:24px;font-weight:900;color:#fff;background:none;min-width:0}
@@ -905,7 +905,7 @@ html.nui #app>.ncard .collect .amt>.coin{display:inline-grid;font-size:22px}
 html.nui #app>.ncard .collect .amtw{align-items:flex-start;line-height:1.05}
 html.nui #app>.ncard .collect #csafe{font-size:10.5px;font-weight:700;color:#E9FFD9;white-space:nowrap}
 html.nui #app>.ncard .collect #cbtn{display:flex;flex:none;width:108px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:0;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%);color:#2B7A20;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.2px;box-shadow:none}
-html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 0 3px #EEFF7A,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22,0 0 0 3px #EEFF7A}
+html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22}
 html.nui #app>.ncard .collect #cbtn .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}
 
 /* store locked: the map's padlock, and text that reads in dark mode */
