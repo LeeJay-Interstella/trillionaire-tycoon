@@ -925,6 +925,13 @@ html.nui #app>.ncard .collect.gold #cbtn{background:radial-gradient(circle at 50
 html.nui #app>.ncard .collect.gold #cbtn .coin{color:#B87A12}
 @keyframes colglowg{50%{box-shadow:0 5px 0 #A86F12,0 0 0 3px #FFF8D2,0 0 26px 8px rgba(255,205,70,.95)}}
 @media (prefers-reduced-motion:reduce){html.nui #app>.ncard .collect.gold{animation:none}}
+/* daily card backs match the Daily chance icon: magenta card, pale pink frame, big gold ? with sparkles */
+html.nui .ndaily .dn-bk{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 7px,transparent 7px 14px),radial-gradient(120% 85% at 40% 22%,#F4508A,#D61477 48%,#9A0058);box-shadow:inset 0 0 0 5px #FFB8D2,inset 0 0 0 7px #8E0050,0 6px 0 #14191A,0 12px 18px rgba(0,0,0,.28)}
+html.nui .ndaily .dn-bk .dn-q{position:static;font-family:'Lilita One',Bungee,var(--font);font-size:clamp(52px,17vw,74px);line-height:1;color:#FFD516;background:linear-gradient(#FFF6B0 0 30%,#FFD516 55%,#F2A900);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;filter:drop-shadow(0 0 1.5px #14191A) drop-shadow(0 0 1.5px #14191A) drop-shadow(0 4px 0 #14191A) drop-shadow(0 0 12px rgba(255,220,80,.55));transform:rotate(-8deg)}
+html.nui .ndaily .dn-spk{position:absolute;width:13px;aspect-ratio:1;background:#FFF4A8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px #FFE45C);animation:dnspk 1.8s ease-in-out infinite}
+html.nui .ndaily .dn-spk.s1{top:22%;right:18%}html.nui .ndaily .dn-spk.s2{bottom:24%;left:16%;width:10px;animation-delay:-.6s}html.nui .ndaily .dn-spk.s3{top:34%;left:20%;width:8px;animation-delay:-1.2s}
+@keyframes dnspk{50%{transform:scale(.55) rotate(45deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-spk{animation:none}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -4276,7 +4283,7 @@ function dnWin(p,st,anim){const f=prizeInfo(p),rar=p.streak?'s':f.r,amt=p.k==='c
  const slot=p.k==='mgr'&&!p.streak?`<div class="dc-slot" id="dcslot"><i class="pl"></i><i class="pr"></i><div class="dc-reel"><div class="dc-strip" id="dcstrip">${st==='spin'?'<div class="q">?</div>':slotCell(p.v)}</div></div></div><div class="dc-odds">${MGR_H.map(h=>`<span class="${st!=='spin'&&h===p.v?'on':''}">${h}h</span>`).join('')}</div>`:'';
  return`<div class="dn-stage r-${rar}${anim?' anim':''}"><i class="dn-rays"></i><div class="dn-win"><span class="dn-rar">${p.streak?'STREAK REWARD':rar==='r'?'RARE':'COMMON'}</span><span class="dn-big">${dnIc(p.k)}</span><b>${esc(f.n)}</b>${slot||`<span class="dn-amt num">${esc(amt)}</span>`}<p>${esc(f.d)}</p></div><div id="dcconf" class="dc-conf"></div></div>`}
 function dnMini(p,j,anim){const f=prizeInfo(p);return`<div class="dn-mini${anim?' anim':''}" style="--j:${j}">${dnIc(p.k)}<b>${esc(f.n)}</b><small class="num">${p.k==='mgr'?'2–8h shift':p.k==='cash'?$m(p.v):p.k==='gems'?p.v+' crystals':esc(f.sm)}</small></div>`}
-function dnBack(i){return`<button type="button" class="dn-card" data-act="dcpick" data-v="${i}" style="--i:${i};--r:${(i-1)*7}deg;--y:${i===1?0:12}px" aria-label="Card ${i+1}"><span class="dn-bk"><i class="dn-shine"></i><span class="dn-pip a">T</span><span class="dn-pip b">T</span><span class="dn-emb"><i class="dn-star"></i><b class="dn-tee">T</b></span><span class="dn-q">?</span></span><span class="dn-fc"></span></button>`}
+function dnBack(i){return`<button type="button" class="dn-card" data-act="dcpick" data-v="${i}" style="--i:${i};--r:${(i-1)*7}deg;--y:${i===1?0:12}px" aria-label="Card ${i+1}"><span class="dn-bk"><i class="dn-shine"></i><i class="dn-spk s1"></i><i class="dn-spk s2"></i><i class="dn-spk s3"></i><span class="dn-q">?</span></span><span class="dn-fc"></span></button>`}
 function dailyBodyN(){const anim=dcJust;dcJust=false;const next=`<div class="dn-next"><span>Next card in</span><b id="dcnext" class="num">${nextIn()}</b></div>`;
  if(dcReady()&&CLOCK_GUARD&&!clockChecked)return`<div class="dn-title"><b>Checking the time…</b><span>Your daily card needs the internet to confirm today's date. Connect, then open this again.</span></div>${wbar()}`;
  if(dcReady()){const n=dcToday(),pos=(n-1)%7+1;
