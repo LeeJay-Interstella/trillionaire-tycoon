@@ -3370,7 +3370,7 @@ function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(
  const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,gb='<i class="gbar"></i>',n=ready>=1?Math.max(1,Math.min(10,Math.round(3*Math.log10(ready+1)+1))):0; // like the cash stack: it shows the gold waiting to be collected, not what's already in the vault
  const st=isoGold(n);
  let h=`<div class="gv2"><div class="gv-main"><div class="gv-left"><div class="gv-amt"><small>In the vault</small><b class="num">${gold.toLocaleString('en-US')}</b><span>${rate?`${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div><div class="gv-stack">${st}</div></div><div class="gv-right">`;
- const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>st2(c)/gildCost(c)-st2(a)/gildCost(a)) /* most profitable first: the most extra earnings for each gold spent */,next=vaultAll?all:all.slice(0,8);
+ const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>(gold<gildCost(a))-(gold<gildCost(c))||gildCost(a)-gildCost(c)||st2(c)-st2(a)) /* the ones you can gild now come first, cheapest first; for the same price, the bigger earner first */,next=vaultAll?all:all.slice(0,8);
  function st2(b){const o=own(b.id);return o?stR(o):b.rate}
  {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
   h+=`<div class="gv-h"><b>Exchange</b><span class="num">${xchOn()?left+'/'+XCH_DAY+' today':'Locked'}</span></div>`;
