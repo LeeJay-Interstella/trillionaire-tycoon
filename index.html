@@ -1102,6 +1102,17 @@ html.nui .gt-h{display:flex;align-items:center;gap:12px;padding-right:12px;white
 html.nui .gv2 .gv-col{margin:0 auto}
 html.nui.dark .gv-foot{background:#1E2526}html.nui.dark .gt-h{color:#A9B3B0}html.nui.dark .gv-row{background:#232A2B;color:#fff}html.nui.dark .gv-right .gv-h span{background:rgba(255,255,255,.12);color:#fff}html.nui.dark .gv-right .gv-note{color:#D8E0EE}
 @media (prefers-reduced-motion:reduce){html.nui .gt-t{animation:none}}
+/* vault cards sized like the Empire cards */
+html.nui .gv-row .gr-l{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px;min-width:0}html.nui .gv-row .gr-l small{min-width:0}
+html.nui .gv-left{flex-basis:31%!important}
+html.nui .gv-amt b{font-size:34px}
+html.nui .gv-row{gap:9px;padding:8px 10px 8px 8px;margin-bottom:10px;border-radius:16px}
+html.nui .gv-row .gc-pic{width:58px;height:54px}
+html.nui .gv-row .gr-t b{font-size:12.5px}
+html.nui .gv-row .gr-t em{font-style:normal;font-size:10px;font-weight:800;color:#8A847B;text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.nui .gv-row .gr-t small{font-size:11.5px}
+html.nui .gv-row .gc-c{font-size:13px;padding:4px 8px}
+html.nui.dark .gv-row .gr-t em{color:#A9B3B0}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3354,14 +3365,14 @@ function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(
  const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,gb='<i class="gbar"></i>',n=ready>=1?Math.max(1,Math.min(10,Math.round(3*Math.log10(ready+1)+1))):0; // like the cash stack: it shows the gold waiting to be collected, not what's already in the vault
  const st=isoGold(n);
  let h=`<div class="gv2"><div class="gv-main"><div class="gv-left"><div class="gv-amt"><small>In the vault</small><b class="num">${gold.toLocaleString('en-US')}</b><span>${rate?`${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div><div class="gv-stack">${st}</div></div><div class="gv-right">`;
- const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>gildCost(a)-gildCost(c)||(own(c.id)?st2(c):c.rate)-(own(a.id)?st2(a):a.rate)),next=vaultAll?all:all.slice(0,8);
+ const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>st2(c)/gildCost(c)-st2(a)/gildCost(a)) /* most profitable first: the most extra earnings for each gold spent */,next=vaultAll?all:all.slice(0,8);
  function st2(b){const o=own(b.id);return o?stR(o):b.rate}
- h+=`<div class="gv-h"><b>Gild next</b><span>${all.length?all.length+' to go':'All gold'}</span></div>`;
- h+=next.length?next.map(b=>{const c=gildCost(b),ok=gold>=c,o=own(b.id),r=o?stR(o):b.rate;return`<button type="button" class="gv-row${ok?' ok':''}" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><small class="num">${$m(r)} → ${$m(r*2)}/min</small></span><span class="gc-c num">${gb}${c.toLocaleString('en-US')}</span></button>`}).join('')+(all.length>8?`<button type="button" class="gv-all" data-act="vaultall">${vaultAll?'Show fewer':`Show all ${all.length}`}</button>`:''):`<p class="gv-note">Everything you own is gold.</p>`;
  {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
   h+=`<div class="gv-h"><b>Exchange</b><span class="num">${xchOn()?left+'/'+XCH_DAY+' today':'Locked'}</span></div>`;
   h+=xchOn()?`<div class="gv-xb"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>1?can:'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div>`:`<button type="button" class="gv-row lock" data-act="pfgo" data-bid="${xb.id}"><span class="gc-pic">${picArt(xb)}</span><span class="gr-t"><b>Bullion Exchange</b><small>Own it to trade ${XCH_RATE} ${GEM} for 1 gold</small></span></button>`}
- h+=`<div class="gv-h"><b>Gold makers</b></div>`+mk.map(b=>{const o=own(b.id);if(!o)return`<div class="gv-row lock"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><small>Not owned · ${$m(b.price)}</small></span></div>`;const p=goldPend(o),r=goldRate(o);return`<button type="button" class="gv-row" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><small>${(+r.toFixed(2))}/h · ${o.busy?'busy':Math.floor(p)+' ready'}</small><span class="gc-bar"><i style="width:${Math.min(100,p/(r*GOLD_CAP_H)*100).toFixed(1)}%"></i></span></span></button>`}).join('');
+ h+=`<div class="gv-h"><b>Gold makers</b></div>`+mk.map(b=>{const o=own(b.id);if(!o)return`<div class="gv-row lock"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>${GOLDM[b.code]} gold an hour</em><small>Not owned · ${$m(b.price)}</small></span></div>`;const p=goldPend(o),r=goldRate(o);return`<button type="button" class="gv-row" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>Level ${o.level} · ${(+r.toFixed(2))} gold an hour</em><small>${o.busy?'Busy':Math.floor(p)+' ready'}</small><span class="gc-bar"><i style="width:${Math.min(100,p/(r*GOLD_CAP_H)*100).toFixed(1)}%"></i></span></span></button>`}).join('');
+ h+=`<div class="gv-h"><b>Gild next</b><span>${all.length?all.length+' to go':'All gold'}</span></div>`;
+ h+=next.length?next.map(b=>{const c=gildCost(b),ok=gold>=c,o=own(b.id),r=o?stR(o):b.rate;return`<button type="button" class="gv-row${ok?' ok':''}" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>${b.w?WN[b.w]:'Downtown'} · Tier ${wTierOf(b)}</em><span class="gr-l"><small class="num">+${$m(r)}/min</small><span class="gc-c num">${gb}${c.toLocaleString('en-US')}</span></span></span></button>`}).join('')+(all.length>8?`<button type="button" class="gv-all" data-act="vaultall">${vaultAll?'Show fewer':`Show all ${all.length}`}</button>`:''):`<p class="gv-note">Everything you own is gold.</p>`;
  h+=`</div></div>`;
  const tk=[`Golden Empire <b class="num">${gilded}/${earners.length}</b> gilded`];for(let w=0;w<WN.length;w++){const bs=earners.filter(b=>(b.w|0)===w);if(!bs.length||(w&&!worldOpen(w)&&!bs.some(isGild)))continue;tk.push(`${esc(WN[w])} <b class="num">${bs.filter(isGild).length}/${bs.length}</b>`)}tk.push(`Gilded businesses earn <b>2×</b> forever`);
  const tt=tk.map(x=>`<span>${x}</span>`).join('<i>•</i>');
