@@ -580,12 +580,12 @@ html.nui #column{transition:transform .1s;transform-origin:bottom}html.nui #colu
 .plb.cn{width:26px;height:26px;margin:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3A8,#FFD23F 45%,#E8A50C);border:3px solid #B9650A}
 /* map button bottom right; the right-hand buttons stack up from just above it, evenly spaced */
 html.nui #stage .lside{left:auto;right:6px;top:auto;bottom:14px}
-html.nui #stage .rside{top:auto;bottom:82px;gap:14px;flex-direction:column-reverse;flex-wrap:wrap-reverse;max-height:calc(100% - 142px)}
+html.nui #stage .rside{top:auto;bottom:82px;gap:14px;flex-direction:column-reverse;flex-wrap:wrap-reverse;max-height:calc(100% - 96px)}
 /* too many icons for the column: tighten it up rather than wrap an icon behind the details card */
-html.nui #stage .rside.t1{gap:4px}html.nui #stage .rside.t1 img.ic,html.nui #stage .rside.t1 .nupg img.ic,html.nui #stage .rside.t1 .ngild img.ic{width:34px;height:34px}html.nui #stage .rside.t1 #mtTool img.mth{width:38px;height:38px}html.nui #stage .rside.t1 .mgrfig .mgrbx{width:34px}html.nui #stage .rside.t1 b.lb{font-size:11.5px}
-html.nui #stage .rside.t2{gap:0}html.nui #stage .rside.t2 img.ic,html.nui #stage .rside.t2 .nupg img.ic,html.nui #stage .rside.t2 .ngild img.ic{width:28px;height:28px}html.nui #stage .rside.t2 #mtTool img.mth{width:32px;height:32px}html.nui #stage .rside.t2 .mgrfig .mgrbx{width:28px}html.nui #stage .rside.t2 b.lb{font-size:10px}
+html.nui #stage .rside.t1{gap:2px}
+html.nui #stage .rside.t2{gap:0}html.nui #stage .rside.t2 img.ic,html.nui #stage .rside.t2 .nupg img.ic,html.nui #stage .rside.t2 .ngild img.ic{width:32px;height:32px}html.nui #stage .rside.t2 #mtTool img.mth{width:36px;height:36px}html.nui #stage .rside.t2 .mgrfig .mgrbx{width:32px}html.nui #stage .rside.t2 b.lb{font-size:10.5px}
 /* last resort on very short screens: drop the word labels, keep the icons and their timers, and use a little more of the height */
-html.nui #stage .rside.t3{max-height:calc(100% - 96px)}html.nui #stage .rside.t3 b.lb{display:none}
+html.nui #stage .rside.t3 b.lb{display:none!important}html.nui #stage .rside.t4{max-height:calc(100% - 20px)}html.nui #stage .rside.t4 img.ic,html.nui #stage .rside.t4 .nupg img.ic,html.nui #stage .rside.t4 .ngild img.ic{width:24px;height:24px}html.nui #stage .rside.t4 #mtTool img.mth{width:26px;height:26px}html.nui #stage .rside.t4 .mgrfig .mgrbx{width:24px}html.nui #stage .rside.t4 .mgrt,html.nui #stage .rside.t4 .tool>span,html.nui #stage .rside.t4 .tool>i{transform:scale(.85)}html.nui #stage .rside.t3 img.ic,html.nui #stage .rside.t3 .nupg img.ic,html.nui #stage .rside.t3 .ngild img.ic{width:28px;height:28px}html.nui #stage .rside.t3 #mtTool img.mth{width:30px;height:30px}html.nui #stage .rside.t3 .mgrfig .mgrbx{width:28px}
 @media (prefers-reduced-motion:reduce){html.nui .plhand{animation:none}html.nui #column{transition:none}}
 /* Floating name tag, stacked: the tier and level badges with the info button, then the name (two lines at most), then the stats */
 html.nui #panel.npile{padding:0 98px!important;align-items:center}
@@ -2877,7 +2877,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121254,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121256,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
@@ -3238,7 +3238,7 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   // Mr Tycoon on the main screen: tap him for advice on what to do next
   rs.insertAdjacentHTML('beforeend','<button type="button" id="mtTool" data-mact="advise" aria-label="Ask Mr Tycoon"><img class="ic mth" src="img/ui/mthead.webp" alt=""><i class="dot" hidden></i><b class="lb">Mentor</b></button>');
   // keep every icon in one column: if they'd wrap (and a column would land behind the card), shrink them a step at a time
-  const fit=()=>{rs.classList.remove('t1','t2','t3');const wr=()=>{const k=[...rs.children].filter(e=>e.offsetParent);return k.some(e=>Math.abs(e.offsetLeft-k[0].offsetLeft)>4)};if(wr()){rs.classList.add('t1');if(wr()){rs.classList.add('t2');if(wr())rs.classList.add('t3')}}};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
+  const fit=()=>{rs.classList.remove('t1','t2','t3','t4');const wr=()=>{const k=[...rs.children].filter(e=>e.offsetParent);return k.some(e=>Math.abs(e.offsetLeft-k[0].offsetLeft)>4)};for(const k of['t1','t2','t3','t4']){if(!wr())break;rs.classList.add(k)}};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
   new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
