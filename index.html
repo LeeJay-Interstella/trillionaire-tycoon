@@ -933,6 +933,32 @@ html.nui .ndaily .dn-spk.s1{top:22%;right:18%}html.nui .ndaily .dn-spk.s2{bottom
 @keyframes dnspk{50%{transform:scale(.55) rotate(45deg);opacity:.6}}
 @media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-spk{animation:none}}
 html.nui #stage .rside.nl b.lb{display:none!important}
+/* Upgrade, Gild and Manager: a row in the middle, just overlapping the bottom of the building */
+html.nui #stage .rside.nmid{top:auto;bottom:96px;right:auto;left:50%;transform:translateX(-50%);flex-direction:row;flex-wrap:nowrap;align-items:flex-start;justify-content:center;gap:10px;width:auto;max-height:none;zoom:1;z-index:7}
+html.nui #stage .rside.nmid[style*="top"]{bottom:auto}
+html.nui #stage .rside.nmid>*{width:64px!important;order:0}
+html.nui #stage .rside.nmid img.ic,html.nui #stage .rside.nmid .nupg img.ic,html.nui #stage .rside.nmid .ngild img.ic,html.nui #stage .rside.nmid .mgrfig .mgrbx{width:42px;height:42px}
+html.nui #stage .rside.nmid b.lb,html.nui #stage .rside.nmid .nupg b,html.nui #stage .rside.nmid .ngild b{display:block!important;font-size:11.5px;white-space:nowrap}
+/* the i button lights up when an upgrade (purple) or gilding (gold) is ready, with a dot; gold wins when both are */
+html.nui #panel.npile .cinf{position:relative}
+html.nui #panel.npile .cinf.iup,html.nui #panel.npile .cinf.igd{animation:ciglow 1.6s ease-in-out infinite;--cg:#A57BFF}
+html.nui #panel.npile .cinf.igd{--cg:#FFC93A}
+html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{content:'';position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:var(--cg);border:2px solid #14191A}
+@keyframes ciglow{50%{box-shadow:0 3px 0 #14191A,0 0 0 4px var(--cg),0 0 14px 4px var(--cg)}}
+@media (prefers-reduced-motion:reduce){html.nui #panel.npile .cinf{animation:none!important}}
+/* Upgrade and Gild in the info panel: small neutral buttons; a green READY chip and a soft glow say when one is ready */
+html.nui .dlg .bi-acts{display:flex;gap:8px;align-self:stretch;margin:0 2px 10px}
+html.nui .dlg .bi-act{flex:1;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:7px;row-gap:3px;min-width:0;padding:6px 8px 6px 7px;text-align:left;border-radius:12px;border:2.5px solid #14191A;background:#FFFDF7;box-shadow:0 3px 0 #14191A;cursor:pointer;font-family:var(--font);color:#2B2422}
+html.nui .dlg .bi-act:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
+html.nui .dlg .bi-act img.ic{width:28px;height:28px;grid-row:span 2}
+html.nui .dlg .bi-act b{font-family:Bungee,var(--font);font-weight:400;font-size:12px;line-height:1;text-transform:uppercase}
+html.nui .dlg .bi-act i{justify-self:start;font-style:normal;font-weight:900;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:7px;background:rgba(43,36,34,.08);color:#8A847B;white-space:nowrap}
+html.nui .dlg .bi-act:not(.on){color:#8A847B}html.nui .dlg .bi-act:not(.on) img.ic{filter:grayscale(1) opacity(.6)}
+html.nui .dlg .bi-act.on i{background:#4DBA3F;color:#fff}
+html.nui .dlg .bi-act.on{animation:biact 1.8s ease-in-out infinite}
+@keyframes biact{50%{box-shadow:0 3px 0 #14191A,0 0 0 3px rgba(77,186,63,.35),0 0 12px 2px rgba(77,186,63,.45)}}
+html.nui.dark .dlg .bi-act{background:#2A3133;color:#fff}html.nui.dark .dlg .bi-act:not(.on){color:#A9B3B0}html.nui.dark .dlg .bi-act i{background:rgba(255,255,255,.08);color:#A9B3B0}html.nui.dark .dlg .bi-act.on i{background:#4DBA3F;color:#fff}
+@media (prefers-reduced-motion:reduce){html.nui .dlg .bi-act{animation:none!important}}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3299,15 +3325,19 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   rs.insertAdjacentHTML('beforeend','<button type="button" id="mtTool" data-mact="advise" aria-label="Ask Mr Tycoon"><img class="ic mth" src="img/ui/mthead.webp" alt=""><i class="dot" hidden></i><b class="lb">Mentor</b></button>');
   // keep every icon in one column: if they'd wrap (and a column would land behind the card), shrink them a step at a time
   // one column above the map button: the icon size and spacing depend only on the screen height, never on how many icons are showing.
-  // The size is worked out for a full column (8 icons); with fewer, the column is just shorter. Very short screens drop the words first.
-  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='10px';const A=stage.clientHeight-82-8;if(A<60){S.zoom='';return}const F=(sl)=>8*sl+7*10;let z=A/F(62);if(z<.8){rs.classList.add('nl');z=A/F(46)}z=Math.min(1,z);S.zoom=z;const h=rs.offsetHeight;if(h*z>A)S.zoom=A/h};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
+  // The size is worked out for a full column (6 icons); with fewer, the column is just shorter. Very short screens drop the words first.
+  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='10px';const A=stage.clientHeight-82-8;if(A<60){S.zoom='';return}const F=(sl)=>6*sl+5*10;let z=A/F(62);if(z<.8){rs.classList.add('nl');z=A/F(46)}z=Math.min(1,z);S.zoom=z;const h=rs.offsetHeight;if(h*z>A)S.zoom=A/h};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
   new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
 function nuiWorldBadge(){const mb=document.querySelector('.lside .mapbtn');if(!mb)return;const w=s.world|0;if(mb.dataset.w==w)return;mb.dataset.w=w;const im=mb.querySelector('img.ic');if(im)im.src=`img/ui/w${w}.webp`;const l=mb.querySelector('b.lb');if(l)l.textContent=WN[w];mb.setAttribute('aria-label',`${WN[w]}: open the map`)}
-function nuiDockToggle(){if(!NUI)return;nuiWorldBadge();const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck,.mgrfig').forEach(e=>e.remove());{const mf=layer.querySelector('#mgrfig');if(mf){mf.removeAttribute('style');if(!mf.querySelector('b.lb'))mf.insertAdjacentHTML('beforeend','<b class="lb">'+(s.mgr.train?'Training':'Manager')+'</b>');rs.appendChild(mf)}}const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(g)rs.prepend(g);if(u)rs.prepend(u);
+function nuiDockToggle(){if(!NUI)return;nuiWorldBadge();const T=document.querySelector('.tools');if(!T)return;{const rs=stage.querySelector('.rside');if(rs){rs.querySelectorAll('.nupg,.ngild,.nluck,.mgrfig').forEach(e=>e.remove());
+  // the Manager sits in the middle, just under the building (fitArt places it)
+  let nm=stage.querySelector('.nmid');if(!nm){nm=document.createElement('div');nm.className='rside nmid';stage.appendChild(nm)}nm.querySelectorAll('.nupg,.ngild,.mgrfig').forEach(e=>e.remove());
+  const l=layer.querySelector('.nluck'),g=layer.querySelector('.ngild'),u=layer.querySelector('.nupg');if(l)rs.prepend(l);if(u)u.remove();if(g)g.remove(); // Upgrade and Gild are in the info panel; the i button lights up when either is ready
+  {const mf=layer.querySelector('#mgrfig');if(mf){mf.removeAttribute('style');if(!mf.querySelector('b.lb'))mf.insertAdjacentHTML('beforeend','<b class="lb">'+(s.mgr.train?'Training':'Manager')+'</b>');nm.appendChild(mf)}}
   // when you land on a different business the column pops back in, one button after another
-  const k=(s.world|0)+':'+s.cur;if(nuiDockToggle.k!==undefined&&nuiDockToggle.k!==k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;[...rs.children].forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;try{e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.55},{transform:'scale(.94)',offset:.8},{transform:'scale(1)',opacity:1}],{duration:380,delay:60+i*45,easing:'ease-out',fill:'backwards'})}catch(_){}i++})}nuiDockToggle.k=k}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
+  const k=(s.world|0)+':'+s.cur;if(nuiDockToggle.k!==undefined&&nuiDockToggle.k!==k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let i=0;[...rs.children,...nm.children].forEach(e=>{if(e.hidden||getComputedStyle(e).display==='none')return;try{e.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.18)',opacity:1,offset:.55},{transform:'scale(.94)',offset:.8},{transform:'scale(1)',opacity:1}],{duration:380,delay:60+i*45,easing:'ease-out',fill:'backwards'})}catch(_){}i++})}nuiDockToggle.k=k}}T.querySelectorAll('.vtog').forEach(v=>v.remove());const v=layer.querySelector('.vtog'),g=$('globeTool');if(v)g&&g.parentNode===T?g.after(v):T.prepend(v)}
 nuiInit();
 // drawers stop just under the header's money row, so your cash stays in view
 if(NUI){const hb=()=>{const h=document.querySelector('header.hud');if(h)document.documentElement.style.setProperty('--hudb',Math.round(h.getBoundingClientRect().bottom)+'px')};hb();addEventListener('resize',hb);try{new ResizeObserver(hb).observe(document.querySelector('header.hud'))}catch(_){}}
@@ -3379,10 +3409,11 @@ function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySel
  sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect(img),
   // the picture may be mid-slide (switching business) or mid-squash: measure where it sits without that, from #art's layout position
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
-  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,bot=cd.getBoundingClientRect().top-16;
+  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,nm=stage.querySelector('.nmid'),nh=nm&&[...nm.children].some(e=>e.offsetParent)?nm.offsetHeight:0,OV=18,bot=cd.getBoundingClientRect().top-16-Math.max(0,nh-OV);
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
  const k=Math.min(aw/r.width,ah/r.height,2.2)*.85,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
- sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`}
+ sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;
+ if(nm)nm.style.top=Math.round(ty+k*r.height/2-OV-st.top)+'px'}
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
@@ -3426,7 +3457,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
   const ch=()=>{if(c.isConnected)$('app').style.setProperty('--cardh',c.offsetHeight+'px')};ch();try{new ResizeObserver(ch).observe(c)}catch(_){}}
  if(NUI){requestAnimationFrame(fitArt);setTimeout(fitArt,450)}
  {const tm=document.getElementById('tmenu');renderStage.reopen=!!(tm&&tm.dataset.k==='biz'&&!tm.classList.contains('gone')&&!tm.classList.contains('closing'))}closeTiles();layer.innerHTML=L;nuiDockToggle();layout();updStage();addPeeks();fitName();requestAnimationFrame(()=>{fitName();fitTools();if(renderStage.reopen){renderStage.reopen=false;const o=cur();if(o&&!o.busy&&!ovl.querySelector('.dim'))bizMenu()}})}
-function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nupg');if(u){const x=st(o),c=canPay(b,x.up);if(u.classList.contains('can')!==c)u.classList.toggle('can',c);const pp=$('nupp');if(pp)pp.textContent=nuiUpPct(b,x)+'%'}const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));const g=document.querySelector('#stage .ngild');if(g){const h=(s.gold||0)<gildCost(b);if(g.hidden!==h)g.hidden=h}}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
+function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=B[o.bid],u=document.querySelector('#stage .nupg');if(u){const x=st(o),c=canPay(b,x.up);if(u.classList.contains('can')!==c)u.classList.toggle('can',c);const pp=$('nupp');if(pp)pp.textContent=nuiUpPct(b,x)+'%'}const sv=$('nsellv');if(sv)sv.textContent=$m(sellValue(o));{const ci=document.querySelector('#panel.npile .cinf');if(ci){const x=st(o),up=!x.maxed&&b.rate>0&&canPay(b,x.up),gd=canGild(b)&&goldOn()&&(s.gold||0)>=gildCost(b);if(ci.classList.contains('iup')!==up)ci.classList.toggle('iup',up);if(ci.classList.contains('igd')!==gd)ci.classList.toggle('igd',gd)}}const g=document.querySelector('#stage .ngild');if(g){const h=(s.gold||0)<gildCost(b);if(g.hidden!==h)g.hidden=h}}{const lg=$('lgold');if(lg&&o)lg.textContent=Math.floor(goldPend(o));const lc=$('lcry');if(lc&&o)lc.textContent=Math.floor(gemPend(o));const gb=$('gildBtn');if(gb&&o)gb.classList.toggle('can',(s.gold||0)>=gildCost(B[o.bid]))}const bc=$('boostChip');if(bc){const bo=boostOn(),tp=tapMul()>1;bc.hidden=!tp;if(tp)bc.textContent='2X TAPS · '+dur((s.tapUntil-now())/1000)} // income boosts show on the boost button, not on screen
  {const d=$('duty');if(d)d.hidden=true;const mt=$('mgrT');if(mt&&mgrOn())mt.textContent=dur((s.mgrUntil-now())/1000)} // the manager's time left now sits on the briefcase (the duty bar is gone)
  if(!o)return;
  if(o.busy){if(o.dig)return;const l=(o.end-now())/1000,t=$('ctimer');if(t)t.textContent=dur(l);const f=$('fcost');if(f){const c=skipCost(o),no=s.gems<c;f.textContent=c;const fb=f.closest('.finish');if(fb&&fb.classList.contains('off')!==no){fb.classList.toggle('off',no);const sm=$('fsm');if(sm)sm.textContent=no?(NUI?'NEED CRYSTALS':'NOT ENOUGH CRYSTALS'):'FINISH NOW'}}
@@ -3513,7 +3544,8 @@ function plBurst(){const t=$('pltap');if(!t||matchMedia('(prefers-reduced-motion
 // new layout: the details behind the info button on the floating name tag, with Sell
 function tagInfo(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),r=(l,v,c)=>`<div class="bi-r"><span>${l}</span><b class="num${c?' '+c:''}">${v}</b></div>`;
  const rows=b.rate>0?r('Earning',$m(x.rate*bMul())+'/min','g')+r('Holds',$m(x.hold))+r('Threat',pct(x.threat),'r')+(GOLDM[b.code]?r('Gold',(+goldRate(o).toFixed(2))+'/h','gl'):'')+(CRYM[b.code]?r('Crystals',(+gemRateO(o).toFixed(2))+'/h','cl'):'')+(isGild(b)?r('Gilded','2× forever','gl'):'')+(sellable(o)?r('Sells for',$m(sellValue(o))):''):r('Threat',gwFull(o)?pct(x.threat-gwAtO(o))+' MAX':pct(x.threat),'g')+(gwFull(o)?'':r('Goodwill taps',gwLeft(o),'cl'))+(sellable(o)?r('Sells for',$m(sellValue(o))):'');
- dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p><div class="bi-rows">${rows}</div>`,
+ const acts=NUI&&b.rate>0?(!x.maxed?`<button type="button" class="bi-act up${canPay(b,x.up)?' on':''}" data-act="upgrade">${UIC('up')}<b>Upgrade</b><i>${canPay(b,x.up)?'Ready':nuiUpPct(b,x)+'%'}</i></button>`:'')+(canGild(b)&&goldOn()?`<button type="button" class="bi-act gd${(s.gold||0)>=gildCost(b)?' on':''}" data-act="gild">${UIC('gild')}<b>Gild</b><i>${(s.gold||0)>=gildCost(b)?'Ready':gildCost(b)+' gold'}</i></button>`:''):'';
+ dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p>${acts?`<div class="bi-acts">${acts}</div>`:''}<div class="bi-rows">${rows}</div>`,
   `${sellable(o)?'<button class="no sellb" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
 function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
  if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
@@ -5428,7 +5460,7 @@ const Mentor=(()=>{
  const mvShort=x=>x.k==='gild'?`gild ${x.b.name} (${mvCost(x)})`:x.k==='up'?`level ${x.lv} for ${x.b.name} (${mvCost(x)})`:`${x.b.name} (${mvCost(x)})`;
  // jump straight to the business (or the shop) the plan points at
  function goMove(m){if(!m)return;if(m.k==='deal'){try{openDeals()}catch(e){}return}const w=m.b.w|0;if(w!==(s.world|0)&&typeof travel==='function'&&worldOpen(w))travel(w);
-  if(m.k==='up'||m.k==='gild'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd();if(!m.nopt)hint(m.k==='gild'?(document.querySelector('.ngild')?'.ngild':'[data-act=gild]'):document.querySelector('.nupg')?'.nupg':'[data-act=upgrade]')}}
+  if(m.k==='up'||m.k==='gild'){const i=s.owned.indexOf(m.o);if(i>=0){s.cur=i;save();upd();if(!m.nopt)hint(m.k==='gild'?(document.querySelector('.ngild')?'.ngild':document.querySelector('#panel.npile .cinf')?'#panel.npile .cinf':'[data-act=gild]'):document.querySelector('.nupg')?'.nupg':'[data-act=upgrade]')}}
   else{try{bizInfo(m.b.id)}catch(e){try{openShop(m.b.rate>0?'biz':'good')}catch(_){}}}}
  // one line for a pick, worded for how soon you can do it and what it's for
  const SAY={
@@ -6720,6 +6752,13 @@ function clockGo(){clockWait=false;if(clockReady)return;clockReady=true;catchUp(
 if(clockReady)catchUp(true);else setTimeout(clockGo,6000);
 lastRank=myRank();upd();splash();
 const tabTake=()=>takeOver().then(d=>{if(d&&d.fresh){paused=true;location.reload()}});if(!cloudOn())tabTake();
+// coming into the game (or back to it after a few minutes): if this business can upgrade or gild, Mr Tycoon points at the i button and says so, once everything else has cleared
+function readyNudge(){if(!NUI||document.hidden||typeof Mentor==='undefined')return false;if(document.querySelector('#ovl>*,#mentor,.mhand,.mcoach'))return false;const t=(s.mentor||{}).tut;if(t!=null&&t!=='done')return false;
+ const o=cur();if(!o||o.busy)return true;const b=B[o.bid],x=st(o),up=!x.maxed&&b.rate>0&&canPay(b,x.up),gd=canGild(b)&&goldOn()&&(s.gold||0)>=gildCost(b);if(!up&&!gd)return true;
+ const sel='#panel.npile .cinf';if(!document.querySelector(sel))return false;Mentor.point(sel,gd?`You've got the gold to gild ${esc(b.name)}. Tap <b>i</b>`:`${esc(b.name)} is ready to upgrade. Tap <b>i</b>`);
+ const off=()=>{const g=Mentor._tgt&&Mentor._tgt();if(g&&g.matches&&g.matches(sel))Mentor.unpoint()};setTimeout(off,8000);document.addEventListener('click',off,{once:true,capture:true});return true}
+function readyNudgeSoon(){let n=0;clearInterval(readyNudgeSoon.iv);readyNudgeSoon.iv=setInterval(()=>{if(readyNudge()||++n>60)clearInterval(readyNudgeSoon.iv)},1000)}
+{let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>18e4)readyNudgeSoon()});setTimeout(readyNudgeSoon,1500)}
 setInterval(tick,250);setInterval(()=>{if(shownCash!==null&&shownCash<s.cash)hud()},50);setInterval(rain,900);setInterval(save,3000);
 addEventListener('resize',()=>{if(WIDEQ.matches!==wideNow){wideNow=WIDEQ.matches;renderStage()}layout();stackN=-1;updStage()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLOCK_GUARD){clockChecked=false;clockWait=true;setTimeout(()=>{clockWait=false},6000);syncClock()}if(document.hidden){isAway=true;save();if(cloudUser&&!beaconPush())cloudPush()}else if(paused){playHere();return}else{isAway=false;tick();swReg?.getNotifications?.().then(ns=>ns.forEach(n=>n.close())).catch(()=>{});if(cloudUser)takeOver().then(()=>cloudPull(lastPushedAt));else takeOver().then(d=>{if(d&&d.fresh){paused=true;location.reload()}})}});
