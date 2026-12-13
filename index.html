@@ -968,6 +968,9 @@ html.nui #stage .lside .mapbtn img.ic{width:48px!important;height:48px!important
 html.nui #stage .lside .mapbtn b.lb{width:min-content;max-width:86px;font-size:13.5px;line-height:1.05;margin-top:1px}
 /* Lucky goes at the top of the column, so the other buttons keep their places when it shows */
 html.nui #stage .rside .nluck{order:7}
+/* below the nav (the home-bar strip on iPhones) is the nav's colour, not the pink page behind */
+html.nui:has(#app>.ncard),html.nui:has(#app>.ncard) body,html.nui #app:has(>.ncard){background:#FBF8F1}
+html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark #app:has(>.ncard){background:#1E2526}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
