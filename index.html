@@ -365,6 +365,7 @@ html.nui .sheet.drawer.nd .sr-tabs button{flex:1;display:flex;align-items:center
 html.nui .sheet.drawer.nd .sr-tabs button.on{color:#14191A;border-bottom-color:var(--lime)}
 html.nui .sheet.drawer.nd .sr-tabs button img.ic{width:26px;height:26px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 html.nui .sheet.drawer.nd .sr-tabs button:not(.on) img.ic{opacity:.75}
+html.nui .sheet.drawer.nd .shopbal.bot:has(.call){padding:12px 14px max(14px,env(safe-area-inset-bottom,0px));background:transparent}
 html.nui.dark .sheet.drawer.nd .sr-tabs{border-bottom-color:#2B3637;background:#14191A}html.nui.dark .sheet.drawer.nd .sr-tabs button{color:#7F8A86}html.nui.dark .sheet.drawer.nd .sr-tabs button.on{color:#ECEFE9}
 /* crystal packs: cream cards like the Empire tiles, new gem art, Bungee numbers; day and night */
 html.nui .st-grid{gap:12px;padding:14px}
@@ -904,6 +905,7 @@ html.nui #app>.ncard .collect .amt>.coin{display:inline-grid;font-size:22px}
 html.nui #app>.ncard .collect .amtw{align-items:flex-start;line-height:1.05}
 html.nui #app>.ncard .collect #csafe{font-size:10.5px;font-weight:700;color:#E9FFD9;white-space:nowrap}
 html.nui #app>.ncard .collect #cbtn{display:flex;flex:none;width:108px;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:0;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%);color:#2B7A20;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.2px;box-shadow:none}
+html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 0 3px #EEFF7A,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22,0 0 0 3px #EEFF7A}
 html.nui #app>.ncard .collect #cbtn .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}
 
 /* Empire tab icons */
@@ -2893,7 +2895,7 @@ function dayTick(){if(!s||(CLOCK_GUARD&&!clockChecked))return;const d=new Date(n
 /* ================= state ================= */
 // Save format: never rename SAVE_KEY. Businesses are stored by their code, not their list position,
 // so adding, removing or reordering businesses in an update keeps everyone's progress.
-/*build*/const BUILD=2026121257,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
+/*build*/const BUILD=2026121258,MUST=2026110820;/*notes*/const NOTES=["Improvements and fixes."];
 let pmWant=false,pmLater=null,clockAnchor=null;let clockOff=0,clockChecked=false,clockWait=true;const OFF_CAP=2*36e5,CLOCK_GUARD=!!String((window.TRILLIONAIRE_CONFIG||{}).supabaseUrl||'').trim();
 const SAVE_KEY='trillionaire.save',OLD_KEYS=['mogul.tycoon.v3'],SAVE_VER=4,now=()=>{let d=CLOCK_GUARD&&clockChecked&&clockAnchor?clockAnchor.srv+(performance.now()-clockAnchor.perf):Date.now()+clockOff;if(s){
  if(CLOCK_GUARD){if(!(s.verT>0))s.verT=Math.min(d,Math.max(s.last||0,s.savedAt||0)||d);if(clockChecked){if(d>s.verT)s.verT=d}else if(!s.pm){const lim=s.verT+(clockWait?0:OFF_CAP);if(d>lim){d=lim;if(!clockWait)pmWant=true}}}
