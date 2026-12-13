@@ -976,10 +976,13 @@ html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark
 /* the Gold vault opening: full-screen steel mint doors with the T medallion on a spinning cog; they part to show the mint */
 .vlt{position:fixed;inset:0;z-index:300;perspective:1400px;opacity:0;cursor:pointer;overflow:hidden;transform-origin:var(--ox) var(--oy)}
 .vlt.in{opacity:1}
-.vlt.grow{animation:vgrow .6s cubic-bezier(.25,.8,.3,1) both}@keyframes vgrow{from{transform:scale(var(--s0));opacity:.4}}
-.vlt.shrink{animation:vshrink .5s cubic-bezier(.6,0,.85,.4) both}@keyframes vshrink{to{transform:scale(var(--s0));opacity:0}}
-.vlt.ajar .md.l{transform:rotateY(-58deg);filter:brightness(.8)}.vlt.ajar .md.r{transform:rotateY(58deg);filter:brightness(.8)}.vlt.ajar .msign,.vlt.ajar .vlt-t{opacity:0}
-.vlt .md{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 118px,rgba(0,0,0,.18) 118px 122px,rgba(255,255,255,.08) 122px 124px),linear-gradient(180deg,#61708F,#46536F 55%,#3A4560);backface-visibility:hidden;transition:transform .45s cubic-bezier(.55,0,.9,.45),filter .45s}
+/* the same moves as the Net Worth Vault doors: start edge-on, slam shut, hold (thud), swing open */
+.vlt.slam .md.l{animation:vlSlam .55s cubic-bezier(.55,0,.9,.45) both}.vlt.slam .md.r{animation:vrSlam .55s cubic-bezier(.55,0,.9,.45) both}
+@keyframes vlSlam{from{transform:rotateY(-90deg);filter:brightness(.7)}to{transform:none;filter:none}}@keyframes vrSlam{from{transform:rotateY(90deg);filter:brightness(.7)}to{transform:none;filter:none}}
+.vlt.slam .msign,.vlt.slam .vlt-t{animation:vfade .2s ease-out .4s both}@keyframes vfade{from{opacity:0}}
+.vlt.open .md.l{animation:vlOpen 1s cubic-bezier(.35,.6,.2,1) both}.vlt.open .md.r{animation:vrOpen 1s cubic-bezier(.35,.6,.2,1) both}
+@keyframes vlOpen{0%{transform:none;filter:brightness(1)}12%{transform:rotateY(4deg)}100%{transform:rotateY(-104deg);filter:brightness(.55)}}@keyframes vrOpen{0%{transform:none;filter:brightness(1)}12%{transform:rotateY(-4deg)}100%{transform:rotateY(104deg);filter:brightness(.55)}}
+.vlt .md{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 118px,rgba(0,0,0,.18) 118px 122px,rgba(255,255,255,.08) 122px 124px),linear-gradient(180deg,#61708F,#46536F 55%,#3A4560);backface-visibility:hidden}
 .vlt .md.l{left:0;transform-origin:left center;box-shadow:inset -6px 0 0 #2B3349}
 .vlt .md.r{right:0;transform-origin:right center;box-shadow:inset 6px 0 0 #2B3349}
 .vlt .md::before{content:'';position:absolute;inset:16px;border-radius:12px;border:4px solid #2B3349;box-shadow:inset 0 0 0 3px #7C8BAA;background:radial-gradient(circle,#2B3349 0 3px,transparent 4px) 0 0/34px 34px}
@@ -997,7 +1000,7 @@ html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark
 .vlt.thud .emb{animation:vthud .3s ease-out}
 @keyframes vthud{40%{transform:scale(1.07)}}
 .vlt .msign{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 9%);transform:translateX(-50%);z-index:2;padding:8px 18px 6px;border-radius:12px;border:3px solid #14191A;background:linear-gradient(#FFE58A,#E5A322);box-shadow:0 4px 0 #14191A;font-family:Bungee,var(--font);font-size:20px;color:#5A3A08;white-space:nowrap;transition:opacity .25s}
-.vlt.open .md{transition:transform 1s cubic-bezier(.35,.6,.2,1)}.vlt.open .md.l{transform:rotateY(-104deg)}.vlt.open .md.r{transform:rotateY(104deg)}
+
 .vlt.open .msign,.vlt.open .vlt-t{opacity:0}
 .vlt.done{opacity:0;transition:opacity .3s;pointer-events:none}
 .vlt-t{position:absolute;z-index:2;transition:opacity .25s;left:0;right:0;bottom:max(12%,calc(env(safe-area-inset-bottom,0px) + 40px));text-align:center;font-family:Bungee,var(--font);font-size:18px;color:#FFE08A;letter-spacing:.5px;-webkit-text-stroke:4px #2B1A10;paint-order:stroke fill}
@@ -3398,32 +3401,23 @@ function gvDrops(){clearInterval(gvDrops.iv);const go=()=>{const k=document.quer
   setTimeout(()=>{sv.classList.remove('glint');void sv.getBoundingClientRect();sv.classList.add('glint')},700);setTimeout(()=>d.remove(),1000)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!gvDrops.on)return;setTimeout(go,300);gvDrops.iv=setInterval(go,2200)}
 function openVault(){vaultAll=false;sheet('Gold Vault',vaultBody(),'vault')}
-// new layout: the Gold vault's doors work like the Net Worth Vault's. Going in, the steel mint doors grow out of the gold counter,
-// swing shut and thud, the cog behind the T medallion spins, and they swing open onto the vault. Going out, they slam shut over
-// the vault and shrink back into the gold counter. Tap to skip; skipped for reduced motion.
+// new layout: the Gold vault's doors move exactly like the Net Worth Vault's: they swing in from the sides and slam shut, hold
+// with a thud while the cog behind the T medallion turns, then swing open onto the vault (going in) or back onto the game
+// (coming out). Tap to skip; skipped for reduced motion.
 function vaultDoors(cls){const half=`<div class="mm"><svg class="cog" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M40.0,0.0 L48.6,6.4 L47.3,12.7 L37.0,15.3 L34.6,20.0 L38.9,29.8 L34.6,34.6 L24.4,31.7 L20.0,34.6 L18.8,45.3 L12.7,47.3 L5.2,39.7 L0.0,40.0 L-6.4,48.6 L-12.7,47.3 L-15.3,37.0 L-20.0,34.6 L-29.8,38.9 L-34.6,34.6 L-31.7,24.4 L-34.6,20.0 L-45.3,18.8 L-47.3,12.7 L-39.7,5.2 L-40.0,0.0 L-48.6,-6.4 L-47.3,-12.7 L-37.0,-15.3 L-34.6,-20.0 L-38.9,-29.8 L-34.6,-34.6 L-24.4,-31.7 L-20.0,-34.6 L-18.8,-45.3 L-12.7,-47.3 L-5.2,-39.7 L-0.0,-40.0 L6.4,-48.6 L12.7,-47.3 L15.3,-37.0 L20.0,-34.6 L29.8,-38.9 L34.6,-34.6 L31.7,-24.4 L34.6,-20.0 L45.3,-18.8 L47.3,-12.7 L39.7,-5.2Z"/><circle r="9" fill="#8E5B0E"/></svg><div class="emb"><i class="star"></i><b class="tee">T</b></div></div>`;
- const v=document.createElement('div');v.id='vlt';v.className='vlt '+cls;v.setAttribute('role','presentation');
+ const v=document.createElement('div');v.id='vlt';v.className='vlt in '+cls;v.setAttribute('role','presentation');
  v.innerHTML=`<div class="md l">${half}</div><div class="md r">${half}</div><div class="msign">Gold Mint</div><div class="vlt-t"></div>`;
- const g=$('goldT'),r=g&&!g.hidden?g.getBoundingClientRect():{left:innerWidth*.15,top:innerHeight*.2,width:80,height:40};
- v.style.setProperty('--ox',(r.left+r.width/2).toFixed(0)+'px');v.style.setProperty('--oy',(r.top+r.height/2).toFixed(0)+'px');v.style.setProperty('--s0',Math.max(.06,Math.min(r.width/innerWidth,r.height/innerHeight)).toFixed(3));
  document.body.appendChild(v);return v}
 const vaultQuiet=()=>!NUI||matchMedia('(prefers-reduced-motion: reduce)').matches||!!document.getElementById('vlt');
-function vaultEnter(){if(vaultQuiet()){openVault();return}
- const v=vaultDoors('ajar grow in'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));let opened=false;const inside=()=>{if(!opened){opened=true;openVault()}};
- v.querySelector('.vlt-t').textContent='Unlocking the vault';
- const done=()=>{T.forEach(clearTimeout);inside();v.classList.remove('ajar');v.classList.add('open','done');setTimeout(()=>v.remove(),320)};v.addEventListener('click',done,{once:true});
- at(600,()=>v.classList.remove('ajar','grow'));
- at(1050,()=>{v.classList.add('thud','spin');vib([25,90,8,70,8,70,8]);inside()});
- at(2050,()=>{const t=v.querySelector('.vlt-t');if(t)t.textContent='Open';v.classList.add('open')});
- at(2950,()=>v.classList.add('done'));
- at(3300,()=>v.remove())}
-function vaultExit(){if(vaultQuiet()){closeOv();return}
- const v=vaultDoors('open in'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
- const done=()=>{T.forEach(clearTimeout);if(ovKind==='vault')closeOv();v.remove()};v.addEventListener('click',done,{once:true});
- requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.remove('open')));
- at(500,()=>{v.classList.add('thud');vib(25);if(ovKind==='vault')closeOv()});
- at(780,()=>v.classList.add('shrink'));
- at(1300,()=>v.remove())}
+function vaultSwing(going){const v=vaultDoors('slam'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));let swapped=false;
+ const swap=()=>{if(swapped)return;swapped=true;if(going)openVault();else if(ovKind==='vault')closeOv()};
+ if(going)v.querySelector('.vlt-t').textContent='Unlocking the vault';
+ const done=()=>{T.forEach(clearTimeout);swap();v.classList.remove('slam');v.classList.add('open','done');setTimeout(()=>v.remove(),320)};v.addEventListener('click',done,{once:true});
+ at(550,()=>{v.className='vlt in hold thud spin';vib([25,90,8,70,8]);swap()});
+ at(1200,()=>{const t=v.querySelector('.vlt-t');if(t)t.textContent='';v.className='vlt in open spin'});
+ at(2200,()=>v.remove())}
+function vaultEnter(){if(vaultQuiet()){openVault();return}vaultSwing(true)}
+function vaultExit(){if(vaultQuiet()){closeOv();return}vaultSwing(false)}
 function vaultRefresh(){const sb=$('sb');if(sb&&ovKind==='vault'){const y=sb.scrollTop,rr=sb.querySelector('.gv-right'),ry=rr?rr.scrollTop:0;sb.innerHTML=vaultBody();sb.scrollTop=y;const r2=sb.querySelector('.gv-right');if(r2)r2.scrollTop=ry}}
 function vaultCollect(){if(NUI&&ovKind==='vault'){const sv=document.querySelector('#ovl .gv-iso:not(.ghost)');if(sv&&!sv.classList.contains('gone')){sv.classList.add('gone');vib(15);setTimeout(vaultCollectNow,430);return}}vaultCollectNow()} // the stack lifts away into the vault first, then the screen updates
 function vaultCollectNow(){let n=0;for(const c of Object.keys(GOLDM)){const b=BY[c],o=b&&own(b.id);if(o)n+=goldTake(o)}if(!n)return toast('No gold to collect yet');save();hud();toast(`Collected ${n} gold`,'good');const gt=$('goldT');if(gt){gt.classList.add('bump');setTimeout(()=>gt.classList.remove('bump'),400)}vaultRefresh()}
