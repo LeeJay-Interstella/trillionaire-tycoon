@@ -1067,7 +1067,7 @@ html.nui .gv-iso polygon,html.nui .gv-drop polygon{stroke:#8E5B0E;stroke-width:.
 html.nui .gv-iso .sh{fill:rgba(20,25,26,.18)}
 html.nui .gv-iso.bump{animation:gvland .3s ease-out}
 @keyframes gvland{40%{transform:translateY(3px) scaleY(.985)}}
-html.nui .gv-drop{position:absolute;top:0;width:108px;margin-left:-54px;animation:gvdrop .75s cubic-bezier(.5,0,.9,.5) both;z-index:30;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(142,91,14,.6))}
+html.nui .gv-drop{position:absolute;top:0;width:75px;margin-left:-37px;animation:gvdrop .75s cubic-bezier(.5,0,.9,.5) both;z-index:30;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(142,91,14,.6))}
 html.nui .gv-drop img{display:block;width:100%}
 @keyframes gvdrop{from{transform:translateY(-60px) rotate(-10deg)}to{transform:translateY(var(--y)) rotate(0)}}
 html.nui .gv-right{flex:1;min-width:0;overflow-y:auto;padding:8px 2px 16px;-webkit-overflow-scrolling:touch}
@@ -3345,7 +3345,7 @@ let vaultAll=false;
 // stack of gold on the left (like the cash stack); the businesses you can gild run down the right; the Golden Empire ticker and
 // a gold Collect bar sit at the bottom.
 function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean);let rate=0,ready=0;for(const b of mk){const o=own(b.id);if(o){rate+=o.busy?0:goldRate(o);ready+=Math.floor(goldPend(o))}}
- const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,gb='<i class="gbar"></i>',n=Math.max(2,Math.min(14,Math.round(4*Math.log10(gold+1)+1)));
+ const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,gb='<i class="gbar"></i>',n=ready>=1?Math.max(1,Math.min(10,Math.round(3*Math.log10(ready+1)+1))):0; // like the cash stack: it shows the gold waiting to be collected, not what's already in the vault
  const st=isoGold(n);
  let h=`<div class="gv2"><div class="gv-main"><div class="gv-left"><div class="gv-amt"><small>In the vault</small><b class="num">${gold.toLocaleString('en-US')}</b><span>${rate?`${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div><div class="gv-stack">${st}</div></div><div class="gv-right">`;
  const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>gildCost(a)-gildCost(c)||(own(c.id)?st2(c):c.rate)-(own(a.id)?st2(a):a.rate)),next=vaultAll?all:all.slice(0,8);
@@ -3360,7 +3360,7 @@ function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(
  const tk=[`Golden Empire <b class="num">${gilded}/${earners.length}</b> gilded`];for(let w=0;w<WN.length;w++){const bs=earners.filter(b=>(b.w|0)===w);if(!bs.length||(w&&!worldOpen(w)&&!bs.some(isGild)))continue;tk.push(`${esc(WN[w])} <b class="num">${bs.filter(isGild).length}/${bs.length}</b>`)}tk.push(`Gilded businesses earn <b>2×</b> forever`);
  const tt=tk.map(x=>`<span>${x}</span>`).join('<i>•</i>');
  h+=`<div class="gv-foot"><div class="gv-tick"><div class="gt-t"><span class="gt-h">${tt}<i>•</i></span><span class="gt-h" aria-hidden="true">${tt}<i>•</i></span></div></div><button type="button" class="gv-col${ready>=1?'':' off'}" data-act="vaultcollect"><span class="num">${gb} ${ready.toLocaleString('en-US')}</span><b>COLLECT</b></button></div></div>`;
- setTimeout(gvDrops,60);return h}
+ gvDrops.on=rate>0;setTimeout(gvDrops,60);return h}
 function stR(o){return st(o).rate}
 // an isometric stack of gold bars: two bars a layer, each layer turned a quarter to the last, like a real bullion stack
 function isoBox(x,y,z,a,b,h){const P=(X,Y,Z)=>`${((X-Y)*.866).toFixed(1)},${((X+Y)*.5-Z).toFixed(1)}`,t=3.2,i=t+2.2,Z=z+h; // a bullion bar: the top is narrower than the base
@@ -3368,12 +3368,12 @@ function isoBox(x,y,z,a,b,h){const P=(X,Y,Z)=>`${((X-Y)*.866).toFixed(1)},${((X+
 function isoGold(n){const H=16,A=40,Bw=19,P=(X,Y,Z)=>[(X-Y)*.866,(X+Y)*.5-Z],W=60,Hh=W*219/240;let g='';
  const bar=(x,y,z,a,b,flip)=>{const[cx,cy]=P(x+a/2,y+b/2,z+H/2);return`<image href="img/ui/goldbar.webp" x="${(cx-W/2).toFixed(1)}" y="${(cy-Hh/2).toFixed(1)}" width="${W}" height="${Hh.toFixed(1)}"${flip?` transform="translate(${(2*cx).toFixed(1)} 0) scale(-1 1)"`:''}/>`};
  for(let k=0;k<n;k++){const z=k*H;g+=bar(0,0,z,A,Bw,0)+bar(0,21,z,A,Bw,0)} // neat rows of bars, all one way, so the lighting stays consistent
- const top=-(n*H)-14,hgt=n*H+62;return`<svg class="gv-iso" viewBox="-40 ${top} 80 ${hgt}" style="height:${(hgt*1.8).toFixed(0)}px" aria-hidden="true"><ellipse class="sh" cx="0" cy="40" rx="42" ry="12"/>${g}</svg>`}
+ const top=-(n*H)-14,hgt=n*H+62;return`<svg class="gv-iso" viewBox="-40 ${top} 80 ${hgt}" style="height:${(hgt*1.25).toFixed(0)}px" aria-hidden="true"><ellipse class="sh" cx="0" cy="40" rx="42" ry="12"/>${g}</svg>`}
 // a gold bar now and then rides off the conveyor and drops onto the stack
 function gvDrops(){clearInterval(gvDrops.iv);const go=()=>{const k=document.querySelector('#ovl .gv-stack');if(!k||ovKind!=='vault'){clearInterval(gvDrops.iv);return}if(document.hidden)return;
   const m=k.closest('.gv-main'),mr=m.getBoundingClientRect(),sv=k.querySelector('svg'),tr=sv.getBoundingClientRect(),d=document.createElement('i');d.className='gv-drop';
   d.innerHTML='<img src="img/ui/goldbar.webp" alt="">';d.style.left=(tr.left-mr.left+tr.width/2)+'px';d.style.setProperty('--y',(tr.top-mr.top-10)+'px');m.appendChild(d);setTimeout(()=>{d.remove();sv.classList.remove('bump');void sv.getBoundingClientRect();sv.classList.add('bump')},760)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;go();gvDrops.iv=setInterval(go,1800)}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!gvDrops.on)return;go();gvDrops.iv=setInterval(go,1800)}
 function openVault(){vaultAll=false;sheet('Gold Vault',vaultBody(),'vault')}
 // new layout: walking into the Gold vault, the mint. Full-screen steel doors close over the game with the T medallion on a cog;
 // the cog spins, the medallion thuds, the doors part and the mint is already running behind them. Tap to skip; skipped for reduced motion.
