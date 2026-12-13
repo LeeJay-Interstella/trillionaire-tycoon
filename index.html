@@ -971,6 +971,73 @@ html.nui #stage .rside .nluck{order:7}
 /* below the nav (the home-bar strip on iPhones) is the nav's colour, not the pink page behind */
 html.nui:has(#app>.ncard),html.nui:has(#app>.ncard) body,html.nui #app:has(>.ncard){background:#FBF8F1}
 html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark #app:has(>.ncard){background:#1E2526}
+/* Gold vault as a drawer like Empire and Store: rounded outlined cards, a gold Collect bar like the gilded one, pill chips */
+html.nui .sheet.drawer.nd.nvault .sheet-b{padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+html.nui .sheet.drawer.nd.nvault .vhead{border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;margin:0 0 12px;padding:12px 14px}
+html.nui .sheet.drawer.nd.nvault .vhead svg{width:78px;border-radius:12px}html.nui .sheet.drawer.nd.nvault .vhead .vhimg{width:84px;height:84px;flex:none;margin:-6px 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+html.nui .sheet.drawer.nd.nvault .vhead b{font-family:Bungee,var(--font);font-weight:400;font-size:32px}
+html.nui .sheet.drawer.nd.nvault .vcol{height:56px;border-radius:14px;overflow:hidden;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;margin:0 0 14px}
+html.nui .sheet.drawer.nd.nvault .vcol span{background:linear-gradient(#F7C548,#E5A322);color:#fff;text-shadow:0 2px 0 rgba(140,90,10,.45);font-family:Bungee,var(--font);font-weight:400;font-size:19px}
+html.nui .sheet.drawer.nd.nvault .vcol b{flex:0 0 128px;border-left:3px solid #14191A;background:radial-gradient(circle at 50% 36%,#FFFBE0 0,#FFE58A 40%,#F5C842 78%);color:#7A4B10;font-family:Bungee,var(--font);font-weight:400;font-size:13px;letter-spacing:.3px}
+html.nui .sheet.drawer.nd.nvault .vcol:not(.off){animation:vcolg 2.2s ease-in-out infinite}
+@keyframes vcolg{50%{box-shadow:0 4px 0 #14191A,0 0 16px 4px rgba(255,205,70,.8)}}
+html.nui .sheet.drawer.nd.nvault .vcol.off{opacity:1;filter:grayscale(.65) brightness(1.04)}
+html.nui .sheet.drawer.nd.nvault .vxch{margin:0 0 14px;border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:#FFF9EA;padding:12px}
+html.nui .sheet.drawer.nd.nvault .vxch.lock{border-style:dashed;box-shadow:none}
+html.nui .sheet.drawer.nd.nvault .vx-h b{font-family:Bungee,var(--font);font-weight:400;font-size:14px}
+html.nui .sheet.drawer.nd.nvault .vx-b{gap:10px}
+html.nui .sheet.drawer.nd.nvault .vx-b button{border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:linear-gradient(#FFD86A,#F2B53A);color:#3F2804;font-family:Bungee,var(--font);font-weight:400}
+html.nui .sheet.drawer.nd.nvault .vx-b button:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
+html.nui .sheet.drawer.nd.nvault .vx-b button small{font-family:var(--font);font-weight:900}
+html.nui .sheet.drawer.nd.nvault .vsec{margin:16px 2px 8px}
+html.nui .sheet.drawer.nd.nvault .vsec b{font-family:Bungee,var(--font);font-weight:400;font-size:14px;letter-spacing:0;color:#2B2422}
+html.nui .sheet.drawer.nd.nvault .vprog{height:12px;border-radius:6px;overflow:hidden;border:2px solid #14191A;background:#F2EBD6}
+html.nui .sheet.drawer.nd.nvault .vprog i{border-radius:4px}
+html.nui .sheet.drawer.nd.nvault .vworlds{gap:6px;margin-top:10px}
+html.nui .sheet.drawer.nd.nvault .vworlds span{border-radius:999px;border:2px solid #14191A;background:#fff;color:#5A534B;padding:4px 10px}
+html.nui .sheet.drawer.nd.nvault .vrow{border-radius:16px;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;background:#fff;margin:0 0 10px;padding:8px 10px;overflow:hidden}
+html.nui .sheet.drawer.nd.nvault .vrow.lock{box-shadow:none;border-style:dashed}
+html.nui .sheet.drawer.nd.nvault .vrow h5{font-family:Bungee,var(--font);font-weight:400;letter-spacing:0}
+html.nui .sheet.drawer.nd.nvault .vcost{border-radius:10px;border:2px solid #14191A;background:linear-gradient(#FFE58A,#F5C842);color:#5A3A08}
+html.nui .sheet.drawer.nd.nvault .vcost.off{background:#ECE8DF;color:#8A847B;border-color:#B9B2A6}
+html.nui .sheet.drawer.nd.nvault .vall{display:block;width:100%;border-radius:12px;border:3px solid #14191A;box-shadow:0 3px 0 #14191A;background:#fff;font-family:Bungee,var(--font);font-weight:400;padding:10px;margin:2px 0 4px}
+html.nui .sheet.drawer.nd.nvault .vhow{border-radius:14px;background:rgba(43,36,34,.05);padding:10px 12px}
+html.nui.dark .sheet.drawer.nd.nvault .vxch{background:#2A2618}
+html.nui.dark .sheet.drawer.nd.nvault .vrow,html.nui.dark .sheet.drawer.nd.nvault .vall{background:#232A2B;color:#fff}
+html.nui.dark .sheet.drawer.nd.nvault .vworlds span{background:#232A2B;color:#C9D1CE}
+html.nui.dark .sheet.drawer.nd.nvault .vsec b{color:#fff}
+html.nui.dark .sheet.drawer.nd.nvault .vhow{background:rgba(255,255,255,.05)}
+html.nui.dark .sheet.drawer.nd.nvault .vcost.off{background:#2A3133;color:#A9B3B0;border-color:#4A5355}
+@media (prefers-reduced-motion:reduce){html.nui .sheet.drawer.nd.nvault .vcol{animation:none!important}}
+/* the vault opening: the door, its dial and the gold room behind it */
+.vlt{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1C2B57,#070B1A 75%);perspective:1300px;opacity:0;transition:opacity .25s;cursor:pointer}
+.vlt.in{opacity:1}
+.vlt-s{position:relative;width:min(92vw,60vh,520px);aspect-ratio:1;transform:scale(.86);transform-origin:49.3% 45.9%;transition:transform .4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.vlt.in .vlt-s{transform:scale(1)}
+.vlt .vr,.vlt .vglow{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:circle(45.2% at 49.32% 45.9%)}
+.vlt .vglow{background:radial-gradient(circle at 49.3% 45.9%,rgba(255,226,140,.85),rgba(255,190,60,.25) 30%,rgba(0,0,0,.35) 46%);opacity:0;transition:opacity .7s}
+.vlt.open .vglow{opacity:1}
+.vlt .vw{position:absolute;inset:0;width:100%;height:100%}
+.vlt .vd{position:absolute;left:3.711%;top:.293%;width:91.21%;aspect-ratio:1;transform-origin:4% 50%;transition:transform .85s cubic-bezier(.45,.05,.25,1);filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+.vlt .vd>img{display:block;width:100%;height:100%}
+.vlt .vdl{position:absolute;left:68.52%;top:40.15%;width:19.06%!important;height:auto!important}
+.vlt.spin .vdl{transition:transform .72s cubic-bezier(.45,0,.3,1);transform:rotate(-540deg)}
+.vlt.thud .vlt-s{animation:vthud .26s ease-out}
+@keyframes vthud{30%{transform:translateX(-5px) scale(1)}65%{transform:translateX(4px) scale(1)}}
+.vlt.open .vd{transform:rotateY(-110deg)}
+.vlt.zoom{opacity:0;transition:opacity .4s .12s;pointer-events:none}
+.vlt.zoom .vlt-s{transform:scale(3.2);transition:transform .55s cubic-bezier(.55,0,.85,.45)}
+.vlt-t{position:absolute;left:0;right:0;bottom:max(12%,calc(env(safe-area-inset-bottom,0px) + 40px));text-align:center;font-family:Bungee,var(--font);font-size:18px;color:#FFE08A;letter-spacing:.5px;text-shadow:0 2px 0 #000}
+/* inside the vault: the drawer sits on the gold room, dimmed so the cards stay easy to read */
+html.nui .sheet.drawer.nd.nvault .sheet-in{background:linear-gradient(rgba(8,13,32,.74),rgba(8,13,32,.9)),url(img/ui/vault-room.webp) center/cover #0B1226}
+html.nui .sheet.drawer.nd.nvault .sheet-h,html.nui .sheet.drawer.nd.nvault .sheet-b{background:transparent!important;border-color:rgba(255,224,138,.18)}
+html.nui .sheet.drawer.nd.nvault .sheet-h h3{color:#FFE08A}html.nui .sheet.drawer.nd.nvault .sheet-h h3 small{color:#CDBB8C}
+html.nui .sheet.drawer.nd.nvault .dav{background:#1B2547;box-shadow:0 0 0 2px #E5A322}
+html.nui .sheet.drawer.nd.nvault .sheet-h button[data-act=close]{background:#1B2547}html.nui .sheet.drawer.nd.nvault .sheet-h button[data-act=close] svg{stroke:#FFE08A}
+html.nui .sheet.drawer.nd.nvault .vsec b{color:#FFE08A}html.nui .sheet.drawer.nd.nvault .vsec span{color:#CDBB8C}
+html.nui .sheet.drawer.nd.nvault .vprog{background:rgba(255,255,255,.12)}
+html.nui .sheet.drawer.nd.nvault .vhow{background:rgba(255,255,255,.08);color:#E8DDBF}
+html.nui .sheet.drawer.nd.nvault .vnone{color:#E8DDBF}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3196,7 +3263,7 @@ const VAULT_ART=`<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="8" y="8" 
 function vaultBody(){const t=now(),gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(c=>BY[c]).filter(Boolean);
  let rate=0,ready=0;for(const b of mk){const o=own(b.id);if(o){rate+=o.busy?0:goldRate(o);ready+=Math.floor(goldPend(o))}}
  const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,pct=gilded/earners.length*100;
- let h=`<div class="vhead">${VAULT_ART}<div><small>In the vault</small><b class="num"><i class="gbar"></i>${gold.toLocaleString('en-US')}</b><span>${rate?`Making ${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div></div>`;
+ let h=`<div class="vhead">${NUI?'<img class="vhimg" src="img/ui/vault-door.webp" alt="">':VAULT_ART}<div><small>In the vault</small><b class="num"><i class="gbar"></i>${gold.toLocaleString('en-US')}</b><span>${rate?`Making ${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div></div>`;
  h+=`<div class="vcol ${ready>=1?'':'off'}" data-act="vaultcollect" role="button"><span class="num"><i class="gbar"></i> ${ready.toLocaleString('en-US')} ready</span><b>COLLECT GOLD</b></div>`;
  {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
   h+=xchOn()?`<div class="vxch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} gold left today</span></div><p>Trade <b class="num">${XCH_RATE} ${GEM}</b> for <b class="num">1 gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
@@ -3217,6 +3284,21 @@ function vaultBody(){const t=now(),gold=Math.floor(s.gold||0),mk=Object.keys(GOL
  return h}
 let vaultAll=false;
 function openVault(){vaultAll=false;sheet('Gold Vault',vaultBody(),'vault')}
+// new layout: walking into the Gold vault. The round door fills the screen, the dial spins, the bolts thud, the door swings open
+// onto the gold room and you're carried through into it, where the vault drawer is waiting. Tap to skip; skipped for reduced motion.
+function vaultEnter(){if(!NUI||matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('vlt')){openVault();return}
+ const v=document.createElement('div');v.id='vlt';v.className='vlt';v.setAttribute('role','presentation');
+ v.innerHTML=`<div class="vlt-s"><img class="vr" src="img/ui/vault-room.webp" alt=""><i class="vglow"></i><img class="vw" src="img/ui/vault-wall.webp" alt=""><div class="vd"><img src="img/ui/vault-door.webp" alt=""><img class="vdl" src="img/ui/vault-dial.webp" alt=""></div></div><div class="vlt-t">Unlocking the vault</div>`;
+ document.body.appendChild(v);const T=[],at=(ms,f)=>T.push(setTimeout(f,ms));let opened=false;
+ const inside=()=>{if(!opened){opened=true;openVault()}},done=()=>{T.forEach(clearTimeout);inside();v.classList.add('zoom');setTimeout(()=>v.remove(),520)};
+ v.addEventListener('click',done,{once:true});
+ Promise.race([Promise.all([...v.querySelectorAll('img')].map(i=>i.decode().catch(()=>0))),new Promise(r=>setTimeout(r,700))]).then(()=>{if(!v.isConnected)return;
+  v.classList.add('in');
+  at(300,()=>{v.classList.add('spin');vib([8,60,8,60,8,60,8])});
+  at(1050,()=>{v.classList.add('thud');vib(25);const t=v.querySelector('.vlt-t');if(t)t.textContent='Open'});
+  at(1300,()=>v.classList.add('open'));
+  at(2300,()=>{inside();v.classList.add('zoom')});
+  at(2900,()=>v.remove())})}
 function vaultRefresh(){const sb=$('sb');if(sb&&ovKind==='vault'){const y=sb.scrollTop;sb.innerHTML=vaultBody();sb.scrollTop=y}}
 function vaultCollect(){let n=0;for(const c of Object.keys(GOLDM)){const b=BY[c],o=b&&own(b.id);if(o)n+=goldTake(o)}if(!n)return toast('No gold to collect yet');save();hud();toast(`Collected ${n} gold`,'good');const gt=$('goldT');if(gt){gt.classList.add('bump');setTimeout(()=>gt.classList.remove('bump'),400)}vaultRefresh()}
 // the gilding moment: full screen, the business fills with gold from the ground up, then GILDED
@@ -3745,8 +3827,8 @@ function closeOv(){if(ovKind==='deals'){dealChat=null;if((s.dealPaid||[]).length
 function dialog(title,body,btns,kind,ic){ovKind=kind||'dlg';const cd=NUI&&ic;ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg${cd?' gmc':''}">${cd?`<div class="gm-ic">${String(ic).includes('/')?`<img class="ic big" src="${ic}" alt="">`:UIC(ic)}</div>`:''}<h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind)}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
-const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds'],vault:['gild','Gold vault','Your gold, the exchange and what to gild next']};
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nvault',kind==='vault');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
@@ -6185,7 +6267,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'shopback':backToShop();break;
   case'buy':buy(bid);break;
   case'goto':{plotSel=null;const gw=B[bid]?B[bid].w|0:0;closeOv();if(gw!==(s.world|0)&&worldOpen(gw))travel(gw);closeOv();s.cur=s.owned.findIndex(o=>o.bid===bid);upd();break} // a business on another island takes you to that island first
-  case'upgrade':askUpgrade();break;case'gild':gildDlg();break;case'gildok':doGild(bid);break;case'goldinfo':openVault();break;case'vaultcollect':vaultCollect();break;case'vaultgild':{const b=B[bid];if(!b)break;const i=s.owned.findIndex(o=>o.bid===bid);if(i<0)break;plotSel=null;if((b.w|0)!==(s.world|0)&&worldOpen(b.w|0)){s.wlast=s.wlast||{};s.wlast[b.w|0]=bid;travel(b.w|0)}s.cur=s.owned.findIndex(o=>o.bid===bid);closeOv();stageSig='';upd();setTimeout(gildDlg,60);break}case'doupgrade':upgrade();break;
+  case'upgrade':askUpgrade();break;case'gild':gildDlg();break;case'gildok':doGild(bid);break;case'goldinfo':vaultEnter();break;case'vaultcollect':vaultCollect();break;case'vaultgild':{const b=B[bid];if(!b)break;const i=s.owned.findIndex(o=>o.bid===bid);if(i<0)break;plotSel=null;if((b.w|0)!==(s.world|0)&&worldOpen(b.w|0)){s.wlast=s.wlast||{};s.wlast[b.w|0]=bid;travel(b.w|0)}s.cur=s.owned.findIndex(o=>o.bid===bid);closeOv();stageSig='';upd();setTimeout(gildDlg,60);break}case'doupgrade':upgrade();break;
   case'vaultall':{vaultAll=!vaultAll;vaultRefresh();break}
   case'nflip':nuiFlip();break;case'forsale':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop(kindF==='good'?'good':'biz');break;case'luckinfo':{const o=cur(),n=gemTapToday();dialog('Lucky taps',`<div class="pic"><img src="img/ui/lucky.webp" alt="" style="width:96px;height:96px"></div><p>Keep tapping <span class="hl">${o?esc(B[o.bid].name.toUpperCase()):'this business'}</span> to earn.</p><p class="s">Every tap has a small chance (about 1 in ${Math.round(1/GEM_TAP_P)}) of turning up a crystal. You can find up to ${GEM_TAP_DAY} a day across all your lucky businesses.</p><p class="s"><b>Found today: ${n}/${GEM_TAP_DAY}</b>${n>=GEM_TAP_DAY?' · more tomorrow':''}</p>`,`<button class="yes" data-act="close">Got it</button>`)}break;case'sell':askSell();break;case'dosell':sell();break;
   case'prev':case'next':{el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap');slideStep(a==='prev'?-1:1);break}case'vbiz':showGroup(false);break;case'vgood':showGroup(true);break;
