@@ -908,6 +908,14 @@ html.nui #app>.ncard .collect #cbtn{display:flex;flex:none;width:108px;flex-dire
 html.nui .call{border-radius:14px;overflow:hidden;min-height:58px;box-shadow:0 5px 0 #2B8A22,0 0 0 3px #EEFF7A,0 0 18px 4px rgba(214,255,74,.75);animation:colglow 2.2s ease-in-out infinite}html.nui .call .amt{background:#4DBA3F!important;font-family:var(--font);font-size:22px;padding-left:16px;gap:10px}html.nui .call .go{width:108px;flex-direction:column;gap:3px;background:radial-gradient(circle at 50% 36%,#FBFFB8 0,#E4F75A 34%,#D2EC3E 70%)!important;color:#2B7A20;font-family:var(--font);font-size:12px}html.nui .call .go .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}html.nui .call.off{animation:none;box-shadow:0 5px 0 #2B8A22}html.nui .call:active{transform:translateY(3px);box-shadow:0 2px 0 #2B8A22,0 0 0 3px #EEFF7A}
 html.nui #app>.ncard .collect #cbtn .coin{font-size:22px;background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.85)}
 
+/* store locked: the map's padlock, and text that reads in dark mode */
+html.nui .st-lock .lk{width:104px;height:104px;background:none;box-shadow:none}html.nui .st-lock .lk img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+html.nui .st-lock h4{font-family:Bungee,var(--font);font-weight:400;font-size:24px}
+html.nui .st-prog{border-radius:10px}html.nui .st-inside{border-radius:16px;border:4px solid #fff;background:#FBF8F1}
+html.nui.dark .st-lock h4{color:#ECEFE9}html.nui.dark .st-lock h4 em{color:#7BE05A}
+html.nui.dark .st-lock p{color:#A9B3B0}
+html.nui.dark .st-prog{background:#2B3536;border-color:#4A5556}html.nui.dark .st-prog span{color:#fff}html.nui.dark .st-prog i{background:#5E8F1E}
+html.nui.dark .st-inside{background:#1E2526;border-color:#2C3536}html.nui.dark .st-inside div{color:#DDE3DC;opacity:.7}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -6721,7 +6729,7 @@ const ST_OPEN=1e9,LKS='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" he
 function storeOpen(){if(window.__stPrev)return window.__stPrev==='open';if(!s.storeOpenB&&nw()>=ST_OPEN)s.storeOpenB=true;return!!s.storeOpenB}
 function stTag(){const t=$('storeTag');if(!t||typeof ST_MGR==='undefined')return;const o=storeOpen();t.className='tag '+(o?'lime':'lk');t.innerHTML=o?'NEW':LKS;t.hidden=o&&!!s.storeSeen}
 function storeLocked(){const n=window.__stPrev==='locked'?Math.min(nw(),ST_OPEN*.42):nw(),p=Math.min(1,n/ST_OPEN);
- return`<div class="st-lock"><div class="lk">${LKS}</div><h4>Opens at <em>$1B</em></h4><p>Put the work in first. Reach $1B net worth and the store opens, where you can buy crystals and perks with your cash.</p>
+ return`<div class="st-lock"><div class="lk">${NUI?'<img src="img/ui/mlockg.webp" alt="">':LKS}</div><h4>Opens at <em>$1B</em></h4><p>Put the work in first. Reach $1B net worth and the store opens, where you can buy crystals and perks with your cash.</p>
  <div class="st-prog"><i style="width:${(p*100).toFixed(1)}%"></i><span class="num">${$m(n)} of $1B</span></div>
  <div class="st-inside"><div>${PICON.gems}Crystal packs, up to 1,300 crystals</div><div>${PICON.boost}2× boosts and builder's crews</div><div>${PICON.jail}Clean records and jail-free cards</div><div>${ST_MGR}Training manuals and managers</div></div></div>`}
 const stInc=()=>income()/bMul();
