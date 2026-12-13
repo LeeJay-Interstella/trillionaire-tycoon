@@ -963,6 +963,9 @@ html.nui #stage .rside:not(.nmid) img.ic{width:48px!important;height:48px!import
 html.nui #stage .rside:not(.nmid) #mtTool img.mth{width:54px!important;height:54px!important}
 html.nui #stage .rside:not(.nmid) b.lb{font-size:13.5px!important;margin-top:-2px}
 html.nui #stage .rside:not(.nmid) .tool .tag,html.nui #stage .rside:not(.nmid) .tool .ttim,html.nui #stage .rside:not(.nmid) #dealBtn .tag,html.nui #stage .rside:not(.nmid) .nluck i{height:18px;line-height:14px;font-size:11px}
+/* the island button matches the right-hand buttons: same icon and label size, its name on two lines */
+html.nui #stage .lside .mapbtn img.ic{width:48px!important;height:48px!important}
+html.nui #stage .lside .mapbtn b.lb{width:min-content;max-width:86px;font-size:13.5px;line-height:1.05;margin-top:1px}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3330,13 +3333,15 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   // keep every icon in one column: if they'd wrap (and a column would land behind the card), shrink them a step at a time
   // one column above the map button: the icon size and spacing depend only on the screen height, never on how many icons are showing.
   // The size is worked out for a full column (6 icons); with fewer, the column is just shorter. Very short screens drop the words first.
-  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.zoom='';S.bottom='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='16px';
+  const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.zoom='';S.bottom='';S.right='';{const m=stage.querySelector('.lside');if(m){m.style.zoom='';m.style.bottom='';m.style.right=''}}S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='16px';
    // stand clear of the island button and its name, then size for a full column of 5 (Deals, Daily, Boost, Gift, Mentor): fewer just makes it shorter
    const mb=stage.querySelector('.lside'),sr=stage.getBoundingClientRect(),gap=mb&&mb.offsetParent?Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14):82,A0=stage.clientHeight-gap-8;
    // size it for the shorter scene of a cash business (its card has the Collect bar), so good causes and businesses match
    const cb=document.querySelector('#app>.ncard .collect');if(cb&&cb.offsetHeight)fit.cbh=cb.offsetHeight+10;const A=A0-(cb?0:(fit.cbh||84));if(A<60)return;
    // keep the words: only very short screens drop them
-   const F=(sl)=>5*sl+4*16;let z=A/F(78);if(z<.62){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);const h0=rs.offsetHeight;if(h0*z>A0)z=A0/h0;S.zoom=z;S.bottom=(gap/z).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
+   const F=(sl)=>5*sl+4*16;let z=A/F(78);if(z<.62){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);const h0=rs.offsetHeight;if(h0*z>A0)z=A0/h0;S.zoom=z;
+   // the island button gets the same scale and every button shares one centre line, 49px in from the right edge
+   const rr=((49-43*z)/z).toFixed(1)+'px';S.right=rr;let g2=gap;if(mb&&mb.offsetParent){mb.style.zoom=z;mb.style.right=rr;mb.style.bottom=(14/z).toFixed(1)+'px';g2=Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14)}S.bottom=(g2/z).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
   new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
