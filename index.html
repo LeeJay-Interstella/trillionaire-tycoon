@@ -3333,8 +3333,11 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   // The size is worked out for a full column (6 icons); with fewer, the column is just shorter. Very short screens drop the words first.
   const fit=()=>{rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style;S.zoom='';S.bottom='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='16px';
    // stand clear of the island button and its name, then size for a full column of 5 (Deals, Daily, Boost, Gift, Mentor): fewer just makes it shorter
-   const mb=stage.querySelector('.lside'),sr=stage.getBoundingClientRect(),gap=mb&&mb.offsetParent?Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14):82,A=stage.clientHeight-gap-8;if(A<60)return;
-   const F=(sl)=>5*sl+4*16;let z=A/F(78);if(z<.8){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);const h0=rs.offsetHeight;if(h0*z>A)z=A/h0;S.zoom=z;S.bottom=(gap/z).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
+   const mb=stage.querySelector('.lside'),sr=stage.getBoundingClientRect(),gap=mb&&mb.offsetParent?Math.max(70,sr.bottom-mb.getBoundingClientRect().top+14):82,A0=stage.clientHeight-gap-8;
+   // size it for the shorter scene of a cash business (its card has the Collect bar), so good causes and businesses match
+   const cb=document.querySelector('#app>.ncard .collect');if(cb&&cb.offsetHeight)fit.cbh=cb.offsetHeight+10;const A=A0-(cb?0:(fit.cbh||84));if(A<60)return;
+   // keep the words: only very short screens drop them
+   const F=(sl)=>5*sl+4*16;let z=A/F(78);if(z<.62){rs.classList.add('nl');z=A/F(60)}z=Math.min(1,z);const h0=rs.offsetHeight;if(h0*z>A0)z=A0/h0;S.zoom=z;S.bottom=(gap/z).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
   new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
