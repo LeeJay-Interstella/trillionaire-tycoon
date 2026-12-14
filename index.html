@@ -1263,6 +1263,18 @@ html.nui .hud .t-gold b{filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #0
 /* the top bar tiles and avatar: no black drop shadow behind the boxes (the gold tile keeps its darker bottom edge) */
 html.nui .hud .t:not(.t-nw),html.nui .hud .t-boss{box-shadow:none!important}
 html.nui .hud .t.t-gold:not(.t-nw){box-shadow:inset 0 -2.33px 0 rgba(0,0,0,.35)!important}
+/* ReTheme 2 (Figma "Retheme_2"): the top bar floats on the sky with no black strip, as wide as the Collect bar */
+html.nui .hud,html.nui .hud.hasgold{position:absolute!important;top:9.7px;left:50%;transform:translateX(-50%);width:min(361.3px,calc(100% - 32px));box-sizing:border-box;background:none!important;padding:2.99px 4.49px!important;gap:2.99px!important;z-index:8}
+html.nui .hud .t:not(.t-nw){height:38.3px;border-width:1px!important;border-radius:2.69px!important;box-shadow:1.9px 1.9px 0 #000!important;padding-top:2.6px!important}
+html.nui .hud .t.t-gold:not(.t-nw){box-shadow:1.9px 1.9px 0 #000,inset 0 -2.15px 0 rgba(0,0,0,.35)!important}
+html.nui .hud .t-boss{flex:0 0 38.6px!important;height:38.3px;border-width:1.2px!important;border-radius:4.65px!important;box-shadow:2px 2px 0 #000!important}
+html.nui .hud .t:not(.t-nw) small{font-size:8.72px!important;letter-spacing:.17px!important}
+html.nui .hud .t-cash small{font-size:8.77px!important}
+html.nui .hud .t-thr small{font-size:9.39px!important}
+html.nui .hud .t:not(.t-nw):not(.t-chest) b{font-size:calc(20.35px*var(--k,1))!important}
+html.nui .hud .t-cash b{font-size:calc(17.94px*var(--k,1))!important}
+html.nui .hud .t-thr b{font-size:calc(19.2px*var(--k,1))!important}
+html.nui .hud .t-nw{top:calc(100% + 12.3px)}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
