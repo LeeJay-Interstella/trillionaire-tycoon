@@ -1244,6 +1244,17 @@ html.nui #app>.ncard .lines.ntick .nti{-webkit-text-stroke:3px #000!important;pa
 html.nui .hud .t:not(.t-nw):not(.t-boss){justify-content:flex-start!important;padding-top:3.2px!important}
 html.nui .hud .t:not(.t-nw):not(.t-boss):not(.t-chest)>b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;min-height:0}
 #goldT{cursor:default} /* the Gold tile only shows your gold; it no longer opens the gold mint */
+/* the Bullion Exchange card in the Store */
+.st-xch{margin:16px 14px 4px;border-radius:20px}
+html.nui .st-xch{background:#FBF8F1;border:5px solid #fff;box-shadow:0 4px 14px rgba(43,36,34,.14);padding:12px 14px}
+html.nui .st-xch .vx-h b{font-family:Bungee,var(--font);font-weight:400;font-size:15px;letter-spacing:.3px}
+html.nui .st-xch .vx-h span{color:#B07A10}
+html.nui .st-xch .vx-b button{border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:14px;background:linear-gradient(#FFE58A,#F5C451);box-shadow:0 3px 0 #C98F1E;color:#3A2A08;flex-direction:column}
+html.nui .st-xch .vx-b button small{font-family:var(--font);font-weight:800}
+html.nui .st-xch .vx-b button .gbar,.st-xch p .gbar{display:inline-block;width:14px;height:8px;vertical-align:1px}
+html.nui .st-xch .gemi{width:.85em;height:.85em;vertical-align:-1px}
+html.nui.dark .st-xch{background:#1E2526;border-color:#2C3536;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3357,7 +3368,7 @@ const XCH_CODE='bb10',XCH_RATE=8,XCH_DAY=10;
 const xchOn=()=>!!(BY[XCH_CODE]&&own(BY[XCH_CODE].id));
 const xchLeft=()=>{const d=new Date().toDateString();if(!s.xch||s.xch.d!==d)s.xch={d,n:0};return Math.max(0,XCH_DAY-s.xch.n)};
 function xchDo(n){if(!xchOn())return;n=Math.min(n,xchLeft(),Math.floor(s.gems/XCH_RATE));if(n<1)return toast(xchLeft()?`You need ${XCH_RATE} crystals for 1 gold`:`That's today's limit. The exchange reopens tomorrow`);
- s.gems-=n*XCH_RATE;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;s.xch.n+=n;ev('exchange',{gold:n,gems:n*XCH_RATE});vib(20);save();hud();toast(`Traded ${n*XCH_RATE} crystals for ${n} gold`,'good');vaultRefresh()}
+ s.gems-=n*XCH_RATE;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;s.xch.n+=n;ev('exchange',{gold:n,gems:n*XCH_RATE});vib(20);save();hud();toast(`Traded ${n*XCH_RATE} crystals for ${n} gold`,'good');vaultRefresh();if(ovKind==='store'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=storeBody();sb.scrollTop=y}}}
 const goldRate=o=>{const b=B[o.bid],m=b&&GOLDM[b.code];return m?m*(1+.05*(o.level-1)):0};
 function goldPend(o){const r=goldRate(o);if(!r||o.busy)return 0;if(!(o.gAt>0)||o.gAt>now())o.gAt=now();return Math.min(r*GOLD_CAP_H,r*Math.max(0,now()-o.gAt)/3600000)}
 function goldTake(o){const p=goldPend(o),n=Math.floor(p);if(n<1)return 0;const r=goldRate(o);o.gAt=p>=r*GOLD_CAP_H?now():o.gAt+n/r*3600000;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;return n}
@@ -7196,13 +7207,18 @@ const stOut=v=>stFull(v)||(!stGem(v)&&!ST_FREE[v]&&stCount(v)>=ST_CAP);
 const stLine=(v,min)=>stFull(v)?'Wallet full':ST_GEM_UP[v]&&stCount(v)?`${stCount(v)} bought today`:stGem(v)||ST_FREE[v]?'':stOut(v)?'Sold out today':stCount(v)?`${stCount(v)} of ${ST_CAP} today`:'';
 const stMins=min=>{min=Math.round(min);return min>=60?(min%60?`${Math.floor(min/60)}h ${min%60}m`:`${min/60}h`):min+'m'};
 const gemStack=n=>(n>=250?PICON.gems:'')+PICON.gems+(n>=80?PICON.gems:'');
+// the Bullion Exchange (crystals for gold) sits in the Store's Crystals tab, under the packs
+function stXch(){const xb=BY[XCH_CODE];if(!xb)return'';const left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE)),gb='<i class="gbar"></i>';
+ return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} gold left today</span></div><p>Trade <b class="num">${XCH_RATE} ${GEM}</b> for <b class="num">1 ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
+  <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">${gb} 1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${gb} ${can>1?can+' gold':'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div></div>`
+  :`<div class="vxch st-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (${XCH_RATE} ${GEM} = 1 gold, up to ${XCH_DAY} a day).</p></div>`}
 function storeBody(){
  const ti=k=>NUI?gly({tcry:'gem',tperk:'gift',tcash:'cash'}[k]):'',tabs=`<div class="sr-tabs"><button data-act="storetab" data-v="gems" class="${storeTab==='gems'?'on':''}">${ti('tcry')}Crystals</button><button data-act="storetab" data-v="perks" class="${storeTab==='perks'?'on':''}">${ti('tperk')}Perks</button><button data-act="storetab" data-v="real" class="${storeTab==='real'?'on':''}">${ti('tcash')}Real money</button></div>`;
  const rate=`<div class="st-rate">${PICON.gems}<div><b>1 crystal = <em class="num">${$m(stCost(ST_RATE))}</em></b><small>Prices grow with your income, so they're just as steep at every stage.</small></div></div>`;
  if(storeTab==='gems')return tabs+rate+`<div class="st-grid">${ST_PACKS.map(([n,bon,tag],i)=>{const c=stPrice('g'+i,n*ST_RATE),got=n+Math.round(n*bon/100);
   return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
   <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
-  <p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
+  ${stXch()}<p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
  if(storeTab==='perks'&&NUI)return tabs+`<div class="st-grid st-ptiles">${ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=stHave(k);
   return`<div class="st-pack st-pt" data-act="stinfo" data-v="${k}" role="button" aria-label="${esc(n)}: more info">${have?`<span class="rib own">You have ${have}</span>`:''}<span class="inf">i</span><span class="pki">${UIC(PK_IMG[k]||'boost')}</span><h5>${n}</h5><p class="dsc">${d}</p><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')}</div>
   <p class="st-note">Tap a perk for the full details. Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
