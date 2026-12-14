@@ -934,7 +934,7 @@ html.nui .ndaily .dn-spk.s1{top:22%;right:18%}html.nui .ndaily .dn-spk.s2{bottom
 @media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-spk{animation:none}}
 html.nui #stage .rside.nl b.lb{display:none!important}
 /* the Manager: top left, above the stack of cash */
-html.nui #stage .rside.nmid{top:12px;bottom:auto;right:auto;left:calc(var(--colcx,42px) - 36px);transform:none;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;max-height:none;zoom:1;z-index:7}
+html.nui #stage .rside.nmid{top:var(--mgt,98px);bottom:auto;right:auto;left:calc(var(--colcx,42px) - 36px);transform:none;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:0;width:auto;max-height:none;zoom:1;z-index:7}
 html.nui #stage .rside.nmid>*{width:72px!important;order:0}
 html.nui #stage .rside.nmid img.ic,html.nui #stage .rside.nmid .mgrfig .mgrbx{width:46px;height:46px}
 html.nui #stage .rside.nmid b.lb{display:block!important;font-size:12.5px;white-space:nowrap}
@@ -1121,6 +1121,120 @@ html.nui.dark .gv-row .gr-t em{color:#A9B3B0}
 /* tapping: the building and its effects get their own layers, so the squash and glow move without re-painting the picture */
 html.nui #art{will-change:transform}
 #tfxG,#tfxR{contain:strict}
+/* ===== ReTheme (Figma "Tap Tycoon ReTheme"): black top bar, big net worth, floating cash, name under the building, green Collect bar ===== */
+html.nui:has(#app>.ncard){background:linear-gradient(#000 0 calc(env(safe-area-inset-top,0px) + 40px),#FBF8F1 0)}
+html.nui .hud,html.nui .hud.hasgold{display:flex!important;align-items:stretch;gap:3.25px;background:#000;padding:3.25px 4.9px!important;position:relative;z-index:8;overflow:visible}
+html.nui .hud .t{font-family:Bungee,var(--font);font-weight:400}
+html.nui .hud .t:not(.t-nw){flex:1 1 0;min-width:0;height:41.65px;box-sizing:border-box;margin:0;border:1.09px solid #000;border-radius:2.93px;box-shadow:2.07px 2.07px 0 #000;padding:1px 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0!important;text-align:center;transform:none;overflow:hidden}
+html.nui .hud .t:not(.t-nw) small{display:block;font-size:9.49px!important;line-height:1.088!important;letter-spacing:.19px!important;font-weight:400;text-transform:uppercase;overflow:visible;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:1.3px 1.1px 0 #000;margin:0 0 -1.1px}
+html.nui .hud .t:not(.t-nw):not(.t-chest) b{display:block;font-size:calc(22.13px*var(--k,1))!important;line-height:1.088!important;letter-spacing:.44px;font-weight:400;overflow:visible;white-space:nowrap;gap:0;-webkit-text-stroke:2.4px #000;paint-order:stroke fill;text-shadow:2.23px 2.68px 0 #000}
+html.nui .hud .t:not(.t-nw) b>.coin,html.nui .hud .t:not(.t-nw) b>.gbar,html.nui .hud .t:not(.t-nw) b>svg,html.nui .hud .lav{display:none!important}
+html.nui .hud .t-boss{order:-1;flex:0 0 42px!important;height:41.65px;padding:0!important;border:1.3px solid #000!important;border-radius:5.06px!important;box-shadow:2.18px 2.18px 0 #000!important;background:#2C7526!important;overflow:hidden;position:relative}
+html.nui .hud .t-boss svg,html.nui .hud .t-boss img{position:absolute;inset:0;width:100%!important;height:100%!important;border:0!important;margin:0;object-fit:cover;background:#7BC4E8}
+html.nui .hud .t-boss small{display:none!important}
+html.nui .hud .t-gold{background:linear-gradient(#FCE652 2.9%,#FFC537 51%,#FFE1B9 98.8%)!important;box-shadow:2.07px 2.07px 0 #000,inset 0 -2.33px 0 rgba(0,0,0,.35)!important}
+html.nui .hud .t-gold small,html.nui .hud .t-gold b{color:transparent!important;background:linear-gradient(0deg,#FCE652 28.7%,#FDFE84 41.9%,#FFC537 59.6%,#FFE1B9 73%);-webkit-background-clip:text;background-clip:text;text-shadow:none!important;filter:drop-shadow(1.3px 1.1px 0 #000)}
+html.nui .hud .t-gold b{filter:drop-shadow(2.23px 2.68px 0 #000)}
+html.nui .hud .t-cry{background:#005990!important;color:#9EF9FF!important}
+html.nui .hud .t-cry small,html.nui .hud .t-cry b{color:#9EF9FF!important}
+html.nui .hud .t-cash{background:#115B42!important}
+html.nui .hud .t-cash small,html.nui .hud .t-cash b{color:#B3FF7B!important}
+html.nui .hud .t-cash small{font-size:9.54px!important}
+html.nui .hud .t-cash b{font-size:calc(19.51px*var(--k,1))!important;text-shadow:1.9px 1.9px 0 #000}
+html.nui .hud .t-cash b #cash::before{content:"$"}
+html.nui .hud .t-thr,html.nui .hud .t-thr.hot,html.nui .hud .t-thr.l1,html.nui .hud .t-thr.l2,html.nui .hud .t-thr.l3,html.nui .hud .t-thr.l4{background:#FF0F83!important}
+html.nui .hud .t-thr small,html.nui .hud .t-thr b{color:#F9E5FF!important}
+html.nui .hud .t-thr small{font-size:10.21px!important;letter-spacing:.2px!important}
+html.nui .hud .t-thr b{font-size:calc(20.89px*var(--k,1))!important;text-shadow:2.04px 2.04px 0 #000}
+html.nui .hud .t-chest{display:none!important}
+/* the net worth: big white number over the sky, with its earning rate in a green pill under it */
+html.nui .hud .t-nw{position:absolute!important;left:0;right:0;top:calc(100% + 21px);height:auto;margin:0;padding:0!important;background:none!important;border:0;box-shadow:none;display:flex!important;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:13.33px 6px;pointer-events:none;z-index:6;color:#fff}
+html.nui .hud .t-nw>*{pointer-events:auto}
+html.nui .hud .t-nw>b.num{order:1;flex:0 0 100%;justify-content:center;font-family:Bungee,var(--font);font-weight:400;font-size:calc(66.67px*var(--k,1))!important;line-height:1;letter-spacing:-.02em;color:#fff;overflow:visible;-webkit-text-stroke:5.4px #000;paint-order:stroke fill;text-shadow:2.52px 2.52px 0 #000,3.6px 3.6px 0 #000}
+html.nui .hud .t-nw>b.num>.coin{display:none!important}
+html.nui .hud .t-nw #nw::before{content:"$"}
+html.nui .hud .t-nw>.nwrow{order:2;display:flex;justify-content:center;font-size:inherit;overflow:visible;margin:0}
+html.nui .hud .t-nw #nwlab{display:none}
+html.nui .hud .t-nw #nwrate{display:inline-flex;align-items:center;gap:4px;height:auto;padding:.82px 2.86px .82px 3.5px;border:1.33px solid #000;border-radius:1.83px;background:#115B42;box-shadow:2.52px 2.52px 0 #000;font-family:Bungee,var(--font);font-weight:400;font-size:13.33px;line-height:1.3;letter-spacing:.27px;text-transform:uppercase;color:#B3FF7B;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:1.11px 1.11px 0 #000}
+html.nui .hud .t-nw #nwrate.rboost{background:#B3FF7B;color:#115B42;-webkit-text-stroke:0;text-shadow:none}
+html.nui .hud .t-nw #nwrate.rtap{background:#1D8A63}
+html.nui .hud .t-nw #nwrate.rfrozen{background:#4E5A56;color:#D8E2DE}
+html.nui .hud .t-nw .nwv{order:3;position:static;margin:0;padding:.82px 5px;border:1.33px solid #000;border-radius:1.83px;background:#FF0F83;box-shadow:2.52px 2.52px 0 #000;font-family:Bungee,var(--font);font-weight:400;font-size:11px;line-height:1.3;color:#F9E5FF;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:1.1px 1.1px 0 #000;animation:none}
+html.nui .hud .t-nw .nwv[hidden]{display:none}
+/* the treasure chest moves from the top bar into the right-hand column */
+html.nui #stage .rside .tool.nchest svg{width:40px;height:32px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+html.nui #stage .rside .tool.nchest b.lb{color:#FFD35A}
+/* the right-hand column: label colours and timer pills from the mock */
+html.nui #stage .rside .nluck b.lb{color:#74DCFC}
+html.nui #stage .rside #dealBtn b.lb{color:#7CF4AC}
+html.nui #stage .rside [data-act=boost] b.lb{color:#FCDC4C}
+html.nui #stage .rside [data-act=free] b.lb{color:#FC8474}
+html.nui #stage .rside #mtTool b.lb{color:#FCD43C}
+html.nui #stage .rside .tool .ttim.run{background:#ACD400;color:#007014;border-color:#fff}
+/* the Manager: light blue name on a navy pill */
+html.nui #stage .rside.nmid b.lb{color:#C9E4FF;-webkit-text-stroke:3px #1C2B57;text-shadow:1px 1px 0 #1C2B57,2px 2px 0 #1C2B57}
+html.nui #stage .rside.nmid .ttim,html.nui #stage .rside.nmid .tag{background:#25335F!important;border-color:#C9E4FF!important;color:#fff!important}
+/* the cash: notes floating up a soft green column, with a fat stack at the bottom; the top ones are blurred as they rise */
+html.nui #stage #column{top:calc(var(--mgt,98px) - 7px)}
+html.nui #stage #column:empty::after{display:none}
+html.nui .hud .t-nw #nwrate:empty{display:none!important}
+html.nui #stage:not(.good) #column::after{content:"";position:absolute;left:50%;top:0;bottom:3px;width:57.6px;transform:translateX(-50%);z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 172.9 1310.2' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='.01' stop-color='%23B3FF7B'/%3E%3Cstop offset='.89' stop-color='%23B3FF7B' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 1261.1L5.4 26C5.5 11.6 17.2 0 31.5 0H146.8C161.2 0 172.9 11.7 172.9 26.1L172.9 1242.5C172.9 1252.7 166.9 1262 157.6 1266.2L66.1 1307.9C57.2 1311.9 46.9 1310.7 39.2 1304.7L10 1281.8C3.7 1276.8 0 1269.2 0 1261.1Z' fill='url(%23g)' fill-opacity='.6'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+html.nui #stage:not(.good) #column::before{display:none}
+html.nui #column .bill.nb{display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+html.nui #column .bill.nb img,html.nui .fall.nb img{display:block;width:56.5px;height:auto;flex:none;pointer-events:none;-webkit-user-drag:none}
+html.nui #column .bill.nb.nbs img{width:60px;margin-bottom:-2px}
+html.nui #column .bill.nb:nth-last-child(1):nth-child(n+5){filter:blur(2.4px);opacity:.75}
+html.nui #column .bill.nb:nth-last-child(2):nth-child(n+5){filter:blur(1.6px);opacity:.85}
+html.nui #column .bill.nb:nth-last-child(3):nth-child(n+5){filter:blur(.7px)}
+html.nui #stage.gilded #column .bill.nb img,html.nui .fall.nb.gld img{filter:sepia(1) saturate(4.5) hue-rotate(-12deg) brightness(1.08)}
+html.nui .fall.nb{display:flex;align-items:center;justify-content:center}
+/* the name sits under the building, with the tier and level badges under it */
+html.nui #panel.npile{top:auto!important;bottom:calc(var(--navh,60px) + var(--cardh,0px) + 21px);transform:none;transform-origin:50% 100%}
+html.nui #panel.nbusy{top:calc(var(--stt,150px) + var(--nwb,120px) + 6px)!important}
+html.nui #panel.npile>.ctop{order:3!important;margin:11px 0 0!important;gap:2.76px!important}
+html.nui body #panel.npile .info h2{order:1;margin:0 -12px!important;font-family:Bungee,var(--font)!important;font-weight:400;font-size:20.37px!important;line-height:1!important;letter-spacing:0;color:#fff!important;-webkit-text-stroke:3.6px #000!important;paint-order:stroke fill;text-shadow:1.63px 1.96px 0 #000!important}
+html.nui #panel.npile .info{order:1}
+html.nui #panel.npile .lvs{gap:2.76px!important}
+html.nui #panel.npile .lvs small,html.nui #panel.npile .lvs b{border:1.38px solid #000!important;border-radius:3.8px!important;box-shadow:none!important;padding:.73px 2.56px!important;font-family:Bungee,var(--font)!important;font-weight:400;font-size:12.05px!important;line-height:1.2!important;letter-spacing:0!important;-webkit-text-stroke:0!important;text-shadow:none!important}
+html.nui #panel.npile .lvs small{background:#000!important;color:#FFE500!important}
+html.nui #panel.npile .lvs b{background:#FFE500!important;color:#161622!important}
+html.nui #panel.npile .cinf{width:20px!important;height:20px!important;border-width:1.38px!important;box-shadow:none!important;font-size:12px!important;margin-left:3px}
+/* the bottom block: a cream ticker in Bungee, then a big dark green Collect bar with arrows each side */
+html.nui #app>.ncard .lines.ntick{margin:9.7px -16px 9px!important;padding:3.5px 0 3.2px;background:#F5F3EA;border:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+html.nui #app>.ncard .lines.ntick .nti{gap:4px;padding:0 8.5px;font-family:Bungee,var(--font);font-weight:400;font-size:12.67px;line-height:1;text-transform:uppercase;-webkit-text-stroke:1.8px #000;paint-order:stroke fill;text-shadow:.67px .67px 0 #000}
+html.nui #app>.ncard .lines.ntick .ntl,html.nui #app>.ncard .lines.ntick .ntv{font-weight:400;color:#fff!important}
+html.nui #app>.ncard .lines.ntick .nt-g .ntl,html.nui #app>.ncard .lines.ntick .nt-g .ntv{color:#B3FF7B!important}
+html.nui #app>.ncard .lines.ntick .nt-r .ntl,html.nui #app>.ncard .lines.ntick .nt-r .ntv{color:#FF0F83!important}
+html.nui #app>.ncard .lines.ntick .nt-gl .ntl,html.nui #app>.ncard .lines.ntick .nt-gl .ntv{color:#FFD84A!important}
+html.nui #app>.ncard .lines.ntick .nt-cl .ntl,html.nui #app>.ncard .lines.ntick .nt-cl .ntv{color:#9EF9FF!important}
+html.nui #app>.ncard .lines.ntick .nts{width:0;margin:0 4px;background:none}
+html.nui.dark #app>.ncard .lines.ntick{background:rgba(255,255,255,.06)}
+html.nui #app>.ncard .collect,html.nui #app>.ncard .collect.gold{position:relative;height:63.7px;max-width:361px;padding:0;border:1.12px solid #000;border-radius:10px;background:#115B42;box-shadow:0 6.67px 0 #000!important;overflow:visible;animation:none!important;justify-content:center;align-items:center;margin-bottom:6.67px}
+html.nui #app>.ncard .collect::before{content:""!important;position:absolute;inset:3.67px 4px;border:1.33px solid #B4F06E;border-radius:6.67px;pointer-events:none;font-size:0}
+html.nui #app>.ncard .collect::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 98'%3E%3Cdefs%3E%3Cpath id='a' d='M9.53 46.69C5.29 46.69 3.17 41.56 6.17 38.57L38.59 6.15C40.44 4.29 43.46 4.29 45.31 6.15L77.73 38.57C80.73 41.56 78.6 46.69 74.37 46.69H68.06C65.44 46.69 63.31 48.82 63.31 51.44V79.9C63.31 82.53 61.18 84.65 58.55 84.65H25.35C22.72 84.65 20.59 82.53 20.59 79.9V51.44C20.59 48.82 18.46 46.69 15.84 46.69Z' transform='translate%280 91%29 scale%281 -1%29'/%3E%3C/defs%3E%3Cg transform='translate%284 2%29'%3E%3Cuse href='%23a' transform='translate%287 7%29' fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3Cuse href='%23a' fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3Cuse href='%23a' fill='%23B3FF7B'/%3E%3C/g%3E%3C/svg%3E") left 17px center/31px 32px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 98'%3E%3Cdefs%3E%3Cpath id='a' d='M9.53 46.69C5.29 46.69 3.17 41.56 6.17 38.57L38.59 6.15C40.44 4.29 43.46 4.29 45.31 6.15L77.73 38.57C80.73 41.56 78.6 46.69 74.37 46.69H68.06C65.44 46.69 63.31 48.82 63.31 51.44V79.9C63.31 82.53 61.18 84.65 58.55 84.65H25.35C22.72 84.65 20.59 82.53 20.59 79.9V51.44C20.59 48.82 18.46 46.69 15.84 46.69Z' transform='translate%280 91%29 scale%281 -1%29'/%3E%3C/defs%3E%3Cg transform='translate%284 2%29'%3E%3Cuse href='%23a' transform='translate%287 7%29' fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3Cuse href='%23a' fill='%23000' stroke='%23000' stroke-width='7' stroke-linejoin='round'/%3E%3Cuse href='%23a' fill='%23B3FF7B'/%3E%3C/g%3E%3C/svg%3E") right 16px center/31px 32px no-repeat}
+html.nui #app>.ncard .collect:active{transform:translateY(4px);box-shadow:0 2.67px 0 #000!important}
+html.nui #app>.ncard .collect .amt{flex:none;justify-content:center;padding:0 54px;gap:0;background:none}
+html.nui #app>.ncard .collect .amt>.coin,html.nui #app>.ncard .collect #csafe,html.nui #app>.ncard .collect #cbtn{display:none!important}
+html.nui #app>.ncard .collect .amtw{align-items:center}
+html.nui #app>.ncard .collect #camt{display:block;font-family:Bungee,var(--font);font-weight:400;font-size:calc(36.65px*var(--k,1));line-height:1.088;letter-spacing:.73px;color:#B3FF7B;white-space:nowrap;-webkit-text-stroke:3.4px #000;paint-order:stroke fill;text-shadow:1.95px 1.95px 0 #000,2.6px 2.6px 0 #000;transform:translateX(3px)}
+html.nui #app>.ncard .collect.gold{background:linear-gradient(#E9A92B,#B97A16)}
+html.nui #app>.ncard .collect.gold::before{border-color:#FFF1B0}
+html.nui #app>.ncard .collect.gold #camt{color:#FFF1B0}
+html.nui #app>.ncard .collect.gold::after{filter:hue-rotate(-50deg) saturate(1.6) brightness(1.15)}
+
+html.nui .getmore{top:calc(var(--nwb,120px) + 6px)}
+html.nui .hud .t-nw #nwrate::before{content:"";flex:none;width:12px;height:12px;margin-right:1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 98'%3E%3Cpath d='M9.5 46.7C5.3 46.7 3.2 41.6 6.2 38.6L38.6 6.2C40.4 4.3 43.5 4.3 45.3 6.2L77.7 38.6C80.7 41.6 78.6 46.7 74.4 46.7H68.1C65.4 46.7 63.3 48.8 63.3 51.4V79.9C63.3 82.5 61.2 84.7 58.5 84.7H25.3C22.7 84.7 20.6 82.5 20.6 79.9V51.4C20.6 48.8 18.5 46.7 15.8 46.7Z' fill='%23B3FF7B' stroke='%23000' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+html.nui .hud .t-nw #nwrate.rboost::before{filter:brightness(.4)}
+html.nui .hud .t-gold small,html.nui .hud .t-gold b{-webkit-text-stroke:0!important;filter:drop-shadow(.8px 0 0 #000) drop-shadow(-.8px 0 0 #000) drop-shadow(0 .8px 0 #000) drop-shadow(0 -.8px 0 #000) drop-shadow(1.3px 1.1px 0 #000)!important}
+html.nui .hud .t-gold b{filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000) drop-shadow(2.23px 2.68px 0 #000)!important}
+html.nui #app>.ncard .lines.ntick{margin-top:5.7px!important}
+
+html.nui #panel.npile .cinf{width:22px!important;height:22px!important;display:grid!important;place-items:center;padding:0!important;background:#fff!important;border:1.38px solid #000!important;color:#000!important;font:italic 900 14px/1 Georgia,serif!important;overflow:visible}
+html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{top:-4px;right:-4px;width:9px;height:9px;border-width:1.38px}
+
+html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 122px)}
+@media (max-height:740px){html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 96px)}}
+
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2921,7 +3035,7 @@ function lotArt(){let s=box(-60,-60,-7,120,120,7,'#C5DFA3')+box(-56,-56,0,112,11
  s+=box(-4,-4,2,4,4,60,'#8D6E63');const q=[[-30,0,40],[26,0,40],[26,0,62],[-30,0,62]];s+=`<polygon points="${pts(q)}" fill="#fff" stroke="#2C7526" stroke-width="3"/>`;
  const[cx,cy]=P(-2,0,51);s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="16" fill="#2C7526">$</text>`;
  return`<svg viewBox="-118 -110 236 190" preserveAspectRatio="xMidYMax meet">${s}</svg>`}
-let PILE=30,SP=6,BW=62,BH=37;const JIT=[0,0,0,0];
+let PILE=30,SP=6,BW=62,BH=37,GPILE=30,GSP=6;const JIT=[0,0,0,0];
 const BILL=`<svg viewBox="0 0 64 38"><polygon points="2,17 34,1 62,15 30,31" fill="#2F8F3A"/><polygon points="2,17 30,31 30,35 2,21" fill="#1E6B28"/><polygon points="30,31 62,15 62,19 30,35" fill="#175A21"/><polyline points="2,19 30,33 62,17" fill="none" stroke="#E8F5E0" stroke-width=".8" opacity=".55"/><polygon points="2,17 34,1 62,15 30,31" fill="#43B14F"/><polygon points="8,17 34,4.2 56,15 30,27.8" fill="none" stroke="#9BE08F" stroke-width="1.2"/><ellipse cx="32" cy="16" rx="9.5" ry="5.2" fill="#B9EBAF" transform="rotate(-2 32 16)"/><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="#2E7D32" transform="translate(32 16) scale(1.35 .75)">$</text><circle cx="14" cy="17" r="1.6" fill="#9BE08F"/><circle cx="50" cy="15" r="1.6" fill="#9BE08F"/></svg>`;
 const BILLG=BILL.replace(/#2F8F3A/g,'#C98A1E').replace(/#1E6B28/g,'#9A6410').replace(/#175A21/g,'#82520C').replace(/#E8F5E0/g,'#FFF3C8').replace(/#43B14F/g,'#F0B83A').replace(/#9BE08F/g,'#FFE58A').replace(/#B9EBAF/g,'#FFEFB0').replace(/#2E7D32/g,'#8A5A0E')
 const curBill=()=>{const o=cur();return o&&isGild(B[o.bid])?BILLG:BILL}; // the notes in the stack are gold for a gilded business
@@ -2949,7 +3063,7 @@ function citySVG(w=0){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;ret
 const TOPS=[-118,-100,-160,-225,-268,-160,-210,-205];
 const VW=600,VH=500;let VY=-300,VWc=VW,VHc=VH;const WIDEQ=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4)');let wideNow=WIDEQ.matches;
 // New layout (frameless icons, bottom bar, name above the business). Only on the visual preview, or with ?nui=1, and never in the wide desktop layout.
-const NUI=!WIDEQ.matches&&(/git-visual/.test(location.hostname)||/[?&]nui=1/.test(location.search));if(NUI)document.documentElement.classList.add('nui');
+const NUI=!WIDEQ.matches&&(/git-visual/.test(location.hostname)||/[?&]nui=1/.test(location.search));if(NUI)try{document.querySelector('meta[name=theme-color]').content='#000000'}catch(_){}if(NUI)document.documentElement.classList.add('nui');
 const UIC=k=>`<img class="ic" src="img/ui/${k}.webp" alt="" draggable="false">`;
 // new layout: simple vector glyphs in one style (white fill, bold black outline, hard black shadow) for the bottom bar and the drawer tabs
 const GBAND=d=>`<path d="${d}" style="fill:none!important;stroke:#000!important;stroke-width:5px!important"/><path d="${d}" style="fill:none!important;stroke:#fff!important;stroke-width:2px!important"/>`;
@@ -3538,6 +3652,7 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
  const q=a=>document.querySelector(`.tools [data-act=${a}],.bnav [data-act=${a}]`),slot=()=>{put(q('ranks'),'Ranks');{let fs=$('forSaleBtn');if(!fs){nav.insertAdjacentHTML('beforeend',`<button type="button" class="tool" id="forSaleBtn" data-act="forsale" aria-label="Businesses for sale">${UIC('forsale')}</button>`);fs=$('forSaleBtn')}put(fs,'For sale')}put($('empireBtn'),'Empire');put(q('store'),'Store');put(q('perks'),'Perks');{const st=q('store');if(st)st.classList.add('grp1')}{const ls=stage.querySelector('.lside');const mb=document.querySelector('.mapbtn');if(ls&&mb&&mb.parentNode!==ls){if(!mb.querySelector('b.lb'))mb.insertAdjacentHTML('beforeend','<b class="lb"></b>');ls.prepend(mb);nuiWorldBadge()}}};
  slot();new MutationObserver(()=>{if(document.querySelector('.tools #bookTool'))slot()}).observe(T,{childList:true});
  const rs=document.createElement('div');rs.className='rside';stage.appendChild(rs);[[T.querySelector('[data-act=free]'),'Gift'],[T.querySelector('[data-act=boost]'),'Boost'],[$('dailyTool'),'Daily'],[$('dealBtn'),'Deals']].forEach(([b,l])=>{if(!b)return;b.insertAdjacentHTML('beforeend',`<b class="lb">${l}</b>`);rs.appendChild(b)});
+  {const ch=document.querySelector('.hud .t-chest');if(ch){ch.className='tool nchest';const ct=ch.querySelector('#chestT');if(ct)ct.className='ttim num';ch.insertAdjacentHTML('beforeend','<b class="lb">Chest</b>');rs.appendChild(ch)}} // ReTheme: the treasure chest moves out of the top bar into this column
   // Mr Tycoon on the main screen: tap him for advice on what to do next
   rs.insertAdjacentHTML('beforeend','<button type="button" id="mtTool" data-mact="advise" aria-label="Ask Mr Tycoon"><img class="ic mth" src="img/ui/mthead.webp" alt=""><i class="dot" hidden></i><b class="lb">Mentor</b></button>');
   // keep every icon in one column: if they'd wrap (and a column would land behind the card), shrink them a step at a time
@@ -3549,9 +3664,9 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
   const fit=()=>{if(typeof colEl!=='undefined'&&colEl&&colEl.offsetParent)stage.style.setProperty('--colcx',(colEl.getBoundingClientRect().left+colEl.offsetWidth/2-stage.getBoundingClientRect().left).toFixed(1)+'px'); // the Manager sits centred over the cash stack
   rs.classList.remove('t1','t2','t3','t4','nl');const S=rs.style,mb=stage.querySelector('.lside'),M=mb&&mb.style;S.zoom='';S.bottom='';S.right='';S.flexWrap='nowrap';S.maxHeight='none';S.rowGap='6px';if(M){M.zoom='';M.bottom='';M.right=''}
    const cd=document.querySelector('#app>.ncard'),cb=cd&&cd.querySelector('.collect');let dl=0;if(cd&&cd.offsetHeight){const ch=cd.offsetHeight;if(cb&&cb.offsetHeight)fit.bh=ch;else{const nr=cd.querySelector('.ntrest'),est=fit.bh||(ch-(nr?nr.offsetHeight+10:0)+70) /* before any cash business has been shown: the goodwill bar swapped for the 60px Collect bar and its gap */;dl=Math.max(0,est-ch)}}
-   const mh=mb&&mb.offsetParent?mb.offsetHeight:0,H=stage.clientHeight-dl,REF=372+4*6; // five buttons with names and timers, plus their gaps, at full size
-   let z=Math.min(.96,(H-8-28)/(REF+mh));if(z<.62){rs.classList.add('nl');z=Math.min(.96,(H-8-28)/(REF*.78+mh))}
-   const rr=z=>((49-43*z)/z).toFixed(1)+'px',gz=14+mh*z+14,Ac=stage.clientHeight-gz-8;
+   const nwm=nwMeasure(),nwT=nwm?nwm.rtop:0,mh=mb&&mb.offsetParent?mb.offsetHeight:0,H=stage.clientHeight-dl-nwT,REF=372+4*6; // five buttons with names and timers, plus their gaps, at full size
+   let z=Math.min(.8,(H-8-28)/(REF+mh));if(z<.62){rs.classList.add('nl');z=Math.min(.8,(H-8-28)/(REF*.78+mh))}
+   const rr=z=>((49-43*z)/z).toFixed(1)+'px',gz=14+mh*z+14,Ac=stage.clientHeight-gz-8-nwT;
    if(M){M.zoom=z;M.right=rr(z);M.bottom=(14/z).toFixed(1)+'px'}
    const n=[...rs.children].filter(e=>e.offsetParent).length,h0=rs.offsetHeight;let zc=z;
    if(h0*z>Ac&&n>1){const g=Math.max(1,6-(h0*z-Ac)/z/(n-1));S.rowGap=g.toFixed(1)+'px';const h1=h0-(6-g)*(n-1);if(h1*z>Ac)zc=Ac/h1}
@@ -3605,7 +3720,7 @@ function layout(){const w=stage.clientWidth,hh=stage.clientHeight;if(!w||!hh)ret
  const BW0=NUI?Math.round(Math.min(78,Math.max(54,w*.19))):Math.round(Math.min(84,Math.max(54,w*.17)));/* new layout: the cash and cross stacks are a fifth narrower, but the layers keep their spacing so a stack is just as tall */BW=NUI?Math.round(BW0*.8):BW0;BH=Math.round(BW*37/64);
  document.documentElement.style.setProperty('--bw',BW+'px');document.documentElement.style.setProperty('--bh',BH+'px');
  VIEW={sc,ox,oy};placeBG();const px=22;stage.style.setProperty('--ox',ox+'px');stage.style.setProperty('--pilex',px+'px');stage.style.setProperty('--pileb',(NUI?14:Math.round(hh*.04))+'px');
- try{fitTools()}catch(_){}SP=Math.max(3.5,Math.round(BW0*37/64)*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-14-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));/* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
+ try{fitTools()}catch(_){}SP=Math.max(3.5,Math.round(BW0*37/64)*.13);PILE=NUI?Math.max(12,Math.min(120,Math.floor((hh-14-90-BH)/SP)+1)):Math.max(12,Math.min(40,Math.floor((hh*.8-BH)/SP)+1));GSP=SP;GPILE=PILE;if(NUI)nuiSP();/* the ReTheme: the cash floats up in 8 notes, spread from the stack at the bottom to just under the Manager *//* new layout: a full stack reaches up to just under the icon row */try{stackN=-1}catch(e){}}
 let gliding=false,stageSig='',stackN=-1,VIEW={sc:1,ox:0,oy:0};
 function sigNow(){const o=cur();return(s.world|0)+'|'+freePlots(s.world|0)+'|'+landIn(s.world|0)+'|p'+plotSel+'|'+(o?`${o.bid}|${o.busy||''}|${o.level}|${s.owned.length}|${s.cur}`:'none|'+s.owned.length)}
 // New layout helpers: the name and level above the business, and the upgrade / sell / gild icons under it
@@ -3633,12 +3748,20 @@ function tickerize(l){const all=[...l.children],sp=[],rest=[];for(let i=0;i<all.
  setTimeout(()=>{fill();const t=l.firstChild;if(t&&t.isConnected)t.style.animationDuration=Math.max(6,t.scrollWidth/2/38)+'s'},400)}
 // new layout: size and place each building from its painted box so every one fills the space between
 // the name and the details card the same way, instead of each picture's own padding deciding how big it looks
+// ReTheme: where the big net worth ends (its number, and the whole block with the rate pill), measured from the top of the stage
+function nwMeasure(){if(!NUI)return null;const t=document.querySelector('.hud .t-nw'),st=typeof stage!=='undefined'&&stage;if(!t||!st||!t.offsetParent)return null;const r=st.getBoundingClientRect(),b=t.querySelector('b.num'),nb=(b?b.getBoundingClientRect().bottom:r.top+88)-r.top,tb=t.getBoundingClientRect().bottom-r.top;let rl=1e4,rr=-1e4;t.querySelectorAll(':scope>.nwrow>#nwrate,:scope>.nwv').forEach(e=>{if(!e.offsetParent||!e.offsetWidth)return;const q=e.getBoundingClientRect();rl=Math.min(rl,q.left-r.left);rr=Math.max(rr,q.right-r.left)});const W=st.clientWidth,mgt=(rl<96?tb:nb)+10,rtop=(rr>W-96?tb:nb)+8;const A=document.getElementById('app')||st;A.style.setProperty('--nwn',nb.toFixed(1)+'px');A.style.setProperty('--nwb',tb.toFixed(1)+'px');A.style.setProperty('--mgt',mgt.toFixed(1)+'px');return{nb,tb,mgt,rtop}}
+// the floating notes: 8 of them, from the stack at the bottom up to just under the Manager (re-worked whenever the stage or the net worth changes size)
+function nuiSP(){if(!NUI||typeof stage==='undefined'||!stage)return;const hh=stage.clientHeight;if(!hh)return;const m=nwMeasure(),o=SP;PILE=8;SP=Math.max(BH*.75,(hh-14-BH/2-((m&&m.mgt)||130)-76)/(PILE-1));const g=GPILE;GPILE=Math.max(12,Math.min(120,Math.floor((hh-14-((m&&m.mgt)||130)-BH-40)/GSP)+1));if(Math.abs(SP-o)>.5||g!==GPILE)stackN=-1}
+if(NUI)setTimeout(()=>{try{const ro=new ResizeObserver(()=>nuiSP());ro.observe(stage);const t=document.querySelector('.hud .t-nw');if(t){ro.observe(t);t.querySelectorAll('#nwrate,.nwv').forEach(e=>ro.observe(e))}}catch(_){}},0);
+// shrink a line of Bungee to fit its box (only re-measured when its length or the box changes)
+function fitK(el,w){if(!el)return;const k=el.textContent.length+'|'+Math.round(w);if(el.dataset.fk===k)return;el.dataset.fk=k;el.style.setProperty('--k',1);const sw=el.scrollWidth;if(sw>w&&sw>0)el.style.setProperty('--k',Math.max(.4,w/sw).toFixed(3))}
+function nuiHudFit(){const H=document.querySelector('.hud');if(!H)return;H.querySelectorAll('.t:not(.t-nw):not(.t-chest)>b').forEach(b=>fitK(b,b.parentElement.clientWidth-6));const n=H.querySelector('.t-nw>b.num');if(n){const w=H.clientWidth-16,k=n.dataset.fk;fitK(n,w);if(n.dataset.fk!==k)requestAnimationFrame(()=>{nwMeasure()})}}
 function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySelector('image[data-bb]'),h2=panel.querySelector('h2'),cd=document.querySelector('#app>.ncard');
  if(!sv)return;sv.style.scale='';sv.style.translate='';if(!img||!h2||!cd||!panel.classList.contains('npile'))return;
  sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect(img),
   // the picture may be mid-slide (switching business) or mid-squash: measure where it sits without that, from #art's layout position
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
-  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=h2.getBoundingClientRect().bottom+22,bot=cd.getBoundingClientRect().top-16;
+  b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=(()=>{const t=document.querySelector('.hud .t-nw');return t&&t.offsetParent?t.getBoundingClientRect().bottom+8:h2.getBoundingClientRect().bottom+22})(),bot=document.querySelector('.hud .t-nw')?panel.getBoundingClientRect().top-10:cd.getBoundingClientRect().top-16;
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
  const k=Math.min(aw/r.width,ah/r.height,2.2)*.85,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
  sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;}
@@ -3679,7 +3802,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
    <div class="rounds"><span class="rhid" hidden><button class="round sell" data-act="sell" aria-label="Sell business"><svg viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9-9-9zm5-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/><text x="13.5" y="16" font-size="8" font-weight="900" fill="#F07250" font-family="Arial">$</text></svg></button>
    <button class="round up" id="upBtn" data-act="upgrade" aria-label="Upgrade business"${st(o).maxed?' hidden':''}><svg viewBox="0 0 24 24"><path d="M12 3l9 9h-5v9H8v-9H3z"/></svg></button>${canGild(b)&&goldOn()?`<button class="round gildb ${(s.gold||0)>=gildCost(b)?'can':''}" id="gildBtn" data-act="gild" aria-label="Gild this business"><svg viewBox="0 0 24 24"><path d="M6 9h12l3 9H3z"/><path d="M8 6.5l1-2.5M12 5.5V3M16 6.5l-1-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>`:''}<button class="round train" id="trainBtn" data-act="train" aria-label="Train your manager" hidden><svg viewBox="0 0 24 24"><path d="M12 4L1 9l11 5 9-4.1V16h2V9z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2z"/></svg></button></span></div>`;
   panel.innerHTML=bizPanelHTML(o);if(NUI)panel.insertAdjacentHTML('afterbegin',nuiActs(o))}
- panel.classList.toggle('npile',!!(NUI&&o&&!o.busy&&(B[o.bid].rate>0||isGood(o))));panel.classList.toggle('nbusy',!!(NUI&&o&&o.busy));document.querySelectorAll('#app>.ncard').forEach(e=>e.remove());if(panel.classList.contains('nbusy')){const parts=[...panel.querySelectorAll('.ucthr,.ucthr2,.finish')];if(parts.length){const c=document.createElement('div');c.className='ncard nbc';parts.forEach(e=>c.appendChild(e));$('app').appendChild(c);try{nvH()}catch(_){}}}
+ panel.classList.toggle('npile',!!(NUI&&o&&!o.busy&&(B[o.bid].rate>0||isGood(o))));panel.classList.toggle('nbusy',!!(NUI&&o&&o.busy));document.querySelectorAll('#app>.ncard').forEach(e=>e.remove());if(panel.classList.contains('nbusy')){const parts=[...panel.querySelectorAll('.ucthr,.ucthr2,.finish')];if(parts.length){const c=document.createElement('div');c.className='ncard nbc';parts.forEach(e=>c.appendChild(e));$('app').appendChild(c);try{nvH()}catch(_){}{const ch=()=>{if(c.isConnected)$('app').style.setProperty('--cardh',c.offsetHeight+'px')};ch();try{new ResizeObserver(ch).observe(c)}catch(_){}} /* the scene stops where this card starts too, so the right-hand column isn't hidden behind it */}}
  if(panel.classList.contains('npile')){const c=document.createElement('div');c.className='ncard';const l=panel.querySelector('.lines'),k=panel.querySelector('.collect');if(l)c.appendChild(l);if(k){c.appendChild(k);k.classList.toggle('gold',!!(o&&isGild(B[o.bid])))}$('app').appendChild(c);if(l&&o)tickerize(l);try{nvH()}catch(_){}
   // the scene above stops where the docked block starts
   const ch=()=>{if(c.isConnected)$('app').style.setProperty('--cardh',c.offsetHeight+'px')};ch();try{new ResizeObserver(ch).observe(c)}catch(_){}}
@@ -3691,7 +3814,7 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
  if(o.busy){if(o.dig)return;const l=(o.end-now())/1000,t=$('ctimer');if(t)t.textContent=dur(l);const f=$('fcost');if(f){const c=skipCost(o),no=s.gems<c;f.textContent=c;const fb=f.closest('.finish');if(fb&&fb.classList.contains('off')!==no){fb.classList.toggle('off',no);const sm=$('fsm');if(sm)sm.textContent=no?(NUI?'NEED CRYSTALS':'NOT ENOUGH CRYSTALS'):'FINISH NOW'}}
   const p=1-(o.end-now())/o.total;const want=Math.floor(p*6);if(artEl.dataset.p!=want){artEl.dataset.p=want;artEl.innerHTML=onStage(siteArt(want/6),-110,1.35)}return}
  const x=st(o);if(!(x.rate>0)){$('fullflag').hidden=true;const gm0=$('getmore');if(gm0)gm0.hidden=true;$('tube').hidden=true;if(NUI&&isGood(o))gwStack(o);else if(stackN!==0){colEl.innerHTML='';stackN=0}const ub=$('upBtn');if(ub){ub.classList.toggle('can',canPay(B[o.bid],x.up));if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed}updTrain();return}
- const sf=o.safe||0;$('camt').textContent=money(o.stored+sf);{const c=$('csafe');c.hidden=!(sf>=1);if(sf>=1)c.textContent='incl. '+$m(sf)+' from the safe';const cl=c.closest('.collect');if(cl)cl.classList.toggle('pend',!!s.pm);c.classList.toggle('plbl',!!s.pm);if(s.pm){c.hidden=false;c.textContent=sf>=1?'Pending · incl. safe':'Pending'}}
+ const sf=o.safe||0;$('camt').textContent=money(o.stored+sf);if(NUI){const ca=$('camt'),cl=ca.closest('.collect');if(cl&&cl.clientWidth)fitK(ca,cl.clientWidth-112)}{const c=$('csafe');c.hidden=!(sf>=1);if(sf>=1)c.textContent='incl. '+$m(sf)+' from the safe';const cl=c.closest('.collect');if(cl)cl.classList.toggle('pend',!!s.pm);c.classList.toggle('plbl',!!s.pm);if(s.pm){c.hidden=false;c.textContent=sf>=1?'Pending · incl. safe':'Pending'}}
  updTrain();{const f=$('mgrfig');f.hidden=!mgrOn();f.classList.toggle('tr',!!s.mgr.train);const tc=$('tcall');if(tc){tc.hidden=!s.mgr.train;if(s.mgr.train)$('tcallT').textContent=dur(s.mgr.train.left/1000)}if(NUI){const l=f.querySelector('b.lb');if(l)l.textContent=s.mgr.train?'Training':'Manager'}if(mgrOn()&&!NUI){const o=cur(),[X,Y,W]=briefAt(o&&B[o.bid]),w=Math.round(W*VIEW.sc);f.style.width=w+'px';f.style.setProperty('--bch',Math.round(w*223/240)+'px');f.style.left=Math.round(VIEW.ox+X*VIEW.sc-w/2)+'px';f.style.bottom='';{const h=Math.round(w*223/240),ub=$('panel'),st=f.offsetParent;let top=Math.round(VIEW.oy+Y*VIEW.sc-h);if(ub&&st){const lim=ub.getBoundingClientRect().top-st.getBoundingClientRect().top-10-h;if(lim>0)top=Math.min(top,lim)}f.style.top=top+'px'}}}{const v=$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'');$('lrate').textContent=v;const d=document.querySelector('[data-dup=lrate]');if(d)d.textContent=v}
  const full=o.stored>=x.hold-1e-9;$('cbtn').classList.toggle('full',full);$('fullflag').hidden=!full||sf>=1;{const sb=$('safeb');sb.hidden=!(sf>=1);if(sf>=1)sb.textContent='+'+$m(sf)+' in the safe'}
  {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed;const ib=$('infoBtn'),gb=$('gildBtn');if(ib)ib.classList.toggle('can',(!x.maxed&&s.cash>=x.up)||!!(gb&&gb.classList.contains('can')))}
@@ -3700,15 +3823,15 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
  const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(NUI)plPlace(o,n,sf);
  if(n!==stackN){const h=colEl.clientHeight||200;
-  const bn=curBill(),billAt=i=>`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
+  const bn=curBill(),billAt=i=>NUI?`<div class="bill nb${i?'':' nbs'}" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px"><img src="img/ui/${i?'billf':'bills'}.webp" alt="" draggable="false"></div>`:`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
   if(n<stackN||stackN<0){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',billAt(i))}
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
    colEl.lastElementChild.animate?.([{transform:'translateY(-22px) rotate(-6deg)',opacity:0},{transform:'translateY(0) scale(1.06,.86)',opacity:1,offset:.7},{transform:'translateY(-2px) scale(.98,1.04)',offset:.85},{transform:'none'}],{duration:320,easing:'ease-in'})}
   stackN=n}}
 function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(!(x.rate>0)||isGood(o))return; // good causes earn goodwill, not cash, so no money falls on them
  if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
- const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18,dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
- const d=document.createElement('div');d.className='fall';d.innerHTML=curBill();d.style.top=(colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
+ const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18+(NUI?colEl.offsetTop:0),dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
+ const d=document.createElement('div');d.className='fall'+(NUI?' nb'+(isGild(B[o.bid])?' gld':''):'');d.innerHTML=NUI?'<img src="img/ui/billf.webp" alt="">':curBill();d.style.top=(NUI?0:colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
   k.push({transform:`translate(${sway.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scaleY(${fl.toFixed(2)})`,opacity:t<.1?t*10:t>.92?(1-t)*12:1})}
  const a=d.animate?.(k,{duration:1250,easing:'linear'});if(a)a.onfinish=()=>d.remove();else d.remove()}
@@ -3741,9 +3864,9 @@ function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[
   const tr=jailed?0:tapRate(),tot=inc+tr,tapping=tr>inc*.002;
   rateT={v:tot,base:inc,on:!jailed&&tot>0,sfx:boostOn()?` · ${s.boostX||2}×`:''};if(rateV===null||jailed)rateV=tot;
   r.textContent=jailed?`▲ ${$m(inc*JAIL_RATE)}/min · convicted`:tot>0?`▲ ${$m(rateV)}/min${rateT.sfx}`:'';
-  r.className='rate num'+(jailed?' rfrozen':boostOn()&&inc>0?' rboost':tapping?' rtap':'');
+  if(NUI)r.textContent=r.textContent.replace(/^▲ /,'').replace('/min',' / min');r.className='rate num'+(jailed?' rfrozen':boostOn()&&inc>0?' rboost':tapping?' rtap':'');
   r.setAttribute('aria-label',jailed?'Earning at half speed while convicted':`Earning ${$m(tot)} per minute${tapping?', including your taps':''}`)}if(shownCash===null||s.cash<shownCash||performance.now()-cashTween>1500)shownCash=s.cash;else shownCash+=(s.cash-shownCash)*.3;$('cash').textContent=money(shownCash);$('gm').textContent=s.gems;
- const fit=(id,t)=>{const e=$(id).parentElement,n=t.length;e.style.fontSize=n>6?'15px':n>4?'18px':''};fit('gm',String(s.gems));fit('cash',money(s.cash));
+ const fit=(id,t)=>{const e=$(id).parentElement,n=t.length;e.style.fontSize=n>6?'15px':n>4?'18px':''};fit('gm',String(s.gems));fit('cash',money(s.cash));if(NUI)nuiHudFit();
  const th=threat(),thv=Math.round(threatRaw()-(cleanOn()?20:0));$('thr').textContent=(thv<0?'−'+(-thv):thv)+'%';{const t=$('thrT'),lv=thrLevel(th);t.classList.toggle('hot',th>0);for(let i=1;i<=4;i++)t.classList.toggle('l'+i,lv===i)}
  const t_=now(),fr=s.freeAt<=t_;$('freeTag').textContent='FREE';$('freeTag').hidden=!fr;
  {const b=$('freeBar');b.hidden=fr;if(!fr)b.textContent=dur(Math.ceil((s.freeAt-t_)/1000));$('freeTag').parentElement.setAttribute('aria-label',fr?'Free gift ready':'Free gift in '+dur((s.freeAt-t_)/1000))}
@@ -3867,12 +3990,12 @@ const CROSSP=`<svg viewBox="0 0 64 38"><polygon points="44.8,8.4 57.6,14.8 44.8,
 function gwMeter(o){return`<div class="gwm${gwFull(o)?' full':gwEn(o)<1?' wait':''}" id="gwm" data-act="tapearn" role="button" aria-label="Tap to give goodwill"><img class="gwo" src="img/ui/gwcross.webp" alt="" draggable="false"><div class="gwl"><b id="gwmt">${gwHead(o)}</b><small class="num" id="gwmn">${gwSub(o)}</small></div></div>`}
 const gwFill=o=>gwFull(o)?100:Math.max(0,Math.min(100,(1-gwEn(o)/GW_DAY)*100)),gwSub=o=>gwFull(o)?'Full':gwEn(o)<1?'+1 in '+Math.max(1,Math.ceil(gwNext(o)/6e4))+'m':Math.floor(gwEn(o))+' left',gwHead=o=>gwFull(o)?'MAX':gwEn(o)<1?'WAIT':'TAP!';
 // new layout: a good cause shows a stack of goodwill crosses where the cash pile goes, one layer per tap left. Tapping takes the top cross up into your threat
-const gwN=o=>gwFull(o)?0:Math.min(PILE,Math.max(1,Math.round(gwEn(o)/GW_DAY*PILE))); // waiting still shows one faded cross
-function gwStack(o){const n=gwN(o);if(n===0&&stackN===0)return gwPlace(n);colEl.classList.toggle('gwwait',!gwFull(o)&&gwEn(o)<1);if(n!==stackN){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',`<div class="bill gwx" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${CROSSP}</div>`);stackN=n}gwPlace(n)}
+const gwN=o=>gwFull(o)?0:Math.min(GPILE,Math.max(1,Math.round(gwEn(o)/GW_DAY*GPILE))); // waiting still shows one faded cross
+function gwStack(o){const n=gwN(o);if(n===0&&stackN===0)return gwPlace(n);colEl.classList.toggle('gwwait',!gwFull(o)&&gwEn(o)<1);if(n!==stackN){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',`<div class="bill gwx" style="bottom:${i*GSP}px;left:${JIT[i%JIT.length]}px">${CROSSP}</div>`);stackN=n}gwPlace(n)}
 function gwPlace(n){const m=$('gwm'),t=$('gwtap');if(!m)return;const o=cur();if(n==null)n=o?gwN(o):0;
  {const f=!!(NUI&&o&&gwFull(o));if((m.style.display==='none')!==f)m.style.display=f?'none':''} // new layout: a maxed cause shows no cross or MAX bottom left (the ticker already says MAX)
  if(o&&gwFull(o)){const sr=stage.getBoundingClientRect(),cd=document.querySelector('#app>.ncard'),cl=cd?cd.getBoundingClientRect().left-sr.left:1e4,w=m.offsetWidth,bot=colEl.offsetHeight?colEl.offsetTop+colEl.clientHeight:sr.height-14,cx=colEl.offsetWidth?colEl.offsetLeft+colEl.offsetWidth/2:w/2+16;m.style.left=Math.max(w/2+4,Math.min(cx,cl-w/2-6))+'px';m.style.top=(bot-m.offsetHeight)+'px';return} /* maxed: a front-facing cross with MAX, bottom left where the stack sits */
-const bot=colEl.offsetTop+colEl.clientHeight,top=bot-n*SP-BH,cx=colEl.offsetLeft+colEl.offsetWidth/2;
+const bot=colEl.offsetTop+colEl.clientHeight,top=bot-n*GSP-BH,cx=colEl.offsetLeft+colEl.offsetWidth/2;
  const sr=stage.getBoundingClientRect(),cd=document.querySelector('#app>.ncard'),cl=cd?cd.getBoundingClientRect().left-sr.left:1e4,w=m.offsetWidth;m.style.left=Math.max(w/2+4,cl>cx?Math.min(cx,cl-w/2-6):cx)+'px'; /* centred over the stack; the card only limits it when it sits beside the stack, not below it */m.style.top=(Math.min(top,bot-40)-m.offsetHeight-4)+'px';if(t){const tt=Math.min(top,bot-120)-14;t.style.top=tt+'px';t.style.height=(bot-tt+14)+'px'}}
 // the tap that maxes a cause sends the whole remaining stack up into Threat, the same way Collect sends the cash pile
 function gwFlyAll(){const tg=$('thrT');if(!tg)return;const q=tg.getBoundingClientRect(),els=[...colEl.children].reverse(),last=els.length-1;if(matchMedia('(prefers-reduced-motion:reduce)').matches){colEl.innerHTML='';stackN=0;return}
