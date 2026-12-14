@@ -1257,6 +1257,9 @@ html.nui.dark .st-xch{background:#1E2526;border-color:#2C3536;box-shadow:0 4px 1
 
 /* the top-bar numbers: stroke and shadow steps like the right-column labels, so Safari draws no gap between the outline and the shadow */
 html.nui .hud .t-cry b,html.nui .hud .t-cash b,html.nui .hud .t-thr b{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000,2.6px 2.8px 0 #000!important}
+/* the top bar: outlines only, no black shadow behind the letters */
+html.nui .hud .t:not(.t-nw) small,html.nui .hud .t-cry b,html.nui .hud .t-cash b,html.nui .hud .t-thr b{text-shadow:none!important}
+html.nui .hud .t-gold b{filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000)!important}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
