@@ -1118,6 +1118,9 @@ html.nui .gv-row .gr-t em{font-style:normal;font-size:10px;font-weight:800;color
 html.nui .gv-row .gr-t small{font-size:11.5px}
 html.nui .gv-row .gc-c{font-size:13px;padding:4px 8px}
 html.nui.dark .gv-row .gr-t em{color:#A9B3B0}
+/* tapping: the building and its effects get their own layers, so the squash and glow move without re-painting the picture */
+html.nui #art{will-change:transform}
+#tfxG,#tfxR{contain:strict}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3553,7 +3556,7 @@ function nuiInit(){if(!NUI)return;const T=document.querySelector('.tools'),ic={s
    const n=[...rs.children].filter(e=>e.offsetParent).length,h0=rs.offsetHeight;let zc=z;
    if(h0*z>Ac&&n>1){const g=Math.max(1,6-(h0*z-Ac)/z/(n-1));S.rowGap=g.toFixed(1)+'px';const h1=h0-(6-g)*(n-1);if(h1*z>Ac)zc=Ac/h1}
    S.zoom=zc;S.right=rr(zc);S.bottom=(gz/zc).toFixed(1)+'px'};let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})};
-  new MutationObserver(ms=>{if(ms.some(m=>m.target!==rs))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','style']});addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
+  new MutationObserver(ms=>{if(ms.some(m=>(m.type==='attributes'?m.target.parentElement===rs&&m.oldValue!==m.target.getAttribute(m.attributeName):m.target===rs&&[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1))))fitSoon()}).observe(rs,{subtree:true,childList:true,attributes:true,attributeOldValue:true,attributeFilter:['hidden','class','style']});/* only buttons appearing or going re-fit the column; timers ticking over, or a class being re-set to the same value, do not */addEventListener('resize',fitSoon);try{new ResizeObserver(fitSoon).observe(stage)}catch(_){}fitSoon()}
 // the businesses / causes toggle is drawn with the stage; in the new layout it sits in the right column under the globe
 // the map button shows a badge of the island you're on, with its name
 function nuiWorldBadge(){const mb=document.querySelector('.lside .mapbtn');if(!mb)return;const w=s.world|0;if(mb.dataset.w==w)return;mb.dataset.w=w;const im=mb.querySelector('img.ic');if(im)im.src=`img/ui/w${w}.webp`;const l=mb.querySelector('b.lb');if(l)l.textContent=WN[w];mb.setAttribute('aria-label',`${WN[w]}: open the map`)}
@@ -3804,6 +3807,8 @@ let tfxHeat=0,tfxLast=0,tfxB=null,tfxF=null;
 const tfxReduce=matchMedia('(prefers-reduced-motion: reduce)');
 function tfxAnim(el,fr,ms,ez='cubic-bezier(.2,.9,.3,1)'){try{return el.animate(fr,{duration:ms,easing:ez})}catch(e){return null}}
 function tfxDrop(el,an,ms){if(an)an.onfinish=()=>el.remove();else setTimeout(()=>el.remove(),ms)}
+// a tap effect layer that is made once and re-used (its style is only re-applied when it changes), so its gradient is painted once
+function tfxKeep(id,css){let e=document.getElementById(id);if(!e||!tfxB.contains(e)){e&&e.remove();e=document.createElement('div');e.id=id;tfxB.appendChild(e)}if(e.dataset.css!==css){e.style.cssText=css;e.dataset.css=css}e.getAnimations().forEach(a=>a.cancel());return e}
 function tapFX(px,py,txt){
  if(!tfxB){artEl.insertAdjacentHTML('beforebegin','<div id="tfxB" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden"></div>');artEl.insertAdjacentHTML('afterend','<div id="tfxF" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible"></div>');tfxB=$('tfxB');tfxF=$('tfxF')}
  const S=TFX,sr=stage.getBoundingClientRect(),img=artEl.querySelector('image'),hg=artEl.querySelector('.hit');if(!hg&&!img)return;
@@ -3814,19 +3819,19 @@ function tapFX(px,py,txt){
  const calm=tfxReduce.matches;
  // flash + squash the building itself
  artEl.style.transformOrigin=`${cx}px ${by}px`;
- const f=Math.min(1.6,S.flash*boost);tfxAnim(artEl,[{filter:`brightness(${1+f}) drop-shadow(0 0 ${S.halo*boost*k}px ${S.haloCol})`},{filter:'brightness(1) drop-shadow(0 0 0 transparent)'}],S.flashMs,'ease-out');
+ // (no filter flash on the building: a filter re-paints the whole picture every frame and was the main cause of lag and heat on phones)
  if(!calm){const q=S.squash*Math.min(1.5,boost);tfxAnim(artEl,[{transform:'scale(1,1)'},{transform:`scale(${1+q*.6},${1-q})`,offset:.18},{transform:`scale(${1-q*.35},${1+q*.55})`,offset:.45},{transform:`scale(${1+q*.12},${1-q*.12})`,offset:.72},{transform:'scale(1,1)'}],S.bounceMs,'ease-out')}
  // light pulse behind
- if(S.glowOn){const g=document.createElement('div'),sz=S.glowSize*k*Math.min(1.6,boost);g.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border-radius:50%;background:radial-gradient(circle,${S.glowCol} 0%,${S.glowCol}00 68%)`;tfxB.appendChild(g);
-  tfxDrop(g,tfxAnim(g,[{opacity:0,transform:'scale(.03)'},{opacity:Math.min(1,S.glowStr*boost),transform:'scale(.8)',offset:.25},{opacity:0,transform:'scale(1)'}],S.glowMs),S.glowMs)}
+ if(S.glowOn){const sz=Math.round(S.glowSize*k*1.3),g=tfxKeep('tfxG',`position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(circle,${S.glowCol} 0%,${S.glowCol}00 68%)`);
+  tfxAnim(g,[{opacity:0,transform:'scale(.03)'},{opacity:Math.min(1,S.glowStr*boost),transform:`scale(${.62*Math.min(1.6,boost)})`,offset:.25},{opacity:0,transform:`scale(${.77*Math.min(1.6,boost)})`}],S.glowMs)}
  // rays
- if(S.raysOn&&!calm){const d=560*k,ry=document.createElement('div');ry.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px;border-radius:50%;background:repeating-conic-gradient(from 0deg,${S.glowCol} 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%)`;tfxB.appendChild(ry);
-  tfxDrop(ry,tfxAnim(ry,[{opacity:0,transform:'rotate(0deg) scale(.6)'},{opacity:S.raysStr*Math.min(1.3,boost),transform:`rotate(${S.raysSpin*.3}deg) scale(1)`,offset:.2},{opacity:0,transform:`rotate(${S.raysSpin}deg) scale(1.15)`}],S.raysMs,'ease-out'),S.raysMs)}
+ if(S.raysOn&&!calm){const d=Math.round(560*k),ry=tfxKeep('tfxR',`position:absolute;opacity:0;will-change:transform,opacity;left:${cx}px;top:${cy}px;width:${d}px;height:${d}px;margin:${-d/2}px 0 0 ${-d/2}px;border-radius:50%;background:repeating-conic-gradient(from 0deg,${S.glowCol} 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%)`);
+  tfxAnim(ry,[{opacity:0,transform:'rotate(0deg) scale(.6)'},{opacity:S.raysStr*Math.min(1.3,boost),transform:`rotate(${S.raysSpin*.3}deg) scale(1)`,offset:.2},{opacity:0,transform:`rotate(${S.raysSpin}deg) scale(1.15)`}],S.raysMs,'ease-out')}
  // ground ring
  if(S.ringOn){const w=240*k,h=120*k,rg=document.createElement('div');rg.style.cssText=`position:absolute;left:${cx}px;top:${by-h*.15}px;width:${w}px;height:${h}px;margin:${-h/2}px 0 0 ${-w/2}px;border-radius:50%;border:${Math.max(3,6*k)}px solid ${S.ringCol}`;tfxB.appendChild(rg);
   tfxDrop(rg,tfxAnim(rg,[{opacity:.9,transform:'scale(.6)'},{opacity:0,transform:`scale(${S.ringSize})`}],S.ringMs,'cubic-bezier(.1,.7,.3,1)'),S.ringMs)}
  // sparkles
- if(!calm)for(let i=0;i<Math.round(S.spk*Math.min(1.5,boost));i++){const a=Math.random()*Math.PI*2,d=S.spkDist*k*(.5+Math.random()*.6),sp=document.createElement('div'),z=18*Math.max(.7,k);
+ if(!calm&&tfxF.childElementCount<18)for(let i=0;i<Math.round(S.spk*.5*Math.min(1.5,boost));i++){const a=Math.random()*Math.PI*2,d=S.spkDist*k*(.5+Math.random()*.6),sp=document.createElement('div'),z=18*Math.max(.7,k);
   sp.style.cssText=`position:absolute;left:${cx}px;top:${cy-18*k}px;width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2}px`;sp.innerHTML=`<svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 0L12.4 7.6 20 10 12.4 12.4 10 20 7.6 12.4 0 10 7.6 7.6z" fill="${S.spkCol}"/></svg>`;tfxF.appendChild(sp);
   const ms=S.spkMs*(.8+Math.random()*.4);tfxDrop(sp,tfxAnim(sp,[{transform:'translate(0,0) scale(.2) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d*.7}px,${Math.sin(a)*d*.7-20}px) scale(1) rotate(90deg)`,opacity:1,offset:.5},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+10}px) scale(.3) rotate(180deg)`,opacity:0}],ms,'cubic-bezier(.2,.8,.4,1)'),ms)}
  // cash pop where you tapped
@@ -3842,7 +3847,6 @@ function tapFullFX(){const S=TFX_FULL,sr=stage.getBoundingClientRect(),img=artEl
  const cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height*(img?.5:.55),k=Math.max(.45,Math.min(1.8,r.width/266));
  const g=document.createElement('div'),sz=S.glowSize*k;g.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border-radius:50%;background:radial-gradient(circle,${S.glowCol} 0%,${S.glowCol}00 68%)`;tfxB.appendChild(g);
  tfxDrop(g,tfxAnim(g,[{opacity:0,transform:'scale(.05)'},{opacity:S.glowStr,transform:'scale(.85)',offset:.25},{opacity:0,transform:'scale(1)'}],S.glowMs),S.glowMs);
- tfxAnim(artEl,[{filter:`sepia(1) saturate(6) hue-rotate(-58deg) brightness(${1+S.flash*.4}) drop-shadow(0 0 ${S.halo*k}px ${S.haloCol})`,offset:0},{filter:`sepia(.6) saturate(3.5) hue-rotate(-58deg) brightness(1.05) drop-shadow(0 0 ${S.halo*k*.6}px ${S.haloCol})`,offset:.4},{filter:'sepia(0) saturate(1) hue-rotate(0deg) brightness(1) drop-shadow(0 0 0 transparent)'}],S.flashMs+120,'ease-out');
  if(!tfxReduce.matches){const a=S.shake*k;artEl.style.transformOrigin='50% 90%';tfxAnim(artEl,[{transform:'translateX(0)'},{transform:`translateX(${-a}px) rotate(-1deg)`,offset:.12},{transform:`translateX(${a}px) rotate(1deg)`,offset:.3},{transform:`translateX(${-a*.7}px) rotate(-.6deg)`,offset:.48},{transform:`translateX(${a*.45}px) rotate(.4deg)`,offset:.66},{transform:`translateX(${-a*.2}px)`,offset:.84},{transform:'translateX(0)'}],S.shakeMs,'linear')}}
 // Lucky taps: tapping these gem/treasure businesses can turn up a crystal. ~1 in 150 taps, up to 10 a day at EACH of them,
 // so owning more crystal businesses means more crystals. Diamond Canyon is where crystals come fastest: six lucky businesses there, at 1 in 50 taps
@@ -3993,7 +3997,7 @@ function wishTick(){const L=wishList(),ready=L.filter(b=>available(b)&&canPay(b,
  wishBadge(ready.length);
  if(ovKind==='shop'&&shopF==='wish'){const sb=$('sb');if(sb)L.forEach(b=>{const w=sb.querySelector(`.wsw[data-wb="${b.id}"]`),r=w&&w.querySelector('.wrow');if(!r)return;const nr=document.createElement('div');nr.innerHTML=wishRow(b);const n=nr.firstChild.querySelector('.wrow');r.classList.toggle('ready',n.classList.contains('ready'));r.querySelector('.wbar i').style.width=n.querySelector('.wbar i').style.width;r.querySelector('.eta').innerHTML=n.querySelector('.eta').innerHTML})}}
 // the GET MORE arrow lines up with the globe in the tools column
-function aimGetMore(){const gm=$('getmore'),g=$('globeTool'),t=document.querySelector('.tools');if(!gm||!g||!t)return;gm.style.top=(t.offsetTop+g.offsetTop+g.offsetHeight/2-gm.offsetHeight/2)+'px'}
+function aimGetMore(){const gm=$('getmore'),g=$('globeTool'),t=document.querySelector('.tools');if(!gm||gm.hidden||!g||!t||NUI)return;gm.style.top=(t.offsetTop+g.offsetTop+g.offsetHeight/2-gm.offsetHeight/2)+'px'}
 function wishBadge(n){const t=document.querySelector('.allbtn');if(!t)return;if(NUI){t.querySelector('.dot.wish')?.remove();return}if(n==null)n=wishList().filter(b=>available(b)&&canPay(b,buyPrice(b))).length;let d=t.querySelector('.dot.wish');if(n>0){if(!d){d=document.createElement('span');d.className='dot wish';t.appendChild(d)}d.innerHTML=HEART}else if(d)d.remove()}
 function wishPing(b){document.querySelector('.wtoast')?.remove();const d=document.createElement('div');d.className='wtoast';d.dataset.act='wishsee';d.dataset.bid=b.id;d.innerHTML=`<div class="h">${HEART}</div><div><small>Wishlist</small>${esc(b.name)} is ready to buy</div><button type="button" data-act="wishbuy" data-bid="${b.id}">BUY</button>`;const tb=$('toasts');tb.prepend(d);vib(15);setTimeout(()=>d.remove(),6000)}
 // swipe: wishlist rows slide right to show Remove; the ready banner flicks up to dismiss
