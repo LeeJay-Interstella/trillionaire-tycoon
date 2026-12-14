@@ -1275,6 +1275,9 @@ html.nui .hud .t:not(.t-nw):not(.t-chest) b{font-size:calc(20.35px*var(--k,1))!i
 html.nui .hud .t-cash b{font-size:calc(17.94px*var(--k,1))!important}
 html.nui .hud .t-thr b{font-size:calc(19.2px*var(--k,1))!important}
 html.nui .hud .t-nw{top:calc(100% + 12.3px)}
+/* the cash stack: one note on another (Figma "CASH"), no floating or blurred notes */
+html.nui #column .bill.nb,html.nui #column .bill.nb:nth-last-child(n){filter:none!important;opacity:1!important}
+html.nui #column .bill.nb img,html.nui .fall.nb img{width:61.7px!important;margin:0!important}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3791,7 +3794,7 @@ function tickerize(l){const all=[...l.children],sp=[],rest=[];for(let i=0;i<all.
 // ReTheme: where the big net worth ends (its number, and the whole block with the rate pill), measured from the top of the stage
 function nwMeasure(){if(!NUI)return null;const t=document.querySelector('.hud .t-nw'),st=typeof stage!=='undefined'&&stage;if(!t||!st||!t.offsetParent)return null;const r=st.getBoundingClientRect(),b=t.querySelector('b.num'),nb=(b?b.getBoundingClientRect().bottom:r.top+88)-r.top,tb=t.getBoundingClientRect().bottom-r.top;let rl=1e4,rr=-1e4;t.querySelectorAll(':scope>.nwrow>#nwrate,:scope>.nwv').forEach(e=>{if(!e.offsetParent||!e.offsetWidth)return;const q=e.getBoundingClientRect();rl=Math.min(rl,q.left-r.left);rr=Math.max(rr,q.right-r.left)});const W=st.clientWidth,mgt=(rl<96?tb:nb)+10,rtop=(rr>W-96?tb:nb)+8;const A=document.getElementById('app')||st;A.style.setProperty('--nwn',nb.toFixed(1)+'px');A.style.setProperty('--nwb',tb.toFixed(1)+'px');A.style.setProperty('--mgt',mgt.toFixed(1)+'px');return{nb,tb,mgt,rtop}}
 // the floating notes: 8 of them, from the stack at the bottom up to just under the Manager (re-worked whenever the stage or the net worth changes size)
-function nuiSP(){if(!NUI||typeof stage==='undefined'||!stage)return;const hh=stage.clientHeight;if(!hh)return;const m=nwMeasure(),o=SP;PILE=8;SP=Math.max(BH*.75,(hh-14-BH/2-((m&&m.mgt)||130)-76)/(PILE-1));const g=GPILE;GPILE=Math.max(12,Math.min(120,Math.floor((hh-14-((m&&m.mgt)||130)-BH-40)/GSP)+1));if(Math.abs(SP-o)>.5||g!==GPILE)stackN=-1}
+function nuiSP(){if(!NUI||typeof stage==='undefined'||!stage)return;const hh=stage.clientHeight;if(!hh)return;const m=nwMeasure(),o=SP;SP=5;PILE=Math.max(8,Math.min(120,Math.floor((hh-14-32-((m&&m.mgt)||130)-74)/SP)+1));/* the notes stack straight up, one on another, to just under the Manager */const g=GPILE;GPILE=Math.max(12,Math.min(120,Math.floor((hh-14-((m&&m.mgt)||130)-BH-40)/GSP)+1));if(Math.abs(SP-o)>.5||g!==GPILE||PILE!==nuiSP.p){nuiSP.p=PILE;stackN=-1}}
 if(NUI)setTimeout(()=>{try{const ro=new ResizeObserver(()=>nuiSP());ro.observe(stage);const t=document.querySelector('.hud .t-nw');if(t){ro.observe(t);t.querySelectorAll('#nwrate,.nwv').forEach(e=>ro.observe(e))}}catch(_){}},0);
 // shrink a line of Bungee to fit its box (only re-measured when its length or the box changes)
 function fitK(el,w){if(!el)return;const k=el.textContent.length+'|'+Math.round(w)+'|'+(document.fonts?document.fonts.status:''); /* re-measured once Bungee has loaded, so the first measure with a fallback font doesn't stick */if(el.dataset.fk===k)return;el.dataset.fk=k;el.style.setProperty('--k',1);const sw=el.scrollWidth;if(sw>w&&sw>0)el.style.setProperty('--k',Math.max(.4,w/sw).toFixed(3))}
@@ -3863,7 +3866,7 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
  const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(NUI)plPlace(o,n,sf);
  if(n!==stackN){const h=colEl.clientHeight||200;
-  const bn=curBill(),billAt=i=>NUI?`<div class="bill nb${i?'':' nbs'}" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px"><img src="img/ui/${i?'billf':'bills'}.webp" alt="" draggable="false"></div>`:`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
+  const bn=curBill(),billAt=i=>NUI?`<div class="bill nb" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px"><img src="img/ui/billst.webp" alt="" draggable="false"></div>`:`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
   if(n<stackN||stackN<0){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',billAt(i))}
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
    colEl.lastElementChild.animate?.([{transform:'translateY(-22px) rotate(-6deg)',opacity:0},{transform:'translateY(0) scale(1.06,.86)',opacity:1,offset:.7},{transform:'translateY(-2px) scale(.98,1.04)',offset:.85},{transform:'none'}],{duration:320,easing:'ease-in'})}
@@ -3871,7 +3874,7 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
 function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(!(x.rate>0)||isGood(o))return; // good causes earn goodwill, not cash, so no money falls on them
  if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
  const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18+(NUI?colEl.offsetTop:0),dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
- const d=document.createElement('div');d.className='fall'+(NUI?' nb'+(isGild(B[o.bid])?' gld':''):'');d.innerHTML=NUI?'<img src="img/ui/billf.webp" alt="">':curBill();d.style.top=(NUI?0:colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
+ const d=document.createElement('div');d.className='fall'+(NUI?' nb'+(isGild(B[o.bid])?' gld':''):'');d.innerHTML=NUI?'<img src="img/ui/billst.webp" alt="">':curBill();d.style.top=(NUI?0:colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
   k.push({transform:`translate(${sway.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scaleY(${fl.toFixed(2)})`,opacity:t<.1?t*10:t>.92?(1-t)*12:1})}
  const a=d.animate?.(k,{duration:1250,easing:'linear'});if(a)a.onfinish=()=>d.remove();else d.remove()}
