@@ -1243,6 +1243,7 @@ html.nui .hud .t-nw #nwrate.rboost{-webkit-text-stroke:0!important;text-shadow:n
 html.nui #app>.ncard .lines.ntick .nti{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
 html.nui .hud .t:not(.t-nw):not(.t-boss){justify-content:flex-start!important;padding-top:3.2px!important}
 html.nui .hud .t:not(.t-nw):not(.t-boss):not(.t-chest)>b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;min-height:0}
+#goldT{cursor:default} /* the Gold tile only shows your gold; it no longer opens the gold mint */
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -2939,7 +2940,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
     <button class="t t-boss" data-act="boss" aria-label="Boss profile and settings">
       <svg viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="6" y="3" width="8" height="8" fill="#F2C99A"/><rect x="6" y="3" width="8" height="2" fill="#5A3B22"/><rect x="7" y="6" width="2" height="2" fill="#2A2A2A"/><rect x="11" y="6" width="2" height="2" fill="#2A2A2A"/><rect x="8" y="9" width="4" height="1" fill="#B85C3A"/><rect x="4" y="12" width="12" height="8" fill="#2C7526"/><rect x="9" y="12" width="2" height="6" fill="#F5B946"/></svg>
       <img id="bossPic" alt="" hidden><small>Boss</small></button>
-    <button class="t t-gold" id="goldT" data-act="goldinfo" hidden><small>Gold</small><b class="num"><i class="gbar"></i><span id="gd">0</span></b></button>
+    <div class="t t-gold" id="goldT" hidden><small>Gold</small><b class="num"><i class="gbar"></i><span id="gd">0</span></b></div>
     <div class="t t-cry"><small>Crystals</small><b class="num"><svg class="gemi" viewBox="0 0 10 10"><polygon points="2,1 8,1 10,4 5,10 0,4" fill="#fff"/><polygon points="0,4 10,4 5,10" fill="#D6F0FF"/></svg><span id="gm">0</span></b></div>
     <div class="t t-cash"><small><span class="lav">Available </span>cash</small><b class="num"><i class="coin"></i><span id="cash">0</span></b></div>
     <button class="t t-thr" id="thrT" data-act="threat"><small>Threat</small><b class="num" id="thr">0%</b></button>
