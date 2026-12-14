@@ -1235,13 +1235,12 @@ html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{to
 html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 122px)}
 @media (max-height:740px){html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 96px)}}
 
-/* small Bungee text: an outline drawn with shadows instead of a stroke, so thin letters don't break up on iPhone. paint-order goes back to normal: with it set and no stroke, Safari drops the shadows */
-html.nui .hud .t:not(.t-nw) small{-webkit-text-stroke:0!important;paint-order:normal!important;text-shadow:-1px 0 0 #000,1px 0 0 #000,0 -1px 0 #000,0 1px 0 #000,-0.70px -0.70px 0 #000,0.70px -0.70px 0 #000,-0.70px 0.70px 0 #000,0.70px 0.70px 0 #000,1.5px 1.4px 0 #000,2px 1.9px 0 #000!important}
+/* small Bungee text: drawn exactly like the labels in the right-hand column (a 3px stroke behind the letters, then two 1px steps of shadow), which renders cleanly on iPhone */
+html.nui .hud .t:not(.t-nw) small{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
 html.nui .hud .t-gold small{color:#FDE65A!important;background:none!important;-webkit-background-clip:border-box;background-clip:border-box;filter:none!important}
-html.nui .hud .t-nw #nwrate,html.nui .hud .t-nw .nwv{-webkit-text-stroke:0;paint-order:normal;text-shadow:-0.9px 0 0 #000,0.9px 0 0 #000,0 -0.9px 0 #000,0 0.9px 0 #000,-0.63px -0.63px 0 #000,0.63px -0.63px 0 #000,-0.63px 0.63px 0 #000,0.63px 0.63px 0 #000,1.2px 1.2px 0 #000,1.6px 1.6px 0 #000}
-html.nui .hud .t-nw #nwrate.rboost{text-shadow:none}
-html.nui #app>.ncard .lines.ntick .nti{-webkit-text-stroke:0;paint-order:normal;text-shadow:-0.9px 0 0 #000,0.9px 0 0 #000,0 -0.9px 0 #000,0 0.9px 0 #000,-0.63px -0.63px 0 #000,0.63px -0.63px 0 #000,-0.63px 0.63px 0 #000,0.63px 0.63px 0 #000,1.2px 1.2px 0 #000,1.6px 1.6px 0 #000}
-
+html.nui .hud .t-nw #nwrate,html.nui .hud .t-nw .nwv{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
+html.nui .hud .t-nw #nwrate.rboost{-webkit-text-stroke:0!important;text-shadow:none!important}
+html.nui #app>.ncard .lines.ntick .nti{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
 html.nui .hud .t:not(.t-nw):not(.t-boss){justify-content:flex-start!important;padding-top:3.2px!important}
 html.nui .hud .t:not(.t-nw):not(.t-boss):not(.t-chest)>b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;min-height:0}
 /* Empire tab icons */
