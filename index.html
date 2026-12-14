@@ -1278,6 +1278,20 @@ html.nui .hud .t-nw{top:calc(100% + 12.3px)}
 /* the cash stack: one note on another (Figma "CASH"), no floating or blurred notes */
 html.nui #column .bill.nb,html.nui #column .bill.nb:nth-last-child(n){filter:none!important;opacity:1!important}
 html.nui #column .bill.nb img,html.nui .fall.nb img{width:61.7px!important;margin:0!important}
+/* ReTheme 2b: a taller top bar spanning the Collect bar's width, a bigger net worth, a slightly smaller name */
+html.nui .hud,html.nui .hud.hasgold{top:15.4px;width:min(361.8px,calc(100% - 32px));padding:0!important;gap:3px!important}
+html.nui .hud .t:not(.t-nw){height:46px;border-width:1.03px!important;border-radius:2.75px!important;box-shadow:1.94px 1.94px 0 #000!important;padding-top:6.4px!important}
+html.nui .hud .t.t-gold:not(.t-nw){box-shadow:1.94px 1.94px 0 #000,inset 0 -2.19px 0 rgba(0,0,0,.35)!important}
+html.nui .hud .t-boss{flex:0 0 39.6px!important;height:45.9px;border-width:1.22px!important;border-radius:4.75px!important;box-shadow:2.04px 2.04px 0 #000!important}
+html.nui .hud .t:not(.t-nw) small{font-size:8.92px!important}
+html.nui .hud .t-cash small{font-size:8.97px!important}
+html.nui .hud .t-thr small{font-size:9.6px!important}
+html.nui .hud .t:not(.t-nw):not(.t-chest) b{font-size:calc(20.8px*var(--k,1))!important}
+html.nui .hud .t-cash b{font-size:calc(18.34px*var(--k,1))!important}
+html.nui .hud .t-thr b{font-size:calc(19.63px*var(--k,1))!important}
+html.nui .hud .t-nw{top:calc(100% + 16px)}
+html.nui .hud .t-nw>b.num{font-size:calc(70px*var(--k,1))!important}
+html.nui body #panel.npile .info h2{font-size:17.67px!important}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
@@ -3806,7 +3820,7 @@ function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySel
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
   b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=(()=>{const t=document.querySelector('.hud .t-nw');return t&&t.offsetParent?t.getBoundingClientRect().bottom+8:h2.getBoundingClientRect().bottom+22})(),bot=document.querySelector('.hud .t-nw')?panel.getBoundingClientRect().top-10:cd.getBoundingClientRect().top-16;
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
- const k=Math.min(aw/r.width,ah/r.height,2.2)*.85,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
+ const k=Math.min(aw/r.width,ah/r.height,2.2)*.8,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
  sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;}
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
