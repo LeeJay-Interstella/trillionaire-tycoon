@@ -2994,21 +2994,17 @@ const bimgTop=()=>WIDEQ.matches?-250:-205; // framing for painted art: a higher 
 // size on a shared 1024 canvas (a stand is small, a tier-8 complex fills the frame), so keeping one scale keeps those sizes.
 const BIMG_PLOT=266,BIMG_REF=802; // Arms Exporter's painted width on its canvas (266, up from 218, shows the painted buildings about 22% bigger)
 const bimgK=m=>BIMG_PLOT/BIMG_REF;
-// Gold versions of business pictures, img/<code>-g.webp (one picture for day and night), shown once the business is gilded.
-// Each entry is the gold picture's building box, like BIMG. Only the Craft Brewery for now, to try it out.
-const GIMG={dtb:[107,172,916,959]}; // the same box as the normal picture, so the gold one sits at the same size and place
-const bBox=b=>isGild(b)&&GIMG[b.code]?GIMG[b.code]:BIMG[b.code],bSrc=b=>isGild(b)&&GIMG[b.code]?`img/${b.code}-g.webp`:bimgUrl(b.code);
-const bimgTopOf=b=>{const m=bBox(b);return Math.round(69-(m[3]-m[1])*bimgK(m))};
+const bimgTopOf=b=>{const m=BIMG[b.code];return Math.round(69-(m[3]-m[1])*bimgK(m))};
 // the on-duty briefcase stands on the ground just in front of the building's front-left edge (clear of the base), in stage units, so it scales with every screen.
 // It's one size for every building (the art is painted at relative size), tucked in by the building's own width.
 // Custom art can nudge it with BRIEF_POS: code -> [x, y, width] in stage units.
 const BRIEF_W=70,BRIEF_POS={};
 function briefAt(b){if(b&&BRIEF_POS[b.code])return BRIEF_POS[b.code];const m=b&&BIMG[b.code],w=m?(m[2]-m[0])*bimgK(m):BIMG_PLOT;return[-w*.08,69+25,BRIEF_W]}
-function bizArt(b){const m=bBox(b);if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,k=bimgK(m),S=1024*k;
- return gw(b,`<svg viewBox="0 0 1 1"><image href="${bSrc(b)}" data-bb="${m.join(',')}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`)}
+function bizArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,k=bimgK(m),S=1024*k;
+ return gw(b,`<svg viewBox="0 0 1 1"><image href="${bimgUrl(b.code)}" data-bb="${m.join(',')}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`)}
 // Small pictures (shop cards and popups): the same image file, cropped to the building.
-function picArt(b){const m=bBox(b);if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,p=24;
- return gw(b,`<svg viewBox="${x0-p} ${y0-p} ${x1-x0+2*p} ${y1-y0+2*p}" preserveAspectRatio="xMidYMax meet"><image href="${bSrc(b)}" width="1024" height="1024" loading="lazy" decoding="async"/></svg>`)}
+function picArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,p=24;
+ return gw(b,`<svg viewBox="${x0-p} ${y0-p} ${x1-x0+2*p} ${y1-y0+2*p}" preserveAspectRatio="xMidYMax meet"><image href="${bimgUrl(b.code)}" width="1024" height="1024" loading="lazy" decoding="async"/></svg>`)}
 // Where the building sits on screen, from the painted image's box.
 function bimgRect(img){const r=img.getBoundingClientRect(),[x0,y0,x1,y1]=(img.dataset.bb||'0,0,1024,1024').split(',').map(Number),f=r.width/1024;return{left:r.left+x0*f,top:r.top+y0*f,width:(x1-x0)*f,height:(y1-y0)*f}}
 function onStage(svg,top,k=1){VB=setTop(top*k,69*k);layout();return svg.replace(/^<svg[^>]*>/,`<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice"><g class="hit" transform="scale(${k})"><rect x="-118" y="-290" width="236" height="370" fill="none" pointer-events="all"/>`).replace(/<\/svg>$/,'</g></svg>')}
