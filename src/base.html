@@ -3765,7 +3765,7 @@ function buy(bid){if(s.jail)return jailNag();const b=B[bid];if(own(bid)||!availa
  if(Array.isArray(s.wish))s.wish=s.wish.filter(c=>c!==b.code);pay(b,p);ev('buybiz',{biz:b.name,price:Math.round(p),cur:gemPay(b)?'gems':'cash'});const bt=crewTime(b.time*1000);const dg=false?{n:0,need:24,seam:seamRoll(),f:0}:null;s.owned.push(Object.assign({bid,level:1,stored:0,inv:gemPay(b)?0:p,busy:'build',end:now()+(dg?DIGW:bt),total:bt},dg?{dig:dg}:{}));s.cur=s.owned.length-1;plotSel=null;closeOv();vib(20);save();upd()}
 function upgrade(){if(s.jail)return jailNag();const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);if(x.maxed)return;
  if(!canPay(b,x.up))return pmShort(b,x.up)||toast(gemPay(b)?'Not enough crystals':`You need ${$m(x.up-s.cash)} more`,'bad');
- pay(b,x.up);ev('upgrade',{biz:b.name,lv:o.level+1,price:Math.round(x.up),cur:gemPay(b)?'gems':'cash'});if(!gemPay(b))o.inv+=x.up;{const gn=goldTake(o),cn=gemTake(o);if(gn)toast(`Collected ${gn} gold`,'good');if(cn)toast(`Collected ${cn} crystals`,'good')}bank(o.stored+(o.safe||0));o.stored=0;o.safe=0;o.busy='up';o.total=crewTime(Math.max(1,x.upTime)*1000);o.end=now()+o.total;if(GOLDM[b.code])o.gAt=o.end;closeOv();save();upd()}
+ pay(b,x.up);ev('upgrade',{biz:b.name,lv:o.level+1,price:Math.round(x.up),cur:gemPay(b)?'gems':'cash'});if(!gemPay(b))o.inv+=x.up;{const gn=goldTake(o),cn=gemTake(o);if(gn)toast(`Collected ${gn} gold`,'good');if(cn)toast(`Collected ${cn} crystals`,'good')}bank(o.stored+(o.safe||0));o.stored=0;o.safe=0;o.busy='up';o.total=crewTime(Math.max(1,x.upTime)*1000);o.end=now()+o.total;if(GOLDM[b.code])o.gAt=o.end;sfx('blueprint',.7);closeOv();save();upd()}
 function sell(){const o=cur();if(!o||!sellable(o))return;const v=sellValue(o);s.cash+=v;s.owned.splice(s.cur,1);s.cur=Math.max(0,Math.min(s.cur,s.owned.length-1));{const L=grp(false).concat(grp(true));if(L.length&&!cur())s.cur=L[0]}toast(`Sold ${B[o.bid].name} for ${$m(v)}`);closeOv();save();upd()}
 const isGood=o=>!!o&&!(B[o.bid].rate>0); // good causes earn nothing and lower threat
 // businesses step in tier order (cheapest first within a tier), not the order they were bought
@@ -4532,7 +4532,7 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift','build'];
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift','build','blueprint'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
@@ -4549,8 +4549,8 @@ document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hi
 // iPhone only lets sound start from a tap, so the first tap of each visit starts it (and wakes it after a call or Siri)
 {const kick=()=>{if(musicOn()&&(!mCtx||mCtx.state!=='running'||!mSrc))musicStart()};addEventListener('touchend',kick,{passive:true,capture:true});addEventListener('click',kick,{capture:true})}
 // the select sound on buttons (not on the taps that earn or build, which happen many times a second)
-// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound)
-const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free']);
+// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound, and starting an upgrade plays the blueprint sound)
+const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free','doupgrade']);
 function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
 // construction taps come fast, so at most one hammer sound every 70ms
 let sfxBuildAt=0;const sfxBuild=()=>{const t=performance.now();if(t-sfxBuildAt<70)return;sfxBuildAt=t;sfx('build',.55)};
