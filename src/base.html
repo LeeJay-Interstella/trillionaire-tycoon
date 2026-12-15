@@ -4512,8 +4512,8 @@ function usePerk(v){const t=now();
  if(v.startsWith('mgr:')){const h=+v.slice(4),i=s.perks.mgr.indexOf(h);if(i<0)return;s.perks.mgr.splice(i,1);
   if(mgrOn()){s.mgrUntil+=h*36e5;s.mgrTotal+=h*36e5;if(s.shift){s.shift.hours+=h;s.shift.end=s.mgrUntil}toast(`Shift extended by ${h} hours`,'good')}
   else{if(s.shift)endShift();s.mgrUntil=t+h*36e5;s.mgrTotal=h*36e5;s.shift={start:t,end:s.mgrUntil,hours:h,jails:[],biz:{},salFrom:t};toast(`${mgrName(h)} on duty for ${h} hours`,'good')}}
- else if(v==='boost'){if(!s.perks.boost)return;if(boostOn()&&s.boostX===4)return toast('Your 4× boost is still running. Use this one after it ends','bad');s.perks.boost--;s.boostX=2;s.boostUntil=Math.max(t,s.boostUntil)+BOOST_MIN*6e4;toast('2× income for 30 minutes!','good')}
- else if(v==='boost4'){if(!s.perks.boost4)return;s.perks.boost4--;s.boostX=4;s.boostUntil=Math.max(t,s.boostUntil)+BOOST_MIN*6e4;toast('4× income for 30 minutes!','good')}
+ else if(v==='boost'){if(!s.perks.boost)return;if(boostOn()&&s.boostX===4)return toast('Your 4× boost is still running. Use this one after it ends','bad');s.perks.boost--;s.boostX=2;s.boostUntil=Math.max(t,s.boostUntil)+BOOST_MIN*6e4;sfx('boost',.7);toast('2× income for 30 minutes!','good')}
+ else if(v==='boost4'){if(!s.perks.boost4)return;s.perks.boost4--;s.boostX=4;s.boostUntil=Math.max(t,s.boostUntil)+BOOST_MIN*6e4;sfx('boost',.7);toast('4× income for 30 minutes!','good')}
  else if(v==='tap2'){if(!s.perks.tap2)return;s.perks.tap2--;s.tapUntil=Math.max(t,s.tapUntil||0)+TAP2_MIN*6e4;toast('Double taps for 30 minutes! Taps pay double and speed up building twice as much','good')}
  else if(v==='crew'){if(!s.perks.crew)return;s.perks.crew--;s.crew=(s.crew||0)+CREW_N;toast("Builder's crew hired: your next 3 jobs are twice as fast",'good')}
  else if(v==='manual'){if(!s.perks.manual)return;if(s.mgr.level>=MGR_MAX)return toast('Your manager is already fully trained');s.perks.manual--;if(s.mgr.train)finishTrain();else{s.mgr.level++;toast(`Your manager is now Level ${s.mgr.level}: ${Math.round(commission()*100)}% commission`,'good')}}
@@ -4532,7 +4532,7 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift','build','blueprint'];
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift','build','blueprint','boost'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
@@ -4549,12 +4549,12 @@ document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hi
 // iPhone only lets sound start from a tap, so the first tap of each visit starts it (and wakes it after a call or Siri)
 {const kick=()=>{if(musicOn()&&(!mCtx||mCtx.state!=='running'||!mSrc))musicStart()};addEventListener('touchend',kick,{passive:true,capture:true});addEventListener('click',kick,{capture:true})}
 // the select sound on buttons (not on the taps that earn or build, which happen many times a second)
-// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound, and starting an upgrade plays the blueprint sound)
-const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free','doupgrade']);
+// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound, starting an upgrade plays the blueprint sound, and switching on a boost plays the boost sound)
+const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free','doupgrade','doboost','paidboost']);
 function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
 // construction taps come fast, so at most one hammer sound every 70ms
 let sfxBuildAt=0;const sfxBuild=()=>{const t=performance.now();if(t-sfxBuildAt<70)return;sfxBuildAt=t;sfx('build',.55)};
-addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;sfx('select')},{capture:true});
+addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act)||(el.dataset.act==='perkuse'&&/^boost/.test(el.dataset.v||'')))return;sfx('select')},{capture:true});
 function afterBegin(){if(s.jail){openJail();if(dcIntroDue())nextUp=dcIntro}else if(!s.name)askName();else if(pendingWelcome){welcome(...pendingWelcome);pendingWelcome=null;if(dcIntroDue())nextUp=dcIntro}else if(dcIntroDue())dcIntro();else notifyPrompt()}
 function dcIntro(){const gift=!!s.dcGift;if(gift){s.perks.mgr.push(8);s.dcGift=false}s.dcSeen=true;save();ovKind='dcintro';nextUp=()=>{if(!ovKind)notifyPrompt()};
  ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dc-modal" role="dialog" aria-label="Daily chance is here"><div class="dc-mh"><div class="dc-new">NEW</div><h2>Daily chance is here</h2><p>A free pick, every day</p></div>
@@ -5494,8 +5494,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'boost':{if(boostOn())return toast(`${s.boostX||2}X income active for ${dur((s.boostUntil-now())/1000)}`);
    if(s.boostReady<=now())dialog('Income boost',`<p>Double all income for <span class="hl">3 minutes</span>.</p><p class="s">Free to use. Recharges 15 minutes after you use it.</p>`,`<button class="no" data-act="close">Later</button><button class="yes" data-act="doboost">Boost</button>`);
    else dialog('Income boost',`<p>Your free boost recharges in <span class="hl">${dur((s.boostReady-now())/1000)}</span>.</p><p>Boost now for <span class="hl">${GEM} 5</span>?</p>`,`<button class="no" data-act="close">No</button><button class="yes" data-act="paidboost" ${s.gems<5?'disabled':''}>Yes</button>`);break}
-  case'doboost':s.boostX=2;s.boostUntil=now()+18e4;s.boostReady=now()+9e5;closeOv();toast('2X income for 3 minutes!','good');upd();break;
-  case'paidboost':if(s.gems<5)return;s.gems-=5;gemLog(-5,'3-min boosts');ev('perk',{k:'boost3'});s.boostX=2;s.boostUntil=now()+18e4;closeOv();toast('2X income for 3 minutes!','good');upd();break;
+  case'doboost':s.boostX=2;s.boostUntil=now()+18e4;s.boostReady=now()+9e5;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
+  case'paidboost':if(s.gems<5)return;s.gems-=5;gemLog(-5,'3-min boosts');ev('perk',{k:'boost3'});s.boostX=2;s.boostUntil=now()+18e4;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
   case'chest':{if(s.chestAt>now()){sfx('select');return toast(`The chest unlocks in ${dur((s.chestAt-now())/1000)}`)}sfx('chest',.7);const c=Math.max(500,income()*15);
    dialog('Treasure chest',`<p>Inside you find<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">10 crystals</span></p><p class="s">A new chest arrives every 4 hours.</p>`,`<button class="yes" data-act="claimchest" id="claimBtn">Claim</button>`);break}
   case'claimchest':{if(s.chestAt>now())return closeOv();const c=Math.max(500,income()*15);s.chestAt=now()+4*36e5;claimFx(c,10,'Treasure chest');break}
