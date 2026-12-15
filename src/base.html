@@ -3614,7 +3614,7 @@ function tagInfo(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),r
  dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p>${acts?`<div class="bi-acts">${acts}</div>`:''}<div class="bi-rows">${rows}</div>`,
   `${sellable(o)?'<button class="no sellb" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
 function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
- if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);
+ if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);sfx('coin',.7);
  const tgt=$('cash').getBoundingClientRect(),bills=[...colEl.children].reverse(),last=bills.length-1;
  bills.forEach((bEl,i)=>{const r=bEl.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=curBill();f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);bEl.style.visibility='hidden';
   const dx=tgt.left+tgt.width*.25-r.left,dy=tgt.top-r.top,lift=-60-Math.random()*40,side=(Math.random()-.5)*60;
@@ -4532,7 +4532,7 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash'];
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
@@ -4549,8 +4549,8 @@ document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hi
 // iPhone only lets sound start from a tap, so the first tap of each visit starts it (and wakes it after a call or Siri)
 {const kick=()=>{if(musicOn()&&(!mCtx||mCtx.state!=='running'||!mSrc))musicStart()};addEventListener('touchend',kick,{passive:true,capture:true});addEventListener('click',kick,{capture:true})}
 // the select sound on buttons (not on the taps that earn or build, which happen many times a second)
-// (Collect all plays the cash sound instead, once it has collected something)
-const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect']);
+// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something)
+const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect']);
 function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
 addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;sfx('select')},{capture:true});
 function afterBegin(){if(s.jail){openJail();if(dcIntroDue())nextUp=dcIntro}else if(!s.name)askName();else if(pendingWelcome){welcome(...pendingWelcome);pendingWelcome=null;if(dcIntroDue())nextUp=dcIntro}else if(dcIntroDue())dcIntro();else notifyPrompt()}
