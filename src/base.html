@@ -4532,7 +4532,7 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest'];
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
@@ -4549,8 +4549,8 @@ document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hi
 // iPhone only lets sound start from a tap, so the first tap of each visit starts it (and wakes it after a call or Siri)
 {const kick=()=>{if(musicOn()&&(!mCtx||mCtx.state!=='running'||!mSrc))musicStart()};addEventListener('touchend',kick,{passive:true,capture:true});addEventListener('click',kick,{capture:true})}
 // the select sound on buttons (not on the taps that earn or build, which happen many times a second)
-// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest plays the chest sound)
-const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest']);
+// (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound)
+const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free']);
 function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
 addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;sfx('select')},{capture:true});
 function afterBegin(){if(s.jail){openJail();if(dcIntroDue())nextUp=dcIntro}else if(!s.name)askName();else if(pendingWelcome){welcome(...pendingWelcome);pendingWelcome=null;if(dcIntroDue())nextUp=dcIntro}else if(dcIntroDue())dcIntro();else notifyPrompt()}
@@ -5486,7 +5486,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'mgrtap':{const m=s.mgr.train;if(!mgrOn())return;if(!m){mgrMenu();break}const cut=Math.max(1300,m.total*.005);m.left-=cut;s.taps++;vib(5);floaty(e.clientX||innerWidth/2,e.clientY||innerHeight/2,'-'+(cut/1000).toFixed(1)+'s','#1F3A5F');if(m.left<=0)finishTrain();upd();break}
   case'perkuse':usePerk(el.dataset.v);break;
   case'claim':{const id=el.dataset.v,A=ACH.find(x=>x[0]===id);if(s.ach[id]!==1)return;s.ach[id]=2;s.gems+=A[4];gemLog(A[4],'Awards');toast(`+${A[4]} crystals`,'good');$('sb').innerHTML=mailBody();upd();break}
-  case'free':{if(s.freeAt>now())return toast(`Next free gift in ${dur((s.freeAt-now())/1000)}`);const c=Math.max(50,income()*2);
+  case'free':{if(s.freeAt>now()){sfx('select');return toast(`Next free gift in ${dur((s.freeAt-now())/1000)}`)}sfx('gift',.7);const c=Math.max(50,income()*2);
    dialog('Free gift!',`<p>Your gift is<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">2 crystals</span></p><p class="s">Come back in 10 minutes for another one.</p>`,`<button class="yes" data-act="claimfree" id="claimBtn">Claim</button>`);break}
   case'claimfree':{if(s.freeAt>now())return closeOv();const c=Math.max(50,income()*2);s.freeAt=now()+6e5;claimFx(c,2,'Free gifts');break}
   case'boost':{if(boostOn())return toast(`${s.boostX||2}X income active for ${dur((s.boostUntil-now())/1000)}`);
