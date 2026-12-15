@@ -3747,7 +3747,7 @@ const DIGW=3e10;
 function seamRoll(){const r=Math.random(),q=Math.random();return r<.45?1+Math.floor(q*2):r<.8?3+Math.floor(q*4):r<.95?8+Math.floor(q*7):24+Math.floor(q*14)}
 function dirtFx(x,y){for(let k=0;k<5;k++){const d=document.createElement('i');d.className='dirtp';d.style.left=x+'px';d.style.top=y+'px';d.style.setProperty('--dx',(Math.random()-.5)*80+'px');d.style.setProperty('--dy',(-20-Math.random()*50)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),520)}}
 function digShow(o){const d=o.dig,k=Math.min(1,d.n/d.need);artEl.innerHTML=onStage(digArt(B[o.bid].w,k),-110,1.35);const l=$('digpct');if(l)l.textContent=Math.round(k*100)+'%';const f=$('digf');if(f)f.textContent=d.f+' crystal'+(d.f===1?'':'s')+' found';const bar=$('digbar');if(bar)bar.style.width=Math.round(k*100)+'%'}
-function digTap(ev,o){const d=o.dig,b=B[o.bid],x=ev.clientX||innerWidth/2,y=ev.clientY||innerHeight/2;d.n++;s.taps++;vib(6);dirtFx(x,y);
+function digTap(ev,o){const d=o.dig,b=B[o.bid],x=ev.clientX||innerWidth/2,y=ev.clientY||innerHeight/2;d.n++;s.taps++;vib(6);sfxBuild();dirtFx(x,y);
  const left=d.seam-d.f,tl=d.need-d.n+1;let k=0;
  if(d.n>=d.need)k=left;else if(left>0&&Math.random()<Math.min(.9,left/tl*1.4))k=left>12&&Math.random()<.3?3:1;
  if(k>0){d.f+=k;s.gems+=k;gemLog(k,'dig');floaty(x,y,'+'+k+' crystal'+(k>1?'s':''),'#2BA8E0')}
@@ -3756,7 +3756,7 @@ function digTap(ev,o){const d=o.dig,b=B[o.bid],x=ev.clientX||innerWidth/2,y=ev.c
   setTimeout(()=>dialog('Foundations dug',`<p>${t}You dug up <b class="num">${GEM} ${f} crystal${f===1?'':'s'}</b> on the ${esc(b.name)} site.</p><p class="s">The ground is clear now. Building carries on as normal, and taps speed it up.</p>`,`<button class="yes" data-act="close">Nice!</button>`),300);return}
  if(d.n%4===0)save();digShow(o)}
 function tapSite(ev){if(s.jail)return jailNag();const o=cur();if(!o||!o.busy)return;if(o.dig)return digTap(ev,o);const c=tapCut(o)*tapMul();o.end-=c; // Double taps doubles the time each tap takes off
- s.taps++;vib(5);
+ s.taps++;vib(5);sfxBuild();
  artEl.classList.remove('pop');void artEl.offsetWidth;artEl.classList.add('pop');floaty(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2,'-'+(c/1000).toFixed(2)+'s');tick()}
 function buy(bid){if(s.jail)return jailNag();const b=B[bid];if(own(bid)||!available(b))return;const p=buyPrice(b);if(!hasSite(b))return needLand(b);
  if(!canPay(b,p))return pmShort(b,p)||toast(gemPay(b)?`You need ${money(p-s.gems)} more crystals`:`You need ${$m(p-s.cash)} more`,'bad');
@@ -4532,7 +4532,7 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift'];
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash','coin','chest','gift','build'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
@@ -4552,6 +4552,8 @@ document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hi
 // (Collect all plays the cash sound and a single collect the coin sound instead, once they have collected something; an unlocked chest or gift plays its own sound)
 const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect','collect','chest','free']);
 function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
+// construction taps come fast, so at most one hammer sound every 70ms
+let sfxBuildAt=0;const sfxBuild=()=>{const t=performance.now();if(t-sfxBuildAt<70)return;sfxBuildAt=t;sfx('build',.55)};
 addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;sfx('select')},{capture:true});
 function afterBegin(){if(s.jail){openJail();if(dcIntroDue())nextUp=dcIntro}else if(!s.name)askName();else if(pendingWelcome){welcome(...pendingWelcome);pendingWelcome=null;if(dcIntroDue())nextUp=dcIntro}else if(dcIntroDue())dcIntro();else notifyPrompt()}
 function dcIntro(){const gift=!!s.dcGift;if(gift){s.perks.mgr.push(8);s.dcGift=false}s.dcSeen=true;save();ovKind='dcintro';nextUp=()=>{if(!ovKind)notifyPrompt()};
