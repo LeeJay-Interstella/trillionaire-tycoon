@@ -3829,13 +3829,13 @@ function hasWatch(){try{const mo=new MutationObserver(hasSync),A=document.getEle
 setTimeout(hasWatch,0);
 function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySelector('image[data-bb]'),h2=panel.querySelector('h2'),cd=document.querySelector('#app>.ncard');
  if(!sv)return;sv.style.scale='';sv.style.translate='';if(!img||!h2||!cd||!panel.classList.contains('npile'))return;
- sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect(img),
+ sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect0(img),
   // the picture may be mid-slide (switching business) or mid-squash: measure where it sits without that, from #art's layout position
   a=artEl.getBoundingClientRect(),lay=(()=>{let L=0,T=0,e=artEl;while(e&&e!==stage&&e!==document.body){L+=e.offsetLeft;T+=e.offsetTop;e=e.offsetParent}return e===stage?[st.left+L-a.left,st.top+T-a.top]:[0,0]})(),
   b={left:b0.left+lay[0],top:b0.top+lay[1],width:b0.width,height:b0.height},r={left:r0.left+lay[0],top:r0.top+lay[1],width:r0.width,height:r0.height},top=(()=>{const t=document.querySelector('.hud .t-nw');return t&&t.offsetParent?t.getBoundingClientRect().bottom+8:h2.getBoundingClientRect().bottom+22})(),bot=document.querySelector('.hud .t-nw')?panel.getBoundingClientRect().top-10:cd.getBoundingClientRect().top-16;
  const aw=Math.min(st.width-104,300),ah=bot-top;if(ah<60||!r.width){sv.style.scale='';sv.style.translate='';return}
  const k=Math.min(aw/r.width,ah/r.height,2.2)*.8,/* a little breathing room around the building */ox=b.left+b.width*.5,oy=b.top+b.height*.62,cx=r.left+r.width/2,cy=r.top+r.height/2,tx=st.left+st.width/2,ty=top+ah/2;
- sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;}
+ sv.style.scale=k.toFixed(3);sv.style.translate=`${(tx-(ox+k*(cx-ox))).toFixed(1)}px ${(ty-(oy+k*(cy-oy))).toFixed(1)}px`;img.__r=null;} // the tap effects re-measure the building once it has its new size
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
