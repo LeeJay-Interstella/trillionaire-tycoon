@@ -3146,8 +3146,10 @@ function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.chi
 function gmMsg(m,c){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
  if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||''};
  if(!gmNow)return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
-function gmShow(it){const{m,c}=it,k=(TST_IC.find(([r])=>r.test(m))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
- const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=c==='bad'?null:GM_GO.find(([r])=>r.test(m));
+// pick the picture and title from the message's own words, not from a business name in it ("Gold Vault Bank is now level 19" is a level-up, not crystals)
+let BNAMES=null;const gmWords=m=>{if(!BNAMES)BNAMES=B.map(b=>b.name).filter(Boolean).sort((a,b)=>b.length-a.length);let t=m;for(const n of BNAMES)if(t.includes(n))t=t.split(n).join('§');return t};
+function gmShow(it){const{m,c}=it,mw=gmWords(m),k=(TST_IC.find(([r])=>r.test(mw))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
+ const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=c==='bad'?null:GM_GO.find(([r])=>r.test(mw));
  const d=document.createElement('div');d.className='gmsg '+(c||'neu');d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
  d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${go[1]}">${go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
  d.querySelector('h3').textContent=h1;d.querySelector('p').textContent=h2;gmNow={m,el:d};
