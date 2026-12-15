@@ -229,7 +229,9 @@ html.nui #panel>.ctop{margin-top:-8px}
 html.nui #panel .cflip{right:-4px}
 html.nui.flipped #panel>.cback,html.nui #panel.flipped>.cback{top:28px;bottom:28px}
 html.nui #panel.pk.flipped>.cback{left:58px;right:58px}
-html.nui #panel,html.nui.dark #panel{background:transparent;touch-action:pan-y} /* the sky shows behind the card, with no cream band */
+html.nui #panel,html.nui.dark #panel{background:transparent;touch-action:pan-y}
+/* the game screen never scrolls as a page: without this iPhone lets the whole screen be dragged up and down (and bounce). Lists, drawers and sheets that scroll are scroll boxes of their own, so they still scroll as normal */
+html.nui body{touch-action:none}html.nui #stage,html.nui #panel,html.nui #panel.npile{touch-action:none!important}html.nui,html.nui body{overscroll-behavior:none} /* the sky shows behind the card, with no cream band */
 html.nui #stage.good #city::after{opacity:0} /* good causes use the same sky as businesses */
 html.nui #stage #globeTool .n{position:absolute;left:50%;right:auto;top:auto;bottom:-15px;transform:translateX(-50%);min-width:22px;height:20px;padding:0 7px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;background:#14191A;color:#fff;font-weight:900;font-size:11.5px;line-height:16px;text-align:center;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}html.nui #stage #globeTool .n[hidden]{display:none}
 /* right-hand column beside the business: Upgrade, Gild, Daily chance, Shady deals (only the ones that apply show) */
