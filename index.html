@@ -605,11 +605,11 @@ html.nui #panel.npile .cinf{order:9;width:30px;height:30px;border-radius:50%;bor
 html.nui #panel.npile .cinf:active{transform:translateY(3px);box-shadow:none}
 @media (max-height:740px){html.nui #panel.npile{padding:0 92px!important}html.nui body #panel.npile .info h2{margin-bottom:5px}html.nui #panel.npile>.ctop{margin-bottom:5px}html.nui #panel.npile .lvs small,html.nui #panel.npile .lvs b{font-size:13px}}
 /* a smaller building, sitting a little lower, so the name and details have room */
-html.nui #app:has(#panel.npile) #art>svg{scale:calc(var(--asc,1) * .72);translate:0 calc(-40px * var(--asc,1))}
-@media (max-height:740px){html.nui #app:has(#panel.npile) #art>svg{scale:calc(var(--asc,1) * .58);translate:0 calc(-40px * var(--asc,1))}}
+html.nui #app.pnpile #art>svg{scale:calc(var(--asc,1) * .72);translate:0 calc(-40px * var(--asc,1))}
+@media (max-height:740px){html.nui #app.pnpile #art>svg{scale:calc(var(--asc,1) * .58);translate:0 calc(-40px * var(--asc,1))}}
 /* good causes have a shorter details card, so the building gets the extra room: bigger and centred in the space */
-html.nui #app:has(#panel.npile):has(#gwm) #art>svg{scale:calc(var(--asc,1) * .86);translate:0 calc(14px * var(--asc,1))}
-@media (max-height:740px){html.nui #app:has(#panel.npile):has(#gwm) #art>svg{scale:calc(var(--asc,1) * .8);translate:0 calc(18px * var(--asc,1))}html.nui #app:has(#panel.npile):has(#gwm:not(.full)) #art>svg{translate:0 calc(-4px * var(--asc,1))}}
+html.nui #app.pnpile.hgwm #art>svg{scale:calc(var(--asc,1) * .86);translate:0 calc(14px * var(--asc,1))}
+@media (max-height:740px){html.nui #app.pnpile.hgwm #art>svg{scale:calc(var(--asc,1) * .8);translate:0 calc(18px * var(--asc,1))}html.nui #app.pnpile.hgwmo #art>svg{translate:0 calc(-4px * var(--asc,1))}}
 /* info pop-up: the business picture on top and its numbers in rows */
 html.nui .dim .dlg.gmc.gmc .gm-ic img.big{width:112px;height:112px;object-fit:contain}
 html.nui .dim .dlg.gmc.gmc .bi-rows{display:flex;flex-direction:column;gap:6px;margin:4px 2px 14px;align-self:stretch;width:calc(100% - 4px)}
@@ -643,15 +643,15 @@ html.nui #app>.ncard .collect .amtw{display:flex;flex-direction:column;align-ite
 html.nui #app>.ncard .collect #csafe{font-weight:800;font-size:10px;opacity:.85;white-space:nowrap}
 html.nui.dark #app>.ncard{background:#1E2526;border-color:#3A4546;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 /* docked: the details card and the bottom bar are one full-width block. The scene above (stack, icons, building) ends where the block starts */
-html.nui #app:has(>.ncard) .bnav{background:#FBF8F1}
-html.nui.dark #app:has(>.ncard) .bnav{background:#1E2526}
-html.nui #app:has(>.ncard) #stage{margin-bottom:var(--cardh,0px)}
+html.nui #app.hcard .bnav{background:#FBF8F1}
+html.nui.dark #app.hcard .bnav{background:#1E2526}
+html.nui #app.hcard #stage{margin-bottom:var(--cardh,0px)}
 html.nui #app>.ncard,html.nui #app>.ncard:has(.lines.ntick){left:0;right:0;width:auto;min-width:0;max-width:none;transform:none;bottom:var(--navh,60px);border:0;border-top:4px solid #fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 14px rgba(43,36,34,.16);padding:10px max(16px,env(safe-area-inset-left,0px)) 8px}
 html.nui.dark #app>.ncard,html.nui.dark #app>.ncard:has(.lines.ntick){border-top-color:#3A4546;box-shadow:0 -4px 14px rgba(0,0,0,.4)}
 html.nui #app>.ncard>.ntrest,html.nui #app>.ncard>button{width:100%;max-width:340px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 html.nui #app>.ncard .lines.ntick{margin-left:-16px;margin-right:-16px}
 html.nui #app>.ncard .lines:not(.ntick){max-width:340px;margin-left:auto;margin-right:auto}
-html.nui #app:has(#panel.npile) .pllbl{display:none!important}
+html.nui #app.pnpile .pllbl{display:none!important}
 html.nui #app>.ncard .lines>span:nth-child(3n+1),html.nui #app>.ncard .lines>span:nth-child(3n+2){color:#5E564C}
 html.nui #app>.ncard .lines>span:nth-child(3n){white-space:nowrap}
 html.nui #app>.ncard .lines .g:nth-child(3n){color:#22801A}html.nui #app>.ncard .lines .k:nth-child(3n){color:#2B2422}html.nui #app>.ncard .lines .r:nth-child(3n){color:#C7372E}html.nui #app>.ncard .lines .gl:nth-child(3n){color:#B07A10}html.nui #app>.ncard .lines .cl:nth-child(3n){color:#1C6E8C}
@@ -684,9 +684,9 @@ html.nui #panel.nbusy .uc p #digf{font-family:Bungee,var(--font)}
 @media (max-height:740px){html.nui #panel.nbusy{top:calc(var(--stt,150px) + 8px);padding:0 92px!important}}
 /* the name and the badges above it, 5% smaller */
 html.nui #panel.npile,html.nui #panel.nbusy{transform:scale(.95);transform-origin:50% 0}
-html.nui #app:has(#panel.nbusy) #stage .callout{top:150px}
-html.nui #app:has(#panel.nbusy) #art>svg{scale:calc(var(--asc,1) * .82);translate:0 calc(6px * var(--asc,1))}
-@media (max-height:740px){html.nui #app:has(#panel.nbusy) #stage .callout{top:112px;scale:.85;transform-origin:50% 0}html.nui #app:has(#panel.nbusy) #art>svg{scale:calc(var(--asc,1) * .6);translate:0 calc(-6px * var(--asc,1))}}
+html.nui #app.pnbusy #stage .callout{top:150px}
+html.nui #app.pnbusy #art>svg{scale:calc(var(--asc,1) * .82);translate:0 calc(6px * var(--asc,1))}
+@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:112px;scale:.85;transform-origin:50% 0}html.nui #app.pnbusy #art>svg{scale:calc(var(--asc,1) * .6);translate:0 calc(-6px * var(--asc,1))}}
 html.nui #app>.ncard.nbc{display:flex;flex-direction:column;align-items:stretch;gap:2px}
 html.nui #app>.ncard.nbc .ucthr{margin:0!important;font-size:14px!important;text-align:center}
 html.nui #app>.ncard.nbc .ucthr2{margin:0 0 9px!important;font-size:12.5px!important;line-height:1.35;color:#6E675D!important;text-align:center;max-width:190px;align-self:center}
@@ -969,8 +969,8 @@ html.nui #stage .lside .mapbtn b.lb{width:min-content;max-width:86px;font-size:1
 /* Lucky goes at the top of the column, so the other buttons keep their places when it shows */
 html.nui #stage .rside .nluck{order:7}
 /* below the nav (the home-bar strip on iPhones) is the nav's colour, not the pink page behind */
-html.nui:has(#app>.ncard),html.nui:has(#app>.ncard) body,html.nui #app:has(>.ncard){background:#FBF8F1}
-html.nui.dark:has(#app>.ncard),html.nui.dark:has(#app>.ncard) body,html.nui.dark #app:has(>.ncard){background:#1E2526}
+html.nui.hcard,html.nui.hcard body,html.nui #app.hcard{background:#FBF8F1}
+html.nui.dark.hcard,html.nui.dark.hcard body,html.nui.dark #app.hcard{background:#1E2526}
 /* Gold vault as a drawer like Empire and Store: rounded outlined cards, a gold Collect bar like the gilded one, pill chips */
 @keyframes vcolg{50%{box-shadow:0 4px 0 #14191A,0 0 12px 3px rgba(255,205,70,.5)}}
 /* the Gold vault opening: full-screen steel mint doors with the T medallion on a spinning cog; they part to show the mint */
@@ -1122,7 +1122,7 @@ html.nui.dark .gv-row .gr-t em{color:#A9B3B0}
 html.nui #art{will-change:transform}
 #tfxG,#tfxR{contain:strict}
 /* ===== ReTheme (Figma "Tap Tycoon ReTheme"): black top bar, big net worth, floating cash, name under the building, green Collect bar ===== */
-html.nui:has(#app>.ncard){background:linear-gradient(#000 0 calc(env(safe-area-inset-top,0px) + 40px),#FBF8F1 0)}
+html.nui.hcard{background:linear-gradient(#000 0 calc(env(safe-area-inset-top,0px) + 40px),#FBF8F1 0)}
 html.nui .hud,html.nui .hud.hasgold{display:flex!important;align-items:stretch;gap:3.25px;background:#000;padding:3.25px 4.9px!important;position:relative;z-index:8;overflow:visible}
 html.nui .hud .t{font-family:Bungee,var(--font);font-weight:400}
 html.nui .hud .t:not(.t-nw){flex:1 1 0;min-width:0;height:41.65px;box-sizing:border-box;margin:0;border:1.09px solid #000;border-radius:2.93px;box-shadow:2.07px 2.07px 0 #000;padding:1px 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0!important;text-align:center;transform:none;overflow:hidden}
@@ -1232,8 +1232,8 @@ html.nui #app>.ncard .lines.ntick{margin-top:5.7px!important}
 html.nui #panel.npile .cinf{width:22px!important;height:22px!important;display:grid!important;place-items:center;padding:0!important;background:#fff!important;border:1.38px solid #000!important;color:#000!important;font:italic 900 14px/1 Georgia,serif!important;overflow:visible}
 html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{top:-4px;right:-4px;width:9px;height:9px;border-width:1.38px}
 
-html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 122px)}
-@media (max-height:740px){html.nui #app:has(#panel.nbusy) #stage .callout{top:calc(var(--nwb,120px) + 96px)}}
+html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 122px)}
+@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 96px)}}
 
 /* small Bungee text: drawn exactly like the labels in the right-hand column (a 3px stroke behind the letters, then two 1px steps of shadow), which renders cleanly on iPhone */
 html.nui .hud .t:not(.t-nw) small{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
@@ -1840,7 +1840,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .round.ib{background:#2F8DC0}#panel .pib{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:22px;z-index:6}#panel:has(.pib) .info{padding-right:56px}.round.ib svg{fill:#fff}.round.ib.can{animation:iglow 1.2s infinite}
 @keyframes iglow{50%{box-shadow:0 3px 0 #0002,0 0 0 6px #4AAFE366}}
 :is(#tmenu,#tmenuX){position:fixed;inset:0;z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}:is(#tmenu,#tmenuX) .tmt{pointer-events:auto;cursor:pointer}
-:is(#tmenu,#tmenuX).gone>*{display:none!important}body:has(#ovl>.dim) :is(#tmenu,#tmenuX)>*{display:none!important}
+:is(#tmenu,#tmenuX).gone>*{display:none!important}body.hdim :is(#tmenu,#tmenuX)>*{display:none!important}
 :is(#tmenu,#tmenuX) .tmglow{position:fixed;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,120,.95),rgba(255,200,60,.7) 40%,rgba(255,190,40,.25) 70%,rgba(255,190,40,0) 100%);animation:tmglow .35s ease-out both,tmpulse 2.4s .35s ease-in-out infinite}
 @keyframes tmglow{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}@keyframes tmpulse{50%{opacity:.7}}
 :is(#tmenu,#tmenuX) .tmart{position:fixed;pointer-events:none;animation:tmfoc .3s ease-out both}:is(#tmenu,#tmenuX) .tmart svg{width:100%;height:100%;display:block}
@@ -3092,7 +3092,9 @@ function lotArt(){let s=box(-60,-60,-7,120,120,7,'#C5DFA3')+box(-56,-56,0,112,11
  s+=box(-4,-4,2,4,4,60,'#8D6E63');const q=[[-30,0,40],[26,0,40],[26,0,62],[-30,0,62]];s+=`<polygon points="${pts(q)}" fill="#fff" stroke="#2C7526" stroke-width="3"/>`;
  const[cx,cy]=P(-2,0,51);s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="900" font-size="16" fill="#2C7526">$</text>`;
  return`<svg viewBox="-118 -110 236 190" preserveAspectRatio="xMidYMax meet">${s}</svg>`}
-let PILE=30,SP=6,BW=62,BH=37,GPILE=30,GSP=6;const JIT=[0,0,0,0];
+let PILE=30,SP=6,BW=62,BH=37,GPILE=30,GSP=6;
+// the cash column's box, read once and kept until the stage or the column changes size (reading it on every tick and tap forced the phone to re-work the whole page's styles each time)
+let colG=null;const colBox=()=>{if(!colG&&typeof colEl!=='undefined'&&colEl){colG={top:colEl.offsetTop,h:colEl.clientHeight,left:colEl.offsetLeft,w:colEl.offsetWidth};if(!colBox.ro&&window.ResizeObserver){colBox.ro=new ResizeObserver(()=>{colG=null});colBox.ro.observe(colEl);if(typeof stage!=='undefined'&&stage)colBox.ro.observe(stage)}}return colG||{top:0,h:200,left:0,w:BW}};const JIT=[0,0,0,0];
 const BILL=`<svg viewBox="0 0 64 38"><polygon points="2,17 34,1 62,15 30,31" fill="#2F8F3A"/><polygon points="2,17 30,31 30,35 2,21" fill="#1E6B28"/><polygon points="30,31 62,15 62,19 30,35" fill="#175A21"/><polyline points="2,19 30,33 62,17" fill="none" stroke="#E8F5E0" stroke-width=".8" opacity=".55"/><polygon points="2,17 34,1 62,15 30,31" fill="#43B14F"/><polygon points="8,17 34,4.2 56,15 30,27.8" fill="none" stroke="#9BE08F" stroke-width="1.2"/><ellipse cx="32" cy="16" rx="9.5" ry="5.2" fill="#B9EBAF" transform="rotate(-2 32 16)"/><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Arial" font-weight="900" font-size="9" fill="#2E7D32" transform="translate(32 16) scale(1.35 .75)">$</text><circle cx="14" cy="17" r="1.6" fill="#9BE08F"/><circle cx="50" cy="15" r="1.6" fill="#9BE08F"/></svg>`;
 const BILLG=BILL.replace(/#2F8F3A/g,'#C98A1E').replace(/#1E6B28/g,'#9A6410').replace(/#175A21/g,'#82520C').replace(/#E8F5E0/g,'#FFF3C8').replace(/#43B14F/g,'#F0B83A').replace(/#9BE08F/g,'#FFE58A').replace(/#B9EBAF/g,'#FFEFB0').replace(/#2E7D32/g,'#8A5A0E')
 const curBill=()=>{const o=cur();return o&&isGild(B[o.bid])?BILLG:BILL}; // the notes in the stack are gold for a gilded business
@@ -3177,7 +3179,9 @@ function bizArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1
 function picArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,p=24;
  return gw(b,`<svg viewBox="${x0-p} ${y0-p} ${x1-x0+2*p} ${y1-y0+2*p}" preserveAspectRatio="xMidYMax meet"><image href="${bimgUrl(b.code)}" width="1024" height="1024" loading="lazy" decoding="async"/></svg>`)}
 // Where the building sits on screen, from the painted image's box.
-function bimgRect(img){const r=img.getBoundingClientRect(),[x0,y0,x1,y1]=(img.dataset.bb||'0,0,1024,1024').split(',').map(Number),f=r.width/1024;return{left:r.left+x0*f,top:r.top+y0*f,width:(x1-x0)*f,height:(y1-y0)*f}}
+function bimgRect(img){if(img.__g===fitK.gen&&img.__r)return img.__r;img.__g=fitK.gen;return img.__r=bimgRect0(img)}
+// (measured once per picture and screen size: the building doesn't move between taps)
+function bimgRect0(img){const r=img.getBoundingClientRect(),[x0,y0,x1,y1]=(img.dataset.bb||'0,0,1024,1024').split(',').map(Number),f=r.width/1024;return{left:r.left+x0*f,top:r.top+y0*f,width:(x1-x0)*f,height:(y1-y0)*f}}
 function onStage(svg,top,k=1){VB=setTop(top*k,69*k);layout();return svg.replace(/^<svg[^>]*>/,`<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice"><g class="hit" transform="scale(${k})"><rect x="-118" y="-290" width="236" height="370" fill="none" pointer-events="all"/>`).replace(/<\/svg>$/,'</g></svg>')}
 const CONE=`<svg viewBox="0 0 46 46"><polygon points="23,3 33,36 13,36" fill="#F5B946"/><polygon points="17,22 29,22 31,28 15,28" fill="#fff"/><rect x="5" y="36" width="36" height="6" fill="#E89A2B"/></svg>`;
 
@@ -3811,8 +3815,18 @@ function nwMeasure(){if(!NUI)return null;const t=document.querySelector('.hud .t
 function nuiSP(){if(!NUI||typeof stage==='undefined'||!stage)return;const hh=stage.clientHeight;if(!hh)return;const m=nwMeasure(),o=SP;SP=5;PILE=Math.max(8,Math.min(120,Math.floor((hh-14-32-((m&&m.mgt)||130)-74)/SP)+1));/* the notes stack straight up, one on another, to just under the Manager */const g=GPILE;GPILE=Math.max(12,Math.min(120,Math.floor((hh-14-((m&&m.mgt)||130)-BH-40)/GSP)+1));if(Math.abs(SP-o)>.5||g!==GPILE||PILE!==nuiSP.p){nuiSP.p=PILE;stackN=-1}}
 if(NUI)setTimeout(()=>{try{const ro=new ResizeObserver(()=>nuiSP());ro.observe(stage);const t=document.querySelector('.hud .t-nw');if(t){ro.observe(t);t.querySelectorAll('#nwrate,.nwv').forEach(e=>ro.observe(e))}}catch(_){}},0);
 // shrink a line of Bungee to fit its box (only re-measured when its length or the box changes)
-function fitK(el,w){if(!el)return;const k=el.textContent.length+'|'+Math.round(w)+'|'+(document.fonts?document.fonts.status:''); /* re-measured once Bungee has loaded, so the first measure with a fallback font doesn't stick */if(el.dataset.fk===k)return;el.dataset.fk=k;el.style.setProperty('--k',1);const sw=el.scrollWidth;if(sw>w&&sw>0)el.style.setProperty('--k',Math.max(.4,w/sw).toFixed(3))}
-function nuiHudFit(){const H=document.querySelector('.hud');if(!H)return;H.querySelectorAll('.t:not(.t-nw):not(.t-chest)>b').forEach(b=>fitK(b,b.parentElement.clientWidth-6));const n=H.querySelector('.t-nw>b.num');if(n){const w=H.clientWidth-16,k=n.dataset.fk;fitK(n,w);if(n.dataset.fk!==k)requestAnimationFrame(()=>{nwMeasure()})}}
+function fitK(el,w){if(!el)return;if(typeof w==='function'){const k0=el.textContent.length+'|'+fitK.gen+'|'+(document.fonts?document.fonts.status:'');if(el.dataset.fk0===k0)return;el.dataset.fk0=k0;w=w();if(!(w>0)){el.dataset.fk0='';return}}const k=el.textContent.length+'|'+Math.round(w)+'|'+(document.fonts?document.fonts.status:''); /* re-measured once Bungee has loaded, so the first measure with a fallback font doesn't stick */if(el.dataset.fk===k)return;el.dataset.fk=k;el.style.setProperty('--k',1);const sw=el.scrollWidth;if(sw>w&&sw>0)el.style.setProperty('--k',Math.max(.4,w/sw).toFixed(3))}
+fitK.gen=0;window.addEventListener('resize',()=>{fitK.gen++});
+function nuiHudFit(){const H=document.querySelector('.hud');if(!H)return;H.querySelectorAll('.t:not(.t-nw):not(.t-chest)>b').forEach(b=>fitK(b,()=>b.parentElement.clientWidth-6));const n=H.querySelector('.t-nw>b.num');if(n){const k=n.dataset.fk;fitK(n,()=>H.clientWidth-16);if(n.dataset.fk!==k)requestAnimationFrame(()=>{nwMeasure()})}}
+
+// classes that stand in for CSS :has() checks on the whole page (those made the phone re-check every style on each change, which lagged taps)
+function hasSync(){const A=document.getElementById('app');if(!A)return;const t=(e,c,on)=>{if(e&&e.classList.contains(c)!==on)e.classList.toggle(c,on)};
+ const card=!!A.querySelector(':scope>.ncard'),P=document.getElementById('panel'),g=document.getElementById('gwm'),ov=document.getElementById('ovl');
+ t(A,'hcard',card);t(document.documentElement,'hcard',card);t(A,'pnpile',!!(P&&P.classList.contains('npile')));t(A,'pnbusy',!!(P&&P.classList.contains('nbusy')));
+ t(A,'hgwm',!!g);t(A,'hgwmo',!!(g&&!g.classList.contains('full')));t(document.body,'hdim',!!(ov&&ov.querySelector(':scope>.dim')))}
+function hasWatch(){try{const mo=new MutationObserver(hasSync),A=document.getElementById('app'),P=document.getElementById('panel'),ov=document.getElementById('ovl'),L=document.getElementById('stage');
+ if(A)mo.observe(A,{childList:true});if(P)mo.observe(P,{attributes:true,attributeFilter:['class']});if(ov)mo.observe(ov,{childList:true});if(L)mo.observe(L,{childList:true,subtree:true});hasSync()}catch(_){}}
+setTimeout(hasWatch,0);
 function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySelector('image[data-bb]'),h2=panel.querySelector('h2'),cd=document.querySelector('#app>.ncard');
  if(!sv)return;sv.style.scale='';sv.style.translate='';if(!img||!h2||!cd||!panel.classList.contains('npile'))return;
  sv.style.scale='1';sv.style.translate='0px 0px';const st=stage.getBoundingClientRect(),b0=sv.getBoundingClientRect(),r0=bimgRect(img),
@@ -3871,15 +3885,15 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
  if(o.busy){if(o.dig)return;const l=(o.end-now())/1000,t=$('ctimer');if(t)t.textContent=dur(l);const f=$('fcost');if(f){const c=skipCost(o),no=s.gems<c;f.textContent=c;const fb=f.closest('.finish');if(fb&&fb.classList.contains('off')!==no){fb.classList.toggle('off',no);const sm=$('fsm');if(sm)sm.textContent=no?(NUI?'NEED CRYSTALS':'NOT ENOUGH CRYSTALS'):'FINISH NOW'}}
   const p=1-(o.end-now())/o.total;const want=Math.floor(p*6);if(artEl.dataset.p!=want){artEl.dataset.p=want;artEl.innerHTML=onStage(siteArt(want/6),-110,1.35)}return}
  const x=st(o);if(!(x.rate>0)){$('fullflag').hidden=true;const gm0=$('getmore');if(gm0)gm0.hidden=true;$('tube').hidden=true;if(NUI&&isGood(o))gwStack(o);else if(stackN!==0){colEl.innerHTML='';stackN=0}const ub=$('upBtn');if(ub){ub.classList.toggle('can',canPay(B[o.bid],x.up));if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed}updTrain();return}
- const sf=o.safe||0;$('camt').textContent=money(o.stored+sf);if(NUI){const ca=$('camt'),cl=ca.closest('.collect');if(cl&&cl.clientWidth)fitK(ca,cl.clientWidth-112)}{const c=$('csafe');c.hidden=!(sf>=1);if(sf>=1)c.textContent='incl. '+$m(sf)+' from the safe';const cl=c.closest('.collect');if(cl)cl.classList.toggle('pend',!!s.pm);c.classList.toggle('plbl',!!s.pm);if(s.pm){c.hidden=false;c.textContent=sf>=1?'Pending · incl. safe':'Pending'}}
+ const sf=o.safe||0;$('camt').textContent=money(o.stored+sf);if(NUI){const ca=$('camt'),cl=ca.closest('.collect');if(cl)fitK(ca,()=>cl.clientWidth-112)}{const c=$('csafe');c.hidden=!(sf>=1);if(sf>=1)c.textContent='incl. '+$m(sf)+' from the safe';const cl=c.closest('.collect');if(cl)cl.classList.toggle('pend',!!s.pm);c.classList.toggle('plbl',!!s.pm);if(s.pm){c.hidden=false;c.textContent=sf>=1?'Pending · incl. safe':'Pending'}}
  updTrain();{const f=$('mgrfig');f.hidden=!mgrOn();f.classList.toggle('tr',!!s.mgr.train);const tc=$('tcall');if(tc){tc.hidden=!s.mgr.train;if(s.mgr.train)$('tcallT').textContent=dur(s.mgr.train.left/1000)}if(NUI){const l=f.querySelector('b.lb');if(l)l.textContent=s.mgr.train?'Training':'Manager'}if(mgrOn()&&!NUI){const o=cur(),[X,Y,W]=briefAt(o&&B[o.bid]),w=Math.round(W*VIEW.sc);f.style.width=w+'px';f.style.setProperty('--bch',Math.round(w*223/240)+'px');f.style.left=Math.round(VIEW.ox+X*VIEW.sc-w/2)+'px';f.style.bottom='';{const h=Math.round(w*223/240),ub=$('panel'),st=f.offsetParent;let top=Math.round(VIEW.oy+Y*VIEW.sc-h);if(ub&&st){const lim=ub.getBoundingClientRect().top-st.getBoundingClientRect().top-10-h;if(lim>0)top=Math.min(top,lim)}f.style.top=top+'px'}}}{const v=$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'');$('lrate').textContent=v;const d=document.querySelector('[data-dup=lrate]');if(d)d.textContent=v}
  const full=o.stored>=x.hold-1e-9;$('cbtn').classList.toggle('full',full);$('fullflag').hidden=!full||sf>=1;{const sb=$('safeb');sb.hidden=!(sf>=1);if(sf>=1)sb.textContent='+'+$m(sf)+' in the safe'}
  {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed;const ib=$('infoBtn'),gb=$('gildBtn');if(ib)ib.classList.toggle('can',(!x.maxed&&s.cash>=x.up)||!!(gb&&gb.classList.contains('can')))}
  const gm=$('getmore');if(gm){gm.hidden=s.seenShop||!(s.owned.length<4&&B.some(b=>!own(b.id)&&available(b)&&canPay(b,buyPrice(b))));if(!gm.hidden)aimGetMore()}
  const n=full?PILE:Math.max(o.stored>=1?1:0,Math.floor(o.stored/x.hold*PILE)); // any cash at all shows at least one note, so falling bills always land on something
- const ff=$('fullflag'),ftop=(colEl.offsetTop+colEl.clientHeight-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
+ const ff=$('fullflag'),cg=colBox(),ftop=(cg.top+cg.h-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(NUI)plPlace(o,n,sf);
- if(n!==stackN){const h=colEl.clientHeight||200;
+ if(n!==stackN){const h=colBox().h||200;
   const bn=curBill(),billAt=i=>NUI?`<div class="bill nb" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px"><img src="img/ui/billst.webp" alt="" draggable="false"></div>`:`<div class="bill" style="bottom:${i*SP}px;left:${JIT[i%JIT.length]}px">${bn}</div>`;
   if(n<stackN||stackN<0){colEl.innerHTML='';for(let i=0;i<n;i++)colEl.insertAdjacentHTML('beforeend',billAt(i))}
   else for(let i=stackN;i<n;i++){colEl.insertAdjacentHTML('beforeend',billAt(i));
@@ -3887,8 +3901,8 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
   stackN=n}}
 function rain(){const o=cur();if(!o||o.busy||document.hidden)return;const x=st(o);if(!(x.rate>0)||isGood(o))return; // good causes earn goodwill, not cash, so no money falls on them
  if(o.stored>=x.hold-1e-9&&!(NUI&&mgrOn()))return; // with a manager on duty a full business keeps earning into the safe, so the money keeps falling
- const h=colEl.clientHeight||200,target=h-(Math.max(0,stackN)*SP)-BH-18+(NUI?colEl.offsetTop:0),dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
- const d=document.createElement('div');d.className='fall'+(NUI?' nb'+(isGild(B[o.bid])?' gld':''):'');d.innerHTML=NUI?'<img src="img/ui/billst.webp" alt="">':curBill();d.style.top=(NUI?0:colEl.offsetTop)+'px';d.style.zIndex=3;layer.appendChild(d);
+ const cg=colBox(),h=cg.h||200,target=h-(Math.max(0,stackN)*SP)-BH-18+(NUI?cg.top:0),dir=Math.random()<.5?-1:1,sw=BW*.28*dir;
+ const d=document.createElement('div');d.className='fall'+(NUI?' nb'+(isGild(B[o.bid])?' gld':''):'');d.innerHTML=NUI?'<img src="img/ui/billst.webp" alt="">':curBill();d.style.top=(NUI?0:colBox().top)+'px';d.style.zIndex=3;layer.appendChild(d);
  const k=[];for(let i=0;i<=8;i++){const t=i/8,y=-BH*1.5+(target+BH*1.5)*t*t*(1.2-.2*t),sway=Math.sin(t*Math.PI*2.2)*sw*(1-t),rot=Math.sin(t*Math.PI*2.2+.6)*28*dir*(1-t*.8),fl=.55+.45*Math.abs(Math.cos(t*Math.PI*1.6));
   k.push({transform:`translate(${sway.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg) scaleY(${fl.toFixed(2)})`,opacity:t<.1?t*10:t>.92?(1-t)*12:1})}
  const a=d.animate?.(k,{duration:1250,easing:'linear'});if(a)a.onfinish=()=>d.remove();else d.remove()}
@@ -3937,11 +3951,11 @@ function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[
 /* ================= actions ================= */
 function jailNag(){toast("You can't buy or upgrade while on community service. Done in "+jdur((s.jail.until-now())/1000)+'.','bad')}
 // new layout: tap the cash pile to collect. The label sits under the pile; a hand shows for the first few collects
-function plPlace(o,n,sf){const t=$('pltap'),l=$('pllbl');if(!t||!l)return;const bot=colEl.offsetTop+colEl.clientHeight,top=bot-n*SP-BH,a=o.stored+sf,cx=colEl.offsetLeft+colEl.offsetWidth/2;
+function plPlace(o,n,sf){const t=$('pltap'),l=$('pllbl');if(!t||!l)return;const cg=colBox(),bot=cg.top+cg.h,top=bot-n*SP-BH,a=o.stored+sf,cx=cg.left+cg.w/2;
  t.style.top=(Math.min(top,bot-120)-14)+'px';t.style.height=(bot-Math.min(top,bot-120)+14)+'px';l.style.top=(bot+8)+'px';
  const am=$('plamt'),sb=$('plsub'),sx=$('plsf'),has=a>=1;am.hidden=!has;if(has)am.textContent=$m(a);sb.textContent=has?'Tap to collect':'Filling up…';sb.classList.toggle('idle',!has);
  const pend=!!s.pm;sx.hidden=!(pend||(has&&sf>=1));if(!sx.hidden)sx.textContent=pend?(sf>=1?'Pending · incl. safe':'Pending'):'incl. '+$m(sf)+' from the safe';
- l.style.left=Math.max(l.offsetWidth/2+6,cx)+'px';const h=$('plhand');if(h){const on=has&&(s.collects||0)<3;h.hidden=!on;if(on){h.style.left=(cx+6)+'px';h.style.top=(bot-118)+'px'}}}
+ {const k=l.textContent+'|'+cx;if(l.dataset.k!==k){l.dataset.k=k;l.style.left=Math.max(l.offsetWidth/2+6,cx)+'px'}}const h=$('plhand');if(h){const on=has&&(s.collects||0)<3;h.hidden=!on;if(on){h.style.left=(cx+6)+'px';h.style.top=(bot-118)+'px'}}}
 let collectFrom=null;
 function plBurst(){const t=$('pltap');if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=t.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+30,cr=$('cash').getBoundingClientRect(),tx=cr.left+cr.width*.3,ty=cr.top+cr.height/2;
  colEl.classList.add('pr');setTimeout(()=>colEl.classList.remove('pr'),130);
@@ -3988,10 +4002,10 @@ const tfxReduce=matchMedia('(prefers-reduced-motion: reduce)');
 function tfxAnim(el,fr,ms,ez='cubic-bezier(.2,.9,.3,1)'){try{return el.animate(fr,{duration:ms,easing:ez})}catch(e){return null}}
 function tfxDrop(el,an,ms){if(an)an.onfinish=()=>el.remove();else setTimeout(()=>el.remove(),ms)}
 // a tap effect layer that is made once and re-used (its style is only re-applied when it changes), so its gradient is painted once
-function tfxKeep(id,css){let e=document.getElementById(id);if(!e||!tfxB.contains(e)){e&&e.remove();e=document.createElement('div');e.id=id;tfxB.appendChild(e)}if(e.dataset.css!==css){e.style.cssText=css;e.dataset.css=css}e.getAnimations().forEach(a=>a.cancel());return e}
+function tfxKeep(id,css){let e=document.getElementById(id);if(!e||!tfxB.contains(e)){e&&e.remove();e=document.createElement('div');e.id=id;tfxB.appendChild(e)}if(e.dataset.css!==css){e.style.cssText=css;e.dataset.css=css}if(!e.__an){e.__an=[];const an=e.animate.bind(e);e.animate=(...x)=>{const a=an(...x);e.__an.push(a);return a}}e.__an.forEach(a=>a.cancel());e.__an.length=0;return e}
 function tapFX(px,py,txt){
  if(!tfxB){artEl.insertAdjacentHTML('beforebegin','<div id="tfxB" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden"></div>');artEl.insertAdjacentHTML('afterend','<div id="tfxF" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible"></div>');tfxB=$('tfxB');tfxF=$('tfxF')}
- const S=TFX,sr=stage.getBoundingClientRect(),img=artEl.querySelector('image'),hg=artEl.querySelector('.hit');if(!hg&&!img)return;
+ const S=TFX,sr=(tapFX.g===fitK.gen&&tapFX.sr)||(tapFX.g=fitK.gen,tapFX.sr=stage.getBoundingClientRect()),img=artEl.querySelector('image'),hg=artEl.querySelector('.hit');if(!hg&&!img)return;
  let r;if(img)r=bimgRect(img);else{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;[...hg.children].forEach((c,i)=>{if(i===0&&c.tagName==='rect')return;const q=c.getBoundingClientRect();if(!q.width)return;x0=Math.min(x0,q.left);y0=Math.min(y0,q.top);x1=Math.max(x1,q.right);y1=Math.max(y1,q.bottom)});r=x1>x0?{left:x0,top:y0,width:x1-x0,height:y1-y0}:hg.getBoundingClientRect()}
  const cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height*(img?.5:.55),by=r.top-sr.top+r.height*(img?.96:.9);
  const k=Math.max(.45,Math.min(1.8,r.width/266)); // scale effects to the building's size on screen
@@ -4066,7 +4080,7 @@ function gwFly(){const top=colEl.lastElementChild,tg=$('thrT');if(!top||!tg||mat
  const dx=q.left+q.width/2-(r.left+r.width/2),dy=q.top+q.height/2-(r.top+r.height/2);
  const an=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.3+(Math.random()-.5)*40}px,${dy*.3-50}px) rotate(${Math.random()*30-15}deg) scale(1.1)`,offset:.4},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
  an.onfinish=()=>{f.remove();tg.animate([{transform:'scale(1)',filter:'brightness(1)'},{transform:'scale(1.1)',filter:'brightness(1.3)'},{transform:'scale(1)',filter:'brightness(1)'}],{duration:320})}}
-function gwMeterUi(o,tap){const m=$('gwm');if(!m||!o)return;const full=gwFull(o);m.classList.toggle('full',full);m.classList.toggle('wait',!full&&gwEn(o)<1);$('gwmt').textContent=gwHead(o);$('gwmn').textContent=gwSub(o);
+function gwMeterUi(o,tap){const m=$('gwm');if(!m||!o)return;const full=gwFull(o);m.classList.toggle('full',full);m.classList.toggle('wait',!full&&gwEn(o)<1);$('gwmt').textContent=gwHead(o);$('gwmn').textContent=gwSub(o);hasSync();
 }
 function gwUi(tap){gwMeterUi(cur(),tap);const l=$('lgw'),n=$('lgwn'),o=cur();if(l&&o){const v=gwAtO(o);l.textContent=v>0?'−'+gwPct(v)+'%':'0%';const d=document.querySelector('[data-dup=lgw]');if(d)d.textContent=l.textContent}if(n&&o)n.textContent=gwLeft(o);const f=$('lgwf');if(f&&o){f.style.width=(gwEn(o)/GW_DAY*100)+'%';if(gwFull(o)){stageSig='';renderStage()}}}
 function gwTap(ev){const t=performance.now();if(t-tapLast<TAP_GAP)return;tapLast=t;const px=ev&&ev.clientX||innerWidth/2,py=ev&&ev.clientY||innerHeight/2,o=cur(),m=gwMax(o),v=gwAtO(o),add=gwBase(o)*GW_TAP,n=gwEn(o);
