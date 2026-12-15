@@ -2747,8 +2747,8 @@ function citySVG(w=0){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;ret
  return`<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice">${s}<rect x="-700" y="-700" width="1400" height="1400" fill="${T.veil}" opacity="${T.vo}"/></svg>`}
 const TOPS=[-118,-100,-160,-225,-268,-160,-210,-205];
 const VW=600,VH=500;let VY=-300,VWc=VW,VHc=VH;const WIDEQ=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4)');let wideNow=WIDEQ.matches;
-// New layout (frameless icons, bottom bar, name above the business). Only on the visual preview, or with ?nui=1, and never in the wide desktop layout.
-const NUI=!WIDEQ.matches&&(/git-visual/.test(location.hostname)||/[?&]nui=1/.test(location.search));if(NUI)try{document.querySelector('meta[name=theme-color]').content='#000000'}catch(_){}if(NUI)document.documentElement.classList.add('nui');
+// New layout (frameless icons, bottom bar, name above the business). On for everyone except the wide desktop layout; add ?nui=0 to see the old layout.
+const NUI=!WIDEQ.matches&&!/[?&]nui=0/.test(location.search);if(NUI)try{document.querySelector('meta[name=theme-color]').content='#000000'}catch(_){}if(NUI)document.documentElement.classList.add('nui');
 const UIC=k=>`<img class="ic" src="img/ui/${k}.webp" alt="" draggable="false">`;
 // new layout: simple vector glyphs in one style (white fill, bold black outline, hard black shadow) for the bottom bar and the drawer tabs
 const GBAND=d=>`<path d="${d}" style="fill:none!important;stroke:#000!important;stroke-width:5px!important"/><path d="${d}" style="fill:none!important;stroke:#fff!important;stroke-width:2px!important"/>`;
