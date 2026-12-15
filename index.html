@@ -1292,6 +1292,8 @@ html.nui .hud .t-thr b{font-size:calc(19.63px*var(--k,1))!important}
 html.nui .hud .t-nw{top:calc(100% + 16px)}
 html.nui .hud .t-nw>b.num{font-size:calc(70px*var(--k,1))!important}
 html.nui body #panel.npile .info h2{font-size:17.67px!important}
+/* the business name: its thick outline and shadow spill past the letters, and Safari wasn't repainting that spill when the name changed, leaving bits of the old name beside the new one; padding keeps the spill inside the box and its own layer repaints it whole */
+html.nui #panel .info h2{padding:3px 8px 5px!important;transform:translateZ(0)}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
 </style><style>/* ===== mentor: Mr Tycoon ===== */
