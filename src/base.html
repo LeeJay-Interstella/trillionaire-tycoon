@@ -4278,7 +4278,7 @@ const colAllAmt=()=>s.owned.reduce((a,o)=>{const b=B[o.bid];return a+(b&&b.rate>
 const safeAmt=()=>s.owned.reduce((a,o)=>a+(o.safe||0),0),safeLine=()=>{const v=safeAmt();return v>=1?'incl. '+$m(v)+' from the safe':''};
 const colAllBtn=()=>{const a=colAllAmt();return`<div class="call${a>=1?'':' off'}" data-act="bosscollect" role="button"><span class="amt num"><i class="coin"></i><span class="amtw"><b>${$m(a)}</b><small id="sbSafe"${safeLine()?'':' hidden'}>${safeLine()}</small></span></span><span class="go"><i class="coin"></i>COLLECT ALL</span></div>`};
 function bossCollect(){let a=0,ag=0,n=0,gn=0;for(const o of s.owned){const b=B[o.bid];if(!b||!(b.rate>0)||o.busy)continue;gn+=goldTake(o);gemTake(o);const v=(o.stored||0)+(o.safe||0);if(v<1)continue;a+=v;if(isGild(b))ag+=v;n++;o.stored=0;o.safe=0}
- if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);save();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}
+ if(a<1&&!gn)return toast('Nothing to collect yet. Bills are on their way.');bank(a);s.earned+=a;s.collects=(s.collects||0)+n;vib(20);sfx('cash',.7);save();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}
  toast(gn&&a<1?`Collected ${gn} gold`:`Collected ${$m(a)} from ${n} business${n>1?'es':''}${gn?` and ${gn} gold`:''}`,'good');const t=$('cash')&&$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),180)}
  upd();const w=$('cAllW');if(w)w.innerHTML=colAllBtn();const p=$('pfw');if(p)p.innerHTML=pfBody();if(ovKind==='shop'&&shopF==='mine'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.classList.remove('swl','swr');sb.innerHTML=shopBody();sb.scrollTop=y}}}
 function pfBody(){const L=s.owned.filter(o=>B[o.bid]).filter(o=>{const g=!(B[o.bid].rate>0);return bossF==='all'||(bossF==='good')===g})
@@ -4532,25 +4532,27 @@ const MKEY='trillionaire.music',MVOL=.35;
 const musicPref=()=>{try{return localStorage.getItem(MKEY)}catch(e){return null}};
 const musicOn=()=>musicPref()==='1';
 const musicNote=()=>musicOn()?'Music and button sounds. Silent mode on your phone mutes them':'Off: nothing plays or downloads';
-let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,sBuf=null,sLoad=null;
+let mCtx=null,mGain=null,mBuf=null,mSrc=null,mLoad=null,SFX={},SFXL={};const SFX_FILES=['select','cash'];
 function musicStart(){if(!musicOn()||document.hidden)return;
  try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
  if(!mCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{mCtx=new AC()}catch(e){return}mGain=mCtx.createGain();mGain.gain.value=0;mGain.connect(mCtx.destination)}
  if(mCtx.state!=='running')mCtx.resume().catch(()=>{});
  const ctx=mCtx;
- if(!sBuf&&!sLoad)sLoad=fetch('audio/select.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{if(ctx===mCtx)sBuf=b}).catch(()=>{if(ctx===mCtx)sLoad=null});
+ for(const k of SFX_FILES)if(!SFX[k]&&!SFXL[k])SFXL[k]=fetch('audio/'+k+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{if(ctx===mCtx)SFX[k]=b}).catch(()=>{if(ctx===mCtx)delete SFXL[k]});
  const play=()=>{if(ctx!==mCtx||!mBuf||mSrc||!musicOn())return;mSrc=ctx.createBufferSource();mSrc.buffer=mBuf;mSrc.loop=true;mSrc.connect(mGain);mSrc.start();const t=ctx.currentTime;mGain.gain.cancelScheduledValues(t);mGain.gain.setValueAtTime(0,t);mGain.gain.linearRampToValueAtTime(MVOL,t+2)};
  if(mBuf)return play();
  if(!mLoad)mLoad=fetch('audio/music.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{if(ctx===mCtx){mBuf=b;play()}}).catch(()=>{if(ctx===mCtx)mLoad=null})}
-function musicStop(){try{mSrc&&mSrc.stop()}catch(e){}mSrc=null;const c=mCtx;mCtx=mGain=mBuf=mLoad=sBuf=sLoad=null;if(c)c.close().catch(()=>{})}
+function musicStop(){try{mSrc&&mSrc.stop()}catch(e){}mSrc=null;const c=mCtx;mCtx=mGain=mBuf=mLoad=null;SFX={};SFXL={};if(c)c.close().catch(()=>{})}
 function musicSet(on){try{localStorage.setItem(MKEY,on?'1':'0')}catch(e){}if(on)musicStart();else musicStop()}
 function soundAsk(){dialog('Play with sound?','<p>Music and sound effects play while you build your empire. If your phone is on silent, it stays quiet.</p><p class="s">You can change this any time in Settings.</p>','<button class="no" data-act="sndno">No thanks</button><button class="yes" data-act="sndyes">Sound on</button>','sound','sound')}
 document.addEventListener('visibilitychange',()=>{if(!mCtx)return;if(document.hidden)mCtx.suspend().catch(()=>{});else if(musicOn())mCtx.resume().catch(()=>{})});
 // iPhone only lets sound start from a tap, so the first tap of each visit starts it (and wakes it after a call or Siri)
 {const kick=()=>{if(musicOn()&&(!mCtx||mCtx.state!=='running'||!mSrc))musicStart()};addEventListener('touchend',kick,{passive:true,capture:true});addEventListener('click',kick,{capture:true})}
 // the select sound on buttons (not on the taps that earn or build, which happen many times a second)
-const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno']);
-addEventListener('click',e=>{if(!sBuf||!mCtx||mCtx.state!=='running'||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=.6;n.buffer=sBuf;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}},{capture:true});
+// (Collect all plays the cash sound instead, once it has collected something)
+const SFX_SKIP=new Set(['tapearn','site','dimclose','sndyes','sndno','collectall','bosscollect']);
+function sfx(k,v){const b=SFX[k];if(!b||!mCtx||mCtx.state!=='running'||!musicOn())return;try{const n=mCtx.createBufferSource(),g=mCtx.createGain();g.gain.value=v||.6;n.buffer=b;n.connect(g);g.connect(mCtx.destination);n.start()}catch(_){}}
+addEventListener('click',e=>{if(!SFX.select||!musicOn())return;const el=e.target.closest&&e.target.closest('[data-act],[data-mact]');if(!el||el.disabled||SFX_SKIP.has(el.dataset.act))return;sfx('select')},{capture:true});
 function afterBegin(){if(s.jail){openJail();if(dcIntroDue())nextUp=dcIntro}else if(!s.name)askName();else if(pendingWelcome){welcome(...pendingWelcome);pendingWelcome=null;if(dcIntroDue())nextUp=dcIntro}else if(dcIntroDue())dcIntro();else notifyPrompt()}
 function dcIntro(){const gift=!!s.dcGift;if(gift){s.perks.mgr.push(8);s.dcGift=false}s.dcSeen=true;save();ovKind='dcintro';nextUp=()=>{if(!ovKind)notifyPrompt()};
  ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dc-modal" role="dialog" aria-label="Daily chance is here"><div class="dc-mh"><div class="dc-new">NEW</div><h2>Daily chance is here</h2><p>A free pick, every day</p></div>
@@ -4652,7 +4654,7 @@ function shiftBody(i){const d=shiftData(i);if(!d)return`<div class="sr-note">Thi
 function openShift(i,back){shiftIdx=i;shiftAll=false;sheet('Manager shift',shiftBody(i),'shiftrep');const hd=ovl.querySelector('.sheet-h');hd.classList.add('navy');
  if(back){const b=hd.querySelector('[data-act=close]');b.dataset.act='perkstab';b.dataset.v='shifts';b.setAttribute('aria-label','Back to shifts');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'}}
 function collectAll(){let a=0,ag=0,gn=0;for(const o of s.owned){if(o.busy||!(st(o).rate>0))continue;gn+=goldTake(o);gemTake(o);a+=o.stored+(o.safe||0);if(isGild(B[o.bid]))ag+=o.stored+(o.safe||0);o.stored=0;o.safe=0}
- if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);closeOv();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
+ if(a<1&&!gn)return closeOv();bank(a);s.earned+=a;s.collects=(s.collects||0)+1;cashTween=performance.now();stackN=-1;colEl.innerHTML='';vib(20);sfx('cash',.7);closeOv();try{window.moneyBoom&&window.moneyBoom(a>0?ag/a:0)}catch(_){}toast('Collected '+$m(a)+' from all your businesses'+(gn?` and ${gn} gold`:''),'good');save();upd()}
 function shiftsBody(){const t=now(),list=s.shifts||[],wk=list.filter(r=>r.end>t-7*864e5);let h='';
  const live=s.shift?shiftData('live'):null,lx=live?shiftStats(live):null;
  const tot=wk.reduce((a,r)=>a+r.rows.reduce((b,x)=>b+x.extra-(x.cut||0),0)+(r.taps||0),0)+(lx?lx.keep+(live.taps||0):0),bus=wk.reduce((a,r)=>a+r.jails.length,0)+(live?live.jails.length:0);
