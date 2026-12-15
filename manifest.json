@@ -1,13 +1,13 @@
 {
   "name": "Trillionaire Tycoon",
-  "short_name": "Trillionaire",
+  "short_name": "TapTycoon",
   "description": "Build businesses, collect cash and climb the rich list from lemonade stand to trillionaire.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#3E9B37",
-  "theme_color": "#3E9B37",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "icon-192.png",

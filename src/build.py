@@ -2,7 +2,7 @@
 """Build the game page from the readable source in this folder.
 
   python3 src/build.py BUILD            -> index.html + version.json for the live game (main)
-  python3 src/build.py BUILD --visual   -> the same, named "TapTycoon" for the visual-branch preview
+  python3 src/build.py BUILD --visual   -> the same for the visual-branch preview (its own manifest and icon files)
   add --test                            -> also writes test.html (no config.js, with a window.__T test hook) for local testing
   add --no-min                          -> skip minifying (needs Node: run `npm install` in src/ once)
 
@@ -32,7 +32,7 @@ a="\n/* intro */\n// falling money";assert h.count(a)==1
 h=h.replace(a,'\n'+rel+'\n'+rd('raid.js')+a)
 h=re.sub(r'const BUILD=\d+,','const BUILD=%s,'%build,h,count=1)
 if '--visual' in args:  # the preview names itself TapTycoon and uses its own icons, so it can sit next to the live game on a home screen
-    for x,y in [('content="Trillionaire"><link rel="manifest" href="manifest.json">','content="TapTycoon"><link rel="manifest" href="manifest-visual.json">'),
+    for x,y in [('content="TapTycoon"><link rel="manifest" href="manifest.json">','content="TapTycoon"><link rel="manifest" href="manifest-visual.json">'),
                 ("if(m)m.content='Visual';var l=document.querySelector('link[rel=manifest]');if(l)l.href='manifest-visual.json';",
                  "if(m)m.content='TapTycoon';var l=document.querySelector('link[rel=manifest]');if(l)l.href='manifest-visual.json';var ai=document.querySelector('link[rel=apple-touch-icon]');if(ai)ai.href='apple-touch-icon-visual.png';"),
                 ('<link rel="apple-touch-icon" href="apple-touch-icon.png">','<link rel="apple-touch-icon" href="apple-touch-icon-visual.png">')]:
