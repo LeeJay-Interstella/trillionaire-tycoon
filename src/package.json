@@ -1,0 +1,9 @@
+{
+  "name": "trillionaire-tycoon-build",
+  "private": true,
+  "description": "Minifies the built game page (src/min.js)",
+  "dependencies": {
+    "csso": "^5.0.5",
+    "terser": "^5.51.4"
+  }
+}
