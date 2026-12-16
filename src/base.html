@@ -2238,6 +2238,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 .dqr{width:100%;text-align:center;border:2px solid var(--green);background:var(--green);color:#fff;font-weight:800;font-size:14px;padding:9px 8px;border-radius:18px}
 .dquick.one{grid-template-columns:1fr}.dqr.cash{background:var(--gold);border-color:var(--gold);color:#3A2604;font-weight:900;font-size:17px;padding:14px 8px;box-shadow:0 4px 0 #C98F1E;animation:cashpulse 1.4s ease-in-out infinite}@keyframes cashpulse{50%{transform:scale(1.03)}}.dpay{align-self:stretch;margin:6px 4px 2px;background:#0E4D24;border:3px solid #58BD6B;outline:2px solid #0E4D24;outline-offset:3px;color:#F8E8C4;text-align:center;padding:14px 10px;display:flex;flex-direction:column;gap:2px}.dpay small{font-size:11px;font-weight:900;letter-spacing:2px;color:#58BD6B}.dpay b{font-size:38px;font-weight:900;line-height:1.1}.dpay span{font-size:13px;font-weight:800;color:#B5D43B}#dealDot.cash{background:var(--gold);color:#3A2604}.dqr.no{background:transparent;border-color:#4A5557;color:#C9CFCB}
 .dqr[disabled]{opacity:.5}
+.dqr.ins{background:#2F8DC0;border-color:#2F8DC0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;row-gap:1px}.dqr.ins small{flex-basis:100%}.dqr.ins small{font-weight:700;font-size:11px;opacity:.85}.dqr.ins .gemi{width:12px;height:12px;vertical-align:-1px}.dempty .dqr.tip{margin-top:14px;width:auto;padding:9px 18px}
 /* jail: siren lights and the deal at stake */
 #jail:before,#jail:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;z-index:0}
 #jail:before{background:radial-gradient(circle at 0% 0%,#FF2A2Acc,#FF2A2A00 55%),radial-gradient(circle at 100% 100%,#FF2A2A99,#FF2A2A00 50%);animation:sirA 1s steps(1) infinite}
@@ -4372,7 +4373,8 @@ function prizeInfo(p){switch(p.k){
  case'jail':return{n:'Get out of jail free',sm:'Walk free instantly',d:'Use it on the busted screen to walk free instantly.',r:'r'};
  case'manual':return{n:'Training manual',sm:'+1 manager level',d:'Instantly trains your manager one level, lowering their commission by 1%.',r:'r'};
  case'mgr':return{n:mgrName(p.v),sm:p.v+'-hour shift',d:'Your businesses keep earning past full. Extra cash goes in the safe.',r:'r'}}}
-function rollPrize(day,avoid){const w=[['cash',30],['gems',22],['boost',16],['crew',12],['clean',10],['jail',6],['mgr',3+day],['manual',4]].filter(x=>!avoid.includes(x[0]));
+// Clean record is retired (December 2026): upgrading already lowers threat, so it's no longer sold or won; any left in a wallet still work
+function rollPrize(day,avoid){const w=[['cash',30],['gems',22],['boost',16],['crew',12],['jail',6],['mgr',3+day],['manual',4]].filter(x=>!avoid.includes(x[0]));
  let r=Math.random()*w.reduce((a,x)=>a+x[1],0),k=w[0][0];for(const[kk,ww]of w){if((r-=ww)<0){k=kk;break}}
  const v=k==='cash'?Math.max(2000,Math.round(income()*(45+Math.random()*75))):k==='gems'?8+Math.floor(Math.random()*8):k==='mgr'?mgrHours():1;return{k,v}}
 function dcPick(i){if(!dcReady()||(CLOCK_GUARD&&!clockChecked))return openDaily();bonusOwed();const n=dcAlive()+1,pos=(n-1)%7+1,cards=[];
@@ -4409,7 +4411,7 @@ function dnBack(i){return`<button type="button" class="dn-card" data-act="dcpick
 function dailyBodyN(){const anim=dcJust;dcJust=false;const next=`<div class="dn-next"><span>Next card in</span><b id="dcnext" class="num">${nextIn()}</b></div>`;
  if(dcReady()&&CLOCK_GUARD&&!clockChecked)return`<div class="dn-title"><b>Checking the time…</b><span>Your daily card needs the internet to confirm today's date. Connect, then open this again.</span></div>${wbar()}`;
  if(dcReady()){const n=dcToday(),pos=(n-1)%7+1;
-  const pool=[['cash','Cash','c'],['gems','Crystals','c'],['boost','2× boost','c'],['crew','Crew','c'],['clean','Clean record','c'],['jail','Jail-free','r'],['manual','Manual','r'],['mgr','Manager','r']];
+  const pool=[['cash','Cash','c'],['gems','Crystals','c'],['boost','2× boost','c'],['crew','Crew','c'],['jail','Jail-free','r'],['manual','Manual','r'],['mgr','Manager','r']];
   return`${dnStreak()}<div class="dn-title"><b>${pos===7?'Streak day!':'Pick a card'}</b><span>${pos===7?"Every card hides your 8-hour manager, plus a bonus spin":'One card a day. Your streak improves the odds.'}</span></div>
   <div class="dn-cards">${[0,1,2].map(dnBack).join('')}</div><div class="dn-tap">TAP A CARD</div>
   <div class="dn-pool"><span class="lbl">What's in the deck</span><div>${pool.map(([k,n,r])=>`<span class="dn-chip ${r}">${dnIc(k)}${n}</span>`).join('')}</div></div>${wbar()}`}
@@ -4464,7 +4466,7 @@ function dailyBody(){if(NUI)return dailyBodyN();
  <div class="dc-btns">${btns}</div><div class="dc-hint" style="padding-top:4px">Next daily chance in <span id="dcnext" class="num">${nextIn()}</span></div>`}
 function bonusOwed(){const g=s.dc&&s.dc.got,p=g&&g.cards&&g.cards[g.pick];if(p&&p.bonus&&!p.bonus.got)grantBonus(p.bonus)}
 function grantBonus(b){b.got=1;if(b.k==='cash'){s.cash+=b.v;s.earned+=b.v}else if(b.k==='gems'){s.gems+=b.v;gemLog(b.v,'Daily chance')}else s.perks[b.k]=(s.perks[b.k]||0)+1}
-const BONUS_W=[['cash',30],['gems',22],['boost',16],['crew',12],['clean',10],['jail',6],['manual',4]];
+const BONUS_W=[['cash',30],['gems',22],['boost',16],['crew',12],['jail',6],['manual',4]];
 const bonusName=k=>({cash:'Cash',gems:'Crystals',boost:'2× boost',crew:"Builder's crew",clean:'Clean record',jail:'Jail-free',manual:'Manual'})[k];
 function bonusCell(b){return`<div class="b">${PICON[b.k]}<span>${b.k==='cash'?'+'+$m(b.v):b.k==='gems'?'+'+b.v+' crystals':bonusName(b.k)}</span></div>`}
 function bonusText(b){return b.k==='cash'?`+${$m(b.v)} added to your cash`:b.k==='gems'?`+${b.v} crystals added`:b.k==='boost'?'2× boost (30 min) saved to your perk wallet':b.k==='jail'?'Get-out-of-jail-free card saved to your perk wallet':prizeInfo(b).n+' saved to your perk wallet'}
@@ -4512,6 +4514,7 @@ function walletBody(){let a='',w='';const t=now();
  if(s.perks.boost4)w+=`<div class="dc-perk">${PKI('boost')}<div><b>4× boost · 30 min<span class="n">×${s.perks.boost4}</span></b><small>Four times all income for 30 minutes.</small></div><button class="dc-use" data-act="perkuse" data-v="boost4">USE</button></div>`;
  if(s.perks.crew)w+=`<div class="dc-perk">${PKI('crew')}<div><b>Builder's crew<span class="n">×${s.perks.crew}</span></b><small>Your next 3 builds or upgrades finish twice as fast.</small></div><button class="dc-use" data-act="perkuse" data-v="crew">USE</button></div>`;
  if(s.perks.manual)w+=`<div class="dc-perk">${PKI('manual')}<div><b>Training manual<span class="n">×${s.perks.manual}</span></b><small>Instantly trains your manager one level.</small></div><button class="dc-use" data-act="perkuse" data-v="manual">USE</button></div>`;
+ if(s.perks.tip)w+=`<div class="dc-perk">${PKI('tip')}<div><b>Hot tip<span class="n">×${s.perks.tip}</span></b><small>A contact texts you a shady deal straight away.</small></div><button class="dc-use" data-act="perkuse" data-v="tip">USE</button></div>`;
  if(s.perks.clean)w+=`<div class="dc-perk">${PKI('clean')}<div><b>Clean record<span class="n">×${s.perks.clean}</span></b><small>Lowers your threat by 20% for 12 hours.</small></div><button class="dc-use" data-act="perkuse" data-v="clean">USE</button></div>`;
  a=(mgrOn()?mgrCard():'')+a;return(a?`<div class="dc-sec">Active now</div>${a}`:'')+`<div class="dc-sec">In your wallet</div>`+(w||`<div class="dc-perk" style="grid-template-columns:1fr"><div><b>No perks saved</b><small>Pick a card in Daily chance every day to win managers, boosts and more.</small></div></div>`)+
  `<div class="dc-hint">Perks never expire until you use them</div>`+(dcReady()?`<div class="dc-btns" style="padding-top:0"><button class="dc-bb" data-act="daily">Pick today's card</button></div>`:'')}
@@ -4525,6 +4528,7 @@ function usePerk(v){const t=now();
  else if(v==='tap2'){if(!s.perks.tap2)return;s.perks.tap2--;s.tapUntil=Math.max(t,s.tapUntil||0)+TAP2_MIN*6e4;toast('Double taps for 30 minutes! Taps pay double and speed up building twice as much','good')}
  else if(v==='crew'){if(!s.perks.crew)return;s.perks.crew--;s.crew=(s.crew||0)+CREW_N;toast("Builder's crew hired: your next 3 jobs are twice as fast",'good')}
  else if(v==='manual'){if(!s.perks.manual)return;if(s.mgr.level>=MGR_MAX)return toast('Your manager is already fully trained');s.perks.manual--;if(s.mgr.train)finishTrain();else{s.mgr.level++;toast(`Your manager is now Level ${s.mgr.level}: ${Math.round(commission()*100)}% commission`,'good')}}
+ else if(v==='tip'){if(!s.perks.tip)return;if(!dealsOpen())return toast('Shady deals start once you own 3 businesses');if(s.deal)return toast(`${s.deal.who} already has an offer waiting for you`);s.perks.tip--;s.dealNext=now();s.dealTier=pickTier();dealTick();setTimeout(openDeals,80)}
  else if(v==='clean'){if(!s.perks.clean)return;s.perks.clean--;s.cleanUntil=Math.max(t,s.cleanUntil||0)+CLEAN_H*36e5;toast('Clean record: −20% threat for 12 hours','good')}
  ev('perk',{k:v});vib(15);save();closeOv();upd()}
 function updPerkUI(){if(!clockWarned&&!ovKind)clockNote();
@@ -5479,7 +5483,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'mail':case'vault':Vault.open();break;
   case'daily':openDaily();break;
   case'dcpick':if(NUI)dcPickN(el,+el.dataset.v);else dcPick(+el.dataset.v);break;
-  case'deals':openDeals();break;case'dealyes':dealYes();break;case'dealcollect':collectDeals(false);break;case'dealno':dealNo();break;
+  case'deals':openDeals();break;case'dealyes':dealYes();break;case'dealcollect':collectDeals(false);break;case'dealno':dealNo();break;case'dealins':dealInsure();break;case'dealtip':dealTip();break;
   case'dcspin':dcSpin();break;
   case'perks':openPerks();break;
   case'perkstab':perksTab=el.dataset.v;if(ovKind!=='perks')sheet('Your perks',perksBody(),'perks');else{$('sb').innerHTML=perksBody();$('sb').scrollTop=0}break;
@@ -5863,7 +5867,11 @@ function makeDeal(at,tier){const T=DEAL_T[tier],W=DEAL_WHO[tier],cost=Math.max(1
 const DEAL_DNG=[.2,.4,.7];
 // bigger deals draw more attention: every 10x of profit above $1M adds the tier's sz points of threat
 const dealSize=d=>{const T=DEAL_T[d.tier],p=Math.max(1,(d.pay||0)-(d.cost||0));return Math.max(0,Math.log10(p)-6)*(T.sz||0)/100};
-const dealRisk=(d,th)=>{const T=DEAL_T[d.tier];return Math.min(T.cap,T.floor+dealSize(d)+Math.max(0,th)*DEAL_DNG[d.tier]/100)};
+const dealRisk=(d,th)=>{const T=DEAL_T[d.tier];return Math.min(T.cap,T.floor+dealSize(d)+Math.max(0,th)*DEAL_DNG[d.tier]/100)*(d.ins?.5:1)};
+// Deal insurance: crystals to halve one deal's chance of getting caught (Margot, Vinnie, Big Tony). Hot tip: crystals for a new offer right now
+const DEAL_INS=[10,20,40],DEAL_TIP=15;
+function dealInsure(){const d=s.deal;if(!d||d.ins)return;const c=DEAL_INS[d.tier]||20;if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Deal insurance');d.ins=1;vib(15);save();hud();openDeals()}
+function dealTip(){if(s.deal||!dealsOpen())return;if(s.gems<DEAL_TIP)return toast('Not enough crystals','bad');s.gems-=DEAL_TIP;gemLog(-DEAL_TIP,'Hot tips');s.dealNext=now();s.dealTier=pickTier();dealTick();vib(15);save();hud();upd();openDeals()}
 const riskTxt=r=>Math.round(r*100)+'%';
 const dcol=r=>r<.15?'#F5D24A':r<.35?'#F5A23A':'#FF6B57';
 const dealFine=d=>d.fine!=null?d.fine:Math.round(d.pay*DEAL_T[d.tier].fine);
@@ -5895,10 +5903,11 @@ function dealCard(d,th,live){const r=dealRisk(d,th),now_=Math.round(threatRaw()-
  <div><span>You get back</span><b class="num g">${$m(d.pay)}</b></div>
  <div><span>Pays out in</span><b>${d.sec/60} min</b></div>
  <div><span>Adds to your threat</span><b class="num" style="color:${['#9AA49F','#7FD0F2','#F5A63A','#FF6B5A','#FF4D3D'][thrLevel(Math.max(0,now_)+d.add)]}">+${d.add}%</b></div>
+ <div><span>Chance of getting caught</span><b class="num" style="color:${dcol(r)}">${riskTxt(r)}${d.ins?' 🛡️':''}</b></div>
  <div><span>If caught</span><b style="color:#F2A08A">Jail</b></div></div>
  <div class="dnote">🔒 Still in jail when it pays out? It's seized.<br>🚔 ${live?`Adding +${d.add}% to your threat while it runs`:`Your threat: ${pc(now_)} → <b style="color:#FF8A73">${pc(Math.max(0,now_)+d.add)}</b> while it runs. Good causes don't cover deals`}${dealSize(d)>=.01?`<br>📈 Big money draws attention: +${Math.round(dealSize(d)*100)}% threat`:''}</div></div>`}
 function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div class="dm in">${x}</div>`,out=x=>`<div class="dm out">${x}</div>`;
- if(!d){const r=dealRunHTML();return`<div class="dthread">${r}<div class="dempty"><div class="dico">📵</div><b>No offers right now</b><span>Your contacts usually text every hour or two.</span></div></div>`}
+ if(!d){const r=dealRunHTML();return`<div class="dthread">${r}<div class="dempty"><div class="dico">📵</div><b>No offers right now</b><span>Your contacts usually text every hour or two.</span><button class="dqr ins tip" data-act="dealtip"${s.gems<DEAL_TIP?' disabled':''}>📱 <span>Get a hot tip now · ${DEAL_TIP} ${GEM}</span><small>A contact texts you an offer straight away</small></button></div></div>`}
  const yes=c&&c.reply==='in',run=yes?(s.deals||[]).find(x=>x.at===d.at):null;
  const th=yes&&run?ownTh(run,t,dealTh(t)):dealTh(t);
  let h=(d.hi?inc(esc(d.hi)):'')+inc(esc(d.text))+dealCard(d,th,yes&&!!run);
@@ -5906,7 +5915,8 @@ function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div cla
  else if(c&&c.reply==='pass')h+=out(esc(c.me||'Not this time.'))+inc(esc(c.line||'Your loss.'));
  else h+=`<div class="dstat">Offer ends in <b class="num" id="dealExp">${dur((d.exp-t)/1000)}</b></div>`;
  const busy=(s.deals||[]).filter(x=>x.end>t).length>=DEAL_MAX,poor=s.cash<d.cost;
- return`<div class="dthread">${dealRunHTML(run)}${h}</div>`+(c?'':`<div class="dquick"><button class="dqr no" data-act="dealno">Not this time</button><button class="dqr yes" data-act="dealyes"${busy||poor?' disabled':''}>${busy?'3 deals running':poor?'Not enough cash':`I'm in · ${$m(d.cost)}`}</button></div>`)}
+ const ic=DEAL_INS[d.tier]||20,ins=c?'':d.ins?`<div class="dquick one"><button class="dqr ins" disabled>🛡️ Insured: risk halved</button></div>`:`<div class="dquick one"><button class="dqr ins" data-act="dealins"${s.gems<ic?' disabled':''}>🛡️ <span>Insure this deal · ${ic} ${GEM}</span><small>Halves the chance of getting caught</small></button></div>`;
+ return`<div class="dthread">${dealRunHTML(run)}${h}</div>`+ins+(c?'':`<div class="dquick"><button class="dqr no" data-act="dealno">Not this time</button><button class="dqr yes" data-act="dealyes"${busy||poor?' disabled':''}>${busy?'3 deals running':poor?'Not enough cash':`I'm in · ${$m(d.cost)}`}</button></div>`)}
 function paidBody(){const L=s.dealPaid||[],tot=L.reduce((a,d)=>a+d.pay,0),d=L[0],line=d.line||(d.line=(()=>{const w=Math.max(0,DEAL_WHO.findIndex(w=>w[0]===d.who)),b=d.band|0;return b?dPick(DEAL_PAID_SZ[b][w],'p'+b):dPick(DEAL_PAID[w],'p')})());
  let h=`<div class="dm in">${esc(line)}</div>`;
  if(L.length>1)h+=`<div class="drun">${L.map(x=>`<div class="drr"><span class="dav s">${dEm(x.em,x.who)}</span><span class="n">${esc(x.who)}</span><b class="g num">${$m(x.pay)}</b></div>`).join('')}</div>`;
@@ -6069,12 +6079,12 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 // Buying the same item again on the same day costs 25% more each time, up to 3 a day; counts reset at midnight.
 const ST_RATE=1.5,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
-const PK_IMG={boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
-const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]; // new layout: the Store's perk art in the wallet too
+const PK_IMG={tip:'deals',boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
+const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]||'📱'; // new layout: the Store's perk art in the wallet too
 const ST_PERKS=[['boost',40,'2× boost · 30 min','Double all income for 30 minutes, whenever you choose.'],
  ['tap2',0,'Double taps · 30 min','For 30 minutes, taps earn twice as much, and taps on a building that\'s being built or upgraded take off twice as much time.'],
  ['crew',75,"Builder's crew",'Your next 3 builds or upgrades finish twice as fast.'],
- ['clean',300,'Clean record','Lowers your threat by 20% for 12 hours.'],
+ ['tip',0,'Hot tip','A contact texts you a shady deal straight away. Keep it in your wallet for when you want one.'],
  ['jail',360,'Get out of jail free','Walk free instantly when you get busted.'],
  ['manual',180,'Training manual','Trains your manager one level: 1% less commission for good.'],
  ['mgr8',390,'8-hour manager','Your businesses keep earning past full for 8 hours.']];
@@ -6114,7 +6124,7 @@ const stCount=v=>{const b=s.stBuys;return b&&b.day===dayKey(now())?(b.n[v]|0):0}
 const ST_GEM_UP={mgr8:1}; // these crystal items also cost 25% more for each one bought that day (no daily cap)
 const stPrice=(v,min)=>{if(stGem(v))return ST_GEM_UP[v]?Math.ceil(ST_GEM[v]*Math.pow(ST_UP,stCount(v))):ST_GEM[v];const isPack=v[0]==='g'&&v.length===2,b=isPack?stCost(min):Math.max(10000,(ST_EDGE[v]||.85)*perkValue(v));return Math.round(b*(ST_FREE[v]?1:Math.pow(ST_UP,stCount(v))))};
 // The 8-hour manager costs crystals, not cash: flat price, no daily cap, no rise, but you can only hold ST_HOLD at once.
-const ST_GEM={mgr8:100,boost:45}; // boost: a bit cheaper than ten 3-minute main-screen boosts (10 x 5 = 50 crystals)
+const ST_GEM={mgr8:100,boost:45,tip:DEAL_TIP}; // boost: a bit cheaper than ten 3-minute main-screen boosts (10 x 5 = 50 crystals)
 const stGem=v=>ST_GEM[v]!=null,stCan=(v,c)=>stGem(v)?s.gems>=c:s.cash>=c,stTag$=(v,c)=>stGem(v)?`${GEM} ${c.toLocaleString('en-US')}`:`${COIN} ${money(c)}`;
 const ST_HOLD={mgr8:3}; // you can hold at most this many (3 managers = 24 hours of cover); use one to buy another
 const stHeld=v=>v==='mgr8'?s.perks.mgr.length:(s.perks[v]||0),stFull=v=>ST_HOLD[v]!=null&&stHeld(v)>=ST_HOLD[v];
@@ -6139,7 +6149,7 @@ function storeBody(){
   return`<div class="st-pack st-pt" data-act="stinfo" data-v="${k}" role="button" aria-label="${esc(n)}: more info">${have?`<span class="rib own">You have ${have}</span>`:''}<span class="inf">i</span><span class="pki">${UIC(PK_IMG[k]||'boost')}</span><h5>${n}</h5><p class="dsc">${d}</p><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')}</div>
   <p class="st-note">Tap a perk for the full details. Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
  if(storeTab==='perks')return tabs+ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
-  return`<div class="st-perk">${NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
+  return`<div class="st-perk">${NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?ST_MGR:PICON[k==='boost4'?'boost':k]||'📱'}<div><b>${n}</b><small>${d}</small>${have?`<i>You have ${have}</i>`:''}</div><button class="st-buy num${stGem(k)?' gem':''} ${stCan(k,c)&&!stOut(k)?'':'off'}" data-act="stask" data-v="${k}"><span>${stTag$(k,c)}</span>${stLine(k,min)?`<small>${stLine(k,min)}</small>`:''}</button></div>`}).join('')+
   `<p class="st-note">Perks go to your perk wallet, ready to use whenever you like. 2× boosts and managers cost crystals. Each extra manager costs a bit more that day, and you can hold up to 3. Double taps: buy as many as you like. Other perks cost a bit more every time you buy one in a day, up to 3 a day, and prices reset at midnight.</p>`;
  return tabs+`<div class="st-soon">Coming with the app: crystal packs for real money. These prices are a preview and can't be bought yet.</div><div class="st-grid st-real">${ST_REAL.map(([n,p],i)=>`<div class="st-pack">${i===3?'<span class="rib best">BEST VALUE</span>':''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n>=1200?1000:n>=550?250:25)}</div><h4 class="num">${n.toLocaleString('en-US')}<small>crystals</small></h4><button class="st-buy off">${p}<small>In the app</small></button></div>`).join('')}</div>`}
 function openStore(){if(!storeOpen()){sheet('Store',storeLocked(),'store');return addBal()}s.storeSeen=true;stTag();sheet('Store',storeBody(),'store');addBal();if(NUI)storeSwipe($('sb'))}
