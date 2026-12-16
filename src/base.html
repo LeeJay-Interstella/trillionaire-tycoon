@@ -3691,13 +3691,15 @@ function tapFX(px,py,txt){
 }
 
 // Tapping a full business: the same glow and flash in red, plus a sideways shake instead of a bounce.
-const TFX_FULL={glowCol:'#FF5A4A',haloCol:'#FF2A1A',glowSize:330,glowStr:.85,glowMs:500,flash:.35,halo:16,flashMs:320,shake:9,shakeMs:420};
+// (December 2026: stronger, with a red tint over the building itself so a full business is unmistakable)
+const TFX_FULL={glowCol:'#FF3A2A',haloCol:'#FF2A1A',glowSize:420,glowStr:1,glowMs:560,tint:'sepia(1) saturate(10) hue-rotate(-52deg) brightness(.82)',tintMs:380,flash:.35,halo:16,flashMs:320,shake:9,shakeMs:420};
 function tapFullFX(){const S=TFX_FULL,sr=stage.getBoundingClientRect(),img=artEl.querySelector('image'),hg=artEl.querySelector('.hit');if(!hg&&!img)return;
  if(!tfxB){artEl.insertAdjacentHTML('beforebegin','<div id="tfxB" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden"></div>');artEl.insertAdjacentHTML('afterend','<div id="tfxF" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible"></div>');tfxB=$('tfxB');tfxF=$('tfxF')}
  let r;if(img)r=bimgRect(img);else{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;[...hg.children].forEach((c,i)=>{if(i===0&&c.tagName==='rect')return;const q=c.getBoundingClientRect();if(!q.width)return;x0=Math.min(x0,q.left);y0=Math.min(y0,q.top);x1=Math.max(x1,q.right);y1=Math.max(y1,q.bottom)});r=x1>x0?{left:x0,top:y0,width:x1-x0,height:y1-y0}:hg.getBoundingClientRect()}
  const cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height*(img?.5:.55),k=Math.max(.45,Math.min(1.8,r.width/266));
  const g=document.createElement('div'),sz=S.glowSize*k;g.style.cssText=`position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border-radius:50%;background:radial-gradient(circle,${S.glowCol} 0%,${S.glowCol}00 68%)`;tfxB.appendChild(g);
  tfxDrop(g,tfxAnim(g,[{opacity:0,transform:'scale(.05)'},{opacity:S.glowStr,transform:'scale(.85)',offset:.25},{opacity:0,transform:'scale(1)'}],S.glowMs),S.glowMs);
+ tfxAnim(artEl,[{filter:'none'},{filter:S.tint,offset:.18},{filter:S.tint,offset:.45},{filter:'none'}],S.tintMs,'ease-out');
  if(!tfxReduce.matches){const a=S.shake*k;artEl.style.transformOrigin='50% 90%';tfxAnim(artEl,[{transform:'translateX(0)'},{transform:`translateX(${-a}px) rotate(-1deg)`,offset:.12},{transform:`translateX(${a}px) rotate(1deg)`,offset:.3},{transform:`translateX(${-a*.7}px) rotate(-.6deg)`,offset:.48},{transform:`translateX(${a*.45}px) rotate(.4deg)`,offset:.66},{transform:`translateX(${-a*.2}px)`,offset:.84},{transform:'translateX(0)'}],S.shakeMs,'linear')}}
 // Lucky taps: tapping these gem/treasure businesses can turn up a crystal. ~1 in 150 taps, up to 10 a day at EACH of them,
 // so owning more crystal businesses means more crystals. Diamond Canyon is where crystals come fastest: six lucky businesses there, at 1 in 50 taps
