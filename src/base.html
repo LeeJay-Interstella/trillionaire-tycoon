@@ -2850,6 +2850,8 @@ const SDG={9:'Mythic',10:'Cosmic',11:'Infinite'},WDESC={"bb01":"Fresh catch sold
 B.forEach(b=>{const c=b.code;b.w=/^bb\d/.test(c)?1:/^dc\d/.test(c)?2:/^gc\d/.test(c)?3:/^se\d/.test(c)||b.tier>=9?4:0;b.desc=WDESC[c]||''});
 // Diamond Canyon and Black Gold Coast cost 4x their original prices (upgrades follow), so a newly opened tier is a real decision.
 B.forEach(b=>{if(b.w===2||b.w===3)b.price*=4});
+// Downtown's crystal businesses cost a quarter of what they did (December 2026): reachable in days, not months
+B.forEach(b=>{if(b.pt===1&&b.w===0)b.price=Math.max(10,Math.round(b.price/4/5)*5)});
 // Black Gold Coast moved from $10Qa to $250Qa, so everything on it is 25x bigger (prices, earnings and what each holds; payback times stay the same)
 B.forEach(b=>{if(b.w===3){b.price*=25;if(b.rate>0){b.rate*=25;b.hold*=25}}});
 // Stardust Empire is rebuilt on the same ladder as the other islands: each business 1.4x the last, starting at 20x Black Gold Coast's,
@@ -3037,23 +3039,23 @@ const steep=L=>L>=UPS?Math.pow(UPX/UPC,L-UPS+1):1;
 // Gold builds up for up to 8 hours, and Collect picks it up with the cash.
 // Spend gold to gild any business that earns cash: it turns gold and earns 2x forever.
 // Costs rise with each tier: 25 gold for Downtown tier 1 up to about 4,800 for the top of the last world.
-// gold per hour at level 1 (+5% per level). Slowed 4x in build 185 so gilding is a long-term goal
-const GOLDM={bb01:.25,bb05:.375,bb08:.5,bb10:.75,bb11:1,bb19:1.5,bb20:2},GOLD_CAP_H=8;
+// gold per hour at level 1 (+5% per level). Slowed 4x in build 185, then doubled again in December 2026 so the later islands' gilding is within reach
+const GOLDM={bb01:.5,bb05:.75,bb08:1,bb10:1.5,bb11:2,bb19:3,bb20:4},GOLD_CAP_H=8;
 const isGild=b=>!!(b&&(s.gild||{})[b.code]);
-// Diamond Canyon digs crystals instead of gold: the same pattern as Bullion Bay's gold makers, about 1.5 crystals an hour across all seven
+// Diamond Canyon digs crystals instead of gold: the same pattern as Bullion Bay's gold makers, about 4.5 crystals an hour across all seven (tripled in December 2026)
 // at level 1 (+5% a level), and each holds up to 8 hours of them. Collect picks them up with the cash.
-const CRYM={dc01:.06,dc05:.09,dc08:.12,dc10:.18,dc11:.23,dc19:.35,dc20:.47};
+const CRYM={dc01:.18,dc05:.27,dc08:.36,dc10:.54,dc11:.69,dc19:1.05,dc20:1.41};
 const gemRateO=o=>{const b=B[o.bid],m=b&&CRYM[b.code];return m?m*(1+.05*(o.level-1)):0};
 function gemPend(o){const r=gemRateO(o);if(!r||o.busy)return 0;if(!(o.cAt>0)||o.cAt>now())o.cAt=now();return Math.min(r*GOLD_CAP_H,r*Math.max(0,now()-o.cAt)/3600000)}
 function gemTake(o){const p=gemPend(o),n=Math.floor(p);if(n<1)return 0;const r=gemRateO(o);o.cAt=p>=r*GOLD_CAP_H?now():o.cAt+n/r*3600000;s.gems+=n;gemLog(n,'Diamond Canyon');return n}
 const gemCardRate=b=>{const o=own(b.id);return +(o?gemRateO(o):CRYM[b.code]).toFixed(2)};
-// Business perk: owning the Bullion Exchange lets you trade crystals for gold at the Gold Vault, 8 crystals for 1 gold, up to 10 gold a day.
-// Kept deliberately slow so it adds a little to gold, never replaces digging it (the limit can be raised later, e.g. for market days).
-const XCH_CODE='bb10',XCH_RATE=8,XCH_DAY=10;
+// Business perk: owning the Bullion Exchange lets you trade crystals for gold, 1 crystal for 5 gold (about what each is worth by how fast it's earned), up to 100 crystals a day.
+const XCH_CODE='bb10',XCH_GOLD=5,XCH_DAY=100;
+const xchCan=()=>Math.min(xchLeft(),s.gems|0),xchStep=c=>Math.max(1,Math.min(10,c)); // the small button trades 10 crystals (or what's left)
 const xchOn=()=>!!(BY[XCH_CODE]&&own(BY[XCH_CODE].id));
 const xchLeft=()=>{const d=new Date().toDateString();if(!s.xch||s.xch.d!==d)s.xch={d,n:0};return Math.max(0,XCH_DAY-s.xch.n)};
-function xchDo(n){if(!xchOn())return;n=Math.min(n,xchLeft(),Math.floor(s.gems/XCH_RATE));if(n<1)return toast(xchLeft()?`You need ${XCH_RATE} crystals for 1 gold`:`That's today's limit. The exchange reopens tomorrow`);
- s.gems-=n*XCH_RATE;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;s.xch.n+=n;ev('exchange',{gold:n,gems:n*XCH_RATE});vib(20);save();hud();toast(`Traded ${n*XCH_RATE} crystals for ${n} gold`,'good');vaultRefresh();if(ovKind==='store'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=storeBody();sb.scrollTop=y}}}
+function xchDo(n){if(!xchOn())return;n=Math.min(n,xchCan());if(n<1)return toast(xchLeft()?`You need 1 crystal for ${XCH_GOLD} gold`:`That's today's limit. The exchange reopens tomorrow`);
+ const g=n*XCH_GOLD;s.gems-=n;s.gold=(s.gold||0)+g;s.goldTot=(s.goldTot||0)+g;s.xch.n+=n;ev('exchange',{gold:g,gems:n});vib(20);save();hud();toast(`Traded ${n} crystals for ${g} gold`,'good');vaultRefresh();if(ovKind==='store'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=storeBody();sb.scrollTop=y}}}
 const goldRate=o=>{const b=B[o.bid],m=b&&GOLDM[b.code];return m?m*(1+.05*(o.level-1)):0};
 function goldPend(o){const r=goldRate(o);if(!r||o.busy)return 0;if(!(o.gAt>0)||o.gAt>now())o.gAt=now();return Math.min(r*GOLD_CAP_H,r*Math.max(0,now()-o.gAt)/3600000)}
 function goldTake(o){const p=goldPend(o),n=Math.floor(p);if(n<1)return 0;const r=goldRate(o);o.gAt=p>=r*GOLD_CAP_H?now():o.gAt+n/r*3600000;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;return n}
@@ -3169,10 +3171,10 @@ function vaultBody(){if(NUI)return vaultRoom();const t=now(),gold=Math.floor(s.g
  const earners=B.filter(b=>b.rate>0),gilded=earners.filter(isGild).length,pct=gilded/earners.length*100;
  let h=`<div class="vhead">${VAULT_ART}<div><small>In the vault</small><b class="num"><i class="gbar"></i>${gold.toLocaleString('en-US')}</b><span>${rate?`Making ${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div></div>`;
  h+=`<div class="vcol ${ready>=1?'':'off'}" data-act="vaultcollect" role="button"><span class="num"><i class="gbar"></i> ${ready.toLocaleString('en-US')} ready</span><b>COLLECT GOLD</b></div>`;
- {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
-  h+=xchOn()?`<div class="vxch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} gold left today</span></div><p>Trade <b class="num">${XCH_RATE} ${GEM}</b> for <b class="num">1 gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
-   <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>1?can+' gold':'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div></div>`
-   :`<div class="vxch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (${XCH_RATE} ${GEM} = 1 gold, up to ${XCH_DAY} a day).</p></div>`}
+ {const xb=BY[XCH_CODE],left=xchLeft(),can=xchCan(),a=xchStep(can);
+  h+=xchOn()?`<div class="vxch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} ${GEM} left today</span></div><p>Trade <b class="num">1 ${GEM}</b> for <b class="num">${XCH_GOLD} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
+   <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${a}">${a*XCH_GOLD} gold<small>${a} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>a?can*XCH_GOLD+' gold':'Max'}<small>${Math.max(1,can)} ${GEM}</small></button></div></div>`
+   :`<div class="vxch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (1 ${GEM} = ${XCH_GOLD} gold, up to ${XCH_DAY} ${GEM} a day).</p></div>`}
  h+=`<div class="vsec"><b>Golden Empire</b><span class="num">${gilded}/${earners.length} gilded</span></div><div class="vprog"><i style="width:${pct.toFixed(1)}%"></i></div><div class="vworlds">`;
  for(let w=0;w<WN.length;w++){const bs=earners.filter(b=>(b.w|0)===w);if(!bs.length||(w&&!worldOpen(w)&&!bs.some(isGild)))continue;h+=`<span>${esc(WN[w])} <b class="num">${bs.filter(isGild).length}/${bs.length}</b></span>`}
  h+=`</div>`;
@@ -3196,9 +3198,9 @@ function vaultRoom(){const gold=Math.floor(s.gold||0),mk=Object.keys(GOLDM).map(
  let h=`<div class="gv2"><div class="gv-main"><div class="gv-left"><div class="gv-amt"><small>In the vault</small><b class="num">${gold.toLocaleString('en-US')}</b><span>${rate?`${(+rate.toFixed(1))} gold an hour`:'No gold makers yet'}</span></div><div class="gv-stack">${st}</div></div><div class="gv-right">`;
  const all=s.owned.map(o=>B[o.bid]).filter(b=>b&&canGild(b)).sort((a,c)=>(gold<gildCost(a))-(gold<gildCost(c))||gildCost(a)-gildCost(c)||st2(c)-st2(a)) /* the ones you can gild now come first, cheapest first; for the same price, the bigger earner first */,next=vaultAll?all:all.slice(0,8);
  function st2(b){const o=own(b.id);return o?stR(o):b.rate}
- {const xb=BY[XCH_CODE],left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE));
-  h+=`<div class="gv-h"><b>Exchange</b><span class="num">${xchOn()?left+'/'+XCH_DAY+' today':'Locked'}</span></div>`;
-  h+=xchOn()?`<div class="gv-xb"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>1?can:'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div>`:`<button type="button" class="gv-row lock" data-act="pfgo" data-bid="${xb.id}"><span class="gc-pic">${picArt(xb)}</span><span class="gr-t"><b>Bullion Exchange</b><small>Own it to trade ${XCH_RATE} ${GEM} for 1 gold</small></span></button>`}
+ {const xb=BY[XCH_CODE],left=xchLeft(),can=xchCan(),a=xchStep(can);
+  h+=`<div class="gv-h"><b>Exchange</b><span class="num">${xchOn()?left+'/'+XCH_DAY+' '+GEM+' today':'Locked'}</span></div>`;
+  h+=xchOn()?`<div class="gv-xb"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${a}">${a*XCH_GOLD} gold<small>${a} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${can>a?can*XCH_GOLD:'Max'}<small>${Math.max(1,can)} ${GEM}</small></button></div>`:`<button type="button" class="gv-row lock" data-act="pfgo" data-bid="${xb.id}"><span class="gc-pic">${picArt(xb)}</span><span class="gr-t"><b>Bullion Exchange</b><small>Own it to trade 1 ${GEM} for ${XCH_GOLD} gold</small></span></button>`}
  h+=`<div class="gv-h"><b>Gold makers</b></div>`+mk.map(b=>{const o=own(b.id);if(!o)return`<div class="gv-row lock"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>${GOLDM[b.code]} gold an hour</em><small>Not owned · ${$m(b.price)}</small></span></div>`;const p=goldPend(o),r=goldRate(o);return`<button type="button" class="gv-row" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>Level ${o.level} · ${(+r.toFixed(2))} gold an hour</em><small>${o.busy?'Busy':Math.floor(p)+' ready'}</small><span class="gc-bar"><i style="width:${Math.min(100,p/(r*GOLD_CAP_H)*100).toFixed(1)}%"></i></span></span></button>`}).join('');
  h+=`<div class="gv-h"><b>Gild next</b><span>${all.length?all.length+' to go':'All gold'}</span></div>`;
  h+=next.length?next.map(b=>{const c=gildCost(b),ok=gold>=c,o=own(b.id),r=o?stR(o):b.rate;return`<button type="button" class="gv-row${ok?' ok':''}" data-act="pfgo" data-bid="${b.id}"><span class="gc-pic">${picArt(b)}</span><span class="gr-t"><b>${esc(b.name)}</b><em>${b.w?WN[b.w]:'Downtown'} · Tier ${wTierOf(b)}</em><span class="gr-l"><small class="num">+${$m(r)}/min</small><span class="gc-c num">${gb}${c.toLocaleString('en-US')}</span></span></span></button>`}).join('')+(all.length>8?`<button type="button" class="gv-all" data-act="vaultall">${vaultAll?'Show fewer':`Show all ${all.length}`}</button>`:''):`<p class="gv-note">Everything you own is gold.</p>`;
@@ -6063,7 +6065,7 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 // Crystal packs: one crystal costs 4.8 minutes of your normal income (25 crystals = 2 hours), so they're equally steep at every stage.
 // Perks: priced at 80–90% of what they'd realistically earn you right now (see perkValue). Prices are never shown to players in time.
 // Buying the same item again on the same day costs 25% more each time, up to 3 a day; counts reset at midnight.
-const ST_RATE=4.8,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
+const ST_RATE=1.5,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
 const PK_IMG={boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
 const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]; // new layout: the Store's perk art in the wallet too
@@ -6120,10 +6122,10 @@ const stLine=(v,min)=>stFull(v)?'Wallet full':ST_GEM_UP[v]&&stCount(v)?`${stCoun
 const stMins=min=>{min=Math.round(min);return min>=60?(min%60?`${Math.floor(min/60)}h ${min%60}m`:`${min/60}h`):min+'m'};
 const gemStack=n=>(n>=250?PICON.gems:'')+PICON.gems+(n>=80?PICON.gems:'');
 // the Bullion Exchange (crystals for gold) sits in the Store's Crystals tab, under the packs
-function stXch(){const xb=BY[XCH_CODE];if(!xb)return'';const left=xchLeft(),can=Math.min(left,Math.floor(s.gems/XCH_RATE)),gb='<i class="gbar"></i>';
- return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} gold left today</span></div><p>Trade <b class="num">${XCH_RATE} ${GEM}</b> for <b class="num">1 ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
-  <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="1">${gb} 1 gold<small>${XCH_RATE} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${gb} ${can>1?can+' gold':'Max'}<small>${Math.max(1,can)*XCH_RATE} ${GEM}</small></button></div></div>`
-  :`<div class="vxch st-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (${XCH_RATE} ${GEM} = 1 gold, up to ${XCH_DAY} a day).</p></div>`}
+function stXch(){const xb=BY[XCH_CODE];if(!xb)return'';const left=xchLeft(),can=xchCan(),a=xchStep(can),gb='<i class="gbar"></i>';
+ return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} ${GEM} left today</span></div><p>Trade <b class="num">1 ${GEM}</b> for <b class="num">${XCH_GOLD} ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
+  <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${a}">${gb} ${a*XCH_GOLD} gold<small>${a} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${gb} ${can>a?can*XCH_GOLD+' gold':'Max'}<small>${Math.max(1,can)} ${GEM}</small></button></div></div>`
+  :`<div class="vxch st-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (1 ${GEM} = ${XCH_GOLD} gold, up to ${XCH_DAY} ${GEM} a day).</p></div>`}
 function storeBody(){
  const ti=k=>NUI?gly({tcry:'gem',tperk:'gift',tcash:'cash'}[k]):'',tabs=`<div class="sr-tabs"><button data-act="storetab" data-v="gems" class="${storeTab==='gems'?'on':''}">${ti('tcry')}Crystals</button><button data-act="storetab" data-v="perks" class="${storeTab==='perks'?'on':''}">${ti('tperk')}Perks</button><button data-act="storetab" data-v="real" class="${storeTab==='real'?'on':''}">${ti('tcash')}Real money</button></div>`;
  const rate=`<div class="st-rate">${PICON.gems}<div><b>1 crystal = <em class="num">${$m(stCost(ST_RATE))}</em></b><small>Prices grow with your income, so they're just as steep at every stage.</small></div></div>`;
