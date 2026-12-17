@@ -3070,8 +3070,12 @@ const XCH_CODE='bb10',XCH_GOLD=5,XCH_DAY=100;
 const xchCan=()=>Math.min(xchLeft(),s.gems|0),xchStep=c=>Math.max(1,Math.min(10,c)); // the small button trades 10 crystals (or what's left)
 const xchOn=()=>!!(BY[XCH_CODE]&&own(BY[XCH_CODE].id));
 const xchLeft=()=>{const d=new Date().toDateString();if(!s.xch||s.xch.d!==d)s.xch={d,n:0};return Math.max(0,XCH_DAY-s.xch.n)};
+// every crystal spend asks first, so nobody trades crystals by accident
+let xchFrom=null;const xchBack=()=>{const f=xchFrom;xchFrom=null;if(f==='store')openStore();else if(f==='vault')openVault();else closeOv()};
+function xchAsk(n){if(!xchOn())return;n=Math.min(n,xchCan());if(n<1)return toast(xchLeft()?`You need 1 crystal for ${XCH_GOLD} gold`:`That's today's limit. The exchange reopens tomorrow`);xchFrom=ovKind;
+ dialog('Are you sure?',`<p>You're about to trade <span class="hlg num">${n.toLocaleString('en-US')} ${GEM}</span><br>for <span class="hl num">${(n*XCH_GOLD).toLocaleString('en-US')} GOLD</span></p><p class="s">You can't undo this. You have ${s.gems.toLocaleString('en-US')} crystals.</p>`,`<button class="no" data-act="xchback">Back</button><button class="yes" data-act="xchok" data-v="${n}">Trade</button>`)}
 function xchDo(n){if(!xchOn())return;n=Math.min(n,xchCan());if(n<1)return toast(xchLeft()?`You need 1 crystal for ${XCH_GOLD} gold`:`That's today's limit. The exchange reopens tomorrow`);
- const g=n*XCH_GOLD;s.gems-=n;s.gold=(s.gold||0)+g;s.goldTot=(s.goldTot||0)+g;s.xch.n+=n;ev('exchange',{gold:g,gems:n});vib(20);save();hud();toast(`Traded ${n} crystals for ${g} gold`,'good');vaultRefresh();if(ovKind==='store'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=storeBody();sb.scrollTop=y}}}
+ const g=n*XCH_GOLD;s.gems-=n;s.gold=(s.gold||0)+g;s.goldTot=(s.goldTot||0)+g;s.xch.n+=n;ev('exchange',{gold:g,gems:n});vib(20);save();hud();toast(`Traded ${n} crystals for ${g} gold`,'good');if(ovKind==='dlg'&&xchFrom){xchBack();return}vaultRefresh();if(ovKind==='store'){const sb=$('sb');if(sb){const y=sb.scrollTop;sb.innerHTML=storeBody();sb.scrollTop=y}}}
 const goldRate=o=>{const b=B[o.bid],m=b&&GOLDM[b.code];return m?m*(1+.05*(o.level-1)):0};
 function goldPend(o){const r=goldRate(o);if(!r||o.busy)return 0;if(!(o.gAt>0)||o.gAt>now())o.gAt=now();return Math.min(r*GOLD_CAP_H,r*Math.max(0,now()-o.gAt)/3600000)}
 function goldTake(o){const p=goldPend(o),n=Math.floor(p);if(n<1)return 0;const r=goldRate(o);o.gAt=p>=r*GOLD_CAP_H?now():o.gAt+n/r*3600000;s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n;return n}
@@ -5494,7 +5498,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'finishok':{const o=cur();closeOv();if(!o||!o.busy||o.dig||o.bid!==+el.dataset.bid)return;const c=skipCost(o);if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Finish upgrades early');s.speedups=(s.speedups||0)+1;o.end=now();tick();break}
   case'shop':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop();break;
   case'ask':askBuy(bid);break;
-  case'xch':xchDo(+el.dataset.v||1);break;
+  case'xch':xchAsk(+el.dataset.v||1);break;case'xchok':xchDo(+el.dataset.v||1);break;case'xchback':xchBack();break;case'dealinsok':dealInsure();break;case'dealtipok':dealTip();break;
   case'wishgo':wishGo(bid);break;
   case'shopback':backToShop();break;
   case'buy':buy(bid);break;
@@ -5526,7 +5530,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'mail':case'vault':Vault.open();break;
   case'daily':openDaily();break;
   case'dcpick':if(NUI)dcPickN(el,+el.dataset.v);else dcPick(+el.dataset.v);break;
-  case'deals':openDeals();break;case'dealyes':dealYes();break;case'dealcollect':collectDeals(false);break;case'dealno':dealNo();break;case'dealins':dealInsure();break;case'dealtip':dealTip();break;
+  case'deals':openDeals();break;case'dealyes':dealYes();break;case'dealcollect':collectDeals(false);break;case'dealno':dealNo();break;case'dealins':dealAsk('ins');break;case'dealtip':dealAsk('tip');break;
   case'dcspin':dcSpin();break;
   case'perks':openPerks();break;
   case'perkstab':perksTab=el.dataset.v;if(ovKind!=='perks')sheet('Your perks',perksBody(),'perks');else{$('sb').innerHTML=perksBody();$('sb').scrollTop=0}break;
@@ -5913,6 +5917,8 @@ const dealSize=d=>{const T=DEAL_T[d.tier],p=Math.max(1,(d.pay||0)-(d.cost||0));r
 const dealRisk=(d,th)=>{const T=DEAL_T[d.tier];return Math.min(T.cap,T.floor+dealSize(d)+Math.max(0,th)*DEAL_DNG[d.tier]/100)*(d.ins?.5:1)};
 // Deal insurance: crystals to halve one deal's chance of getting caught (Margot, Vinnie, Big Tony). Hot tip: crystals for a new offer right now
 const DEAL_INS=[10,20,40],DEAL_TIP=15;
+function dealAsk(k){const c=k==='ins'?(s.deal&&!s.deal.ins?DEAL_INS[s.deal.tier]||20:0):(!s.deal&&dealsOpen()?DEAL_TIP:0);if(!c)return;if(s.gems<c)return toast('Not enough crystals','bad');
+ dialog('Are you sure?',`<p>You're about to spend <span class="hlg num">${c} ${GEM}</span><br>on <span class="hl">${k==='ins'?'DEAL INSURANCE':'A HOT TIP'}</span></p><p class="s">${k==='ins'?'Halves the chance of getting caught on this deal.':'A contact texts you an offer straight away.'} You have ${s.gems.toLocaleString('en-US')} crystals.</p>`,`<button class="no" data-act="deals">Back</button><button class="yes" data-act="${k==='ins'?'dealinsok':'dealtipok'}">Buy</button>`)}
 function dealInsure(){const d=s.deal;if(!d||d.ins)return;const c=DEAL_INS[d.tier]||20;if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Deal insurance');d.ins=1;vib(15);save();hud();openDeals()}
 function dealTip(){if(s.deal||!dealsOpen())return;if(s.gems<DEAL_TIP)return toast('Not enough crystals','bad');s.gems-=DEAL_TIP;gemLog(-DEAL_TIP,'Hot tips');s.dealNext=now();s.dealTier=pickTier();dealTick();vib(15);save();hud();upd();openDeals()}
 const riskTxt=r=>Math.round(r*100)+'%';
@@ -6122,9 +6128,9 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 // Buying the same item again on the same day costs 25% more each time, up to 3 a day; counts reset at midnight.
 const ST_RATE=1.5,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
-// Gold packs for cash (December 2026): so cash keeps a use in space. Gold is priced a little dearer than crystals (0.4 min of income a gold),
-// with the same 3-a-day limit and 25% rise, so at most about 2,100 gold a day: gold is still mostly earned on Earth
-const ST_GOLDP=[[50,''],[150,'POPULAR'],[500,'BEST VALUE']],ST_GRATE=.4;
+// Gold packs for cash (December 2026): so cash keeps a use in space. Gold costs 1 minute of income a gold (50 gold = 50 min, 500 gold = 8h 20m),
+// with the same 3-a-day limit and 25% rise: buying gold with cash is a real sacrifice, and gold is still mostly earned on Earth
+const ST_GOLDP=[[50,''],[150,'POPULAR'],[500,'BEST VALUE']],ST_GRATE=1;
 const PK_IMG={tip:'deals',boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
 const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]||'📱'; // new layout: the Store's perk art in the wallet too
 const ST_PERKS=[['boost',40,'2× boost · 30 min','Double all income for 30 minutes, whenever you choose.'],
@@ -6232,7 +6238,7 @@ function stInfo(k){const r=ST_PERKS.find(x=>x[0]===k);if(!r)return;const[,min,n,
  dialog(esc(n),`<div class="stinf"><span class="pki">${UIC(PK_IMG[k]||'boost')}</span><p>${d}</p>${have?`<i>You have ${have} in your wallet</i>`:''}<div class="pr num"><span>${stTag$(k,c)}</span>${ln?`<small>${ln}</small>`:''}</div></div>`,
   `<button class="no" data-act="openstore">Back</button><button class="yes" data-act="stask" data-v="${k}" ${stCan(k,c)&&!stOut(k)?'':'disabled'}>Buy</button>`)}
 function stAsk(v){if(!storeOpen())return openStore();const it=stItem(v);if(!it)return;const c=stPrice(v,it.min);if(s.jail)return jailNag();if(stFull(v))return toast(`You can hold ${ST_HOLD[v]} managers at a time. Use one to buy another`,'bad');if(stOut(v))return toast(`Sold out today. Back at midnight`,'bad');
- dialog('Buy '+esc(it.n)+'?',`<p>Spend <span class="hlg num">${stTag$(v,c)}</span><br>on <span class="hl">${esc(it.n.toUpperCase())}</span>?</p><p class="s">${stGem(v)?`${ST_GEM_UP[v]?(stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:'')+'The next one today will cost a bit more. ':''}You have ${s.gems.toLocaleString('en-US')} crystals.${s.gems<c?` You need ${c-s.gems} more.`:''}`:ST_FREE[v]?`Buy as many as you like.${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`:`${stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:''}${stCount(v)+1<ST_CAP?'The next one today will cost a bit more.':'This is your last one today.'}${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`}</p>`,
+ dialog('Are you sure?',`<p>You're about to spend <span class="hlg num">${stTag$(v,c)}</span><br>on <span class="hl">${esc(it.n.toUpperCase())}</span></p><p class="s">${stGem(v)?`${ST_GEM_UP[v]?(stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:'')+'The next one today will cost a bit more. ':''}You have ${s.gems.toLocaleString('en-US')} crystals.${s.gems<c?` You need ${c-s.gems} more.`:''}`:ST_FREE[v]?`Buy as many as you like.${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`:`${stCount(v)?`You've bought ${stCount(v)} today, so it costs a bit more. `:''}${stCount(v)+1<ST_CAP?'The next one today will cost a bit more.':'This is your last one today.'}${s.cash<c?` You need ${$m(c-s.cash)} more.`:''}`}</p>`,
   `<button class="no" data-act="openstore">No</button><button class="yes" data-act="stbuy" data-v="${v}" data-c="${c}" ${stCan(v,c)?'':'disabled'}>Buy</button>`)}
 window.__stRefresh=()=>{stTag();if(ovKind==='store')openStore()};
 function stBuy(v,c){if(!storeOpen()||stOut(v))return;const it=stItem(v);if(!it||!(c>0)||!stCan(v,c))return toast(stGem(v)?'Not enough crystals':'Not enough cash','bad');if(stGem(v)){s.gems-=c;gemLog(-c,v==='mgr8'?'8-hour managers':v==='boost'?'2× boosts (Store)':'Store')}else{s.cash-=c;s.storeSpent=(s.storeSpent||0)+c}ev('buy',{item:it.n,cur:stGem(v)?'gems':'cash',price:Math.round(c)});{const k=dayKey(now());if(!s.stBuys||s.stBuys.day!==k)s.stBuys={day:k,n:{}};s.stBuys.n[v]=(s.stBuys.n[v]|0)+1}it.give();vib([20,30,20]);toast(`${it.n} added`,'good');save();upd();openStore()}
