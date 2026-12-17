@@ -4125,24 +4125,51 @@ function lightStep(d){const o=cur();if(!o)return;let n;if(inWorldList()){const L
  // The bills are baked once into small bitmaps, ahead of the first burst, so a burst never waits for them or stamps the slow SVG
  const BAKE={};const bake=(k,svg)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=128;c.height=76;c.getContext("2d").drawImage(im,0,0,128,76);BAKE[k]=c}catch(_){BAKE[k]=im}};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))};
  bake('c',BILL);bake('g',BILLG);
+ setTimeout(()=>{try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const r=rnMake();if(r.gl&&BAKE.c)rnTex(r)}}catch(_){}},2500);
+ // The money canvas is made once and kept (hidden between bursts), so pressing Collect All never waits for a canvas, a context or a texture.
+ // It draws with WebGL where it can: the GPU stamps hundreds of bills a frame without the CPU copying a full-screen picture every frame.
+ // Without WebGL it falls back to the plain 2D canvas.
+ let RN=null;
+ function rnMake(){if(RN)return RN;const cv=document.createElement('canvas');cv.id='mrain';cv.style.display='none';document.body.appendChild(cv);
+  const dpr=Math.min(2,devicePixelRatio||1),r={cv,dpr,gl:null,cx:null,tex:false,buf:null,vb:null};
+  const fit=()=>{cv.width=Math.round(innerWidth*r.dpr);cv.height=Math.round(innerHeight*r.dpr)};fit();addEventListener('resize',fit);
+  try{const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false});
+   if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o};
+    const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;attribute vec2 u;uniform vec2 R;varying vec2 v;void main(){v=u;gl_Position=vec4(p.x/R.x*2.0-1.0,1.0-p.y/R.y*2.0,0.0,1.0);}'));
+    gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D t;varying vec2 v;void main(){gl_FragColor=texture2D(t,v);}'));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw 0;gl.useProgram(pr);
+    r.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,r.buf);const lp=gl.getAttribLocation(pr,'p'),lu=gl.getAttribLocation(pr,'u');gl.enableVertexAttribArray(lp);gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,16,0);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,16,8);
+    r.uR=gl.getUniformLocation(pr,'R');gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(0,0,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    r.vb=new Float32Array(2200*24);r.gl=gl}}catch(_){r.gl=null}
+  if(!r.gl){r.dpr=Math.min(1.5,r.dpr);fit();r.cx=cv.getContext('2d')}
+  return RN=r}
+ // one texture holding both bills side by side (cash left, gold right), made as soon as the baked bills exist
+ function rnTex(r){if(r.tex||!BAKE.c)return r.tex;const gl=r.gl,a=document.createElement('canvas');a.width=256;a.height=76;const c=a.getContext('2d');c.drawImage(BAKE.c,0,0,128,76);c.drawImage(BAKE.g||BAKE.c,128,0,128,76);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a);return r.tex=true}
  function rainOn(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(gun){gun.firing=true;return}
-  const cv=document.createElement('canvas');cv.id='mrain';document.body.appendChild(cv);const cx=cv.getContext('2d'),dpr=Math.min(1.5,devicePixelRatio||1); // 1.5x is plenty for bills in flight, and much less to fill each frame
-  const fit=()=>{cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr)};fit();
+  const r=rnMake(),cv=r.cv;cv.style.display='';
   const P=[];let last=performance.now(),acc=0,t0=last;gun={firing:true,cv};vib([12,30,12]);
-  const loop=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;const W=innerWidth,H=innerHeight;
+  const loop=t=>{const dt=Math.min(.04,(t-last)/1000);last=t;const W=innerWidth,H=innerHeight,dpr=r.dpr;
    if(gun.boom){const n=Math.min(gun.boom,Math.ceil(gun.boomN/5));gun.boom-=n;for(let j=0;j<n&&P.length<2200;j++){const sp=H*(1.2+Math.random()*1.3),a=-Math.PI/2+(Math.random()-.5)*2.2,sc=.7+Math.random()*1.1; // one blast: every bill leaves at once and fans out wide
     P.push({x:W/2+(Math.random()-.5)*60,y:H+20,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:Math.random()*6.3,vr:(Math.random()-.5)*24,f:Math.random()*6.3,vf:6+Math.random()*10,s:sc,g:Math.random()<(gun.gold||0)})}}
    if(gun.firing){const k=Math.min(1,(t-t0)/1800);acc+=dt*(180+k*620); // it builds up the longer you hold, until the screen is a wall of cash
     while(acc>=1&&P.length<2200){acc--;const sp=H*(1.55+Math.random()*.75),a=-Math.PI/2+(Math.random()-.5)*(1.1+k*.5),sc=.6+Math.random()*.8+k*.5;
     P.push({x:W/2+(Math.random()-.5)*W*.35,y:H+20,vx:Math.cos(a)*sp*.9,vy:Math.sin(a)*sp,r:Math.random()*6.3,vr:(Math.random()-.5)*14,f:Math.random()*6.3,vf:6+Math.random()*8,s:sc})}}
-   cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);const g=H*2.6*dt,dX=Math.pow(.25,dt),dR=Math.pow(.4,dt),cap=gun.firing?110:190,bc=BAKE.c,bg=BAKE.g||bc;
+   const g=H*2.6*dt,dX=Math.pow(.25,dt),dR=Math.pow(.4,dt),cap=gun.firing?110:190;
    for(let i=P.length-1;i>=0;i--){const p=P[i];p.vy+=g;if(p.vy>0){p.vy=Math.min(p.vy,cap+p.s*70);p.vx*=dX;p.vr*=dR} // paper: drifts down slowly once it tops out
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;p.f+=p.vf*dt;if(p.vy>0)p.x+=Math.sin(p.f*.5)*40*dt;
-    if(p.y>H+60||p.x<-80||p.x>W+80){if(p.vy>0){P.splice(i,1);continue}}
-    const im=p.g?bg:bc;if(im){const c=Math.cos(p.r),sn=Math.sin(p.r),sy=Math.cos(p.f);cx.setTransform(dpr*p.s*c,dpr*p.s*sn,-dpr*p.s*sy*sn,dpr*p.s*sy*c,dpr*p.x,dpr*p.y);cx.drawImage(im,-32,-19,64,38)}}cx.setTransform(1,0,0,1,0,0);
-   if(!gun.firing&&!P.length){cv.remove();gun=null;removeEventListener('resize',fit);return}
+    if(p.y>H+60||p.x<-80||p.x>W+80){if(p.vy>0){P.splice(i,1);continue}}}
+   if(r.gl){const gl=r.gl,vb=r.vb;gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT);
+    if(rnTex(r)){let k=0;for(let i=P.length-1;i>=0;i--){const p=P[i],c=Math.cos(p.r),sn=Math.sin(p.r),sy=Math.cos(p.f),A=p.s*c,Bq=p.s*sn,C=-p.s*sy*sn,D=p.s*sy*c,u0=p.g?.5:0,u1=u0+.5;
+      const x1=-32*A-19*C+p.x,y1=-32*Bq-19*D+p.y,x2=32*A-19*C+p.x,y2=32*Bq-19*D+p.y,x3=32*A+19*C+p.x,y3=32*Bq+19*D+p.y,x4=-32*A+19*C+p.x,y4=-32*Bq+19*D+p.y;
+      vb[k++]=x1;vb[k++]=y1;vb[k++]=u0;vb[k++]=0;vb[k++]=x2;vb[k++]=y2;vb[k++]=u1;vb[k++]=0;vb[k++]=x3;vb[k++]=y3;vb[k++]=u1;vb[k++]=1;
+      vb[k++]=x1;vb[k++]=y1;vb[k++]=u0;vb[k++]=0;vb[k++]=x3;vb[k++]=y3;vb[k++]=u1;vb[k++]=1;vb[k++]=x4;vb[k++]=y4;vb[k++]=u0;vb[k++]=1}
+     gl.uniform2f(r.uR,W,H);gl.bufferData(gl.ARRAY_BUFFER,vb.subarray(0,k),gl.STREAM_DRAW);gl.drawArrays(gl.TRIANGLES,0,k/4)}}
+   else{const cx=r.cx,bc=BAKE.c,bg=BAKE.g||bc;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+    for(let i=P.length-1;i>=0;i--){const p=P[i],im=p.g?bg:bc;if(im){const c=Math.cos(p.r),sn=Math.sin(p.r),sy=Math.cos(p.f);cx.setTransform(dpr*p.s*c,dpr*p.s*sn,-dpr*p.s*sy*sn,dpr*p.s*sy*c,dpr*p.x,dpr*p.y);cx.drawImage(im,-32,-19,64,38)}}cx.setTransform(1,0,0,1,0,0)}
+   if(!gun.firing&&!P.length){if(r.gl)r.gl.clear(r.gl.COLOR_BUFFER_BIT);else r.cx.clearRect(0,0,cv.width,cv.height);cv.style.display='none';gun=null;return}
    requestAnimationFrame(loop)};
-  addEventListener('resize',fit);requestAnimationFrame(loop)}
+  requestAnimationFrame(loop)}
  function rainOff(){if(gun)gun.firing=false}
  // a burst of cash from the bottom: short when Mr Tycoon pops up
  window.moneyBurst=(ms=230)=>{if(gun&&gun.firing)return;rainOn();setTimeout(()=>{if(!holding)rainOff()},ms)};
