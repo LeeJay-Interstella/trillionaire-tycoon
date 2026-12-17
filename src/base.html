@@ -2618,6 +2618,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 @keyframes sptumb{from{transform:rotate(var(--r0)) rotate3d(1,.35,0,0deg)}to{transform:rotate(var(--r0)) rotate3d(1,.35,0,360deg)}}
 :is(#splash,#mrain) .spf svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#splash .spf{display:none}}
+span.bgold{white-space:nowrap}span.bgold .gbar{margin-left:2px}
 #mrain{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none}
 
 .t-nw{cursor:pointer;position:relative}.nwv{position:absolute;right:10px;bottom:8px;font-size:9.5px;font-weight:900;letter-spacing:.6px;padding:3px 7px;background:#0002;color:#E7F7D5;pointer-events:none}
@@ -2859,6 +2860,12 @@ B.forEach(b=>{if(b.w===3){b.price*=25;if(b.rate>0){b.rate*=25;b.hold*=25}}});
 // (paying back in about 6 days at level 1), earn cash like a strong business on their island and add no threat. wt is their tier on the island.
 const XB={"bb21": {"p": 250, "r": 417000000.0, "t": 2}, "bb22": {"p": 600, "r": 933000000.0, "t": 3}, "dc21": {"p": 150, "r": 5000000000.0, "t": 1}, "dc22": {"p": 450, "r": 13300000000.0, "t": 2}, "dc23": {"p": 900, "r": 26700000000.0, "t": 3}, "dc24": {"p": 300, "r": 10000000000.0, "t": 2}, "gc21": {"p": 1200, "r": 5000000000000.0, "t": 1}, "gc22": {"p": 2500, "r": 15000000000000.0, "t": 2}, "gc23": {"p": 4500, "r": 33300000000000.0, "t": 3}, "gc24": {"p": 1800, "r": 11700000000000.0, "t": 2}, "gc25": {"p": 3500, "r": 25000000000000.0, "t": 4}};
 B.forEach(b=>{const x=XB[b.code];if(x){b.price=x.p;b.rate=x.r;b.hold=x.r*600;b.wt=x.t}});
+// December 2026: in space, cash stops buying things. Stardust Empire's businesses and good causes cost crystals plus a little gold (gp),
+// their upgrades cost crystals, and every other one digs crystals (CRYM; never gold, so gold always comes from Earth). The cash they earn counts for net worth
+// and can be turned into crystal packs in the Store. [crystals, gold, crystals an hour]
+const SPACE={"dst":[1200,600,8],"dnm":[1500,750,0],"mgs":[1900,950,13],"bkb":[2350,1175,0],"mrd":[2950,1475,20],"avl":[3650,1825,0],"ttr":[4600,2300,31],"pln":[5700,2850,0],"pym":[7150,3575,48],"voc":[8950,4475,0],"ddm":[11200,5600,75],"cct":[13950,6975,0],"exm":[17450,8725,116],"sxt":[21850,10925,0],"shi":[27300,13650,182],"ess":[34100,17050,0],"aop":[42650,21325,284],"mtp":[53300,26650,0],"wtc":[66600,33300,444],"se01":[2350,1175,0],"se02":[4600,2300,0],"se03":[11200,5600,0],"se04":[34100,17050,0],"afe":[7200,3600,48]};
+B.forEach(b=>{const x=SPACE[b.code];if(x){b.pt=1;b.price=x[0];b.gp=x[1]}});
+{const iv=B.find(b=>b.code==='afe'),rw=B.find(b=>b.code==='voc');if(iv&&rw){iv.rate=rw.rate;iv.hold=rw.hold}} // Infinity Vault earns like a space business
 // Stardust Empire is rebuilt on the same ladder as the other islands: each business 1.4x the last, starting at 20x Black Gold Coast's,
 // paying for itself in 7 hours for the cheapest up to 22 hours for the dearest, then 4x prices like Diamond Canyon and Black Gold Coast.
 // Its good causes sit on the same ladder. The two secret businesses and the crystal-bought one stay as they were.
@@ -3051,7 +3058,7 @@ const isGild=b=>!!(b&&(s.gild||{})[b.code]);
 // Diamond Canyon digs crystals instead of gold: the same pattern as Bullion Bay's gold makers, about 4.5 crystals an hour across all seven (tripled in December 2026)
 // at level 1 (+5% a level), and each holds up to 8 hours of them. Collect picks them up with the cash.
 // Downtown's crystal-priced businesses dig crystals too (December 2026): each pays back its price in about 6 days at level 1
-const CRYM={dc01:.18,dc05:.27,dc08:.36,dc10:.54,dc11:.69,dc19:1.05,dc20:1.41,ptb:.1,ssb:.2,hfm:.75,awd:6,tir:9,dc21:1.2,dc22:3,dc23:5.5,gc21:6,gc22:12,gc23:22};
+const CRYM={dst:8,mgs:13,mrd:20,ttr:31,pym:48,ddm:75,exm:116,shi:182,aop:284,wtc:444,afe:48,dc01:.18,dc05:.27,dc08:.36,dc10:.54,dc11:.69,dc19:1.05,dc20:1.41,ptb:.1,ssb:.2,hfm:.75,awd:6,tir:9,dc21:1.2,dc22:3,dc23:5.5,gc21:6,gc22:12,gc23:22};
 const gemRateO=o=>{const b=B[o.bid],m=b&&CRYM[b.code];return m?m*(1+.05*(o.level-1)):0};
 function gemPend(o){const r=gemRateO(o);if(!r||o.busy)return 0;if(!(o.cAt>0)||o.cAt>now())o.cAt=now();return Math.min(r*GOLD_CAP_H,r*Math.max(0,now()-o.cAt)/3600000)}
 function gemTake(o){const p=gemPend(o),n=Math.floor(p);if(n<1)return 0;const r=gemRateO(o);o.cAt=p>=r*GOLD_CAP_H?now():o.cAt+n/r*3600000;s.gems+=n;gemLog(n,(B[o.bid].w|0)===2?'Diamond Canyon':'Crystal businesses');return n}
@@ -3090,6 +3097,8 @@ function st(o){const b=B[o.bid],L=o.level,old=b.pt===1,G=isGild(b)?2:1,g=(x,i,l)
 const gemPay=b=>b.pt===1;
 const priceHTML=(b,v)=>gemPay(b)?`${GEM} ${money(v)}`:`${COIN} ${money(v)}`;
 const canPay=(b,v)=>gemPay(b)?s.gems>=v:s.cash>=v;
+// buying (not upgrading) a space business also takes a little gold
+const buyGold=b=>b.secret?0:(b.gp||0),canBuy=(b,v)=>canPay(b,v)&&(s.gold||0)>=buyGold(b),buyHTML=(b,v)=>priceHTML(b,v)+(buyGold(b)?` <span class="bgold"><i class="gbar"></i> ${money(buyGold(b))}</span>`:'');
 function pay(b,v){if(gemPay(b)){s.gems-=v;gemLog(-v,'Crystal businesses')}else s.cash-=v}
 const buyPrice=b=>b.secret?0:b.price;
 const own=bid=>s.owned.find(o=>o.bid===bid);
@@ -3511,7 +3520,7 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
   else{const have=landIn(w),stt=plotOwned(w,pi)?'sold':'sale',pr=plotPrice(w,pi),n=plotsIn(w);
   artEl.innerHTML=onStage(stagePlot(w,stt,pi),-80,1.3);artEl.dataset.act=stt==='sold'?'plotview':'landask';artEl.dataset.w=w;artEl.dataset.i=pi;
   const sb=siteBiz(w,pi),sok=available(sb)&&reqOk(sb),spr=buyPrice(sb);
-  panel.innerHTML=stt==='sold'?`<div class="uc">${CONE}<div><h2>Plot ${pi+1} · ${esc(sb.name)} site</h2><p>Ready to build · <button type="button" class="plsl" data-act="landsellask" data-w="${w}" data-i="${pi}">Sell land</button></p></div></div>${sok?`<button class="bigbtn num ${canPay(sb,spr)?'':'off'}" data-act="ask" data-bid="${sb.id}">Build ${esc(sb.name)} · ${priceHTML(sb,spr)}</button>`:`<button class="bigbtn off" data-act="plotview" data-w="${w}" data-i="${pi}">${esc(reqText(sb))}</button>`}`
+  panel.innerHTML=stt==='sold'?`<div class="uc">${CONE}<div><h2>Plot ${pi+1} · ${esc(sb.name)} site</h2><p>Ready to build · <button type="button" class="plsl" data-act="landsellask" data-w="${w}" data-i="${pi}">Sell land</button></p></div></div>${sok?`<button class="bigbtn num ${canBuy(sb,spr)?'':'off'}" data-act="ask" data-bid="${sb.id}">Build ${esc(sb.name)} · ${buyHTML(sb,spr)}</button>`:`<button class="bigbtn off" data-act="plotview" data-w="${w}" data-i="${pi}">${esc(reqText(sb))}</button>`}`
    :stt==='sale'?`<div class="uc">${CONE}<div><h2>Plot ${pi+1} · For sale</h2><p>Site for ${esc(sb.name)}</p></div></div><button class="bigbtn num ${s.cash>=pr?'':'off'}" data-act="landask" data-w="${w}" data-i="${pi}">Buy plot ${pi+1} · ${COIN} ${money(pr)}</button>`:''}
  }else if(!o){artEl.innerHTML=onStage(lotArt(),-80,1.3);artEl.dataset.act='shop';
   if(!s.seenShop){L+=`<div class="getmore" id="getmore" data-act="shop"><span>GET MORE<br>BUSINESS HERE</span><i></i></div>`;requestAnimationFrame(aimGetMore)}
@@ -3546,7 +3555,7 @@ function updStage(){if(gliding)return;const o=cur();if(NUI&&o&&!o.busy){const b=
  updTrain();{const f=$('mgrfig');f.hidden=!mgrOn();f.classList.toggle('tr',!!s.mgr.train);const tc=$('tcall');if(tc){tc.hidden=!s.mgr.train;if(s.mgr.train)$('tcallT').textContent=dur(s.mgr.train.left/1000)}if(NUI){const l=f.querySelector('b.lb');if(l)l.textContent=s.mgr.train?'Training':'Manager'}if(mgrOn()&&!NUI){const o=cur(),[X,Y,W]=briefAt(o&&B[o.bid]),w=Math.round(W*VIEW.sc);f.style.width=w+'px';f.style.setProperty('--bch',Math.round(w*223/240)+'px');f.style.left=Math.round(VIEW.ox+X*VIEW.sc-w/2)+'px';f.style.bottom='';{const h=Math.round(w*223/240),ub=$('panel'),st=f.offsetParent;let top=Math.round(VIEW.oy+Y*VIEW.sc-h);if(ub&&st){const lim=ub.getBoundingClientRect().top-st.getBoundingClientRect().top-10-h;if(lim>0)top=Math.min(top,lim)}f.style.top=top+'px'}}}{const v=$m(x.rate*bMul())+'/min'+(boostOn()?` (${s.boostX||2}X)`:'');$('lrate').textContent=v;const d=document.querySelector('[data-dup=lrate]');if(d)d.textContent=v}
  const full=o.stored>=x.hold-1e-9;$('cbtn').classList.toggle('full',full);$('fullflag').hidden=!full||sf>=1;{const sb=$('safeb');sb.hidden=!(sf>=1);if(sf>=1)sb.textContent='+'+$m(sf)+' in the safe'}
  {const ub=$('upBtn');ub.classList.toggle('can',s.cash>=x.up);if(ub.hidden!==!!x.maxed)ub.hidden=!!x.maxed;const ib=$('infoBtn'),gb=$('gildBtn');if(ib)ib.classList.toggle('can',(!x.maxed&&s.cash>=x.up)||!!(gb&&gb.classList.contains('can')))}
- const gm=$('getmore');if(gm){gm.hidden=s.seenShop||!(s.owned.length<4&&B.some(b=>!own(b.id)&&available(b)&&canPay(b,buyPrice(b))));if(!gm.hidden)aimGetMore()}
+ const gm=$('getmore');if(gm){gm.hidden=s.seenShop||!(s.owned.length<4&&B.some(b=>!own(b.id)&&available(b)&&canBuy(b,buyPrice(b))));if(!gm.hidden)aimGetMore()}
  const n=full?PILE:Math.max(o.stored>=1?1:0,Math.floor(o.stored/x.hold*PILE)); // any cash at all shows at least one note, so falling bills always land on something
  const ff=$('fullflag'),cg=colBox(),ftop=(cg.top+cg.h-n*SP-BH-30)+'px';if(ff)ff.style.top=ftop;$('safeb').style.top=ftop;
  if(NUI)plPlace(o,n,sf);
@@ -3775,9 +3784,10 @@ function tapSite(ev){if(s.jail)return jailNag();const o=cur();if(!o||!o.busy)ret
  artEl.classList.remove('pop');void artEl.offsetWidth;artEl.classList.add('pop');floaty(ev.clientX||innerWidth/2,ev.clientY||innerHeight/2,'-'+(c/1000).toFixed(2)+'s');tick()}
 function buy(bid){if(s.jail)return jailNag();const b=B[bid];if(own(bid)||!available(b))return;const p=buyPrice(b);if(!hasSite(b))return needLand(b);
  if(!canPay(b,p))return pmShort(b,p)||toast(gemPay(b)?`You need ${money(p-s.gems)} more crystals`:`You need ${$m(p-s.cash)} more`,'bad');
+ if((s.gold||0)<buyGold(b))return toast(`You need ${money(buyGold(b)-Math.floor(s.gold||0))} more gold`,'bad');
  // a business from another island (e.g. bought from the wishlist) takes you to that island so you see it straight away
  if((b.w|0)!==(s.world|0)&&worldOpen(b.w|0))travel(b.w|0);
- if(Array.isArray(s.wish))s.wish=s.wish.filter(c=>c!==b.code);pay(b,p);ev('buybiz',{biz:b.name,price:Math.round(p),cur:gemPay(b)?'gems':'cash'});const bt=crewTime(b.time*1000);const dg=false?{n:0,need:24,seam:seamRoll(),f:0}:null;s.owned.push(Object.assign({bid,level:1,stored:0,inv:gemPay(b)?0:p,busy:'build',end:now()+(dg?DIGW:bt),total:bt},dg?{dig:dg}:{}));s.cur=s.owned.length-1;plotSel=null;closeOv();vib(20);save();upd()}
+ if(Array.isArray(s.wish))s.wish=s.wish.filter(c=>c!==b.code);pay(b,p);if(buyGold(b))s.gold=(s.gold||0)-buyGold(b);ev('buybiz',{biz:b.name,price:Math.round(p),cur:gemPay(b)?'gems':'cash'});const bt=crewTime(b.time*1000);const dg=false?{n:0,need:24,seam:seamRoll(),f:0}:null;s.owned.push(Object.assign({bid,level:1,stored:0,inv:gemPay(b)?0:p,busy:'build',end:now()+(dg?DIGW:bt),total:bt},dg?{dig:dg}:{}));s.cur=s.owned.length-1;plotSel=null;closeOv();vib(20);save();upd()}
 function upgrade(){if(s.jail)return jailNag();const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o);if(x.maxed)return;
  if(!canPay(b,x.up))return pmShort(b,x.up)||toast(gemPay(b)?'Not enough crystals':`You need ${$m(x.up-s.cash)} more`,'bad');
  pay(b,x.up);ev('upgrade',{biz:b.name,lv:o.level+1,price:Math.round(x.up),cur:gemPay(b)?'gems':'cash'});if(!gemPay(b))o.inv+=x.up;{const gn=goldTake(o),cn=gemTake(o);if(gn)toast(`Collected ${gn} gold`,'good');if(cn)toast(`Collected ${cn} crystals`,'good')}bank(o.stored+(o.safe||0));o.stored=0;o.safe=0;o.busy='up';o.total=crewTime(Math.max(1,x.upTime)*1000);o.end=now()+o.total;if(GOLDM[b.code])o.gAt=o.end;sfx('blueprint',.7);closeOv();save();upd()}
@@ -3838,20 +3848,20 @@ function bizInfo(bid){const b=B[bid];if(!b)return;const p=buyPrice(b),gp=gemPay(
   ${row('Build time',dur(b.time))}${row('Threat',(b.threat<0?'−'+Math.abs(b.threat):'+'+b.threat)+'%',thrCol(b.threat))}${pay?row('Pays back in','~'+dur(pay*60)):''}
   ${gemTapBiz(b)?row('Lucky taps',GEM+' crystals','#2F8DC0'):''}</div>
   ${b.threat<0?'<p class="s">Lowers your threat for good, and taps add goodwill. Can never be sold.</p>':b.threat>=50?'<p class="s">Adds a lot of threat: watch your threat.</p>':''}`;
- const own_=own(b.id),btn=own_?`<button class="ok" data-act="infoclose">Owned · Lv ${own_.level}</button>`:available(b)?`<button class="yes num" data-act="infobuy" data-bid="${bid}" ${canPay(b,p)?'':'disabled'}>${gp?GEM:COIN} ${money(p)}</button>`:`<button class="ok" disabled>${b.w?'World locked':'Locked'}</button>`;
+ const own_=own(b.id),btn=own_?`<button class="ok" data-act="infoclose">Owned · Lv ${own_.level}</button>`:available(b)?`<button class="yes num" data-act="infobuy" data-bid="${bid}" ${canBuy(b,p)?'':'disabled'}>${buyHTML(b,p)}</button>`:`<button class="ok" disabled>${b.w?'World locked':'Locked'}</button>`;
  const btns=`<button class="no" data-act="infoclose">Close</button>${btn}`;
  if(ovKind==='shop'){shopBack=($('sb')||{}).scrollTop||0;stackDialog(esc(b.name),body,btns,'askbuy')}else dialog(esc(b.name),body,btns)}
 function wishBody(){const L=wishList();let h=L.length?`<div class="wl">${L.map(wishRow).join('')}</div>`:`<div class="wempty">Nothing saved yet</div>`;
  return h+`<div class="whint">${HEART}<span>Tap the heart on any business to save it here (up to ${WISH_MAX}). We'll tell you the moment you can afford it. Swipe right to remove.</span></div>`}
 // live: refresh bars, and flag/announce businesses that just became affordable
 let wishSeen=null;
-function wishTick(){const L=wishList(),ready=L.filter(b=>available(b)&&canPay(b,buyPrice(b)));const ids=ready.map(b=>b.id);
+function wishTick(){const L=wishList(),ready=L.filter(b=>available(b)&&canBuy(b,buyPrice(b)));const ids=ready.map(b=>b.id);
  if(wishSeen===null)wishSeen=new Set(ids);else{const nw=ready.filter(b=>!wishSeen.has(b.id));wishSeen=new Set(ids);if(nw.length&&s.name&&!s.jail)wishPing(nw[0])}
  wishBadge(ready.length);
  if(ovKind==='shop'&&shopF==='wish'){const sb=$('sb');if(sb)L.forEach(b=>{const w=sb.querySelector(`.wsw[data-wb="${b.id}"]`),r=w&&w.querySelector('.wrow');if(!r)return;const nr=document.createElement('div');nr.innerHTML=wishRow(b);const n=nr.firstChild.querySelector('.wrow');r.classList.toggle('ready',n.classList.contains('ready'));r.querySelector('.wbar i').style.width=n.querySelector('.wbar i').style.width;r.querySelector('.eta').innerHTML=n.querySelector('.eta').innerHTML})}}
 // the GET MORE arrow lines up with the globe in the tools column
 function aimGetMore(){const gm=$('getmore'),g=$('globeTool'),t=document.querySelector('.tools');if(!gm||gm.hidden||!g||!t||NUI)return;gm.style.top=(t.offsetTop+g.offsetTop+g.offsetHeight/2-gm.offsetHeight/2)+'px'}
-function wishBadge(n){const t=document.querySelector('.allbtn');if(!t)return;if(NUI){t.querySelector('.dot.wish')?.remove();return}if(n==null)n=wishList().filter(b=>available(b)&&canPay(b,buyPrice(b))).length;let d=t.querySelector('.dot.wish');if(n>0){if(!d){d=document.createElement('span');d.className='dot wish';t.appendChild(d)}d.innerHTML=HEART}else if(d)d.remove()}
+function wishBadge(n){const t=document.querySelector('.allbtn');if(!t)return;if(NUI){t.querySelector('.dot.wish')?.remove();return}if(n==null)n=wishList().filter(b=>available(b)&&canBuy(b,buyPrice(b))).length;let d=t.querySelector('.dot.wish');if(n>0){if(!d){d=document.createElement('span');d.className='dot wish';t.appendChild(d)}d.innerHTML=HEART}else if(d)d.remove()}
 function wishPing(b){document.querySelector('.wtoast')?.remove();const d=document.createElement('div');d.className='wtoast';d.dataset.act='wishsee';d.dataset.bid=b.id;d.innerHTML=`<div class="h">${HEART}</div><div><small>Wishlist</small>${esc(b.name)} is ready to buy</div><button type="button" data-act="wishbuy" data-bid="${b.id}">BUY</button>`;const tb=$('toasts');tb.prepend(d);vib(15);setTimeout(()=>d.remove(),6000)}
 // swipe: wishlist rows slide right to show Remove; the ready banner flicks up to dismiss
 let wsw=null,wNoClick=0;const WDEL=88;
@@ -3877,8 +3887,8 @@ function wishGo(bid){const b=B[bid],sb=$('sb');if(!b||!sb)return;const w=b.w|0;s
  c.classList.remove('wflash');void c.offsetWidth;c.classList.add('wflash');c.addEventListener('animationend',()=>c.classList.remove('wflash'),{once:true})}
 function wishTease(){if(s.wishTeased||shopF!=='wish')return;const r=document.querySelector('#sb .wrow');if(!r)return;s.wishTeased=1;save();r.classList.add('tease');r.addEventListener('animationend',()=>r.classList.remove('tease'),{once:true})}
 function card(b){const o=own(b.id),open=b.w?worldOpen(b.w)&&nw()>=wtNeed(b):b.tier<=s.tier,ok=reqOk(b),land=hasSite(b);
- const btn=o?`<button class="price own" data-act="goto" data-bid="${b.id}">OWNED · LV ${o.level}</button>`:!open?`<div class="price off num" style="white-space:nowrap"><svg viewBox="0 0 16 18" style="width:14px;height:16px;flex:none" aria-label="Locked" role="img"><rect x="2" y="8" width="12" height="9" rx="2" fill="currentColor"/><path d="M5 8V5.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg>${b.secret?'FREE':priceHTML(b,b.price)}</div>`:!ok?`<div class="price off" style="font-size:11px;padding:8px">${esc(reqText(b))}</div>`:!land?`<button type="button" class="price off" style="font-size:11px;padding:8px" data-act="needland" data-bid="${b.id}">Buy a plot of land first</button>`:
-  `<button class="price num ${canPay(b,buyPrice(b))?'':'off'}" data-act="ask" data-bid="${b.id}">${b.secret?'FREE':priceHTML(b,b.price)}</button>`;
+ const btn=o?`<button class="price own" data-act="goto" data-bid="${b.id}">OWNED · LV ${o.level}</button>`:!open?`<div class="price off num" style="white-space:nowrap"><svg viewBox="0 0 16 18" style="width:14px;height:16px;flex:none" aria-label="Locked" role="img"><rect x="2" y="8" width="12" height="9" rx="2" fill="currentColor"/><path d="M5 8V5.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2"/></svg>${b.secret?'FREE':buyHTML(b,b.price)}</div>`:!ok?`<div class="price off" style="font-size:11px;padding:8px">${esc(reqText(b))}</div>`:!land?`<button type="button" class="price off" style="font-size:11px;padding:8px" data-act="needland" data-bid="${b.id}">Buy a plot of land first</button>`:
+  `<button class="price num ${canBuy(b,buyPrice(b))?'':'off'}" data-act="ask" data-bid="${b.id}">${b.secret?'FREE':buyHTML(b,b.price)}</button>`;
  const earn=b.rate?`${$m(b.rate)}/m`:'—';
  return`<div class="card${open?'':' locked'}${isGild(b)?' gilded':''}" data-bc="${b.id}"><h4>${esc(b.name)}</h4><div class="pic" data-act="bizinfo" data-bid="${b.id}" style="cursor:pointer">${picArt(b)}</div><div class="trow"><span class="tier">${b.w===4?SDG[b.tier].toUpperCase():'TIER '+wTierOf(b)}${isGild(b)?' · GOLD 2×':''}${gemPay(b)?' · CRYSTAL':''}${b.secret?' · SECRET':''}</span>${wishBtn(b)}</div>${gemTapBiz(b)?`<span class="gemtap">${GEM} Lucky taps find crystals</span>`:''}${GOLDM[b.code]?`<span class="gemtap goldtap"><i class="gbar"></i> Makes ${goldCardRate(b)} gold/h</span>`:''}${CRYM[b.code]?`<span class="gemtap">${GEM} Digs ${gemCardRate(b)} crystals/h</span>`:''}${b.code===XCH_CODE?`<span class="gemtap goldtap">Perk: trade crystals for gold</span>`:''}
   <div class="st num"><span class="g">Earning</span><span class="g">:</span><span class="g">${earn}</span><span class="g">Max Hold</span><span class="g">:</span><span class="g">${b.hold?$m(b.hold):'—'}</span>${GOLDM[b.code]?`<span class="gl">Gold</span><span class="gl">:</span><span class="gl">${goldCardRate(b)}/h</span>`:''}${CRYM[b.code]?`<span class="cl">Crystals</span><span class="cl">:</span><span class="cl">${gemCardRate(b)}/h</span>`:''}<span>Build Time</span><span>:</span><span>${dur(b.time)}</span>${(c=>`<span class="${c}">Threat</span><span class="${c}">:</span><span class="${c}">${b.threat}%</span>`)(b.threat<0?'g':'r')}</div>${btn}</div>`}
@@ -3935,9 +3945,9 @@ function plotCard(w,i){const n=i+1,p=plotPrice(w,i),b=siteBiz(w,i),o=own(b.id),s
 function plotView(w,i){const have=landIn(w),n=i+1,b=siteBiz(w,i),back=ovKind==='shop'?'landback':'close';
  if(!plotOwned(w,i)){const p=plotPrice(w,i);return dialog(`Plot ${n} · ${WN[w]}`,pairArt(w,i,'lock')+`<p>This is the site for <b>${esc(b.name)}</b>. </p><p class="s">It costs <b class="num">${$m(p)}</b>.</p>`,`<button class="no" data-act="${back}">Back</button><button class="yes" data-act="landask" data-w="${w}" data-i="${i}">Buy plot</button>`)}
  const o=own(b.id);if(o){plotSel=null;if((w|0)!==(s.world|0)&&worldOpen(w)){s.wlast=s.wlast||{};s.wlast[w]=b.id;travel(w)}s.cur=s.owned.indexOf(o);closeOv();stageSig='';upd();return}
- const ok=available(b)&&reqOk(b),pr=buyPrice(b),can=ok&&canPay(b,pr),last=true;
+ const ok=available(b)&&reqOk(b),pr=buyPrice(b),can=ok&&canBuy(b,pr),last=true;
  dialog(`Plot ${n} · ${WN[w]}`,pairArt(w,i,'sold')+`<p><b>Ready to build.</b> This plot is the site for <b>${esc(b.name)}</b>.</p>${ok?'':`<p class="s">${esc(reqText(b))}</p>`}${last?`<button type="button" class="plsell wide" data-act="landsellask" data-w="${w}" data-i="${i}">Sell this plot instead</button>`:''}`,
-  `<button class="no" data-act="${back}">Back</button><button class="yes num ${can?'':'off'}" data-act="${ok?(can?'buy':'plotshort'):'close'}" data-bid="${b.id}">${ok?'Build · '+priceHTML(b,pr):'OK'}</button>`)}
+  `<button class="no" data-act="${back}">Back</button><button class="yes num ${can?'':'off'}" data-act="${ok?(can?'buy':'plotshort'):'close'}" data-bid="${b.id}">${ok?'Build · '+buyHTML(b,pr):'OK'}</button>`)}
 function landSec(w,brief){const n=plotsIn(w),have=landIn(w),free=freePlots(w);
  let ids=[...Array(n).keys()];if(brief)ids=ids.filter(i=>!plotOwned(w,i)).slice(0,3);
  return`<div class="tierh landh"><b>${WN[w]} · Land</b><span>${have}/${n} plots${free>0?` · ${free} free`:''}</span></div><div class="lgrid">${ids.map(i=>plotCard(w,i)).join('')}</div>${brief?`<button type="button" class="lmore" data-act="travelland" data-w="${w}">Go to ${WN[w]} to build</button>`:''}`}
@@ -4017,8 +4027,8 @@ function nuiPurse(host,only){const w=document.createElement('div');w.className='
 function backToShop(){const y=shopBack;shopBack=null;const st=ovl.querySelector('.dim.stack');if(st&&$('sb')){st.remove();ovKind='shop';sbThr();return}openShop();const sb=$('sb');if(sb&&y!=null)sb.scrollTop=y}
 function askBuy(bid){const b=B[bid];if(s.jail)return jailNag();if(!available(b))return;if(!hasSite(b))return needLand(b);const p=buyPrice(b);
  shopBack=ovKind==='shop'?(($('sb')||{}).scrollTop||0):null;
- (shopBack!=null?stackDialog:dialog)(`Build ${esc(b.name)}`,`<div class="pic">${picArt(b)}</div><p>${p?`Spend <span class="hlg num">${priceHTML(b,p)}</span> to buy`:'Claim'}<br><span class="hl">${esc(b.name.toUpperCase())}</span>?</p>${b.threat<0?'<p class="s">Lowers your threat. Threat reducers can never be sold.</p>':b.threat>5?`<p class="s">Careful: adds ${b.threat}% threat.</p>`:''}${gemPay(b)?'<p class="s">Crystal businesses can never be sold.</p>':''}`,
-  `<button class="no" data-act="${shopBack!=null?'shopback':'close'}">No</button><button class="yes" data-act="buy" data-bid="${bid}" ${canPay(b,p)?'':'disabled'}>Yes</button>`,shopBack!=null?'askbuy':undefined)}
+ (shopBack!=null?stackDialog:dialog)(`Build ${esc(b.name)}`,`<div class="pic">${picArt(b)}</div><p>${p?`Spend <span class="hlg num">${buyHTML(b,p)}</span> to buy`:'Claim'}<br><span class="hl">${esc(b.name.toUpperCase())}</span>?</p>${b.threat<0?'<p class="s">Lowers your threat. Threat reducers can never be sold.</p>':b.threat>5?`<p class="s">Careful: adds ${b.threat}% threat.</p>`:''}${gemPay(b)?'<p class="s">Crystal businesses can never be sold.</p>':''}`,
+  `<button class="no" data-act="${shopBack!=null?'shopback':'close'}">No</button><button class="yes" data-act="buy" data-bid="${bid}" ${canBuy(b,p)?'':'disabled'}>Yes</button>`,shopBack!=null?'askbuy':undefined)}
 // progress towards an upgrade you can't afford yet, like the wishlist: how far along, how much is left and roughly how long at your income
 function upBarInner(b,c){const g=gemPay(b),have=g?s.gems:s.cash,p=Math.min(1,have/c),left=Math.max(0,c-have),inc=income(),eta=!g&&inc>0?left/inc*60:0;
  const l=document.querySelector('#ovl .ubl');if(l){l.innerHTML=eta?`<small>Upgrade in</small><b class="num">${dur(Math.ceil(eta))}</b>`:'Upgrade';l.parentNode.classList.toggle('cd',!!eta)}
@@ -6035,7 +6045,7 @@ function checkAch(){dayTick();const got=[];for(const[id,t,,f]of ACH){if(!s.ach[i
  if(got.length===1)toast(`${got[0]} complete! Claim your crystals in the Vault.`,'good');else if(got.length>1)toast(`${got.length} goals complete! Claim your crystals in the Vault.`,'good');
  const r=myRank();if(lastRank&&r<lastRank){const below=board()[r];toast(`You passed ${below?below[1]:'a rival'}. Now #${r} on the rich list!`,'good')}lastRank=r}
 function upd(){hud();mapBtnUpd();try{stTag()}catch(e){}if(sigNow()!==stageSig)renderStage();else updStage();
- try{wishTick()}catch(e){}if(ovKind==='boss'||ovKind==='shop'){const w=$('cAllW');if(w){const a=colAllAmt(),b=w.querySelector('b');if(b){const t=$m(a);if(b.textContent!==t)b.textContent=t}const c=w.firstChild;if(c)c.classList.toggle('off',a<1);const sl=$('sbSafe');if(sl){const h=safeLine();sl.hidden=!h;if(sl.textContent!==h)sl.textContent=h}}}try{gwUi()}catch(e){}if(ovKind==='shop'||ovKind==='store'){sbThr();const c=$('sbCash'),g=$('sbGem');if(c)c.textContent=money(s.cash);if(g)g.textContent=Math.floor(s.gems).toLocaleString('en-US');const sb=$('sb');if(sb&&ovKind==='shop')sb.querySelectorAll('[data-act=ask]').forEach(el=>{const b=B[+el.dataset.bid];el.classList.toggle('off',!canPay(b,buyPrice(b)))})}}
+ try{wishTick()}catch(e){}if(ovKind==='boss'||ovKind==='shop'){const w=$('cAllW');if(w){const a=colAllAmt(),b=w.querySelector('b');if(b){const t=$m(a);if(b.textContent!==t)b.textContent=t}const c=w.firstChild;if(c)c.classList.toggle('off',a<1);const sl=$('sbSafe');if(sl){const h=safeLine();sl.hidden=!h;if(sl.textContent!==h)sl.textContent=h}}}try{gwUi()}catch(e){}if(ovKind==='shop'||ovKind==='store'){sbThr();const c=$('sbCash'),g=$('sbGem');if(c)c.textContent=money(s.cash);if(g)g.textContent=Math.floor(s.gems).toLocaleString('en-US');const sb=$('sb');if(sb&&ovKind==='shop')sb.querySelectorAll('[data-act=ask]').forEach(el=>{const b=B[+el.dataset.bid];el.classList.toggle('off',!canBuy(b,buyPrice(b)))})}}
 function whatsNew(){if(s.seenBuild===BUILD)return false;const fresh=s.seenBuild==null&&!(s.earned>0)&&s.owned.length<2;s.seenBuild=BUILD;save();if(fresh||!NOTES.length)return false;dialog("What's new",`<p>Your game just updated.</p>${notesHTML(NOTES)}`,`<button class="yes" data-act="close">Nice</button>`,null,'mparty');return true}
 // Trillionaire: celebrate the first time you reach $1T, and claim your place in the club (#1 is the first ever)
 async function trilClaim(push){if(!supa||!cloudUser||!s.tril||s.tril.n||trilBusy)return;trilBusy=true;
