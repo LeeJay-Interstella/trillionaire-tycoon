@@ -2638,7 +2638,14 @@ span.bgold{white-space:nowrap}
 .chestbox.open .cc{animation:chshut .18s ease-in forwards}.chestbox.open .co{animation:chpop .5s cubic-bezier(.2,1.6,.4,1) .12s forwards}.chestbox.open .burst{animation:chburst .7s ease-out .12s forwards}
 @keyframes chshut{to{opacity:0;transform:scale(1.15,.85)}}@keyframes chpop{0%{opacity:1;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes chburst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
 .gm-ic img[src*="chestfull"]{animation:chbulge 1.6s ease-in-out infinite;transform-origin:50% 90%}
-@media (prefers-reduced-motion:reduce){.chestbox .cc,.gm-ic img[src*="chestfull"]{animation:none}}
+.gm-ic img[src*="giftfull"]{animation:chbulge 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.boltbox{position:relative;display:block;width:120px;height:120px;margin:-4px auto 6px}.boltbox img{position:absolute;inset:0;width:120px;height:120px;max-width:none;animation:bolt 1.8s ease-in-out infinite}
+@keyframes bolt{0%,100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 6px #FFD34D88)}40%{transform:scale(1.06) rotate(-3deg);filter:drop-shadow(0 0 16px #FFE680)}46%{transform:scale(1.02) rotate(2deg);filter:drop-shadow(0 0 4px #FFD34D55)}52%{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 0 18px #FFF2A8)}}
+.boltbox.wait img{animation:none;filter:grayscale(.7) opacity(.7)}
+.boltbox .burst{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#FFF6C2 0,#FFD34D99 40%,#FFD34D00 70%);opacity:0;transform:scale(.3);pointer-events:none}
+.boltbox.zap img{animation:boltzap .6s cubic-bezier(.2,1.6,.4,1) forwards;filter:grayscale(0) drop-shadow(0 0 22px #FFF2A8)}.boltbox.zap .burst{animation:chburst .6s ease-out forwards}
+@keyframes boltzap{0%{transform:scale(1)}30%{transform:scale(1.35) rotate(-8deg)}60%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1.25) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.chestbox .cc,.gm-ic img[src*="chestfull"],.gm-ic img[src*="giftfull"],.boltbox img{animation:none}}
 /* a broken-down business: dark and smoking, with sparks, hazard tape and OUT OF ORDER signs */
 #stage.broken #art svg{filter:grayscale(.9) brightness(.55) sepia(.25) contrast(1.1);animation:brkshake 3s ease-in-out infinite}
 @keyframes brkshake{0%,86%,100%{transform:none}89%{transform:translateX(-2px) rotate(-.6deg)}92%{transform:translateX(2px) rotate(.6deg)}95%{transform:translateX(-1px)}}
@@ -3218,7 +3225,7 @@ const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let plotSel=null; // when set, the main screen is showing an empty plot in a new world instead of a business
 const cur=()=>{if(plotSel!=null&&(s.world|0))return null;const o=s.owned[s.cur];return o&&B[o.bid].w===(s.world|0)?o:null};
 // new layout: messages become a glossy card you dismiss (or act on), one at a time
-const TST_IC=[[/treasure chest/i,'chestfull'],[/crystal|vault|quiz/i,'tcry'],[/^(?!collected \$).*gold/i,'gild'],[/rich list|trillionaire/i,'mtrophy'],[/is open!|welcome to|unlocked in|travel there/i,'map'],[/goals?|business book/i,'book'],[/double taps/i,'ptap'],[/crew/i,'pcrew'],[/clean record/i,'pclean'],[/jail|police|community service|sentence/i,'pjail'],[/manager|training|shift/i,'pmgr'],[/boost|income for|income active/i,'boost'],[/level \d|now level/i,'up'],[/open for business|businesses unlocked/i,'biz'],[/gift/i,'gift'],[/deal/i,'deals'],[/plot|land/i,'forsale'],[/added$/i,'wallet'],[/collected|cash|sold|need \$|\$/i,'tcash']];
+const TST_IC=[[/treasure chest/i,'chestfull'],[/free gift|gift/i,'giftfull'],[/crystal|vault|quiz/i,'tcry'],[/^(?!collected \$).*gold/i,'gild'],[/rich list|trillionaire/i,'mtrophy'],[/is open!|welcome to|unlocked in|travel there/i,'map'],[/goals?|business book/i,'book'],[/double taps/i,'ptap'],[/crew/i,'pcrew'],[/clean record/i,'pclean'],[/jail|police|community service|sentence/i,'pjail'],[/manager|training|shift/i,'pmgr'],[/boost|income for|income active/i,'boost'],[/level \d|now level/i,'up'],[/open for business|businesses unlocked/i,'biz'],[/deal/i,'deals'],[/plot|land/i,'forsale'],[/added$/i,'wallet'],[/collected|cash|sold|need \$|\$/i,'tcash']];
 const GM_TTL={chestfull:'Treasure chest',tcry:'Crystals!',gild:'Gold!',mtrophy:'Rich list',map:'New island!',book:'Goals',ptap:'Double taps!',pcrew:"Builder's crew",pclean:'Clean record',pjail:'Jail',pmgr:'Your manager',boost:'Boost on!',up:'Level up!',biz:'Open for business!',gift:'Free gift',deals:'Deals',forsale:'Land',wallet:'Added to wallet',tcash:'Cha-ching!'};
 // a button that takes you where the message points
 const GM_GO=[[/treasure chest is ready/i,'chest','Open it'],[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
@@ -3727,6 +3734,8 @@ function billFly(r,c){const tgt=$('cash').getBoundingClientRect(),n=10,sx=r.left
   const an=f.animate?.([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx*.35+side}px,${dy*.35+lift}px) rotate(${-20+Math.random()*40}deg) scale(1.05)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*30-15}deg) scale(.35)`,opacity:.3}],{duration:620,delay:i*40,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
   const done=()=>{f.remove();if(i===n-1){const t=$('cash').closest('.t');if(t){t.classList.add('bump');setTimeout(()=>t.classList.remove('bump'),160)}}};if(an)an.onfinish=done;else done()}
  cashTween=performance.now();floaty(r.left+r.width/2,r.top,'+'+$m(c))}
+// boost pop-up: the bolt zaps with a flash, then the pop-up closes
+function boltGo(msg){const bx=$('boltbox');if(!bx){closeOv();toast(msg,'good');return}bx.classList.add('zap');vib(20);document.querySelectorAll('#ovl .btns button').forEach(b=>b.disabled=true);setTimeout(()=>{closeOv();toast(msg,'good')},650)}
 function claimFx(c,g,why){const btn=$('claimBtn'),r=btn?btn.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2,width:80,height:0};
  bank(c,1);s.earned+=c;s.gems+=g;gemLog(g,why);vib(12);closeOv();save();
  billFly(r,c);
@@ -5618,13 +5627,16 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'perkuse':usePerk(el.dataset.v);break;
   case'claim':{const id=el.dataset.v,A=ACH.find(x=>x[0]===id);if(s.ach[id]!==1)return;s.ach[id]=2;s.gems+=A[4];gemLog(A[4],'Awards');toast(`+${A[4]} crystals`,'good');$('sb').innerHTML=mailBody();upd();break}
   case'free':{if(s.freeAt>now())return toast(`Next free gift in ${dur((s.freeAt-now())/1000)}`);const c=Math.max(50,income()*2);
-   dialog('Free gift!',`<p>Your gift is<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">2 crystals</span></p><p class="s">Come back in 10 minutes for another one.</p>`,`<button class="yes" data-act="claimfree" id="claimBtn">Claim</button>`);break}
-  case'claimfree':{if(s.freeAt>now())return closeOv();sfx('gift',.7);const c=Math.max(50,income()*2);s.freeAt=now()+6e5;claimFx(c,2,'Free gifts');break}
+   dialog('Free gift!',`<div class="dlg-art chestbox" id="chestbox"><img class="cc" src="img/ui/giftfull-lg.webp" alt="" draggable="false"><img class="co" src="img/ui/giftopen-lg.webp" alt="" draggable="false"><i class="burst"></i></div><p>Your gift is<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">2 crystals</span></p><p class="s">Come back in 10 minutes for another one.</p>`,`<button class="yes" data-act="claimfree" id="claimBtn">Claim</button>`);break}
+  case'claimfree':{if(s.freeAt>now())return closeOv();const bx=$('chestbox');if(bx&&bx.classList.contains('open'))break;
+   // like the chest: the box stays shut and bulging until you claim, then the lid pops off
+   sfx('gift',.7);const c=Math.max(50,income()*2);s.freeAt=now()+6e5;save();
+   if(bx){bx.classList.add('open');vib(15);const btn=$('claimBtn');if(btn)btn.disabled=true;setTimeout(()=>claimFx(c,2,'Free gifts'),750)}else claimFx(c,2,'Free gifts');break}
   case'boost':{if(boostOn())return toast(`${s.boostX||2}X income active for ${dur((s.boostUntil-now())/1000)}`);
-   if(s.boostReady<=now())dialog('Income boost',`<p>Double all income for <span class="hl">3 minutes</span>.</p><p class="s">Free to use. Recharges 15 minutes after you use it.</p>`,`<button class="no" data-act="close">Later</button><button class="yes" data-act="doboost">Boost</button>`);
-   else dialog('Income boost',`<p>Your free boost recharges in <span class="hl">${dur((s.boostReady-now())/1000)}</span>.</p><p>Boost now for <span class="hl">${GEM} 5</span>?</p>`,`<button class="no" data-act="close">No</button><button class="yes" data-act="paidboost" ${s.gems<5?'disabled':''}>Yes</button>`);break}
-  case'doboost':s.boostX=2;s.boostUntil=now()+18e4;s.boostReady=now()+9e5;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
-  case'paidboost':if(s.gems<5)return;s.gems-=5;gemLog(-5,'3-min boosts');ev('perk',{k:'boost3'});s.boostX=2;s.boostUntil=now()+18e4;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
+   if(s.boostReady<=now())dialog('Income boost',`<div class="dlg-art boltbox" id="boltbox"><img src="img/ui/boost.webp" alt="" draggable="false"><i class="burst"></i></div><p>Double all income for <span class="hl">3 minutes</span>.</p><p class="s">Free to use. Recharges 15 minutes after you use it.</p>`,`<button class="no" data-act="close">Later</button><button class="yes" data-act="doboost">Boost</button>`);
+   else dialog('Income boost',`<div class="dlg-art boltbox wait" id="boltbox wait"><img src="img/ui/boost.webp" alt="" draggable="false"><i class="burst"></i></div><p>Your free boost recharges in <span class="hl">${dur((s.boostReady-now())/1000)}</span>.</p><p>Boost now for <span class="hl">${GEM} 5</span>?</p>`,`<button class="no" data-act="close">No</button><button class="yes" data-act="paidboost" ${s.gems<5?'disabled':''}>Yes</button>`);break}
+  case'doboost':{if(boostOn())return closeOv();s.boostX=2;s.boostUntil=now()+18e4;s.boostReady=now()+9e5;sfx('boost',.7);upd();boltGo('2X income for 3 minutes!');break}
+  case'paidboost':if(s.gems<5)return;s.gems-=5;gemLog(-5,'3-min boosts');ev('perk',{k:'boost3'});s.boostX=2;s.boostUntil=now()+18e4;sfx('boost',.7);upd();boltGo('2X income for 3 minutes!');break;
   case'chest':{if(s.chestAt>now())return toast(`The chest unlocks in ${dur((s.chestAt-now())/1000)}`);const c=Math.max(500,income()*15);
    dialog('Treasure chest',`<div class="dlg-art chestbox" id="chestbox"><img class="cc" src="img/ui/chestfull-lg.webp" alt="" draggable="false"><img class="co" src="img/ui/chestopen-lg.webp" alt="" draggable="false"><i class="burst"></i></div><p>Inside you find<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">10 crystals</span></p><p class="s">A new chest arrives every 4 hours.</p>`,`<button class="yes" data-act="claimchest" id="claimBtn">Claim</button>`);break}
   case'claimchest':{if(s.chestAt>now())return closeOv();const bx=$('chestbox');if(bx&&bx.classList.contains('open'))break;
