@@ -2629,6 +2629,16 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 :is(#splash,#mrain) .spf svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#splash .spf{display:none}}
 span.bgold{white-space:nowrap}
+.dlg-art{display:flex;justify-content:center;margin:-4px 0 4px}.dlg-art img{width:132px;height:132px;filter:drop-shadow(0 6px 10px #0003)}
+/* treasure chest: shut and bulging (squash, stretch and a little rattle) until you claim, then the lid pops open with a flash */
+.chestbox{position:relative;display:block;width:132px;height:132px;margin:-4px auto 4px}.chestbox img{position:absolute;left:0;top:0;max-width:none;width:132px;height:132px}
+.chestbox .cc{animation:chbulge 1.6s ease-in-out infinite;transform-origin:50% 90%}.chestbox .co{opacity:0;transform:scale(.6)}
+@keyframes chbulge{0%,100%{transform:scale(1,1)}18%{transform:scale(1.07,.95)}30%{transform:scale(.97,1.06)}40%{transform:scale(1.02,.99)}55%{transform:rotate(-3deg)}60%{transform:rotate(3deg)}65%{transform:rotate(-2deg)}70%{transform:rotate(0)}}
+.chestbox .burst{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#FFF6C2 0,#FFD34D99 40%,#FFD34D00 70%);opacity:0;transform:scale(.3);pointer-events:none}
+.chestbox.open .cc{animation:chshut .18s ease-in forwards}.chestbox.open .co{animation:chpop .5s cubic-bezier(.2,1.6,.4,1) .12s forwards}.chestbox.open .burst{animation:chburst .7s ease-out .12s forwards}
+@keyframes chshut{to{opacity:0;transform:scale(1.15,.85)}}@keyframes chpop{0%{opacity:1;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes chburst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+.gm-ic img[src*="chestfull"]{animation:chbulge 1.6s ease-in-out infinite;transform-origin:50% 90%}
+@media (prefers-reduced-motion:reduce){.chestbox .cc,.gm-ic img[src*="chestfull"]{animation:none}}
 /* a broken-down business: dark and smoking, with sparks, hazard tape and OUT OF ORDER signs */
 #stage.broken #art svg{filter:grayscale(.9) brightness(.55) sepia(.25) contrast(1.1);animation:brkshake 3s ease-in-out infinite}
 @keyframes brkshake{0%,86%,100%{transform:none}89%{transform:translateX(-2px) rotate(-.6deg)}92%{transform:translateX(2px) rotate(.6deg)}95%{transform:translateX(-1px)}}
@@ -3208,10 +3218,10 @@ const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let plotSel=null; // when set, the main screen is showing an empty plot in a new world instead of a business
 const cur=()=>{if(plotSel!=null&&(s.world|0))return null;const o=s.owned[s.cur];return o&&B[o.bid].w===(s.world|0)?o:null};
 // new layout: messages become a glossy card you dismiss (or act on), one at a time
-const TST_IC=[[/crystal|vault|quiz/i,'tcry'],[/^(?!collected \$).*gold/i,'gild'],[/rich list|trillionaire/i,'mtrophy'],[/is open!|welcome to|unlocked in|travel there/i,'map'],[/goals?|business book/i,'book'],[/double taps/i,'ptap'],[/crew/i,'pcrew'],[/clean record/i,'pclean'],[/jail|police|community service|sentence/i,'pjail'],[/manager|training|shift/i,'pmgr'],[/boost|income for|income active/i,'boost'],[/level \d|now level/i,'up'],[/open for business|businesses unlocked/i,'biz'],[/gift/i,'gift'],[/deal/i,'deals'],[/plot|land/i,'forsale'],[/added$/i,'wallet'],[/collected|cash|sold|need \$|\$/i,'tcash']];
-const GM_TTL={tcry:'Crystals!',gild:'Gold!',mtrophy:'Rich list',map:'New island!',book:'Goals',ptap:'Double taps!',pcrew:"Builder's crew",pclean:'Clean record',pjail:'Jail',pmgr:'Your manager',boost:'Boost on!',up:'Level up!',biz:'Open for business!',gift:'Free gift',deals:'Deals',forsale:'Land',wallet:'Added to wallet',tcash:'Cha-ching!'};
+const TST_IC=[[/treasure chest/i,'chestfull'],[/crystal|vault|quiz/i,'tcry'],[/^(?!collected \$).*gold/i,'gild'],[/rich list|trillionaire/i,'mtrophy'],[/is open!|welcome to|unlocked in|travel there/i,'map'],[/goals?|business book/i,'book'],[/double taps/i,'ptap'],[/crew/i,'pcrew'],[/clean record/i,'pclean'],[/jail|police|community service|sentence/i,'pjail'],[/manager|training|shift/i,'pmgr'],[/boost|income for|income active/i,'boost'],[/level \d|now level/i,'up'],[/open for business|businesses unlocked/i,'biz'],[/gift/i,'gift'],[/deal/i,'deals'],[/plot|land/i,'forsale'],[/added$/i,'wallet'],[/collected|cash|sold|need \$|\$/i,'tcash']];
+const GM_TTL={chestfull:'Treasure chest',tcry:'Crystals!',gild:'Gold!',mtrophy:'Rich list',map:'New island!',book:'Goals',ptap:'Double taps!',pcrew:"Builder's crew",pclean:'Clean record',pjail:'Jail',pmgr:'Your manager',boost:'Boost on!',up:'Level up!',biz:'Open for business!',gift:'Free gift',deals:'Deals',forsale:'Land',wallet:'Added to wallet',tcash:'Cha-ching!'};
 // a button that takes you where the message points
-const GM_GO=[[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
+const GM_GO=[[/treasure chest is ready/i,'chest','Open it'],[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
 let gmNow=null,gmWait=[];
 function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function gmMsg(m,c){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
@@ -3673,6 +3683,7 @@ function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[
  {const b=$('boostBar'),on=boostOn(),rec=!on&&s.boostReady>t_;b.hidden=false;b.classList.toggle('run',on);b.classList.toggle('rdy',!on&&!rec);b.parentElement.classList.toggle('bready',!on&&!rec);if(!on&&!rec)b.textContent='READY';
   if(on){const r=Math.ceil((s.boostUntil-t_)/1000);b.textContent=(s.boostX||2)+'X '+(r>=3600?dur(r):Math.floor(r/60)+':'+String(r%60).padStart(2,'0'))}else if(rec)b.textContent=dur(Math.ceil((s.boostReady-t_)/1000))}
  const cr=s.chestAt<=now();$('chestT').textContent=cr?'OPEN!':dur((s.chestAt-now())/1000);
+  if(cr&&s.chestTold!==s.chestAt&&!ovKind&&s.owned.length>1){s.chestTold=s.chestAt;gmMsg('Your treasure chest is ready! Open it for cash and crystals.')} // tell once per chest
  {const vn=Vault.count(),nv=$('nwv');if(nv){const t=vn?vn+' TO CLAIM':'';if(nv.textContent!==t)nv.textContent=t;nv.hidden=!vn;nv.classList.toggle('on',!!vn)}}
  $('dailyDot').hidden=!dcReady()||(CLOCK_GUARD&&!clockChecked);{const g=s.dc.got,p=g&&g.cards&&g.cards[g.pick],due=dcReady()||!!(p&&p.k==='mgr'&&g.spin===false),t=$('dailyTool');if(t.hidden===due)t.hidden=!due}{const n=perkCount(),d=$('perksDot');d.hidden=!n;d.textContent=n>9?'9+':n;$('perksTool').classList.toggle('glow',mgrOn()||cleanOn())}}
 
@@ -5615,8 +5626,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'doboost':s.boostX=2;s.boostUntil=now()+18e4;s.boostReady=now()+9e5;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
   case'paidboost':if(s.gems<5)return;s.gems-=5;gemLog(-5,'3-min boosts');ev('perk',{k:'boost3'});s.boostX=2;s.boostUntil=now()+18e4;sfx('boost',.7);closeOv();toast('2X income for 3 minutes!','good');upd();break;
   case'chest':{if(s.chestAt>now())return toast(`The chest unlocks in ${dur((s.chestAt-now())/1000)}`);const c=Math.max(500,income()*15);
-   dialog('Treasure chest',`<p>Inside you find<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">10 crystals</span></p><p class="s">A new chest arrives every 4 hours.</p>`,`<button class="yes" data-act="claimchest" id="claimBtn">Claim</button>`);break}
-  case'claimchest':{if(s.chestAt>now())return closeOv();sfx('chest',.7);const c=Math.max(500,income()*15);s.chestAt=now()+4*36e5;claimFx(c,10,'Treasure chest');break}
+   dialog('Treasure chest',`<div class="dlg-art chestbox" id="chestbox"><img class="cc" src="img/ui/chestfull-lg.webp" alt="" draggable="false"><img class="co" src="img/ui/chestopen-lg.webp" alt="" draggable="false"><i class="burst"></i></div><p>Inside you find<br><span class="hlg num" style="font-size:24px">${COIN} ${money(c)}</span><br>and <span class="hl">10 crystals</span></p><p class="s">A new chest arrives every 4 hours.</p>`,`<button class="yes" data-act="claimchest" id="claimBtn">Claim</button>`);break}
+  case'claimchest':{if(s.chestAt>now())return closeOv();const bx=$('chestbox');if(bx&&bx.classList.contains('open'))break;
+   // the chest stays shut and bulging until you claim; then the lid pops open and the cash and crystals fly out
+   sfx('chest',.7);const c=Math.max(500,income()*15);s.chestAt=now()+4*36e5;save();
+   if(bx){bx.classList.add('open');vib(15);const btn=$('claimBtn');if(btn)btn.disabled=true;setTimeout(()=>claimFx(c,10,'Treasure chest'),750)}else claimFx(c,10,'Treasure chest');break}
   case'boss':bossAll=false;bossView='main';acctSig='';sheet('Boss',bossBody(),'boss');break;
   case'bossview':{if(ovKind!=='boss'){bossView=el.dataset.v||'main';sheet('Boss',bossBody(),'boss');break}bossView=el.dataset.v||'main';const sb=$('sb');if(sb){sb.innerHTML=bossBody();sb.scrollTop=bossView==='main'?sb.scrollHeight:0}break}
   case'signoutask':dialog('Sign out?',`<p>You're about to sign out of <b>${esc(cloudUser&&cloudUser.email||'your account')}</b>.</p><p class="s">Your progress is saved to your account first. This device stops syncing until you sign in again.</p>`,`<button class="no" data-act="bossview" data-v="main">Cancel</button><button class="yes" data-act="signoutgo">Sign out</button>`);break;
