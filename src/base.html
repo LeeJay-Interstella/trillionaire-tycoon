@@ -1761,7 +1761,7 @@ input.nm:focus{outline:none;border-color:var(--green)}
 @keyframes wp{50%{transform:scale(1.05)}}
 .wrow .rm{font-size:10px;font-weight:900;color:#B9C2A6;text-transform:uppercase;background:none;padding:2px 4px}
 .whint{margin:4px 6px 6px;padding:10px 12px;background:#FFF0F3;color:#B23A55;font-size:12px;font-weight:800;line-height:1.35;display:flex;gap:8px;align-items:center}.whint svg{width:18px;height:18px;fill:#FF5A7A;flex:none}
-.wempty{padding:28px 20px 10px;text-align:center;color:#888;font-weight:800;font-size:13px}
+.wempty{padding:34px 22px 16px;text-align:center;color:#8a8f91;font-weight:800;font-size:14px;line-height:1.4}.wempty .we-ic{display:flex;justify-content:center}.wempty .we-ic img.ic{width:96px;height:96px}.wempty h3{margin:8px 0 6px;font:900 22px/1.15 var(--font);color:var(--ink,inherit)}.wempty p{margin:0 auto 18px;max-width:290px}.wempty .bigbtn{display:block;width:100%;max-width:320px;margin:0 auto}.wempty .we-safe{margin:16px auto 0;font-size:13px}
 .dark .wrow{background:#1C2425;border-color:#2b3537}.dark .wrow.ready{background:#1f2a1c;border-color:var(--lime)}.dark .wbar{background:#2b3537}.dark .wrow .eta{color:var(--lime)}.dark .wrow .eta span{color:#9aa4a6}.dark .wrow .wbuy{background:#2b3537;color:#7d878a}.dark .wrow.ready .wbuy{background:var(--lime);color:var(--green-d);box-shadow:0 0 0 3px #1C2425,0 0 0 5px var(--lime)}.dark .whint{background:#2a1c21;color:#ff9db1}
 .wtoast{pointer-events:auto;width:100%;box-sizing:border-box;background:var(--green-d);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;font-weight:900;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:wtin .35s ease-out;max-width:480px;margin:0 auto}
 @keyframes wtin{from{transform:translateY(-20px);opacity:0}}
@@ -2629,6 +2629,22 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 :is(#splash,#mrain) .spf svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#splash .spf{display:none}}
 span.bgold{white-space:nowrap}
+/* a broken-down business: dark and smoking, with sparks, hazard tape and OUT OF ORDER signs */
+#stage.broken #art svg{filter:grayscale(.9) brightness(.55) sepia(.25) contrast(1.1);animation:brkshake 3s ease-in-out infinite}
+@keyframes brkshake{0%,86%,100%{transform:none}89%{transform:translateX(-2px) rotate(-.6deg)}92%{transform:translateX(2px) rotate(.6deg)}95%{transform:translateX(-1px)}}
+.brkfx{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.brkfx .smk{position:absolute;top:50%;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#c4c4c4f0,#7d7d7dc0 50%,#5a5a5a00 72%);opacity:0;animation:smkup 3.4s ease-out infinite;filter:blur(1px)}
+@keyframes smkup{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:1}70%{opacity:.7}100%{transform:translate(24px,-260px) scale(2.4);opacity:0}}
+.brkfx .spk{position:absolute;top:56%;width:6px;height:6px;border-radius:50%;background:#FFE27A;box-shadow:0 0 8px 3px #FFB02E,0 0 2px #fff;opacity:0;animation:spk 2.6s linear infinite}
+@keyframes spk{0%,70%{opacity:0;transform:none}72%{opacity:1}80%{opacity:1;transform:translate(-14px,-22px)}86%{opacity:0;transform:translate(-20px,-6px)}100%{opacity:0}}
+.brkfx .tape{position:absolute;left:6%;width:72%;height:26px;background:repeating-linear-gradient(-45deg,#FFD43B 0 16px,#14191A 16px 32px);border-top:3px solid #14191A;border-bottom:3px solid #14191A;box-shadow:0 4px 0 #0004;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.brkfx .tape span{background:#FFD43B;padding:1px 6px;border-left:3px solid #14191A;border-right:3px solid #14191A;font-family:Bungee,var(--font);font-size:12px;color:#14191A;white-space:nowrap;letter-spacing:.5px}
+.brkfx .t1{top:63%;transform:rotate(-8deg)}.brkfx .t2{top:70%;transform:rotate(6deg)}
+.brkfx .bsign{position:absolute;padding:6px 10px;border-radius:6px;background:#E04B3A;border:3px solid #14191A;box-shadow:0 4px 0 #14191A;font-family:Bungee,var(--font);font-size:15px;line-height:1.05;color:#fff;text-align:center;letter-spacing:.5px;transform-origin:50% -18px;animation:bswing 2.8s ease-in-out infinite}
+.brkfx .bsign::before{content:'';position:absolute;left:50%;top:-20px;width:30px;height:18px;margin-left:-15px;border:3px solid #14191A;border-bottom:0;border-radius:15px 15px 0 0}
+.brkfx .s1{left:7%;top:53%;--r:-8deg}.brkfx .s2{left:50%;top:75%;font-size:13px;background:#F59E1B;--r:7deg;animation-delay:-1.3s}
+@keyframes bswing{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -.6))}}
+@media (prefers-reduced-motion:reduce){#stage.broken #art svg,.brkfx .bsign{animation:none}.brkfx .smk,.brkfx .spk{display:none}}
 .st-sec{margin:18px 14px 0;font:900 16px/1.2 var(--font);display:flex;align-items:center;gap:8px}.st-sec .soon{font-size:10px;letter-spacing:.06em;background:#2F8DC0;color:#fff;border-radius:6px;padding:3px 7px}
 .st-gold .gm img.ic,.st-real .gm img.ic{width:72px;height:72px}span.bgold .gbar{margin-left:2px}
 #mrain{position:fixed;inset:0;width:100vw;height:100vh;z-index:55;pointer-events:none}
@@ -3167,7 +3183,27 @@ const wtNeed=b=>{const g=b&&b.w&&WTREQ[b.w];return g?g[wTierOf(b)-1]:0};
 const wtOpen=(w,t)=>{const g=WTREQ[w];return !g||nw()>=g[t-1]};
 const available=b=>(b.w?worldOpen(b.w)&&nw()>=wtNeed(b):b.tier<=s.tier)&&reqOk(b);
 const skipCost=o=>Math.max(1,Math.round(Math.sqrt(Math.max(1,(o.end-now())/1000))*1.3));
-const tapCut=o=>Math.max(1300,o.total*.005);
+const tapCut=o=>o.busy==='fix'?o.total*FIX_TAP:Math.max(1300,o.total*.005);
+// ===== Breakdowns =====
+// Businesses sometimes break down and stop earning until a repair crew fixes them. Workers fix it on their own;
+// tapping speeds it up (each tap takes 2% off, so about 50 taps). Shady businesses are the likeliest to break.
+// One breakdown a day, at a random time of day or night. Which business breaks is random, but the higher its own threat
+// the higher the odds: a business's chance is 10 + its threat (counted up to 150), so a 150-threat business is 16× likelier
+// than a clean one. Your overall threat doesn't come into it (that's the risk of going to jail).
+// If it breaks while you're away, the crew starts right then; you only miss what it would have earned during the repair.
+// Nothing breaks in jail.
+const FIX_W0=10,FIX_CAP=150,FIX_FROM=0,FIX_SPAN=24,FIX_TAP=.02,FIX_MIN=300,FIX_MAX=1800,FIX_PART=.1;
+// a full business (cash at max and no manager to keep it going) isn't running, so it can't break
+const fixable=o=>{const b=B[o.bid];return!o.busy&&b.rate>0&&!isGood(o)&&(mgrOn()||o.stored<st(o).hold-1e-9)};
+const fixWeight=o=>FIX_W0+Math.min(Math.max(st(o).threat,0),FIX_CAP);
+const fixTime=o=>Math.min(FIX_MAX,Math.max(FIX_MIN,st(o).upTime*FIX_PART))*1000;
+function fixSched(t){const d=dayStart(t);if(s.fixDay!==d){s.fixDay=d;s.fixAt=d+(FIX_FROM+Math.random()*FIX_SPAN)*36e5;s.fixDone=0}}
+function breakRoll(t){fixSched(t);
+ if(s.fixDone||t<s.fixAt||s.jail||nw()<BUSTED[0][0]||s.owned.some(o=>o.busy==='fix'))return null;
+ const list=s.owned.filter(fixable);if(!list.length)return null;
+ const w=list.map(fixWeight),H=w.reduce((a,x)=>a+x,0);
+ let r=Math.random()*H,o=list[list.length-1];for(let i=0;i<list.length;i++){r-=w[i];if(r<=0){o=list[i];break}}
+ o.busy='fix';o.total=fixTime(o);o.end=t+o.total;s.fixDone=1;return o}
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let plotSel=null; // when set, the main screen is showing an empty plot in a new world instead of a business
 const cur=()=>{if(plotSel!=null&&(s.world|0))return null;const o=s.owned[s.cur];return o&&B[o.bid].w===(s.world|0)?o:null};
@@ -3341,7 +3377,11 @@ function arrest(at){if(cardDodge(at))return;const th=threatAt(at),n=nw();let row
  s.cash-=loss;s.jail={until:at+sec*1000,total:sec*1000,sev,loss,th:Math.round(th),at};s.arrests++;s.lastRaid=at;ev('bust',{sev,loss:Math.round(loss),threat:Math.round(th),mgr:mgrOn()?1:0});
  if(s.shift&&at>=s.shift.start&&at<s.shift.end)s.shift.jails.push({at,th:Math.round(th),sec})}
 function jailOut(how,end,cost){const j=s.shift&&s.shift.jails[s.shift.jails.length-1];if(j&&j.end==null){j.end=end;j.how=how;if(cost)j.cost=cost}}
-function advance(t,quiet){let dt=t-s.last;if(dt<0)dt=0;const from=s.last;s.last=t;const done=[];
+let fixSplit=false; // set while catching up to the moment of an away breakdown, so it isn't rolled twice
+function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s.last&&s.fixAt<t&&t-s.last>60000){
+  // a breakdown fell while you were away: earn up to that moment, break it there, then carry on to now
+  fixSplit=true;const a=advance(s.fixAt,true);fixSplit=false;const bk=breakRoll(s.fixAt);if(bk)s.brokeNote=B[bk.bid].name;const b=advance(t,quiet);return{gained:a.gained+b.gained,dt:a.dt+b.dt,done:a.done+b.done}}}
+ let dt=t-s.last;if(dt<0)dt=0;const from=s.last;s.last=t;const done=[];
  const finish=c=>{for(const o of s.owned){if(o.busy&&c>=o.end){if(o.busy==='up')o.level++;done.push([o,o.busy]);o.from=o.end;o.busy=null}}};
  if(s.nextCheck<t-7*864e5)s.nextCheck=t-7*864e5;
  // upgrades that finish while you're away change your threat from that moment, not before
@@ -3363,7 +3403,9 @@ function advance(t,quiet){let dt=t-s.last;if(dt<0)dt=0;const from=s.last;s.last=
   gained+=o.stored+(o.safe||0)-before;o.from=0}
  if(s.jail&&t>=s.jail.until){jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null;if(!quiet){toast('Sentence done. Back to business!','good');closeJail()}}
  dealsAt(t,quiet);
- if(!quiet&&done.some(([,k])=>k==='up'))sfx('levelup',.7);if(!quiet)done.forEach(([o,k])=>toast(`${B[o.bid].name} ${k==='up'?'is now level '+o.level:'is open for business!'}`,'good'));
+ if(!fixSplit){const bk=breakRoll(t);if(bk){const n=B[bk.bid].name;if(quiet)s.brokeNote=n;else toast(`${n} broke down! Workers are fixing it. Tap it to fix it faster`,'bad')}}
+ if(!quiet&&s.brokeNote){const n=s.brokeNote;delete s.brokeNote;const fx=s.owned.some(o=>o.busy==='fix'&&B[o.bid].name===n);setTimeout(()=>toast(fx?`${n} broke down while you were away! Your crew is still on it. Tap it to fix it faster`:`${n} broke down while you were away. Your crew has fixed it`,fx?'bad':'good'),2500)}
+ if(!quiet&&done.some(([,k])=>k==='up'))sfx('levelup',.7);if(!quiet)done.forEach(([o,k])=>toast(`${B[o.bid].name} ${k==='up'?'is now level '+o.level:k==='fix'?'is fixed and earning again':'is open for business!'}`,'good'));
  for(const w in WTREQ){if(!worldOpen(+w))continue;s.wtSeen=s.wtSeen||{};const g=WTREQ[w];let t=s.wtSeen[w]||1;while(t<4&&nw()>=g[t]){t++;if(!quiet&&s.wtSeen[w])toast(`New businesses unlocked in ${WN[w]}: Tier ${t}`,'good')}s.wtSeen[w]=t}
  while(s.tier<8&&tierReady(s.tier+1)){s.tier++;if(!quiet)toast(`New businesses unlocked: ${TIERS[s.tier]}`,'good')}
  while((s.wopen||0)<4&&nw()>=WU[(s.wopen||0)+1]){s.wopen=(s.wopen||0)+1;if(!quiet){const w=s.wopen;toast(`${WN[w]} is open! Tap the map to travel there`,'good');setTimeout(()=>{if(w!==s.wopen)return;if(!ovKind)worldOpenDlg(w);else nextUp=()=>worldOpenDlg(w)},600)}}
@@ -3524,7 +3566,7 @@ function fitArt(){const sv=artEl.querySelector(':scope>svg'),img=sv&&sv.querySel
 addEventListener('resize',()=>{if(NUI)requestAnimationFrame(fitArt)});
 function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('flipped');stackN=-1;colEl.innerHTML='';if(NUI)stage.style.setProperty('--asc',1);$('tube').hidden=true;artEl.dataset.p='';
  let L='';
- {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
+ {const g=isGood(o),G=grp(g),nb=grp(false).length,ng=grp(true).length,both=nb>0&&ng>0;stage.classList.toggle('good',!!o&&g);stage.classList.toggle('gilded',!!o&&!o.busy&&isGild(B[o.bid]));stage.classList.toggle('broken',!!o&&o.busy==='fix');{const hz=!!o&&!o.busy&&isGood(o)&&st(o).maxed;stage.classList.toggle('holo',hz);if(hz){const hs=s.holoSeen||(s.holoSeen={}),k=B[o.bid].code||o.bid;if(!hs[k]&&!holoQ){holoQ=1;setTimeout(()=>{holoQ=0;const c=cur();if(c!==o||ovKind||document.getElementById('gildfx')||!st(o).maxed)return;hs[k]=1;save();gildCeremony(B[o.bid],true)},400)}}}if(o&&!o.busy&&isGild(B[o.bid]))L+=`<div class="gspark" aria-hidden="true">${[[34,40,0],[62,34,.5],[70,58,1.1],[28,62,1.5],[50,26,.9],[44,70,.3],[58,48,1.8]].map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</div>`;
  if(NUI){const WL0=inWorldList()?wList():null;let pos='';if(WL0&&WL0.length>1){const i=WL0.findIndex(e=>plotSel!=null?e.p===plotSel:e.b===s.cur);if(i>=0)pos=(i+1)+'/'+WL0.length}else if(o&&G.length>1)pos=(G.indexOf(s.cur)+1)+'/'+G.length; // the new layout shows where you are (e.g. 16/18) on the businesses / causes icon instead of a separate counter
   const bt=(on,act,k,n,lab)=>`<button data-act="${act}" class="${on?'on':''}" aria-pressed="${on}" aria-label="${lab} (${n})">${UIC(k)}<span class="n">${on&&pos?pos:n}</span></button>`;
   {const A=nuiAll(),i=A.indexOf(s.cur);nuiPos=o&&i>=0&&A.length>1?(i+1)+'/'+A.length:String(A.length||'')}}
@@ -3549,9 +3591,10 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
   L+=`<div class="callout"><div class="timer">EXCAVATING</div><div class="lbl">TAP TO DIG · <span id="digpct">0%</span></div></div><div class="digtrack"><i id="digbar"></i></div>`;
   panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>Digging · <span id="digf"></span></p></div></div>`;
   setTimeout(()=>digShow(o),0);
- }else if(o.busy){const b=B[o.bid];artEl.innerHTML=onStage(siteArt(0),-110,1.35);artEl.dataset.act='site';
-  L+=`<div class="callout"><div class="timer num" id="ctimer"></div><div class="lbl">TAP TO SPEED UP</div></div>`;
-  panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat${NUI?'':` when ${o.busy==='up'?'done':d<0?'built':'it opens'}`}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">${(()=>{const a=thrShown(),z=thrAfter(d);return dealHeat()>0&&d<0&&z>=a?(NUI?'No drop until your deal pays out':'During your shady deal, good causes can\'t lower your threat. They kick in once it pays out.'):`${NUI?'':'You\'ll go from '}${a}% → <b style="color:${z<a?'var(--green)':z>a?'var(--red)':'inherit'}">${z}%</b>${dealHeat()>0?(NUI?' (deal)':' while your deal runs'):''}`})()}</p>`})()}</div></div>
+ }else if(o.busy){const b=B[o.bid],fx=o.busy==='fix';artEl.innerHTML=fx?onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]):onStage(siteArt(0),-110,1.35);artEl.dataset.act='site';
+  if(fx)L+=`<div class="brkfx" aria-hidden="true">${[[38,0,3.2],[52,1.1,3.6],[63,2.2,3],[45,.6,3.4],[58,1.7,3.8],[70,.3,3.3]].map(([x,d,t])=>`<i class="smk" style="left:${x}%;animation-delay:${d}s;animation-duration:${t}s"></i>`).join('')}${[[44,.2],[61,1.4],[53,2.3]].map(([x,d])=>`<b class="spk" style="left:${x}%;animation-delay:${d}s"></b>`).join('')}<div class="tape t1"><span>DO NOT ENTER · BROKEN · DO NOT ENTER · BROKEN · DO NOT ENTER</span></div><div class="tape t2"><span>BROKEN · DO NOT ENTER · BROKEN · DO NOT ENTER · BROKEN</span></div><div class="bsign s1">OUT OF<br>ORDER</div><div class="bsign s2">BROKEN</div></div>`;
+  L+=`<div class="callout${fx?' fix':''}"><div class="timer num" id="ctimer"></div><div class="lbl">${fx?'TAP TO FIX FASTER':'TAP TO SPEED UP'}</div></div>`;
+  panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>${o.busy==='up'?'Upgrading to Lv '+(o.level+1):o.busy==='fix'?'Workers are fixing it':'Under construction'}</p>${(()=>{const x=st(o),d=o.busy==='up'?x.nThreat-x.threat:o.busy==='fix'?0:x.threat;if(Math.abs(d)<.005)return'';const v=Math.round(d*10)/10;return`<p class="ucthr" style="color:${d<0?'var(--green)':'var(--red)'};font-weight:800;font-size:14px;letter-spacing:.3px;margin-top:3px">${d<0?'−'+(-v):'+'+v}% threat${NUI?'':` when ${o.busy==='up'?'done':d<0?'built':'it opens'}`}</p><p class="ucthr2" style="font-weight:800;font-size:13px;letter-spacing:.3px;margin-top:2px;color:#8A9488">${(()=>{const a=thrShown(),z=thrAfter(d);return dealHeat()>0&&d<0&&z>=a?(NUI?'No drop until your deal pays out':'During your shady deal, good causes can\'t lower your threat. They kick in once it pays out.'):`${NUI?'':'You\'ll go from '}${a}% → <b style="color:${z<a?'var(--green)':z>a?'var(--red)':'inherit'}">${z}%</b>${dealHeat()>0?(NUI?' (deal)':' while your deal runs'):''}`})()}</p>`})()}</div></div>
    <button class="finish${s.gems<skipCost(o)?' off':''}" data-act="finish"><svg class="ff" viewBox="0 0 38 30"><polygon points="0,2 16,15 0,28"/><polygon points="16,2 32,15 16,28"/><rect x="32" y="2" width="5" height="26"/></svg><div><small id="fsm">${s.gems<skipCost(o)?(NUI?'NEED CRYSTALS':'NOT ENOUGH CRYSTALS'):'FINISH NOW'}</small><b class="num">${GEM}<span id="fcost"></span></b></div></button>`;
  }else{const b=B[o.bid],x=st(o);artEl.innerHTML=onStage(bizArt(b),BIMG[b.code]?bimgTopOf(b):TOPS[b.vis]);artEl.dataset.act='tapearn';if(NUI){L+=(!x.maxed?`<button type="button" class="nupg${canPay(b,x.up)?' can':''}" data-act="upgrade" aria-label="Upgrade to level ${o.level+1}">${UIC('up')}<b>UPGRADE</b><i class="num" id="nupp">${nuiUpPct(b,x)}%</i></button>`:'')+(canGild(b)&&goldOn()?`<button type="button" class="ngild" data-act="gild" aria-label="Gild this business"${(s.gold||0)>=gildCost(b)?'':' hidden'}>${UIC('gild')}<b>GILD</b></button>`:'')+(isGild(b)?'<div class="gx2" aria-label="Gilded: earns 2×">2×</div>':'')+(gemTapBiz(b)?`<button type="button" class="nluck" data-act="luckinfo" aria-label="Lucky taps: how they work">${UIC('lucky')}<b class="lb">Lucky</b><i class="num"><span id="lgem">${gemTapToday(b)}</span>/${GEM_TAP_DAY}</i></button>`:'');stage.style.setProperty('--asc',nuiScale(b))}
   L+=`<div class="getmore" id="getmore" data-act="shop" hidden><span>GET MORE<br>BUSINESS HERE</span><i></i></div><div class="fullflag" id="fullflag" hidden>FULL!</div><div class="safeb num" id="safeb" hidden></div>${NUI&&x.rate>0?`<div class="pltap" id="pltap" data-act="collect" role="button" tabindex="0" aria-label="Collect cash"></div><div class="pllbl" id="pllbl" data-act="collect"><b class="num" id="plamt"></b><small id="plsub">Tap to collect</small><small class="sf num" id="plsf" hidden></small></div><div class="plhand" id="plhand" hidden>👆</div>`:''}${NUI&&!(x.rate>0)&&isGood(o)?`<div class="pltap" id="gwtap" data-act="tapearn" role="button" aria-label="Tap to give goodwill"></div>`+gwMeter(o):''}<div class="mgrfig" id="mgrfig" data-act="mgrtap" hidden><div class="tcall" id="tcall" hidden><b class="num" id="tcallT"></b><small>TRAINING · TAP TO SPEED UP</small></div><b class="mgrt num" id="mgrT"></b><svg class="mgrsd" viewBox="0 0 240 223" aria-hidden="true"><defs><filter id="bcsdb" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M4 196 L78 236 L250 186 L176 146Z" fill="#000" opacity=".5" filter="url(#bcsdb)"/></svg><div class="mgrbx" role="button" aria-label="Manager on duty: open the shift"><img class="mgrbc" src="img/briefcase.webp" alt="" draggable="false"><i class="mgrsh"></i></div></div>
@@ -3820,11 +3863,14 @@ const inWorldList=()=>(s.world|0)&&(plotSel!=null||!(cur()&&isGood(cur())));
 // Your businesses on this island, as a strip at the top of the shop: see what's full and tap one to go to it
 function mineTile(i){const o=s.owned[i],b=B[o.bid],x=st(o),full=x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9,mg=mgrOn();
  const pct=x.rate>0&&!o.busy&&!full?Math.min(99,Math.floor((o.stored||0)/x.hold*100)):-1,pc=pct>=0?`<span class="atag pct num">${pct}%</span>`:'';
- const tag=o.busy?'<span class="atag bld">BUILDING</span>':full&&!mg?'<span class="atag full">FULL</span>':'',sf=(o.safe||0)>0?`<span class="atag sfc num" title="Your manager has put this in the safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.4.9M6 19v2M18 19v2"/></svg>${$m(o.safe)}</span>`:'';
- const hz=!o.busy&&isGood(o)&&x.maxed;return`<button type="button" class="atile${i===s.cur&&(b.w|0)===(s.world|0)?' here':''}${isGild(b)?' gild':''}" data-act="pfgo" data-bid="${b.id}"><span class="apic">${o.busy?siteArt(0):picArt(b)}${mg&&full?'<img class="abc" src="img/briefcase.webp" alt="Manager covering" draggable="false">':''}</span>${tag||sf||pc}<b>${esc(b.name)}</b><small class="num">LV ${o.level}${x.rate>0&&!o.busy?' · '+$m(x.rate)+'/min':''}</small></button>`}
+ const tag=o.busy==='fix'?'<span class="atag full">BROKEN</span>':o.busy?'<span class="atag bld">BUILDING</span>':full&&!mg?'<span class="atag full">FULL</span>':'',sf=(o.safe||0)>0?`<span class="atag sfc num" title="Your manager has put this in the safe"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.4.9M6 19v2M18 19v2"/></svg>${$m(o.safe)}</span>`:'';
+ const hz=!o.busy&&isGood(o)&&x.maxed;return`<button type="button" class="atile${i===s.cur&&(b.w|0)===(s.world|0)?' here':''}${isGild(b)?' gild':''}" data-act="pfgo" data-bid="${b.id}"><span class="apic">${o.busy&&o.busy!=='fix'?siteArt(0):picArt(b)}${mg&&full?'<img class="abc" src="img/briefcase.webp" alt="Manager covering" draggable="false">':''}</span>${tag||sf||pc}<b>${esc(b.name)}</b><small class="num">LV ${o.level}${x.rate>0&&!o.busy?' · '+$m(x.rate)+'/min':''}</small></button>`}
 function mineGrid(w){const mine=g=>s.owned.map((o,i)=>i).filter(i=>(B[s.owned[i].bid].w|0)===w&&isGood(s.owned[i])===g).sort((x,y)=>grpKey(x)-grpKey(y)),biz=mine(false),good=mine(true);
  const nFull=biz.filter(i=>{const o=s.owned[i],x=st(o);return x.rate>0&&!o.busy&&o.stored>=x.hold-1e-9}).length;
- if(!biz.length&&!good.length)return`<div class="wempty">You don't own anything on ${esc(WN[w])} yet.<br><button type="button" class="bigbtn" data-act="shopf" data-v="all" style="margin-top:12px;width:auto;padding:12px 18px">See what's for sale</button></div>`;
+ if(!biz.length&&!good.length){ // nothing on this island yet: say so plainly, reassure that the rest of the empire is fine, and point to the shop
+  const elsewhere=s.owned.filter(o=>(B[o.bid].w|0)!==w).length;
+  return`<div class="wempty"><div class="we-ic">${UIC('forsale')}</div><h3>No businesses here yet</h3><p>Buy your first business on ${esc(WN[w])} to start earning here.</p>
+  <button type="button" class="bigbtn" data-act="shopf" data-v="all">Buy your first business</button>${elsewhere?`<p class="we-safe">Your ${elsewhere.toLocaleString('en-US')} business${elsewhere===1?'':'es'} on other islands ${elsewhere===1?'is':'are'} safe and still earning.</p>`:''}</div>`}
  const mg=mgrOn(),safeT=biz.reduce((a,i)=>a+(s.owned[i].safe||0),0);let h=kindF==='good'?'':`<div class="aer-h"><b>${biz.length} business${biz.length===1?'':'es'}</b><span>${safeT>0?`<i class="sfc num"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="1.5"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v1.9l1.4.9M6 19v2M18 19v2"/></svg>${$m(safeT)} in the safe</i>`:nFull&&!mg?`<i class="nf">${nFull} full</i>`:nFull?`${nFull} full`:'None full'}</span></div>`;
  const L=kindF==='good'?good:biz;h+=L.length?`<div class="agrid">${L.map(mineTile).join('')}</div>`:`<div class="tdone muted">No ${kindF==='good'?'good causes':'businesses'} here yet</div>`;
  return h}
@@ -4340,7 +4386,7 @@ const BOSS_SVG='<svg viewBox="0 0 20 20" shape-rendering="crispEdges"><rect widt
 let bossF='all',bossAll=false;
 // one owned business or cause, in the wishlist row style: tap to go to it
 function pfRow(o){const b=B[o.bid],x=st(o),good=!(b.rate>0),f=x.hold>0?Math.min(1,(o.stored||0)/x.hold):0,full=!good&&f>=.999;
- const where=b.w?WN[b.w]:`Tier ${b.tier} · ${TIERS[b.tier]}`,busy=o.busy?(o.busy==='build'?'Building':'Upgrading'):'';
+ const where=b.w?WN[b.w]:`Tier ${b.tier} · ${TIERS[b.tier]}`,busy=o.busy?(o.busy==='build'?'Building':o.busy==='fix'?'Broken down':'Upgrading'):'';
  return`<div class="wrow" data-act="pfgo" data-bid="${b.id}"><div class="pic">${picArt(b)}</div><div><h5>${esc(b.name)}</h5><div class="wsub">${where}${good?' · Good cause':''}</div>${good?`<div class="pr gc">${x.threat<0?'Cuts threat '+Math.abs(x.threat).toFixed(1)+'%':'Good cause'}</div>`:`<div class="wbar"><i class="${full?'full':''}" style="width:${(f*100).toFixed(1)}%"></i></div><div class="eta">${busy||(full?'Full':`${Math.floor(f*100)}% full`)}<span>${$m(x.rate)}/min</span></div>`}</div><div class="act"><span class="lv">LV ${o.level}</span></div></div>`}
 // collect every business at once (all worlds)
 const colAllAmt=()=>s.owned.reduce((a,o)=>{const b=B[o.bid];return a+(b&&b.rate>0&&!o.busy?(o.stored||0)+(o.safe||0):0)},0);
@@ -5506,7 +5552,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'landsell':{const w=+el.dataset.w,i=+el.dataset.i;if(!w||!plotOwned(w,i)||own(sitesIn(w)[i]))break;const p=plotPrice(w,i),v=Math.round(p*.5);s.plots[w]=plotSet(w).filter(k=>k!==i);s.land[w]=landIn(w);s.cash+=v;s.landVal=Math.max(0,(s.landVal||0)-p);ev('landsell',{world:w,price:v});vib(15);plotSel=null;closeOv();save();stageSig='';upd();toast(`Sold plot ${i+1} in ${WN[w]} for ${$m(v)}`,'good');break}
   case'finish':{const o=cur();if(!o||!o.busy||o.dig)return;const c=skipCost(o);if(s.gems<c)return toast('Not enough crystals','bad');
    // crystals are hard to earn, so finishing early always asks first
-   dialog('Finish now?',`<p>Spend <b>${GEM} ${c} crystal${c>1?'s':''}</b> to finish ${o.busy==='up'?'upgrading':'building'} <b>${esc(B[o.bid].name)}</b> right away?</p><p class="s">You have ${s.gems} crystals. It finishes by itself in ${dur((o.end-now())/1000)}.</p>`,
+   dialog('Finish now?',`<p>Spend <b>${GEM} ${c} crystal${c>1?'s':''}</b> to finish ${o.busy==='up'?'upgrading':o.busy==='fix'?'fixing':'building'} <b>${esc(B[o.bid].name)}</b> right away?</p><p class="s">You have ${s.gems} crystals. It finishes by itself in ${dur((o.end-now())/1000)}.</p>`,
     `<button class="no" data-act="close">Keep waiting</button><button class="yes" data-act="finishok" data-bid="${o.bid}">Spend ${GEM} ${c}</button>`);break}
   case'finishok':{const o=cur();closeOv();if(!o||!o.busy||o.dig||o.bid!==+el.dataset.bid)return;const c=skipCost(o);if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Finish upgrades early');s.speedups=(s.speedups||0)+1;o.end=now();tick();break}
   case'shop':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop();break;
@@ -5788,7 +5834,7 @@ function notifyPrompt(force){const st=notifState();if(st!=='ask'||pushOff())retu
 function notifyInfo(){const t=now(),out={away:!!isAway};const jailEnd=s.jail&&s.jail.until>t?s.jail.until:0;if(jailEnd)out.jailAt=jailEnd;
  let build=null,mgrSafe=0;const fulls=[];
  for(const o of s.owned){const b=B[o.bid],x=st(o);
-  if(o.busy&&!o.dig&&(!build||o.end<build.at))build={at:o.end,name:b.name,kind:o.busy,level:o.level+1};
+  if(o.busy&&!o.dig&&o.busy!=='fix'&&(!build||o.end<build.at))build={at:o.end,name:b.name,kind:o.busy,level:o.level+1};
   if(!(x.rate>0))continue;let start=o.busy?o.end:t;if(jailEnd&&start<jailEnd)start=jailEnd;const stored=o.busy?0:(o.stored||0);
   const fillAt=start+(x.hold-stored)/x.rate*60000;
   if(mgrOn()){mgrSafe+=(o.safe||0)+x.rate*(1-commission())*Math.max(0,s.mgrUntil-Math.max(fillAt,t))/60000;
