@@ -2631,6 +2631,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 :is(#splash,#mrain) .spf svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){#splash .spf{display:none}}
 span.bgold{white-space:nowrap}
+.bithr b{font-weight:900}
 .dlg-art{display:flex;justify-content:center;margin:-4px 0 4px}.dlg-art img{width:132px;height:132px;filter:drop-shadow(0 6px 10px #0003)}
 /* treasure chest: shut and bulging (squash, stretch and a little rattle) until you claim, then the lid pops open with a flash */
 .chestbox{position:relative;display:block;width:132px;height:132px;margin:-4px auto 4px}.chestbox img{position:absolute;left:0;top:0;max-width:none;width:132px;height:132px}
@@ -3938,7 +3939,10 @@ function bizInfo(bid){const b=B[bid];if(!b)return;const p=buyPrice(b),gp=gemPay(
   <div class="binfo num">${b.rate>0?row('Earning',$m(b.rate)+'/min','#3E9B37')+row('Max hold',$m(b.hold),'#3E9B37')+row('Fills in',dur(fill*60)):row('Earning','None')}
   ${row('Build time',dur(b.time))}${row('Threat',(b.threat<0?'−'+Math.abs(b.threat):'+'+b.threat)+'%',thrCol(b.threat))}${pay?row('Pays back in','~'+dur(pay*60)):''}
   ${gemTapBiz(b)?row('Lucky taps',GEM+' crystals','#2F8DC0'):''}</div>
-  ${b.threat<0?'<p class="s">Lowers your threat for good, and taps add goodwill. Can never be sold.</p>':b.threat>=50?'<p class="s">Adds a lot of threat: watch your threat.</p>':''}`;
+  ${(()=>{if(own(b.id))return b.threat<0?'<p class="s">Lowers your threat for good, and taps add goodwill. Can never be sold.</p>':'';
+   // what buying it does to YOUR threat: now → after
+   const t0=thrShown(),t1=thrAfter(b.threat),f=t=>(t<0?'−':t>0?'+':'')+Math.abs(t)+'%';
+   return`<p class="s bithr">Your threat: <b style="color:${thrCol(t0)}">${f(t0)}</b> → <b style="color:${thrCol(t1)}">${f(t1)}</b>${b.threat<0?'<br>Lowers your threat for good. Can never be sold.':t1>=50?'<br>That raises your risk of jail.':''}</p>`})()}`;
  const own_=own(b.id),btn=own_?`<button class="ok" data-act="infoclose">Owned · Lv ${own_.level}</button>`:available(b)?`<button class="yes num" data-act="infobuy" data-bid="${bid}" ${canBuy(b,p)?'':'disabled'}>${buyHTML(b,p)}</button>`:`<button class="ok" disabled>${b.w?'World locked':'Locked'}</button>`;
  const btns=`<button class="no" data-act="infoclose">Close</button>${btn}`;
  if(ovKind==='shop'){shopBack=($('sb')||{}).scrollTop||0;stackDialog(esc(b.name),body,btns,'askbuy')}else dialog(esc(b.name),body,btns)}
