@@ -2920,7 +2920,7 @@ B.forEach(b=>{const x=SPACE[b.code];if(x){b.pt=1;b.price=x[0];b.gp=x[1]}});
 {const SX=1e18/3e17,L=B.filter(b=>b.w===4&&b.rate>0&&!b.secret&&b.price>1e9).sort((a,c)=>a.price-c.price),n=L.length,step=k=>4e14*Math.pow(1.4,k);
  L.forEach((b,k)=>{const p=step(k),h=7+15*k/Math.max(1,n-1),fill=b.hold/b.rate;b.rate=SX*p/(h*60);b.hold=b.rate*fill;b.price=SX*p*4}); // keeps each one's fill time
  B.filter(b=>b.w===4&&b.secret&&b.rate>0).forEach(b=>{b.price*=SX/20;b.rate*=SX/20;b.hold*=SX/20}); // the secret ones shrink in step with the island
- const C=B.filter(b=>b.w===4&&b.threat<0&&!(b.rate>0)).sort((a,c)=>a.price-c.price);[3,6,10,15].forEach((k,i)=>{if(C[i])C[i].price=SX*step(k)*4})}
+ const C=B.filter(b=>b.w===4&&b.threat<0&&!(b.rate>0)&&!SPACE[b.code]).sort((a,c)=>a.price-c.price);[3,6,10,15].forEach((k,i)=>{if(C[i])C[i].price=SX*step(k)*4})} // (causes priced in crystals and gold keep their SPACE prices)
 // one rule for every island's good causes (Bullion Bay onwards, and any island added later): each upgrade cuts 35% of the cause's
 // starting threat, and causes stop at level 10. Fully upgraded, an island's causes cover roughly that island's businesses, no more.
 B.forEach(b=>{if((b.w|0)>=1&&b.threat<0&&!(b.rate>0)){b.iTh=Math.round(b.threat*.35);b.maxTh=b.threat+9*b.iTh;b.maxL=10}});
