@@ -1211,8 +1211,10 @@ html.nui #app>.ncard .lines.ntick{margin-top:5.7px!important}
 html.nui #panel.npile .cinf{width:22px!important;height:22px!important;display:grid!important;place-items:center;padding:0!important;background:#fff!important;border:1.38px solid #000!important;color:#000!important;font:italic 900 14px/1 Georgia,serif!important;overflow:visible}
 html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{top:-4px;right:-4px;width:9px;height:9px;border-width:1.38px}
 
-html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 122px)}
-@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 96px)}}
+html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 122px + var(--bsh,0px))}
+@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 96px + var(--bsh,0px))}}
+html.nui #app.pnbusy #art>svg{translate:0 calc(6px * var(--asc,1) + var(--bsh,0px))}
+@media (max-height:740px){html.nui #app.pnbusy #art>svg{translate:0 calc(-6px * var(--asc,1) + var(--bsh,0px))}}
 
 /* small Bungee text: drawn exactly like the labels in the right-hand column (a 3px stroke behind the letters, then two 1px steps of shadow), which renders cleanly on iPhone */
 html.nui .hud .t:not(.t-nw) small{-webkit-text-stroke:3px #000!important;paint-order:stroke fill!important;text-shadow:1px 1px 0 #000,2px 2px 0 #000!important}
@@ -3570,7 +3572,15 @@ function hasSync(){const A=document.getElementById('app');if(!A)return;const t=(
  t(A,'hcard',card);t(document.documentElement,'hcard',card);t(A,'pnpile',!!(P&&P.classList.contains('npile')));t(A,'pnbusy',!!(P&&P.classList.contains('nbusy')));
  A.querySelectorAll(':scope>.ncard').forEach(c=>{t(c,'hntick',!!c.querySelector('.lines.ntick'));t(c,'hcol',!!c.querySelector('.collect'));const k=c.querySelector('.lines.ntick');if(k)t(k,'hrest',!!(k.nextElementSibling&&k.nextElementSibling.classList.contains('ntrest')));if(!c.__ho){c.__ho=1;try{hasSync.mo.observe(c,{childList:true})}catch(_){}}});
  t(P,'hpib',!!(P&&P.querySelector('.pib')));document.querySelectorAll('.bnav').forEach(n=>t(n,'hnvg',!!n.querySelector('svg.nvg')));
- t(A,'hgwm',!!g);t(A,'hgwmo',!!(g&&!g.classList.contains('full')));t(document.body,'hdim',!!(ov&&ov.querySelector(':scope>.dim')))}
+ t(A,'hgwm',!!g);t(A,'hgwmo',!!(g&&!g.classList.contains('full')));t(document.body,'hdim',!!(ov&&ov.querySelector(':scope>.dim')));
+ if(A.classList.contains('pnbusy'))requestAnimationFrame(busyCenter);else if(A.style.getPropertyValue('--bsh'))A.style.removeProperty('--bsh')}
+// while something is being built or upgraded, centre the building site (and its timer) in the space between the name and the card below
+function busyCenter(){const A=document.getElementById('app'),P=document.getElementById('panel'),C=A&&A.querySelector(':scope>.ncard');if(!A||!A.classList.contains('pnbusy')||!P||!C||typeof artEl==='undefined')return;
+ if(stage.classList.contains('broken')){A.style.removeProperty('--bsh');return} // a broken business shows its own picture in its usual place
+ const g=artEl.querySelector('g.hit');if(!g)return;let t=1e9,b=-1e9;[...g.children].slice(1).forEach(e=>{const q=e.getBoundingClientRect();if(q.height){t=Math.min(t,q.top);b=Math.max(b,q.bottom)}});if(b<t)return;
+ const top=P.getBoundingClientRect().bottom,bot=C.getBoundingClientRect().top;if(bot-top<60)return;
+ const cur=parseFloat(A.style.getPropertyValue('--bsh'))||0,d=(top+bot)/2-(t+b)/2,n=Math.round(Math.max(0,cur+d));if(Math.abs(n-cur)>2)A.style.setProperty('--bsh',n+'px')}
+window.addEventListener('resize',()=>requestAnimationFrame(busyCenter));
 function hasWatch(){try{const mo=hasSync.mo=new MutationObserver(hasSync),A=document.getElementById('app'),P=document.getElementById('panel'),ov=document.getElementById('ovl'),L=document.getElementById('stage');
  if(A)mo.observe(A,{childList:true});if(P)mo.observe(P,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});if(ov)mo.observe(ov,{childList:true});if(L)mo.observe(L,{childList:true,subtree:true});hasSync()}catch(_){}}
 setTimeout(hasWatch,0);
