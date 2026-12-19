@@ -3765,7 +3765,7 @@ function tapFX(px,py,txt){
  if(!calm){const q=S.squash*Math.min(1.5,boost);tfxAnim(artEl,[{transform:'scale(1,1)'},{transform:`scale(${1+q*.6},${1-q})`,offset:.18},{transform:`scale(${1-q*.35},${1+q*.55})`,offset:.45},{transform:`scale(${1+q*.12},${1-q*.12})`,offset:.72},{transform:'scale(1,1)'}],S.bounceMs,'ease-out')}
  // bright green flash over the building when you collect (December 2026). Kept short and at most every 220ms,
  // so rapid tapping doesn't re-paint the picture every frame (that's what made the old flash heat up phones)
- if(!calm&&now-(tapFX.ft||0)>220){tapFX.ft=now;tfxAnim(artEl,[{filter:'none'},{filter:TFX_GREEN,offset:.22},{filter:'none'}],240,'ease-out')}
+ if(!calm&&now-(tapFX.ft||0)>220){tapFX.ft=now;const gf=isNight()?TFX_GREEN_N:TFX_GREEN;tfxAnim(artEl,[{filter:'none'},{filter:gf,offset:.22},{filter:'none'}],240,'ease-out')}
  // light pulse behind
  if(S.glowOn){const sz=Math.round(S.glowSize*k*1.3),g=tfxKeep('tfxG',`position:absolute;left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;border-radius:50%;opacity:0;will-change:transform,opacity;background:radial-gradient(circle,${S.glowCol} 0%,${S.glowCol}00 68%)`);
   tfxAnim(g,[{opacity:0,transform:'scale(.03)'},{opacity:Math.min(1,S.glowStr*boost),transform:`scale(${.62*Math.min(1.6,boost)})`,offset:.25},{opacity:0,transform:`scale(${.77*Math.min(1.6,boost)})`}],S.glowMs)}
@@ -3784,7 +3784,7 @@ function tapFX(px,py,txt){
   tfxDrop(p,tfxAnim(p,[{transform:'translate(-50%,-50%) scale(.9)',opacity:1},{transform:`translate(-50%,calc(-50% - ${rise*.8}px)) scale(1.05)`,opacity:1,offset:.75},{transform:`translate(-50%,calc(-50% - ${rise}px)) scale(1)`,opacity:0}],1300,'cubic-bezier(.2,.7,.3,1)'),1300)}
 }
 
-const TFX_GREEN='brightness(1.55) sepia(.85) hue-rotate(62deg) saturate(3.4)'; // the green collect flash
+const TFX_GREEN='brightness(1.85) sepia(.85) hue-rotate(62deg) saturate(3.6)',TFX_GREEN_N='brightness(2.6) sepia(.9) hue-rotate(62deg) saturate(4)'; // the green collect flash (much brighter at night, when the art is darker)
 // Tapping a full business: the same glow and flash in red, plus a sideways shake instead of a bounce.
 // (December 2026: stronger, with a red tint over the building itself so a full business is unmistakable)
 const TFX_FULL={glowCol:'#FF3A2A',haloCol:'#FF2A1A',glowSize:420,glowStr:1,glowMs:560,tint:'sepia(1) saturate(10) hue-rotate(-52deg) brightness(.82)',tintMs:380,flash:.35,halo:16,flashMs:320,shake:9,shakeMs:420};
