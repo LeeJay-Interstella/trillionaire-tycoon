@@ -6039,7 +6039,9 @@ const dPick=(L,k)=>{const r=s.dealSeen=s.dealSeen||{},seen=r[k]||[],ok=L.filter(
 const DEAL_STAKE=15,DEAL_LIFE=20*6e4,DEAL_MAX=3;
 let dealChat=null;
 const dealsOpen=()=>s.owned.length>=3&&income()>0;
-const dealHeat=()=>{const t=now();let a=0;for(const d of s.deals||[])if(t>=d.start&&t<d.end)a+=d.add;return a};
+const dealHeat=()=>{const t=now();let a=0;for(const d of s.deals||[])if(t>=d.start&&t<d.end)a+=dealAdd(d);return a};
+// threat a deal adds while it runs; insurance halves it (as well as halving the chance of getting caught)
+const dealAdd=d=>d.ins?Math.round(d.add/2):d.add;
 function quietAdj(ts){const d=new Date(ts),h=d.getHours();if(h<7){d.setHours(7,Math.floor(Math.random()*30),0,0);return d.getTime()}return ts}
 function dealSchedule(from){s.dealNext=quietAdj(from+(60+Math.random()*60)*6e4);s.dealTier=pickTier()}
 function pickTier(){let r=Math.random()*100;for(let i=0;i<DEAL_T.length;i++){if((r-=DEAL_T[i].w)<0)return i}return 0}
@@ -6058,17 +6060,17 @@ const dealRisk=(d,th)=>{const T=DEAL_T[d.tier];return Math.min(T.cap,T.floor+dea
 // Deal insurance: crystals to halve one deal's chance of getting caught (Margot, Vinnie, Big Tony). Hot tip: crystals for a new offer right now
 const DEAL_INS=[10,20,40],DEAL_TIP=15;
 function dealAsk(k){const c=k==='ins'?(s.deal&&!s.deal.ins?DEAL_INS[s.deal.tier]||20:0):(!s.deal&&dealsOpen()?DEAL_TIP:0);if(!c)return;if(s.gems<c)return toast('Not enough crystals','bad');
- dialog('Are you sure?',`<p>You're about to spend <span class="hlg num">${c} ${GEM}</span><br>on <span class="hl">${k==='ins'?'DEAL INSURANCE':'A HOT TIP'}</span></p><p class="s">${k==='ins'?'Halves the chance of getting caught on this deal.':'A contact texts you an offer straight away.'} You have ${s.gems.toLocaleString('en-US')} crystals.</p>`,`<button class="no" data-act="deals">Back</button><button class="yes" data-act="${k==='ins'?'dealinsok':'dealtipok'}">Buy</button>`)}
+ dialog('Are you sure?',`<p>You're about to spend <span class="hlg num">${c} ${GEM}</span><br>on <span class="hl">${k==='ins'?'DEAL INSURANCE':'A HOT TIP'}</span></p><p class="s">${k==='ins'?'Halves the chance of getting caught on this deal, and the threat it adds.':'A contact texts you an offer straight away.'} You have ${s.gems.toLocaleString('en-US')} crystals.</p>`,`<button class="no" data-act="deals">Back</button><button class="yes" data-act="${k==='ins'?'dealinsok':'dealtipok'}">Buy</button>`)}
 function dealInsure(){const d=s.deal;if(!d||d.ins)return;const c=DEAL_INS[d.tier]||20;if(s.gems<c)return toast('Not enough crystals','bad');s.gems-=c;gemLog(-c,'Deal insurance');d.ins=1;vib(15);save();hud();openDeals()}
 function dealTip(){if(s.deal||!dealsOpen())return;if(s.gems<DEAL_TIP)return toast('Not enough crystals','bad');s.gems-=DEAL_TIP;gemLog(-DEAL_TIP,'Hot tips');s.dealNext=now();s.dealTier=pickTier();dealTick();vib(15);save();hud();upd();openDeals()}
 const riskTxt=r=>Math.round(r*100)+'%';
 const dcol=r=>r<.15?'#F5D24A':r<.35?'#F5A23A':'#FF6B57';
 const dealFine=d=>d.fine!=null?d.fine:Math.round(d.pay*DEAL_T[d.tier].fine);
 // chance of a bust at one 30-second check, so the whole deal has that risk
-const heatAt=c=>(s.deals||[]).reduce((a,d)=>a+(c>=d.start&&c<d.end?d.add:0),0);
+const heatAt=c=>(s.deals||[]).reduce((a,d)=>a+(c>=d.start&&c<d.end?dealAdd(d):0),0);
 const dealTh=c=>Math.max(0,Math.max(0,threatBase())+heatAt(c)-(c<(s.cleanUntil||0)?20:0));
 // a deal's own added threat doesn't count twice towards its own chance of getting caught
-const ownTh=(d,c,th)=>Math.max(0,th-(c>=d.start&&c<d.end?d.add:0));
+const ownTh=(d,c,th)=>Math.max(0,th-(c>=d.start&&c<d.end?dealAdd(d):0));
 const dealP=(d,th)=>1-Math.pow(1-dealRisk(d,th),30/d.sec);
 function dealBust(c){const th=dealTh(c);for(const d of s.deals||[]){if(c>=d.start&&c<d.end&&chance(c+7919+d.start%997)<dealP(d,ownTh(d,c,th)))return d}return null}
 function dealArrest(at,d){if(cardDodge(at))return;const th=ownTh(d,at,dealTh(at)),ms=Math.min(JAIL_MAX,Math.max(30000,2*(d.end-at))),loss=0;s.jail={until:at+ms,total:ms,sev:'deal',th:Math.round(th),who:d.who,risk:riskTxt(dealRisk(d,th))};s.arrests++;s.lastRaid=at;ev('bust',{sev:'deal',who:d.who,loss:Math.round(loss),threat:Math.round(th),risk:Math.round(dealRisk(d,th)*100),mgr:mgrOn()?1:0});
@@ -6091,10 +6093,10 @@ function dealCard(d,th,live){const r=dealRisk(d,th),now_=Math.round(threatRaw()-
  <div><span>You pay</span><b class="num">${$m(d.cost)}</b></div>
  <div><span>You get back</span><b class="num g">${$m(d.pay)}</b></div>
  <div><span>Pays out in</span><b>${d.sec/60} min</b></div>
- <div><span>Adds to your threat</span><b class="num" style="color:${['#9AA49F','#7FD0F2','#F5A63A','#FF6B5A','#FF4D3D'][thrLevel(Math.max(0,now_)+d.add)]}">+${d.add}%</b></div>
+ <div><span>Adds to your threat</span><b class="num" style="color:${['#9AA49F','#7FD0F2','#F5A63A','#FF6B5A','#FF4D3D'][thrLevel(Math.max(0,now_)+dealAdd(d))]}">+${dealAdd(d)}%${d.ins?' 🛡️':''}</b></div>
  <div><span>Chance of getting caught</span><b class="num" style="color:${dcol(r)}">${riskTxt(r)}${d.ins?' 🛡️':''}</b></div>
  <div><span>If caught</span><b style="color:#F2A08A">Jail</b></div></div>
- <div class="dnote">🔒 Still in jail when it pays out? It's seized.<br>🚔 ${live?`Adding +${d.add}% to your threat while it runs`:`Your threat: ${pc(now_)} → <b style="color:#FF8A73">${pc(Math.max(0,now_)+d.add)}</b> while it runs. Good causes don't cover deals`}${dealSize(d)>=.01?`<br>📈 Big money draws attention: +${Math.round(dealSize(d)*100)}% threat`:''}</div></div>`}
+ <div class="dnote">🔒 Still in jail when it pays out? It's seized.<br>🚔 ${live?`Adding +${dealAdd(d)}% to your threat while it runs`:`Your threat: ${pc(now_)} → <b style="color:#FF8A73">${pc(Math.max(0,now_)+dealAdd(d))}</b> while it runs. Good causes don't cover deals`}${dealSize(d)>=.01?`<br>📈 Big money draws attention: +${Math.round(dealSize(d)*100)}% threat`:''}</div></div>`}
 function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div class="dm in">${x}</div>`,out=x=>`<div class="dm out">${x}</div>`;
  if(!d){const r=dealRunHTML();return`<div class="dthread">${r}<div class="dempty"><div class="dico">📵</div><b>No offers right now</b><span>Your contacts usually text every hour or two.</span><button class="dqr ins tip" data-act="dealtip"${s.gems<DEAL_TIP?' disabled':''}>📱 <span>Get a hot tip now · ${DEAL_TIP} ${GEM}</span><small>A contact texts you an offer straight away</small></button></div></div>`}
  const yes=c&&c.reply==='in',run=yes?(s.deals||[]).find(x=>x.at===d.at):null;
@@ -6104,7 +6106,7 @@ function dealBody(){const c=dealChat,d=c?c.offer:s.deal,t=now(),inc=x=>`<div cla
  else if(c&&c.reply==='pass')h+=out(esc(c.me||'Not this time.'))+inc(esc(c.line||'Your loss.'));
  else h+=`<div class="dstat">Offer ends in <b class="num" id="dealExp">${dur((d.exp-t)/1000)}</b></div>`;
  const busy=(s.deals||[]).filter(x=>x.end>t).length>=DEAL_MAX,poor=s.cash<d.cost;
- const ic=DEAL_INS[d.tier]||20,ins=c?'':d.ins?`<div class="dquick one"><button class="dqr ins" disabled>🛡️ Insured: risk halved</button></div>`:`<div class="dquick one"><button class="dqr ins" data-act="dealins"${s.gems<ic?' disabled':''}>🛡️ <span>Insure this deal · ${ic} ${GEM}</span><small>Halves the chance of getting caught</small></button></div>`;
+ const ic=DEAL_INS[d.tier]||20,ins=c?'':d.ins?`<div class="dquick one"><button class="dqr ins" disabled>🛡️ Insured: risk and threat halved</button></div>`:`<div class="dquick one"><button class="dqr ins" data-act="dealins"${s.gems<ic?' disabled':''}>🛡️ <span>Insure this deal · ${ic} ${GEM}</span><small>Halves the chance of getting caught and the threat it adds</small></button></div>`;
  return`<div class="dthread">${dealRunHTML(run)}${h}</div>`+ins+(c?'':`<div class="dquick"><button class="dqr no" data-act="dealno">Not this time</button><button class="dqr yes" data-act="dealyes"${busy||poor?' disabled':''}>${busy?'3 deals running':poor?'Not enough cash':`I'm in · ${$m(d.cost)}`}</button></div>`)}
 function paidBody(){const L=s.dealPaid||[],tot=L.reduce((a,d)=>a+d.pay,0),d=L[0],line=d.line||(d.line=(()=>{const w=Math.max(0,DEAL_WHO.findIndex(w=>w[0]===d.who)),b=d.band|0;return b?dPick(DEAL_PAID_SZ[b][w],'p'+b):dPick(DEAL_PAID[w],'p')})());
  let h=`<div class="dm in">${esc(line)}</div>`;
