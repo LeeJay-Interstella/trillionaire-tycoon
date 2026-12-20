@@ -3227,12 +3227,18 @@ const FIX_W0=10,FIX_CAP=150,FIX_FROM=0,FIX_SPAN=24,FIX_TAP=.02,FIX_MIN=300,FIX_M
 const fixable=o=>{const b=B[o.bid];return!o.busy&&b.rate>0&&!isGood(o)&&(mgrOn()||o.stored<st(o).hold-1e-9)};
 const fixWeight=o=>FIX_W0+Math.min(Math.max(st(o).threat,0),FIX_CAP);
 const fixTime=o=>Math.min(FIX_MAX,Math.max(FIX_MIN,st(o).upTime*FIX_PART))*1000;
-function fixSched(t){const d=dayStart(t);if(s.fixDay!==d){s.fixDay=d;s.fixAt=d+(FIX_FROM+Math.random()*FIX_SPAN)*36e5;s.fixDone=0}}
+// The time and the business are chosen ahead (today's, and tomorrow's once today's has happened) so the server can send
+// a "broke down" notification at the right moment, naming the right business
+const fixRand=d=>d+(FIX_FROM+Math.random()*FIX_SPAN)*36e5;
+function fixPick(){const list=s.owned.filter(fixable);if(!list.length)return null;const w=list.map(fixWeight),H=w.reduce((a,x)=>a+x,0);
+ let r=Math.random()*H,o=list[list.length-1];for(let i=0;i<list.length;i++){r-=w[i];if(r<=0){o=list[i];break}}return o.bid}
+function fixSched(t){const d=dayStart(t);if(s.fixDay!==d){s.fixDay=d;const nx=s.fixNx&&s.fixNx.day===d?s.fixNx:null;s.fixAt=nx?nx.at:fixRand(d);s.fixBid=nx?nx.bid:null;s.fixDone=0;delete s.fixNx}}
 function breakRoll(t){fixSched(t);
  if(s.fixDone||t<s.fixAt||s.jail||nw()<BUSTED[0][0]||s.owned.some(o=>o.busy==='fix'))return null;
  const list=s.owned.filter(fixable);if(!list.length)return null;
- const w=list.map(fixWeight),H=w.reduce((a,x)=>a+x,0);
- let r=Math.random()*H,o=list[list.length-1];for(let i=0;i<list.length;i++){r-=w[i];if(r<=0){o=list[i];break}}
+ // the business chosen ahead breaks if it still can (not full, building or sold); otherwise pick again now
+ let o=s.fixBid!=null&&list.find(x=>x.bid===s.fixBid);if(!o){const w=list.map(fixWeight),H=w.reduce((a,x)=>a+x,0);
+ let r=Math.random()*H;o=list[list.length-1];for(let i=0;i<list.length;i++){r-=w[i];if(r<=0){o=list[i];break}}}
  o.busy='fix';o.total=fixTime(o);o.end=t+o.total;s.fixDone=1;return o}
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let plotSel=null; // when set, the main screen is showing an empty plot in a new world instead of a business
@@ -5921,6 +5927,12 @@ function notifyInfo(){const t=now(),out={away:!!isAway};const jailEnd=s.jail&&s.
   for(const f of fulls)if(f.at>bp.at)f.at+=bp.until-bp.at}} // businesses are frozen while you're in jail
  fulls.sort((p,q)=>p.at-q.at);out.fulls=fulls.slice(0,60);
  if(build){out.buildAt=Math.round(build.at);out.buildName=build.name;out.buildKind=build.kind;out.buildLevel=build.level}
+ // the next breakdown: when, and which business (only if it'll still be running then, so it really breaks)
+ try{fixSched(t);let at,bid;if(!s.fixDone&&s.fixAt>t){if(s.fixBid==null)s.fixBid=fixPick();at=s.fixAt;bid=s.fixBid}
+  else{const nd=dayStart(t,1);if(!s.fixNx||s.fixNx.day!==nd)s.fixNx={day:nd,at:fixRand(nd),bid:fixPick()};at=s.fixNx.at;bid=s.fixNx.bid}
+  const o=bid!=null&&s.owned.find(x=>x.bid===bid);
+  if(o&&!isGood(o)&&nw()>=BUSTED[0][0]){const x=st(o),from=o.busy?o.end:t,stored=o.busy?0:(o.stored||0),fillAt=from+(x.hold-stored)/x.rate*60000;
+   if(x.rate>0&&(!o.busy||o.end<at)&&(fillAt>at||s.mgrUntil>at)&&!(jailEnd&&jailEnd>at)){out.breakAt=Math.round(at);out.breakName=B[o.bid].name}}}catch(e){}
  return out}
 function notifRow(){const st=notifState();if(st==='off')return'';
  const txt={unsupported:['Notifications','Open the game from its Home Screen icon to turn these on.'],blocked:['Notifications are blocked','Turn them on in iPhone Settings › Notifications › Trillionaire.'],signin:['Notifications','Sign in above to get notified when cash is ready.'],ask:['Notifications','Get told when cash is full, builds finish, you get busted or released, or your daily chance is ready.'],on:['Notifications are on',"We'll ping you when cash is ready."]}[st];
