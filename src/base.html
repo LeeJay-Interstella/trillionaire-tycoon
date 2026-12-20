@@ -3232,6 +3232,8 @@ const fixTime=o=>Math.min(FIX_MAX,Math.max(FIX_MIN,st(o).upTime*FIX_PART))*1000;
 const fixRand=d=>d+(FIX_FROM+Math.random()*FIX_SPAN)*36e5;
 function fixPick(){const list=s.owned.filter(fixable);if(!list.length)return null;const w=list.map(fixWeight),H=w.reduce((a,x)=>a+x,0);
  let r=Math.random()*H,o=list[list.length-1];for(let i=0;i<list.length;i++){r-=w[i];if(r<=0){o=list[i];break}}return o.bid}
+// a breakdown message with a button that takes you to the broken business (unless you're already looking at it)
+function brokeMsg(o,m){if(!NUI)return toast(m,'bad');gmMsg(m,'bad',cur()===o?null:['goto','Fix it',o.bid])}
 function fixSched(t){const d=dayStart(t);if(s.fixDay!==d){s.fixDay=d;const nx=s.fixNx&&s.fixNx.day===d?s.fixNx:null;s.fixAt=nx?nx.at:fixRand(d);s.fixBid=nx?nx.bid:null;s.fixDone=0;delete s.fixNx}}
 function breakRoll(t){fixSched(t);
  if(s.fixDone||t<s.fixAt||s.jail||nw()<BUSTED[0][0]||s.owned.some(o=>o.busy==='fix'))return null;
@@ -3250,15 +3252,15 @@ const GM_TTL={chestfull:'Treasure chest',tcry:'Crystals!',gild:'Gold!',mtrophy:'
 const GM_GO=[[/treasure chest is ready/i,'chest','Open it'],[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
 let gmNow=null,gmWait=[];
 function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function gmMsg(m,c){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
- if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||''};
+function gmMsg(m,c,go){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
+ if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||'',go}; // go: [act,label,bid] for a button that takes you somewhere
  if(!gmNow)return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
 // pick the picture and title from the message's own words, not from a business name in it ("Gold Vault Bank is now level 19" is a level-up, not crystals)
 let BNAMES=null;const gmWords=m=>{if(!BNAMES)BNAMES=B.map(b=>b.name).filter(Boolean).sort((a,b)=>b.length-a.length);let t=m;for(const n of BNAMES)if(t.includes(n))t=t.split(n).join('§');return t};
 function gmShow(it){const{m,c}=it,mw=gmWords(m),k=(TST_IC.find(([r])=>r.test(mw))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
- const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=c==='bad'?null:GM_GO.find(([r])=>r.test(mw));
+ const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=it.go||(c==='bad'?null:GM_GO.find(([r])=>r.test(mw)));
  const d=document.createElement('div');d.className='gmsg '+(c||'neu');d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${go[1]}">${go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
+ d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${it.go?go[0]:go[1]}"${it.go&&go[2]!=null?` data-bid="${go[2]}"`:''}>${it.go?go[1]:go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
  d.querySelector('h3').textContent=h1;d.querySelector('p').textContent=h2;gmNow={m,el:d};
  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vib&&vib(8);d.classList.add('out');setTimeout(()=>{d.remove();gmNow=null;const n=gmWait.shift();if(n)gmShow(n)},b.dataset.act?0:180)});
  document.body.appendChild(d);vib&&vib(c==='bad'?[30,40,30]:12)}
@@ -3439,8 +3441,8 @@ function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s
   gained+=o.stored+(o.safe||0)-before;o.from=0}
  if(s.jail&&t>=s.jail.until){jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null;if(!quiet){toast('Sentence done. Back to business!','good');closeJail()}}
  dealsAt(t,quiet);
- if(!fixSplit){const bk=breakRoll(t);if(bk){const n=B[bk.bid].name;if(quiet)s.brokeNote=n;else toast(`${n} broke down! Workers are fixing it. Tap it to fix it faster`,'bad')}}
- if(!quiet&&s.brokeNote){const n=s.brokeNote;delete s.brokeNote;const fx=s.owned.some(o=>o.busy==='fix'&&B[o.bid].name===n);setTimeout(()=>toast(fx?`${n} broke down while you were away! Your crew is still on it. Tap it to fix it faster`:`${n} broke down while you were away. Your crew has fixed it`,fx?'bad':'good'),2500)}
+ if(!fixSplit){const bk=breakRoll(t);if(bk){const n=B[bk.bid].name;if(quiet)s.brokeNote=n;else brokeMsg(bk,`${n} broke down! Workers are fixing it. Tap it to fix it faster`)}}
+ if(!quiet&&s.brokeNote){const n=s.brokeNote;delete s.brokeNote;const fo=s.owned.find(o=>o.busy==='fix'&&B[o.bid].name===n);setTimeout(()=>fo?brokeMsg(fo,`${n} broke down while you were away! Your crew is still on it. Tap it to fix it faster`):toast(`${n} broke down while you were away. Your crew has fixed it`,'good'),2500)}
  if(!quiet&&done.some(([,k])=>k==='up'))sfx('levelup',.7);if(!quiet)done.forEach(([o,k])=>toast(`${B[o.bid].name} ${k==='up'?'is now level '+o.level:k==='fix'?'is fixed and earning again':'is open for business!'}`,'good'));
  for(const w in WTREQ){if(!worldOpen(+w))continue;s.wtSeen=s.wtSeen||{};const g=WTREQ[w];let t=s.wtSeen[w]||1;while(t<4&&nw()>=g[t]){t++;if(!quiet&&s.wtSeen[w])toast(`New businesses unlocked in ${WN[w]}: Tier ${t}`,'good')}s.wtSeen[w]=t}
  while(s.tier<8&&tierReady(s.tier+1)){s.tier++;if(!quiet)toast(`New businesses unlocked: ${TIERS[s.tier]}`,'good')}
