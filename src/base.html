@@ -1211,8 +1211,13 @@ html.nui #app>.ncard .lines.ntick{margin-top:5.7px!important}
 html.nui #panel.npile .cinf{width:22px!important;height:22px!important;display:grid!important;place-items:center;padding:0!important;background:#fff!important;border:1.38px solid #000!important;color:#000!important;font:italic 900 14px/1 Georgia,serif!important;overflow:visible}
 html.nui #panel.npile .cinf.iup::after,html.nui #panel.npile .cinf.igd::after{top:-4px;right:-4px;width:9px;height:9px;border-width:1.38px}
 
-html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 122px + var(--bsh,0px))}
-@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 96px + var(--bsh,0px))}}
+html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 46px + var(--bsh,0px))}
+@media (max-height:740px){html.nui #app.pnbusy #stage .callout{top:calc(var(--nwb,120px) + 36px + var(--bsh,0px))}}
+html.nui #app.pnbusy #stage.broken .callout{top:calc(var(--nwb,120px) + 122px)}
+@media (max-height:740px){html.nui #app.pnbusy #stage.broken .callout{top:calc(var(--nwb,120px) + 96px)}}
+/* the hand in the green circle taps, like the collect helper */
+.sitehand{animation:plh 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.3))}
+@media (prefers-reduced-motion:reduce){.sitehand{animation:none}}
 html.nui #app.pnbusy #art>svg{translate:0 calc(6px * var(--asc,1) + var(--bsh,0px))}
 @media (max-height:740px){html.nui #app.pnbusy #art>svg{translate:0 calc(-6px * var(--asc,1) + var(--bsh,0px))}}
 
@@ -2780,7 +2785,7 @@ function siteArt(p){let s=box(-56,-56,-7,112,112,7,'#BDBDBD')+box(-50,-50,0,100,
  s+=tape([-58,-58],[58,-58])+tape([-58,-58],[-58,58]);
  s+=post(56,56)+tape([-58,58],[58,58])+tape([58,-58],[58,58]);
  const[cx,cy]=P(0,0,8);
- s+=`<circle cx="${cx}" cy="${cy-6}" r="26" fill="#8BC34A"/><g transform="translate(${cx-11} ${cy-24})" fill="#2C7526"><rect x="6" y="0" width="7" height="20" rx="3.5"/><rect x="2" y="13" width="20" height="16" rx="5"/><rect x="13" y="9" width="5" height="10" rx="2.5"/><rect x="17" y="11" width="5" height="9" rx="2.5"/></g>`;
+ s+=`<circle cx="${cx}" cy="${cy-6}" r="26" fill="#8BC34A"/><text class="sitehand" x="${cx}" y="${cy+6}" font-size="30" text-anchor="middle">👆</text>`; // the same tapping hand as the collect helper
  return`<svg viewBox="-118 -110 236 190" preserveAspectRatio="xMidYMax meet"><defs><pattern id="tp" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#F7D046"/><rect width="6" height="12" fill="#2A2A2A"/></pattern></defs>${s}</svg>`}
 // empty world on the main screen: the same fenced plot as the land cards, SOLD if you have a free plot, FOR SALE if not
 function stagePlot(w,st,i){return plotArt(w,st||(freePlots(w)>0?'sold':'sale'),0,i).replace(/^<svg[^>]*>/,'<svg viewBox="-118 -110 236 190" preserveAspectRatio="xMidYMax meet">')}
