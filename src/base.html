@@ -1412,6 +1412,17 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .callout .timer{background:var(--green);color:#fff;font-weight:800;font-size:15px;text-align:center;padding:5px 10px}
 .callout .lbl{background:var(--orange);color:#fff;font-weight:900;font-size:clamp(16px,5vw,22px);padding:10px 16px;text-align:center;white-space:nowrap;position:relative}
 .callout .lbl::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);border:12px solid transparent;border-bottom:0;border-top-color:var(--orange)}
+/* building-site sign: chunky game style, matching the pills and the yellow "Upgrading" tag */
+html.nui .callout{filter:none;border:3px solid #14191A;border-radius:14px;box-shadow:0 4px 0 #14191A;background:#14191A}
+html.nui .callout .timer{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 14px 3px;border-radius:11px 11px 0 0;background:#3E9B37;border-bottom:3px solid #14191A;font-family:Bungee,var(--font);font-weight:400;font-size:19px;letter-spacing:.5px;line-height:1.2;color:#fff;-webkit-text-stroke:4px #14191A;paint-order:stroke fill;text-shadow:0 2px 0 #14191A}
+html.nui .callout .timer::before{content:"";flex:none;width:17px;height:17px;border:3px solid #14191A;border-radius:50%;background:#fff linear-gradient(#14191A,#14191A) 50% 30%/2.5px 6px no-repeat;box-shadow:inset 0 0 0 0 #000}
+html.nui .callout .lbl{padding:8px 18px 9px;border-radius:0 0 11px 11px;background:linear-gradient(#F07A3E,#D9572B);box-shadow:inset 0 3px 0 #ffffff40;font-family:Bungee,var(--font);font-weight:400;font-size:clamp(18px,5.6vw,24px);letter-spacing:.6px;line-height:1.1;color:#FFF1DC;-webkit-text-stroke:5px #14191A;paint-order:stroke fill;text-shadow:0 3px 0 #14191A;animation:calpulse 1.1s ease-in-out infinite}
+html.nui .callout.fix .lbl{background:linear-gradient(#F2B33A,#E08E1B)}
+html.nui .callout .lbl::after{bottom:-17px;border-width:14px 13px 0;border-top-color:#14191A;z-index:-1}
+html.nui .callout .lbl::before{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:solid transparent;border-width:10px 9px 0;border-top-color:#D9572B;z-index:1}
+html.nui .callout.fix .lbl::before{border-top-color:#E08E1B}
+@keyframes calpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){html.nui .callout .lbl{animation:none}}
 .getmore{position:absolute;right:calc(max(8px,env(safe-area-inset-right,0px)) + var(--tsz,44px) + 10px);top:3%;z-index:7;display:flex;align-items:center;filter:drop-shadow(0 4px 0 #0002);animation:nudge 1s ease-in-out infinite}
 .getmore span{background:var(--orange);color:#fff;font-weight:900;font-size:clamp(14px,4.4vw,19px);line-height:1.1;padding:10px 12px 10px 16px;text-align:center}
 .getmore i{width:0;height:0;border-top:26px solid transparent;border-bottom:26px solid transparent;border-left:20px solid var(--orange)}
