@@ -2923,6 +2923,8 @@ B.forEach(b=>{const x=XB[b.code];if(x){b.price=x.p;b.rate=x.r;b.hold=x.r*600;b.w
 // and can be turned into crystal packs in the Store. [crystals, gold, crystals an hour]
 const SPACE={"dst":[1200,600,8],"dnm":[1500,750,0],"mgs":[1900,950,13],"bkb":[2350,1175,0],"mrd":[2950,1475,20],"avl":[3650,1825,0],"ttr":[4600,2300,31],"pln":[5700,2850,0],"pym":[7150,3575,48],"voc":[8950,4475,0],"ddm":[11200,5600,75],"cct":[13950,6975,0],"exm":[17450,8725,116],"sxt":[21850,10925,0],"shi":[27300,13650,182],"ess":[34100,17050,0],"aop":[42650,21325,284],"mtp":[53300,26650,0],"wtc":[66600,33300,444],"se01":[2350,1175,0],"se02":[4600,2300,0],"se03":[11200,5600,0],"se04":[34100,17050,0],"afe":[7200,3600,48]};
 B.forEach(b=>{const x=SPACE[b.code];if(x){b.pt=1;b.price=x[0];b.gp=x[1]}});
+// Gold Circuit Works: a taste of what's to come in space, mostly crystals with a little gold (same value as its old 1,800 crystals)
+{const g=B.find(b=>b.code==='gc24');if(g){g.price=1600;g.gp=1000}}
 {const iv=B.find(b=>b.code==='afe'),rw=B.find(b=>b.code==='voc');if(iv&&rw){iv.rate=rw.rate;iv.hold=rw.hold}} // Infinity Vault earns like a space business
 // Stardust Empire is rebuilt on the same ladder as the other islands: each business 1.4x the last, starting at 20x Silicon Lagoon's,
 // paying for itself in 7 hours for the cheapest up to 22 hours for the dearest, then 4x prices like Diamond Canyon and Silicon Lagoon.
