@@ -3261,12 +3261,12 @@ const GM_TTL={chestfull:'Treasure chest',tcry:'Crystals!',gild:'Gold!',mtrophy:'
 const GM_GO=[[/treasure chest is ready/i,'chest','Open it'],[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
 let gmNow=null,gmWait=[];
 function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),2600)}
-function gmMsg(m,c,go){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
- if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||'',go}; // go: [act,label,bid] for a button that takes you somewhere
+function gmMsg(m,c,go,ic){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
+ if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||'',go,ic}; // go: [act,label,bid] for a button that takes you somewhere
  if(!gmNow)return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
 // pick the picture and title from the message's own words, not from a business name in it ("Gold Vault Bank is now level 19" is a level-up, not crystals)
 let BNAMES=null;const gmWords=m=>{if(!BNAMES)BNAMES=B.map(b=>b.name).filter(Boolean).sort((a,b)=>b.length-a.length);let t=m;for(const n of BNAMES)if(t.includes(n))t=t.split(n).join('§');return t};
-function gmShow(it){const{m,c}=it,mw=gmWords(m),k=(TST_IC.find(([r])=>r.test(mw))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
+function gmShow(it){const{m,c}=it,mw=gmWords(m),k=it.ic||(TST_IC.find(([r])=>r.test(mw))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
  const sp=m.match(/^(.{3,40}?[!.:?])\s+(.+)$/),h1=sp?sp[1].replace(/[.:]$/,''):c==='bad'?'Hold on!':GM_TTL[k]||(c==='good'?'Nice one!':'Heads up'),h2=sp?sp[2]:m,go=it.go||(c==='bad'?null:GM_GO.find(([r])=>r.test(mw)));
  const d=document.createElement('div');d.className='gmsg '+(c||'neu');d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');
  d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${it.go?go[0]:go[1]}"${it.go&&go[2]!=null?` data-bid="${go[2]}"`:''}>${it.go?go[1]:go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
@@ -3763,7 +3763,13 @@ function tagInfo(){const o=cur();if(!o||o.busy)return;const b=B[o.bid],x=st(o),r
  const acts=NUI&&b.rate>0?(!x.maxed?`<button type="button" class="bi-act up${canPay(b,x.up)?' on':''}" data-act="upgrade">${UIC('up')}<b>Upgrade</b><i>${canPay(b,x.up)?'Ready':nuiUpPct(b,x)+'%'}</i></button>`:'')+(canGild(b)&&goldOn()?`<button type="button" class="bi-act gd${(s.gold||0)>=gildCost(b)?' on':''}" data-act="gild">${UIC('gild')}<b>Gild</b><i>${(s.gold||0)>=gildCost(b)?'Ready':gildCost(b)+' gold'}</i></button>`:''):'';
  dialog(esc(b.name),`<p class="s">${b.w===4?SDG[b.tier]:'Tier '+wTierOf(b)} · Level ${o.level}${b.desc?'<br>'+esc(b.desc):''}</p>${acts?`<div class="bi-acts">${acts}</div>`:''}<div class="bi-rows">${rows}</div>`,
   `${sellable(o)?'<button class="no sellb" data-act="sell">Sell</button>':''}<button class="yes" data-act="close">OK</button>`,null,BIMG[b.code]?`img/${b.code}${document.documentElement.classList.contains('dark')?'-n':''}.webp`:'biz')}
-function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn){goldFx(gn);hud()}if(cn){toast(`+${cn} crystals dug up`,'good');hud()}const a=o.stored+(o.safe||0);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
+// one pop-up per collect from a crystal or gold business, its picture showing what came in: cash + crystals, cash + gold, or all three
+function collectMsg(a,cn,gn){if(!cn&&!gn)return;const c=a>=1,p=[];if(c)p.push($m(a));if(cn)p.push(`${cn.toLocaleString('en-US')} crystal${cn>1?'s':''}`);if(gn)p.push(`${gn.toLocaleString('en-US')} gold`);
+ const ls=p.length>1?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:p[0],ic=cn&&gn?'call':cn?(c?'ccry':'tcry'):(c?'cgold':'gild'),
+  h=cn&&gn?(c?'Cash, crystals and gold!':'Crystals and gold!'):cn?(c?'Cash and crystals!':'Crystals!'):(c?'Cash and gold!':'Gold!');
+ NUI?gmMsg(`${h} You collected ${ls}.`,'good',null,ic):toast(`${h} You collected ${ls}.`,'good')}
+function collect(){const o=cur();if(!o||o.busy)return;if(!(st(o).rate>0))return toast("This business doesn't earn cash. It lowers your threat instead.");const gn=goldTake(o),cn=gemTake(o);if(gn)goldFx(gn);if(gn||cn)hud();const a=o.stored+(o.safe||0);
+ collectMsg(a,cn,gn);if(a<1){if(!gn&&!cn)toast('Nothing to collect yet. Bills are on their way.');else save();return}
  if(NUI){const sr=(collectFrom&&collectFrom.isConnected&&collectFrom.closest('.ncard,.pltap,.pllbl')?collectFrom:$('pltap'));collectFrom=null;if(sr){const r=sr.getBoundingClientRect();billFly(sr.closest('.pltap')?{left:r.left,top:r.top+20,width:r.width}:r,a)}}bank(a);s.earned+=a;o.stored=0;o.safe=0;s.taps++;s.collects=(s.collects||0)+1;vib(12);sfx('coin',.7);
  const tgt=$('cash').getBoundingClientRect(),bills=[...colEl.children].reverse(),last=bills.length-1;
  bills.forEach((bEl,i)=>{const r=bEl.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=curBill();f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);bEl.style.visibility='hidden';
