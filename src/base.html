@@ -2955,6 +2955,7 @@ B.forEach(b=>{const x=SPACE[b.code];if(x){b.pt=1;b.price=x[0];b.gp=x[1]}});
 // one rule for every island's good causes (Bullion Bay onwards, and any island added later): each upgrade cuts 35% of the cause's
 // starting threat, and causes stop at level 10. Fully upgraded, an island's causes cover roughly that island's businesses, no more.
 B.forEach(b=>{if((b.w|0)>=1&&b.threat<0&&!(b.rate>0)){b.iTh=Math.round(b.threat*.35);b.maxTh=b.threat+9*b.iTh;b.maxL=10}});
+B.forEach(b=>{if(b.threat<0&&!(b.rate>0))b.maxL=10}); // Downtown's causes stop at level 10 too (a few were left at 50); anyone already past 10 keeps their level and threat cut
 const wOf=b=>b.w,worldOpen=w=>w<=(s.wopen||0);
 const plotsIn=w=>B.filter(b=>b.w===w).length,usedIn=w=>s.owned.filter(o=>B[o.bid].w===w).length;
 // each plot in a land world is the site for one business there, in shop order: plot 1 is the first business, plot 2 the next, and so on
