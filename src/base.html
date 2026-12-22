@@ -1238,6 +1238,7 @@ html.nui .hud .t:not(.t-nw):not(.t-boss){justify-content:flex-start!important;pa
 html.nui .hud .t:not(.t-nw):not(.t-boss):not(.t-chest)>b{flex:1 1 auto;display:flex!important;align-items:center;justify-content:center;min-height:0}
 #goldT{cursor:pointer} /* the Gold tile opens the Gild list */
 /* the Bullion Exchange card in the Store */
+.vx-save{margin:-2px 0 10px;padding:6px 10px;border-radius:10px;background:#E5F4DD;color:#2E6B26;font-size:13px;font-weight:800}.dark .vx-save{background:#1F3A1C;color:#9EDB92}
 .st-xch{margin:16px 14px 4px;border-radius:20px}
 html.nui .st-xch{background:#FBF8F1;border:5px solid #fff;box-shadow:0 4px 14px rgba(43,36,34,.14);padding:12px 14px}
 html.nui .st-xch .vx-h b{font-family:Bungee,var(--font);font-weight:400;font-size:15px;letter-spacing:.3px}
@@ -6329,7 +6330,7 @@ const ST_RATE=1.5,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6"
 const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
 // Gold packs for cash (December 2026): so cash keeps a use in space. Gold costs 1 minute of income a gold (50 gold = 50 min, 500 gold = 8h 20m),
 // with the same 3-a-day limit and 25% rise: buying gold with cash is a real sacrifice, and gold is still mostly earned on Earth
-const ST_GOLDP=[[50,''],[150,'POPULAR'],[500,'BEST VALUE']],ST_GRATE=1;
+const ST_GOLDP=[[50,0,''],[150,10,'POPULAR'],[500,30,'BEST VALUE']],ST_GRATE=1; // [gold, bonus %, tag]: bigger packs get bonus gold, like the crystal packs
 const PK_IMG={tip:'deals',boost:'boost',boost4:'boost',tap2:'ptap',crew:'pcrew',clean:'pclean',jail:'pjail',manual:'pmanual',mgr8:'pmgr'};
 const PKI=k=>NUI?`<span class="pki">${UIC(PK_IMG[k]||'boost')}</span>`:k==='mgr8'?MGR:PICON[k]||'📱'; // new layout: the Store's perk art in the wallet too
 const ST_PERKS=[['boost',40,'2× boost · 30 min','Double all income for 30 minutes, whenever you choose.'],
@@ -6387,7 +6388,7 @@ const stMins=min=>{min=Math.round(min);return min>=60?(min%60?`${Math.floor(min/
 const gemStack=n=>(n>=250?PICON.gems:'')+PICON.gems+(n>=80?PICON.gems:'');
 // the Bullion Exchange (crystals for gold) sits in the Store's Crystals tab, under the packs
 function stXch(){const xb=BY[XCH_CODE];if(!xb)return'';const left=xchLeft(),can=xchCan(),a=xchStep(can),gb='<i class="gbar"></i>';
- return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} ${GEM} left today</span></div><p>Trade <b class="num">1 ${GEM}</b> for <b class="num">${XCH_GOLD} ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>
+ return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} ${GEM} left today</span></div><p>Trade <b class="num">1 ${GEM}</b> for <b class="num">${XCH_GOLD} ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>${(()=>{const w=XCH_GOLD*stCost(ST_GRATE),x=w/stCost(ST_RATE);return x>1.2?`<p class="vx-save">${XCH_GOLD} gold is worth <b class="num">${$m(w)}</b>. That's <b class="num">${x>=10?Math.round(x):+x.toFixed(1)}× cheaper</b> than buying gold.</p>`:''})()}
   <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${a}">${gb} ${a*XCH_GOLD} gold<small>${a} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${gb} ${can>a?can*XCH_GOLD+' gold':'Max'}<small>${Math.max(1,can)} ${GEM}</small></button></div></div>`
   :`<div class="vxch st-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (1 ${GEM} = ${XCH_GOLD} gold, up to ${XCH_DAY} ${GEM} a day).</p></div>`}
 function storeBody(){
@@ -6396,8 +6397,8 @@ function storeBody(){
  if(storeTab==='gems')return tabs+rate+`<div class="st-grid">${ST_PACKS.map(([n,bon,tag],i)=>{const c=stPrice('g'+i,n*ST_RATE),got=n+Math.round(n*bon/100);
   return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
   <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
-  <h3 class="st-sec">Gold</h3><div class="st-grid st-gold">${ST_GOLDP.map(([n,tag],i)=>{const v='o'+i,c=stPrice(v,n*ST_GRATE);
-   return`<div class="st-pack">${tag?`<span class="rib${i===2?' best':''}">${tag}</span>`:''}<div class="gm">${UIC('goldbar')}</div><h4 class="num">${n.toLocaleString('en-US')}<small>gold</small></h4>
+  <h3 class="st-sec">Gold</h3><div class="st-grid st-gold">${ST_GOLDP.map(([n,bon,tag],i)=>{const v='o'+i,c=stPrice(v,n*ST_GRATE),got=n+Math.round(n*bon/100);
+   return`<div class="st-pack">${tag?`<span class="rib${i===2?' best':''}">${tag}</span>`:''}<div class="gm">${UIC('goldbar')}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'gold'}</small></h4>
    <button class="st-buy num ${s.cash>=c&&!stOut(v)?'':'off'}" data-act="stask" data-v="${v}"><span>${COIN} ${money(c)}</span>${stLine(v,n*ST_GRATE)?`<small>${stLine(v,n*ST_GRATE)}</small>`:''}</button></div>`}).join('')}</div>
   ${stXch()}<p class="st-note">Each pack costs a bit more every time you buy it in a day, up to 3 a day, and prices reset at midnight. You also earn about 60–100 crystals a day for free from the treasure chest, free gifts, daily chance and missions.</p>`;
  if(storeTab==='perks'&&NUI)return tabs+`<div class="st-grid st-ptiles">${ST_PERKS.map(([k,min,n,d])=>{const c=stPrice(k,pMin(k,min)),have=stHave(k);
@@ -6428,7 +6429,7 @@ function lbSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
 function storeSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
  const st=(x,y,tg)=>{x0=tg.closest('button,.st-buy')&&false?null:x;y0=y;t0=Date.now()},en=(x,y)=>{if(x0==null||ovKind!=='store')return;const dx=x-x0,dy=y-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700){const i=ST_TABS.indexOf(storeTab)+(dx<0?1:-1);if(i>=0&&i<ST_TABS.length)storeGo(ST_TABS[i])}};
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];st(t.clientX,t.clientY,e.target)},{passive:true});sb.addEventListener('touchend',e=>{const t=e.changedTouches[0];en(t.clientX,t.clientY)},{passive:true})}
-function stItem(v){if(v[0]==='o'&&v.length===2){const[n]=ST_GOLDP[+v[1]];return{n:`${n} gold`,min:n*ST_GRATE,give:()=>{s.gold=(s.gold||0)+n;s.goldTot=(s.goldTot||0)+n}}}
+function stItem(v){if(v[0]==='o'&&v.length===2){const[n,bon]=ST_GOLDP[+v[1]],g=n+Math.round(n*bon/100);return{n:`${g} gold`,min:n*ST_GRATE,give:()=>{s.gold=(s.gold||0)+g;s.goldTot=(s.goldTot||0)+g}}}
  if(v[0]==='g'&&v.length===2){const[n,bon]=ST_PACKS[+v[1]];return{n:`${n+Math.round(n*bon/100)} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n+Math.round(n*bon/100);gemLog(n+Math.round(n*bon/100),'Bought with cash')}}}
  const p=ST_PERKS.find(x=>x[0]===v);if(!p)return null;return{n:p[2],min:pMin(v,p[1]),give:()=>{if(v==='mgr8')s.perks.mgr.push(8);else s.perks[v]=(s.perks[v]||0)+1}}}
 const stHave=k=>k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
