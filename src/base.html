@@ -1144,7 +1144,7 @@ html.nui .plcdrop{position:absolute;z-index:6;width:15px;height:15px;pointer-eve
 html.nui .hud .t-nw #nwrate{display:inline-flex;align-items:center;gap:4px;height:auto;padding:.82px 2.86px .82px 3.5px;border:1.33px solid #000;border-radius:1.83px;background:#115B42;box-shadow:2.52px 2.52px 0 #000;font-family:Bungee,var(--font);font-weight:400;font-size:13.33px;line-height:1.3;letter-spacing:.27px;text-transform:uppercase;color:#B3FF7B;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:1.11px 1.11px 0 #000}
 html.nui .hud .t-nw #nwrate.rboost{background:#B3FF7B;color:#115B42;-webkit-text-stroke:0;text-shadow:none}
 html.nui .hud .t-nw #nwrate.rtap{background:#1D8A63}
-html.nui .hud .t-nw #nwrate.rfrozen{opacity:.45}
+html.nui .hud .t-nw #nwrate.rfrozen{background:#4E5A56;color:#D8E2DE}
 html.nui .hud .t-nw .nwv{order:3;position:static;margin:0;padding:.82px 5px;border:1.33px solid #000;border-radius:1.83px;background:#FF0F83;box-shadow:2.52px 2.52px 0 #000;font-family:Bungee,var(--font);font-weight:400;font-size:11px;line-height:1.3;color:#F9E5FF;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:1.1px 1.1px 0 #000;animation:none}
 html.nui .hud .t-nw .nwv[hidden]{display:none}
 /* the treasure chest moves from the top bar into the right-hand column */
@@ -2955,6 +2955,7 @@ B.forEach(b=>{const x=SPACE[b.code];if(x){b.pt=1;b.price=x[0];b.gp=x[1]}});
 // one rule for every island's good causes (Bullion Bay onwards, and any island added later): each upgrade cuts 35% of the cause's
 // starting threat, and causes stop at level 10. Fully upgraded, an island's causes cover roughly that island's businesses, no more.
 B.forEach(b=>{if((b.w|0)>=1&&b.threat<0&&!(b.rate>0)){b.iTh=Math.round(b.threat*.35);b.maxTh=b.threat+9*b.iTh;b.maxL=10}});
+B.forEach(b=>{if(b.threat<0&&!(b.rate>0))b.maxL=10}); // Downtown's causes stop at level 10 too (a few were left at 50); anyone already past 10 keeps their level and threat cut
 const wOf=b=>b.w,worldOpen=w=>w<=(s.wopen||0);
 const plotsIn=w=>B.filter(b=>b.w===w).length,usedIn=w=>s.owned.filter(o=>B[o.bid].w===w).length;
 // each plot in a land world is the site for one business there, in shop order: plot 1 is the first business, plot 2 the next, and so on
@@ -3726,11 +3727,11 @@ function ratePulse(){const r=$('nwrate');if(!r||!r.textContent)return;
    sp.animate([{transform:'translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1) rotate(120deg)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*d*1.3}px,${Math.sin(a)*d*1.3+8}px) scale(.2) rotate(200deg)`,opacity:0}],{duration:520+Math.random()*180,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>sp.remove()}}catch(e){}}
 function hud(){pmUI();dealUI();if(NUI){const pu=document.querySelector('.npurse[data-done]');if(pu){const [c,g]=pu.querySelectorAll('b[data-v]');const tc=money(s.cash),tg=(s.gems|0).toLocaleString('en-US');if(c.textContent!==tc)c.textContent=tc;if(g.textContent!==tg)g.textContent=tg;const pt=$('pthr'),tt=nuiThr();if(pt&&pt.textContent!==tt)pt.textContent=tt}}{const gt=$('goldT'),on=goldOn();if(gt){if(gt.hidden===on){gt.hidden=!on;document.querySelector('.hud').classList.toggle('hasgold',on)}$('gd').textContent=(g=>g>=1e4?money(g):g.toLocaleString('en-US'))(Math.floor(s.gold||0))}}{const im=$('bossPic'),sv=im&&im.previousElementSibling;if(im){const a=s.avatar||'';if(im.getAttribute('src')!==a){if(a)im.src=a;else im.removeAttribute('src')}im.hidden=!a;if(sv)sv.style.display=a?'none':''}}$('nw').textContent=money(nw());{const l=$('nwlab'),h=s.tril?'Net worth<i class="tclub g" data-act="plaque" role="button" aria-label="Your Trillionaire badge">'+(s.tril.n?'T#'+s.tril.n:'T')+'</i>':'Net worth';if(l&&l.innerHTML!==h)l.innerHTML=h}
  {const o=cur(),pill=(id,r,ic)=>{const e=$(id),on=r>0;if(!e)return;if(e.hidden===on)e.hidden=!on;if(on){const h=`${ic} ${+r.toFixed(r<10?1:0)} / H`;if(e.innerHTML!==h)e.innerHTML=h}};pill('nwgem',o&&!o.busy?gemRateO(o):0,GEM);pill('nwgold',o&&!o.busy?goldRate(o):0,'<i class="gbar"></i>')} // the business you're on digs crystals: its crystal rate next to the cash rate
- {const r=$('nwrate'),inc0=income(),jailed=!!(s.jail&&s.jail.until>now()),mg=mgrOn(),inc=mg?inc0:s.owned.reduce((a,o)=>a+(o.busy||o.stored>=st(o).hold-1e-9?0:st(o).rate),0)*bMul(),stopped=!jailed&&inc0>0&&inc<=0; // full businesses with no manager aren't earning: show what's really coming in
+ {const r=$('nwrate'),inc=income(),jailed=!!(s.jail&&s.jail.until>now());
   const tr=jailed?0:tapRate(),tot=inc+tr,tapping=tr>inc*.002;
   rateT={v:tot,base:inc,on:!jailed&&tot>0,sfx:boostOn()?` · ${s.boostX||2}×`:''};if(rateV===null||jailed)rateV=tot;
-  r.textContent=jailed?`▲ ${$m(inc*JAIL_RATE)}/min · convicted`:stopped&&tr<=0?`▲ ${$m(0)}/min · all full`:tot>0?`▲ ${$m(rateV)}/min${rateT.sfx}`:'';
-  if(NUI)r.textContent=r.textContent.replace(/^▲ /,'').replace('/min',' / min');r.className='rate num'+(jailed||stopped&&tr<=0?' rfrozen':boostOn()&&inc>0?' rboost':tapping?' rtap':'');
+  r.textContent=jailed?`▲ ${$m(inc*JAIL_RATE)}/min · convicted`:tot>0?`▲ ${$m(rateV)}/min${rateT.sfx}`:'';
+  if(NUI)r.textContent=r.textContent.replace(/^▲ /,'').replace('/min',' / min');r.className='rate num'+(jailed?' rfrozen':boostOn()&&inc>0?' rboost':tapping?' rtap':'');
   r.setAttribute('aria-label',jailed?'Earning at half speed while convicted':`Earning ${$m(tot)} per minute${tapping?', including your taps':''}`)}if(shownCash===null||s.cash<shownCash||performance.now()-cashTween>1500)shownCash=s.cash;else shownCash+=(s.cash-shownCash)*.3;$('cash').textContent=money(shownCash);$('gm').textContent=s.gems;
  const fit=(id,t)=>{const e=$(id).parentElement,n=t.length;e.style.fontSize=n>6?'15px':n>4?'18px':''};fit('gm',String(s.gems));fit('cash',money(s.cash));if(NUI)nuiHudFit();
  const th=threat(),thv=Math.round(threatRaw()-(cleanOn()?20:0));$('thr').textContent=(thv<0?'−'+(-thv):thv)+'%';{const t=$('thrT'),lv=thrLevel(th);t.classList.toggle('hot',th>0);for(let i=1;i<=4;i++)t.classList.toggle('l'+i,lv===i)}
