@@ -517,7 +517,7 @@ html.nui .dim .dlg.gmc.gmc h3::before{left:0;border-radius:0 0 30px 0}html.nui .
 html.nui .dim .dlg.gmc.gmc .body{background:#E3D096;border-radius:0 0 22px 22px;padding:18px 16px 16px;text-align:center;color:#2B2422;overflow:auto}
 html.nui .dim .dlg.gmc.gmc .body p{margin:0 4px 12px;font-weight:800;font-size:16px;line-height:1.35;text-wrap:pretty}
 html.nui .dim .dlg.gmc.gmc .body p.s{font-size:13.5px;font-weight:700;color:#6E5B2C}html.nui .dim .dlg.gmc.gmc .body p.s b{color:#2B2422}
-html.nui .dim .dlg.gmc.gmc .wb-amt{padding:10px 8px 8px;border-radius:16px;background:rgba(255,255,255,.45)}
+.wb-evs{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;text-align:left}.wb-ev{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:#fff;border:2px solid #E0D3B0}.wb-ev.bad{border-color:#E26B5A;background:#FFF3F0}.wb-ev.good{border-color:#5DB85A;background:#F1FBEF}.wb-ei{flex:none;width:40px;height:40px}.wb-ei .ic{width:100%;height:100%;object-fit:contain}.wb-ev b{display:block;font-size:15px;line-height:1.2;color:#2A1A10}.wb-ev.bad b{color:#B3261E}.wb-ev small{display:block;font-size:12.5px;line-height:1.35;font-weight:600;color:#5A4A3A;margin-top:2px}.wb-ev small b{display:inline;font-size:inherit;color:inherit}.dark .wb-ev{background:rgba(255,255,255,.06)}.dark .wb-ev b{color:#fff}.dark .wb-ev small{color:#D8CFC0}html.nui .dim .dlg.gmc.gmc .wb-amt{padding:10px 8px 8px;border-radius:16px;background:rgba(255,255,255,.45)}
 html.nui .dim .dlg.gmc.gmc .hl{color:#1C6E8C}html.nui .dim .dlg.gmc.gmc .hlg{color:#22801A;font-family:Bungee,var(--font);font-weight:400}
 html.nui .dim .dlg.gmc.gmc ul.wnew{display:inline-flex;width:auto;max-width:100%;margin:0 auto 14px;font-size:15px;font-weight:800}
 html.nui .dim .dlg.gmc.gmc ul.wnew li::marker{color:#22801A}
@@ -3282,10 +3282,11 @@ const GM_TTL={chestfull:'Treasure chest',tcry:'Crystals!',gild:'Gold!',mtrophy:'
 // a button that takes you where the message points
 const GM_GO=[[/treasure chest is ready/i,'chest','Open it'],[/tap the map/i,'map','Go to map'],[/in the vault/i,'vault','Open Vault'],[/rich list/i,'ranks','See ranks'],[/added$|perk wallet/i,'perks','Open wallet']];
 let gmNow=null,gmWait=[];
+setInterval(()=>{if(!gmNow&&ovKind!=='dlg'&&gmWait.length)gmShow(gmWait.shift())},400); // a message that arrived while a dialog was open waits its turn
 function toast(m,c){if(NUI)return gmMsg(m,c);const box=$('toasts');while(box.children.length>=3){const o=[...box.children].find(e=>!e.classList.contains('wtoast'));if(!o)break;o.remove()}const t=document.createElement('div');t.className='toast '+(c||'');t.textContent=m;box.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function gmMsg(m,c,go,ic){m=String(m).replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,'').trim();if(!m)return;
  if(gmNow&&gmNow.m===m||gmWait.some(x=>x.m===m))return;const it={m,c:c||'',go,ic}; // go: [act,label,bid] for a button that takes you somewhere
- if(!gmNow)return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
+ if(!gmNow&&ovKind!=='dlg')return gmShow(it);if(c==='bad')gmWait.unshift(it);else gmWait.push(it);if(gmWait.length>4)gmWait.pop()}
 // pick the picture and title from the message's own words, not from a business name in it ("Gold Vault Bank is now level 19" is a level-up, not crystals)
 let BNAMES=null;const gmWords=m=>{if(!BNAMES)BNAMES=B.map(b=>b.name).filter(Boolean).sort((a,b)=>b.length-a.length);let t=m;for(const n of BNAMES)if(t.includes(n))t=t.split(n).join('§');return t};
 function gmShow(it){const{m,c}=it,mw=gmWords(m),k=it.ic||(TST_IC.find(([r])=>r.test(mw))||[])[1],ic=c==='bad'?(k==='pjail'?k:'mwarn'):k||(c==='good'?'mparty':'mbell');
@@ -3471,6 +3472,15 @@ function arrest(at){if(cardDodge(at))return;const th=threatAt(at),n=nw();let row
  s.cash-=loss;s.jail={until:at+sec*1000,total:sec*1000,sev,loss,th:Math.round(th),at};s.arrests++;s.lastRaid=at;ev('bust',{sev,loss:Math.round(loss),threat:Math.round(th),mgr:mgrOn()?1:0});
  if(s.shift&&at>=s.shift.start&&at<s.shift.end)s.shift.jails.push({at,th:Math.round(th),sec})}
 function jailOut(how,end,cost){const j=s.shift&&s.shift.jails[s.shift.jails.length-1];if(j&&j.end==null){j.end=end;j.how=how;if(cost)j.cost=cost}}
+// busted while you were away and the sentence ran out before you came back: no jail screen, just a summary in the welcome
+function awayJail(j){(s.awayJails=s.awayJails||[]).push({who:j.who||'',sev:j.sev,ms:j.total||0,loss:j.loss||0})}
+function awayEv(){return(s.awayJails||[]).length+(s.awayLost||[]).length+(s.awayRaid||[]).length+(s.awayPaid||[]).length}
+function awayNoteHTML(){const J=s.awayJails||[],L=s.awayLost||[],R=s.awayRaid||[],P=s.awayPaid||[];if(!awayEv())return'';delete s.awayJails;delete s.awayLost;delete s.awayRaid;delete s.awayPaid;
+ const ev=(ic,cls,h,p)=>`<div class="wb-ev ${cls}"><span class="wb-ei">${UIC(ic)}</span><div><b>${h}</b><small>${p}</small></div></div>`,nm=w=>w?esc(w)+'\'s':'a';
+ return`<div class="wb-evs">${J.map(j=>ev('pjail','bad',j.sev==='deal'?`Busted during ${nm(j.who)} deal`:'Busted by the authorities',`Your <b class="num">${dur(j.ms/1000)}</b> sentence ran out while you were away${j.loss?`, and you were fined <b class="num">${$m(j.loss)}</b>`:''}. You're free.`)).join('')}
+ ${L.map(d=>ev('deals','bad',`${esc(d.who)}'s deal was seized`,`You were in jail when it paid out. Lost the <b class="num">${$m(d.cost)}</b> stake and the <b class="num">${$m(d.pay)}</b> return.`)).join('')}
+ ${R.map(r=>ev('mwarn','bad',`Thieves raided your vault`,`${esc(r.who)}'s deal tipped them off and nobody was there to lock it. They stole <b class="num">${r.gold.toLocaleString('en-US')} gold</b>.`)).join('')}
+ ${P.map(d=>ev('deals','good',`${esc(d.who)}'s deal paid out`,`<b class="num">${$m(d.pay)}</b> is waiting for you in Deals.`)).join('')}</div>`}
 let fixSplit=false; // set while catching up to the moment of an away breakdown, so it isn't rolled twice
 function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s.last&&s.fixAt<t&&t-s.last>60000){
   // a breakdown fell while you were away: earn up to that moment, break it there, then carry on to now
@@ -3480,7 +3490,7 @@ function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s
  if(s.nextCheck<t-7*864e5)s.nextCheck=t-7*864e5;
  // upgrades that finish while you're away change your threat from that moment, not before
  const jails=s.jail?[[0,s.jail.until]]:[]; // time spent in jail during this stretch: nothing is earned then
- while(t>=s.nextCheck){finish(s.nextCheck);if(s.jail&&s.nextCheck>=s.jail.until){jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null}
+ while(t>=s.nextCheck){finish(s.nextCheck);if(s.jail&&s.nextCheck>=s.jail.until){if(quiet)awayJail(s.jail);jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null}
   dealsAt(s.nextCheck,quiet);if(!s.jail){const d=dealBust(s.nextCheck);if(d){dealArrest(s.nextCheck,d);if(s.jail)jails.push([s.nextCheck,s.jail.until])}}
   if(!s.jail&&s.nextCheck>=(s.coolUntil||0)&&nw()>=BUSTED[0][0]&&caught(threatAt(s.nextCheck),s.nextCheck)){arrest(s.nextCheck);if(s.jail)jails.push([s.nextCheck,s.jail.until])}s.nextCheck+=30000}
  finish(t);
@@ -3495,7 +3505,7 @@ function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s
    const me=Math.max(p,Math.min(q,s.mgrUntil||0)),s0=o.stored;let v=o.stored+earn(p,me);
    if(v>x.hold){const ex=v-x.hold,cm=commission();o.safe=(o.safe||0)+ex*(1-cm);shiftAdd(o,ex,s0>=x.hold-1e-9?p:p+(x.hold-s0)/x.rate*60000,ex*cm);v=x.hold}o.stored=Math.min(x.hold,v+earn(me,q))}
   gained+=o.stored+(o.safe||0)-before;o.from=0}
- if(s.jail&&t>=s.jail.until){jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null;if(!quiet){toast('Sentence done. Back to business!','good');closeJail()}}
+ if(s.jail&&t>=s.jail.until){if(quiet)awayJail(s.jail);jailOut('served',s.jail.until);s.coolUntil=s.jail.until+COOL;s.jail=null;if(!quiet)toast('Sentence done. Back to business!','good');closeJail()} // a jail screen left open while you were away closes too: the sentence is over
  dealsAt(t,quiet);
  if(!fixSplit){const bk=breakRoll(t);if(bk){const n=B[bk.bid].name;if(quiet)s.brokeNote=n;else brokeMsg(bk,`${n} broke down! Workers are fixing it. Tap it to fix it faster`)}}
  if(!quiet&&s.brokeNote){const n=s.brokeNote;delete s.brokeNote;const fo=s.owned.find(o=>o.busy==='fix'&&B[o.bid].name===n);setTimeout(()=>fo?brokeMsg(fo,`${n} broke down while you were away! Your crew is still on it. Tap it to fix it faster`):toast(`${n} broke down while you were away. Your crew has fixed it`,'good'),2500)}
@@ -4977,7 +4987,7 @@ function lawyerCall(){const j=s.jail;if(!j||lawSpinning)return;const calls=j.cal
   if(k==='free'){const sl=$('lawslot');if(sl)sl.classList.add('win');$('lawpop')&&($('lawpop').querySelector('.lpm').innerHTML='<span><b>Case thrown out!</b></span>');setTimeout(()=>release('Your lawyer got the case thrown out. Free to go!','lawyer',cost?cost+' crystals':'free call'),900);return}
   if(k==='cut25'||k==='cut50'){const left=Math.max(0,j.until-now()),cut=left*(k==='cut25'?.25:.5);j.until-=cut}
   j.prevK=k;save();if(ovKind==='jail'){lawOpen();const sl=$('lawslot');if(sl)sl.classList.add('win')}updJail()},ms+80)}
-function updJail(){if(!s.jail||ovKind!=='jail')return;const l=(s.jail.until-now())/1000;{const w=$('jwarn'),h=$('jhint'),t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,b)=>a.end-b.end);if(w){w.hidden=!run.length;if(run.length)w.innerHTML=`⚠ ${esc(run[0].who)}'s deal pays out in <b class="num">${dur((run[0].end-t)/1000)}</b>. Get out before then, or it's seized and you lose your <b class="num">${$m(run[0].cost)}</b> stake <b>and</b> the <b class="num">${$m(run[0].pay)}</b> return.`}if(h)h.hidden=!run.length}$('jt').textContent=jdur(l);{const a=$('jlaw'),b=$('jbribe');if(a)a.innerHTML=(s.jail.calls?`${GEM} ${LAW_GEMS} per call · try again`:'First call free');if(b)b.innerHTML=`${COIN} ${money(bribeCost())}`;const lb=document.querySelector('#jail .law');if(lb)lb.disabled=false}$('jb').style.width=Math.min(100,100-l*1000/s.jail.total*100)+'%'}
+function updJail(){if(!s.jail&&ovKind==='jail'){closeJail();return}if(!s.jail||ovKind!=='jail')return;const l=(s.jail.until-now())/1000;{const w=$('jwarn'),h=$('jhint'),t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,b)=>a.end-b.end);if(w){w.hidden=!run.length;if(run.length)w.innerHTML=`⚠ ${esc(run[0].who)}'s deal pays out in <b class="num">${dur((run[0].end-t)/1000)}</b>. Get out before then, or it's seized and you lose your <b class="num">${$m(run[0].cost)}</b> stake <b>and</b> the <b class="num">${$m(run[0].pay)}</b> return.`}if(h)h.hidden=!run.length}$('jt').textContent=jdur(l);{const a=$('jlaw'),b=$('jbribe');if(a)a.innerHTML=(s.jail.calls?`${GEM} ${LAW_GEMS} per call · try again`:'First call free');if(b)b.innerHTML=`${COIN} ${money(bribeCost())}`;const lb=document.querySelector('#jail .law');if(lb)lb.disabled=false}$('jb').style.width=Math.min(100,100-l*1000/s.jail.total*100)+'%'}
 const lawyerCost=()=>s.jail?Math.max(1,Math.ceil((s.jail.until-now())/600000)):1; // 1 crystal per 10 minutes left (3 at most)
 const bribeCost=()=>{if(!s.jail)return 100;const f=Math.min(1,Math.max(0,(s.jail.until-now())/s.jail.total));return Math.max(200,s.cash*.06*f,(s.jail.law&&s.jail.law.fee||0)*2)}; // 6% of your cash for a full sentence (always at least double the lawyer's fee), less as you serve it
 function closeJail(){if(ovKind==='jail')closeOv();jailHid=false;updPill()}
@@ -5630,8 +5640,8 @@ function splash(){ovKind='splash';const rain=billRain(38);
  const tc=document.querySelector('meta[name=theme-color]');if(tc&&!NUI){tc.dataset.was=tc.dataset.was||tc.content;tc.content='#96BCF9'} // the new layout keeps the top strip black, even on the title screen (iPhone can keep whatever colour it saw at launch)
  ovl.innerHTML=`<div class="fullscreen" id="splash" data-act="begin">${rain}<img class="splogo" src="img/tt-logo.webp" alt="Trillionaire Tycoon" decoding="async" fetchpriority="high"><div class="tap">${s.name?'TAP TO CONTINUE':'TAP TO START'}</div><div class="spbuild">Build ${BUILD}${window.VISUAL_PREVIEW?' (Visual)':''}</div></div>`}
 function askName(){dialog("What's your name, boss?",`<p class="s">It goes on the rich list next to the competition.</p><input class="nm" id="on" maxlength="20" placeholder="Your name" autocomplete="off">`,`<button class="yes" data-act="named">Start</button>`,'name');setTimeout(()=>$('on')?.focus(),60)}
-function welcome(r,arr){dialog('Welcome back, boss',`<p>You were away for <span class="hl">${dur(r.dt/1000)}</span></p><p class="wb-amt">Your businesses made<br><span class="hlg num" style="font-size:26px">${COIN} ${money(r.gained)}</span></p>${r.done?`<p class="s">${r.done} construction job${r.done>1?'s':''} finished.</p>`:''}${arr?'<p class="s" style="color:var(--red)">The authorities paid you a visit while you were gone.</p>':''}${(()=>{const m=mgrOn()||(s.mgrUntil||0)>now()-r.dt,sf=s.owned.reduce((a,o)=>a+(o.safe||0),0);
-  return m?`<p class="s">${mgrOn()?'Your manager is still on duty':'Your manager was on duty'}, so full businesses kept earning.${sf>=1?` <b class="num">${$m(sf)}</b> is waiting in the safes.`:''}</p>`:'<p class="s">Businesses stop earning once they hit max capacity. A manager keeps them earning past full.</p>'})()}`,`<button class="yes" data-act="close">Nice!</button>`,null,'tcash')}
+function welcome(r,arr){const bust=(s.awayJails||[]).length,bad=bust||(s.awayLost||[]).length||(s.awayRaid||[]).length,evs=awayNoteHTML();dialog(bust?'Busted while you were away':bad?'Trouble while you were away':'Welcome back, boss',`<p>You were away for <span class="hl">${dur(r.dt/1000)}</span></p>${evs}<p class="wb-amt">Your businesses made<br><span class="hlg num" style="font-size:26px">${COIN} ${money(r.gained)}</span></p>${r.done?`<p class="s">${r.done} construction job${r.done>1?'s':''} finished.</p>`:''}${arr?'<p class="s" style="color:var(--red)">The authorities paid you a visit while you were gone.</p>':''}${(()=>{const m=mgrOn()||(s.mgrUntil||0)>now()-r.dt,sf=s.owned.reduce((a,o)=>a+(o.safe||0),0);
+  return m?`<p class="s">${mgrOn()?'Your manager is still on duty':'Your manager was on duty'}, so full businesses kept earning.${sf>=1?` <b class="num">${$m(sf)}</b> is waiting in the safes.`:''}</p>`:'<p class="s">Businesses stop earning once they hit max capacity. A manager keeps them earning past full.</p>'})()}`,`<button class="yes" data-act="close">${bad?'Got it':'Nice!'}</button>`,null,bust?'pjail':bad?'mwarn':'tcash')}
 
 /* ================= events ================= */
 // Swiping between properties: the building and its cash stack follow your finger, then slide out while the next one slides in.
@@ -6151,8 +6161,9 @@ function dealArrest(at,d){if(cardDodge(at))return;const th=ownTh(d,at,dealTh(at)
  if(s.shift&&at>=s.shift.start&&at<s.shift.end)s.shift.jails.push({at,th:Math.round(th),sec:Math.round(ms/1000)})}
 function dealsAt(c,quiet){const L=s.deals;if(!L||!L.length)return;for(const d of [...L]){if(d.end>c)continue;L.splice(L.indexOf(d),1);
   const j=s.jail,jailed=j&&j.until>d.end&&(j.until-j.total)<=d.end;if(!s.dealLog)s.dealLog=[];
-  if(jailed){s.dealLog.unshift({at:d.end,txt:`Lost ${d.who}'s deal: you were in jail`,bad:1});if(!quiet)toast(`🚔 You were in jail when ${d.who}'s deal paid out. It was seized: the ${$m(d.cost)} stake and ${$m(d.pay)} return are gone.`,'bad')}
-  else{(s.dealPaid=s.dealPaid||[]).push({who:d.who,role:d.role,em:d.em,pay:d.pay,cost:d.cost,at:d.end,band:d.band|0});s.dealLog.unshift({at:d.end,txt:`${d.who} paid ${$m(d.pay)}`});if(!quiet){vib([40,60,40]);toast(`📱 ${d.who}: your money's ready, boss`,'good');if(ovKind==='deals'){dealChat=null;setTimeout(openDeals,60)}}}
+  if(jailed){s.dealLog.unshift({at:d.end,txt:`Lost ${d.who}'s deal: you were in jail`,bad:1});if(quiet)(s.awayLost=s.awayLost||[]).push({who:d.who,cost:d.cost,pay:d.pay});if(!quiet)toast(`🚔 You were in jail when ${d.who}'s deal paid out. It was seized: the ${$m(d.cost)} stake and ${$m(d.pay)} return are gone.`,'bad')}
+  if(!jailed&&quiet&&d.raidAt&&!d.raided&&d.raidAt<d.end){d.raided=1;const g=Math.floor(s.gold||0),k=g?Math.max(1,Math.min(150,Math.round(g*(.03+Math.random()*.03)))):0;if(k){s.gold-=k;(s.awayRaid=s.awayRaid||[]).push({who:d.who,gold:k})}}
+  if(jailed){}else{(s.dealPaid=s.dealPaid||[]).push({who:d.who,role:d.role,em:d.em,pay:d.pay,cost:d.cost,at:d.end,band:d.band|0});if(quiet)(s.awayPaid=s.awayPaid||[]).push({who:d.who,pay:d.pay});s.dealLog.unshift({at:d.end,txt:`${d.who} paid ${$m(d.pay)}`});if(!quiet){vib([40,60,40]);toast(`📱 ${d.who}: your money's ready, boss`,'good');if(ovKind==='deals'){dealChat=null;setTimeout(openDeals,60)}}}
   s.dealLog.length=Math.min(s.dealLog.length,5)}}
 function dealUI(){const b=$('dealBtn');if(!b)return;const t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,c)=>a.end-c.end),off=!!s.deal;
  const paid=(s.dealPaid||[]).length;b.hidden=!(off||run.length||paid);if(b.hidden)return;const dd=$('dealDot');dd.hidden=!(off||paid);dd.textContent=paid?'$':'1';dd.classList.toggle('cash',!!paid);b.classList.toggle('buzz',off||!!paid);
@@ -6316,9 +6327,9 @@ function tick(){if(!clockReady){hud();return}dealTick();try{clubCheck()}catch(e)
  if(s.gcRefund&&!ovKind&&s.name){const f=s.gcRefund;delete s.gcRefund;save();dialog('Good causes updated',f.map(([n,a,m,r])=>`<p><span class="hl">${esc(n.toUpperCase())}</span> now maxes out at level ${m}, so it's moved from level ${a} to ${m}. You've been refunded <span class="hl num">${$m(r)}</span> for the extra upgrades.</p>`).join('')+`<p class="s">Early good causes now give a bigger cut with each upgrade, up to level 10.</p>`,`<button class="ok" data-act="close">Got it</button>`)}const wasJ=!!s.jail;const adv=advance(now());if(s.jail&&!wasJ&&adv&&adv.dt>60000&&s.name)jailNote={dt:adv.dt,gained:adv.gained,raided:true};if(s.dodged&&ovKind!=='splash'){toast(s.dodged>1?`Your get-out-of-jail-free cards kept you out of jail ${s.dodged} times!`:'The police came knocking. Your manager was on shift, so your get-out-of-jail-free card kept you out and the money kept coming!','good');s.dodged=0;save()}updPerkUI();if(s.jail&&!wasJ){jailHid=false;if(ovKind&&ovKind!=='jail'&&ovKind!=='splash')closeOv();openJail();vib([60,40,60])}else if(s.jail&&!jailHid&&!ovKind&&!pmLater&&!pendingWelcome)openJail();if(s.jail)updJail();updPill();if(!ovKind&&!s.jail&&s.name&&!pendingWelcome&&!pmLater)whatsNew();checkAch();upd()}
 // with an account, catch up only once the server has said what time it really is (or after 6s if offline)
 let clockReady=!CLOCK_GUARD;
-function catchUp(boot){const wasJ0=!!s.jail;const away=advance(now(),true);
+function catchUp(boot){const wasJ0=!!s.jail;const away=advance(now(),true);if(!s.jail&&ovKind==='jail')closeJail(); // the sentence ran out while you were away: no frozen jail screen
  if(s.jail&&s.name&&away.dt>60000){jailNote={dt:away.dt,gained:away.gained,raided:!wasJ0};pendingWelcome=null;if(!boot&&!ovKind)openJail();else if(!boot&&ovKind==='jail'){closeOv();openJail()}return}
- if(s.name&&away.dt>60000&&(away.gained>0||away.done)){pendingWelcome=[away,!wasJ0&&!!s.jail];if(!boot&&!ovKind){welcome(...pendingWelcome);pendingWelcome=null}}}
+ if(s.name&&away.dt>60000&&(away.gained>0||away.done||awayEv())){pendingWelcome=[away,!wasJ0&&!!s.jail];if(!boot&&!ovKind){welcome(...pendingWelcome);pendingWelcome=null}}}
 function clockGo(){clockWait=false;if(clockReady)return;clockReady=true;catchUp();upd()}
 if(clockReady)catchUp(true);else setTimeout(clockGo,6000);
 lastRank=myRank();upd();splash();

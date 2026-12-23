@@ -20,7 +20,9 @@ const Raid=(()=>{
   // never both: getting arrested calls off any raid, and no raid starts while you're in jail
   if(s.jail){let ch=false;for(const d of s.deals||[])if(d.raidAt&&!d.raided){d.raided=1;ch=true}if(s.raidPending){s.raidPending=null;ch=true}if(ch)save();return}for(const d of s.deals||[]){if(d.raidAt&&!d.raided&&t>=d.raidAt){d.raided=1;
    // only while the deal is still running: once it has paid out (or ended while you were away) the raid is off
-   if(t<d.end)s.raidPending={at:t,who:d.who};save()}}
+   if(t<d.end)s.raidPending={at:t,who:d.who,end:d.end};save()}}
+  // the deal is over (it paid out, was seized, or ran out while you were away): the thieves have gone too
+  if(s.raidPending&&(s.raidPending.end?t>=s.raidPending.end:!(s.deals||[]).some(d=>d.who===s.raidPending.who&&d.end>t))){s.raidPending=null;save()}
   if(s.raidPending&&!ovKind&&!document.getElementById('raidfx')&&!document.getElementById('lockfx')&&!document.getElementById('mhero')&&!document.getElementById('mentor'))lockGame()},1000);
  function lockGame(){const pend=s.raidPending;if(!pend)return;const el=document.createElement('div');el.id='lockfx';const LOCKS=3,TIME=20,first=!s.raidSeen;let got=0,ang=0,spd=first?80:110,zone=0,width=50,dead=false,t0=0,last=0,raf=0,practice=first;
   const newZone=()=>{zone=(ang+120+Math.random()*180)%360};newZone();
