@@ -3878,9 +3878,9 @@ function tapFX(px,py,txt){
  // bright green flash over the building: a green copy of the picture (the picture used as a mask) laid on top, fading in and out.
  // Only its opacity and transform animate, so the phone's GPU does it without re-painting anything: tapping stays smooth.
  // (The earlier version tinted the building with a CSS filter, which re-painted it every frame and made taps lag.)
- if(!calm&&img){const hr=img.getAttribute('href')||img.getAttribute('xlink:href'),nt=isNight(),L=r.left-sr.left,T=r.top-sr.top;
+ if(!calm&&img){const hr=img.getAttribute('href')||img.getAttribute('xlink:href'),nt=isNight(),ir=img.getBoundingClientRect(),L=ir.left-sr.left,T=ir.top-sr.top; // the whole picture's box (not just the building's bounds), so the green copy sits exactly on the building
   let fl=document.getElementById('tfxT');if(!fl||!tfxF.contains(fl)){fl&&fl.remove();fl=document.createElement('div');fl.id='tfxT';tfxF.prepend(fl)}
-  const css=`position:absolute;left:${L}px;top:${T}px;width:${r.width}px;height:${r.height}px;opacity:0;will-change:transform,opacity;pointer-events:none;background:${nt?'#D2FFC0':'#C4FFB0'};-webkit-mask:url("${hr}") center/100% 100% no-repeat;mask:url("${hr}") center/100% 100% no-repeat;transform-origin:${cx-L}px ${by-T}px`;
+  const css=`position:absolute;left:${L}px;top:${T}px;width:${ir.width}px;height:${ir.height}px;opacity:0;will-change:transform,opacity;pointer-events:none;background:${nt?'#D2FFC0':'#C4FFB0'};-webkit-mask:url("${hr}") center/contain no-repeat;mask:url("${hr}") center/contain no-repeat;transform-origin:${cx-L}px ${by-T}px`;
   if(fl.dataset.css!==css){fl.style.cssText=css;fl.dataset.css=css}fl.getAnimations().forEach(a=>a.cancel());
   tfxAnim(fl,sq.map((f,i)=>({...f,opacity:i===1?(nt?.55:.42):i===2?(nt?.18:.12):0})),Math.round(S.bounceMs*.7),'ease-out')}
  // light pulse behind
