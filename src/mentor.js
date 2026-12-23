@@ -58,7 +58,7 @@ const Mentor=(()=>{
  // a key moment: learn it, file it, and queue the text box (once, ever)
  function moment(id,ctx){const m=M();if(m.seen[id])return;m.seen[id]=1;learn(id);dot();save();if(m.mode!=='off')q.push({id,ctx:ctx||{}})}
  const app=()=>document.getElementById('app')||document.body;
- const busy=()=>!!ovKind||heroOn||!!document.querySelector('#gildfx,.vaultcover,#splash,#lx,#lockfx,#raidfx');
+ const busy=()=>!!ovKind||heroOn||!!document.querySelector('#gildfx,.vaultcover,#splash,#lx,#lockfx,#raidfx,.gmsg'); // a game message on screen is the one thing in focus: Mr Tycoon waits
  let hushTo=0; // after the player taps him away, he stays quiet for a while
  const canShow=()=>!box&&!busy()&&Date.now()-freeAt>1500&&Date.now()>hushTo;
 

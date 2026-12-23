@@ -3292,6 +3292,7 @@ function gmShow(it){const{m,c}=it,mw=gmWords(m),k=it.ic||(TST_IC.find(([r])=>r.t
  d.innerHTML=`<div class="gm-card"><div class="gm-ic">${UIC(ic)}</div><div class="gm-hd"><h3></h3></div><div class="gm-bd"><p></p><div class="btns">${go?`<button type="button" class="no">Later</button><button type="button" class="yes" data-act="${it.go?go[0]:go[1]}"${it.go&&go[2]!=null?` data-bid="${go[2]}"`:''}>${it.go?go[1]:go[2]}</button>`:`<button type="button" class="yes">${c==='bad'?'Got it':'OK'}</button>`}</div></div></div>`;
  d.querySelector('h3').textContent=h1;d.querySelector('p').textContent=h2;gmNow={m,el:d};
  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vib&&vib(8);d.classList.add('out');setTimeout(()=>{d.remove();gmNow=null;const n=gmWait.shift();if(n)gmShow(n)},b.dataset.act?0:180)});
+ try{const g=Mentor._tgt&&Mentor._tgt();if(!g||!g.closest('.gmsg'))Mentor.unpoint()}catch(_){} // only one thing at a time: Mr Tycoon's pointer steps aside
  document.body.appendChild(d);vib&&vib(c==='bad'?[30,40,30]:12)}
 function goldFx(n){const c=document.querySelector(NUI?'#pltap':'#panel .collect')||stage,r=c.getBoundingClientRect(),t=$('goldT'),tr=t&&!t.hidden?t.getBoundingClientRect():null;floaty(r.left+r.width*.35,r.top,'+'+n+' gold','#F5B946');
  if(tr)for(let k=0;k<Math.min(8,2+n);k++){const f=document.createElement('i');f.className='gfly';f.style.left=(r.left+r.width*.3+k*6)+'px';f.style.top=r.top+'px';document.body.appendChild(f);
@@ -6308,7 +6309,7 @@ if(clockReady)catchUp(true);else setTimeout(clockGo,6000);
 lastRank=myRank();upd();splash();
 const tabTake=()=>takeOver().then(d=>{if(d&&d.fresh){paused=true;location.reload()}});if(!cloudOn())tabTake();
 // coming into the game (or back to it after a few minutes): if this business can upgrade or gild, Mr Tycoon points at the i button and says so, once everything else has cleared
-function readyNudge(){if(!NUI||document.hidden||typeof Mentor==='undefined')return false;if(document.querySelector('#ovl>*,#mentor,.mhand,.mcoach'))return false;const t=(s.mentor||{}).tut;if(t!=null&&t!=='done')return false;
+function readyNudge(){if(!NUI||document.hidden||typeof Mentor==='undefined')return false;if(document.querySelector('#ovl>*,#mentor,.mhand,.mcoach,.gmsg'))return false;const t=(s.mentor||{}).tut;if(t!=null&&t!=='done')return false;
  const o=cur();if(!o||o.busy)return true;const b=B[o.bid],x=st(o),up=!x.maxed&&b.rate>0&&canPay(b,x.up),gd=canGild(b)&&goldOn()&&(s.gold||0)>=gildCost(b);if(!up&&!gd)return true;
  const sel='#panel.npile .cinf';if(!document.querySelector(sel))return false;Mentor.point(sel,gd?`You've got the gold to gild ${esc(b.name)}. Tap <b>i</b>`:`${esc(b.name)} is ready to upgrade. Tap <b>i</b>`);
  const off=()=>{const g=Mentor._tgt&&Mentor._tgt();if(g&&g.matches&&g.matches(sel))Mentor.unpoint()};setTimeout(off,8000);document.addEventListener('click',off,{once:true,capture:true});return true}
