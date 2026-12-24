@@ -5025,6 +5025,10 @@ const Vault=(()=>{
 let host=null,VR=null;
 const $=q=>VR?VR.querySelector(q):null;
 const CSS=`
+.fr.tro .pic .trimg{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:block;width:auto;height:86%;max-width:94%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.fr.tro.lock .pic .trimg{filter:brightness(0) opacity(.35)}
+.sheet .fr.tro .pic .trimg{height:92%}
+
 :host{--gold:#F5B946;--gold-l:#FFE08A;--gold-d:#C98A1E;--gold-dd:#8E5B0E;--purple:#5B2A86;--purple-d:#3A1858;--cream:#F7F4EC;--ink:#2A2A2A;--green:#3E9B37;--green-d:#2C7526;--lime:#B5D43B;--lime-d:#8FAE24;--door:#EEE9EE;--door-d:#D9D1DA}
 *{box-sizing:border-box}
 
@@ -5344,6 +5348,8 @@ const ICON={
 const METAL={bronze:['#FFD3A8','#D08345','#8A4A1E'],silver:['#FFFFFF','#C9D1DA','#6E7A88'],gold:['#FFF3B0','#F5B946','#A8700F'],
   platinum:['#F5FCFF','#B5E2F4','#5E97B4'],ruby:['#FFD0DA','#E8506E','#8E1C3A'],emerald:['#D8FFE8','#3CCB7F','#14704A'],cosmic:['#F2E4FF','#A77BFF','#4A2A9E'],diamond:['#F0FEFF','#6FE6F7','#1F8FB5'],locked:['#4A3462','#3A2650','#2A1A3C']};
 let uid=0;
+// each net-worth trophy has its own painted picture (img/ui/tro/t00–t22, in TROPHIES order); a locked one shows as a dark silhouette
+const troImg=a=>`<img class="trimg" src="img/ui/tro/t${String(a.n).padStart(2,'0')}.webp" alt="" draggable="false">`;
 function trophy(shape,metal){
   const [l,m,d]=METAL[metal],g='g'+(uid++),dark=metal==='locked';
   const fill=`url(#${g})`,edge=dark?'#5A4A6A':d;
@@ -5410,7 +5416,7 @@ function fmtDate(t){const d=new Date(t);return d.getDate()+' '+['Jan','Feb','Mar
 function build(){
   NW=nw();DAYS=s.days||0;
   const A=id=>GACH.find(a=>a[0]===id);
-  ACH=TROPHIES.map(([id,v],i)=>{const a=A(id);return{id,t:a[1],d:a[2],v,cr:a[4],fresh:FRESH[id],m:MET[i],sh:i===TROPHIES.length-1?'crown':i%2?'star':'cup',st:stOf(id)}});
+  ACH=TROPHIES.map(([id,v],i)=>{const a=A(id);return{id,t:a[1],d:a[2],v,cr:a[4],fresh:FRESH[id],m:MET[i],n:i,sh:i===TROPHIES.length-1?'crown':i%2?'star':'cup',st:stOf(id)}});
   WORLDW=VAULT_W.map(w=>{const L=LOOKS[w.key],need=WU[w.w];return Object.assign({key:w.key,name:WN[w.w].toUpperCase(),need,crest:w.crest,open:(s.wopen|0)>=w.w},L,{items:w.items.map(it=>{const a=A(it.id);return{id:it.id,t:a[1],i:it.i,d:a[2],cr:a[4],st:stOf(it.id),p:it.p?it.p():''}})})});
   LEGACY=VLEG.map(([n,t,cr])=>({id:'lg'+n,n,t,cr,st:stOf('lg'+n)}));
   MIS=GMIS.map(([t],gi)=>{const steps=GACH.filter(a=>a[5]===gi);let idx=steps.findIndex(a=>stOf(a[0])!==2);const all=idx<0;if(all)idx=steps.length-1;
@@ -5536,7 +5542,7 @@ function render(){
   let cells,info;
   if(w.kind==='ach'){
     cells=clubCell()+xmasCell()+ACH.map((a,k)=>`<button class="fr tro${a.st?'':' lock'}" data-a="item" data-k="${k}"><span class="glow"></span>${a.st===1?'<span class="new">CLAIM!</span>':''}${a.fresh?'<span class="fresh">NEW</span>':''}
-      <span class="pic">${trophy(a.sh,a.st?a.m:'locked')}${a.st?'':`<span class="lk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D8C2F0" stroke-width="2.4" stroke-linecap="square" aria-hidden="true">${ICON.lock}</svg></span>`}</span>
+      <span class="pic">${troImg(a)}${a.st?'':`<span class="lk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D8C2F0" stroke-width="2.4" stroke-linecap="square" aria-hidden="true">${ICON.lock}</svg></span>`}</span>
       <span class="plq">${a.t}</span><span class="val">${a.v?money(a.v):'First collect'}</span></button>`).join('');
     const got=ACH.filter(a=>a.st===2).length,nx=ACH.find(a=>a.st===0);
     const prev=ACH.filter(a=>a.v&&a.v<=NW).pop()||{v:1};
@@ -5593,7 +5599,7 @@ function sheet(k){
       <div class="when">${r.at?'Collected '+fmtDate(r.at):'Not collected yet. Mr Tycoon shares this one '+r.hint+'.'}</div>
       <div class="acts"><button class="b-white" data-a="close">CLOSE</button></div></div>`;
   } else if(w.kind==='ach'){const a=ACH[k];
-    d.innerHTML=`<div class="sheet" data-stop="1"><span class="fr tro${a.st?'':' lock'}"><span class="pic">${trophy(a.sh,a.st?a.m:'locked')}</span></span>
+    d.innerHTML=`<div class="sheet" data-stop="1"><span class="fr tro${a.st?'':' lock'}"><span class="pic">${troImg(a)}</span></span>
       <h2>${a.t}</h2><div class="when" style="text-transform:uppercase;letter-spacing:1px;font-weight:800;color:#8A5A2B;margin-bottom:2px">${a.st?a.m:'Locked'} trophy</div>
       <div class="when">${a.d}${a.st===0&&a.v?' · '+money(a.v-NW)+' to go':''}</div>
       <div class="rw"><span>REWARD</span><b>${a.st===2?'CLAIMED':'+'+a.cr+' CRYSTALS'}</b></div>
