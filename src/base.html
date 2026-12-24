@@ -5025,6 +5025,9 @@ const Vault=(()=>{
 let host=null,VR=null;
 const $=q=>VR?VR.querySelector(q):null;
 const CSS=`
+.fr.mdl .pic .mdimg{position:absolute;left:50%;top:2%;transform:translateX(-50%);display:block;width:auto;height:94%;max-width:96%;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
+.fr.mdl.lock .pic .mdimg{filter:grayscale(1) brightness(.42) opacity(.75)} /* every medal is round, so a locked one is a dim grey version: you can still make out its emblem */
+
 .fr.tro .pic .trimg{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:block;width:auto;height:86%;max-width:94%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 5px rgba(0,0,0,.35))}
 .fr.tro.lock .pic .trimg{filter:brightness(0) opacity(.35)}
 .sheet .fr.tro .pic .trimg{height:92%}
@@ -5371,6 +5374,8 @@ function trophy(shape,metal){
     <rect x="24" y="90" width="52" height="14" fill="${dark?'#2A1A3C':'#6B4220'}" stroke="${dark?'#4A3A5A':'#4A2C12'}" stroke-width="3"/>
     <rect x="38" y="94" width="24" height="6" fill="${dark?'#3A2650':'#F5B946'}"/></svg>`;
 }
+// each island medal has its own painted picture (img/ui/med/<id>.webp); one not yet earned shows as a dark silhouette
+const medImg=x=>`<img class="mdimg" src="img/ui/med/${x.id}.webp" alt="" draggable="false">`;
 function medal(w,icon,open,label){
   const g='m'+(uid++),c1=open?w.c1:'#3A2650',c2=open?w.c2:'#2A1A3C',ink=open?w.dark:'#7B6A8C';
   return `<svg viewBox="0 0 100 110" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${open?.85:0}"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${open?w.dark:'#2A1A3C'}"/></linearGradient></defs>
@@ -5554,7 +5559,7 @@ function render(){
     cells=`<div class="crestbox">${crest(W,done===all)}<div style="flex:1"><b>${W.crest} crest</b><small>${W.open?`Earn every ${W.name.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())} medal to win the crest and the title <b style="display:inline;font-family:inherit;font-size:11px;color:#fff">${W.crest}</b>. +500 crystals.`:`Opens at ${money(W.need)} net worth. ${money(W.need-NW)} to go.`}</small>
       <span class="bar" style="display:block"><i style="width:${(done/all*100).toFixed(0)}%"></i></span></div></div>`+
       W.items.map((x,k)=>`<button class="fr mdl${x.st?'':' lock'}" data-a="item" data-k="${k}"><span class="glow"></span>${x.st===1?'<span class="new">CLAIM!</span>':''}
-        <span class="pic">${medal(W,x.i,x.st>0)}</span><span class="plq">${x.t}</span><span class="val">${x.st===2?'Claimed':x.st===1?'Ready · '+GEM+x.cr:W.open?(x.p||GEM+x.cr):'Locked'}</span></button>`).join('');
+        <span class="pic">${medImg(x)}</span><span class="plq">${x.t}</span><span class="val">${x.st===2?'Claimed':x.st===1?'Ready · '+GEM+x.cr:W.open?(x.p||GEM+x.cr):'Locked'}</span></button>`).join('');
     info=`<div class="row"><small>${W.name}</small><small>${W.open?done+' OF '+all+' MEDALS':'LOCKED'}</small></div><b>${W.open?'Open':'Opens at '+money(W.need)}</b>
       <div class="bar"><i style="width:${W.open?(done/all*100).toFixed(0):Math.min(100,Math.max(3,(Math.log10(NW)-12)/(Math.log10(W.need)-12)*100)).toFixed(0)}%"></i></div><div class="nx">${W.open?'Medals for exploring the world. Finish them all for the '+W.crest+' crest.':'Your net worth is '+money(NW)+'.'}</div>`;
   } else if(w.kind==='rules'){
@@ -5606,7 +5611,7 @@ function sheet(k){
       <div class="acts">${a.st===1?`<button class="b-gold" data-a="claim" data-k="${k}">CLAIM ${a.cr} CRYSTALS</button>`:''}<button class="b-white" data-a="close">${a.st===1?'LATER':'CLOSE'}</button></div></div>`;
   } else if(w.kind==='world'||w.kind==='legacy'){
     const W=w.kind==='world'?WORLDW[w.w]:{c1:'#F5B946',c2:'#5B2A86',dark:'#5A3A08',open:true},x=w.kind==='world'?W.items[k]:LEGACY[k];
-    const art=w.kind==='world'?medal(W,x.i,x.st>0):medal(W,'cal',x.st>0,x.n>=365?(x.n/365)+'Y':String(x.n));
+    const art=w.kind==='world'?medImg(x):medal(W,'cal',x.st>0,x.n>=365?(x.n/365)+'Y':String(x.n));
     const desc=w.kind==='world'?x.d:'Play on '+x.n+' different days';
     const status=x.st===2?'Claimed':x.st===1?'Ready to claim':w.kind==='world'?(W.open?(x.p?'Progress: '+x.p:'Not yet'):'Opens at '+money(W.need)):DAYS+' of '+x.n+' days';
     d.innerHTML=`<div class="sheet" data-stop="1"><span class="fr mdl${x.st?'':' lock'}" style="width:120px"><span class="pic">${art}</span></span>
