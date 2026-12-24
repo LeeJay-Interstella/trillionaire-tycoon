@@ -517,6 +517,7 @@ html.nui .dim .dlg.gmc.gmc h3::before{left:0;border-radius:0 0 30px 0}html.nui .
 html.nui .dim .dlg.gmc.gmc .body{background:#E3D096;border-radius:0 0 22px 22px;padding:18px 16px 16px;text-align:center;color:#2B2422;overflow:auto}
 html.nui .dim .dlg.gmc.gmc .body p{margin:0 4px 12px;font-weight:800;font-size:16px;line-height:1.35;text-wrap:pretty}
 html.nui .dim .dlg.gmc.gmc .body p.s{font-size:13.5px;font-weight:700;color:#6E5B2C}html.nui .dim .dlg.gmc.gmc .body p.s b{color:#2B2422}
+.xm-say{font-weight:700}.xm-rs{display:flex;gap:8px;justify-content:center;margin:12px 0}.xm-r{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;background:#fff;border:2px solid #E0D3B0}.xm-i{width:42px;height:42px}.xm-i .ic{width:100%;height:100%;object-fit:contain}.xm-r b{font-size:17px;color:#2E7D32}.xm-r small{font-size:11px;font-weight:800;color:#7A6A50;text-transform:uppercase}.xm-tro{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#FFF3F0;border:2px solid #E26B5A;text-align:left;font-size:13px;font-weight:700}.xm-tro img{width:48px;height:48px;object-fit:contain;flex:none}.dark .xm-r{background:rgba(255,255,255,.06)}
 .wb-evs{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;text-align:left}.wb-ev{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:14px;background:#fff;border:2px solid #E0D3B0}.wb-ev.bad{border-color:#E26B5A;background:#FFF3F0}.wb-ev.good{border-color:#5DB85A;background:#F1FBEF}.wb-ei{flex:none;width:40px;height:40px}.wb-ei .ic{width:100%;height:100%;object-fit:contain}.wb-ev b{display:block;font-size:15px;line-height:1.2;color:#2A1A10}.wb-ev.bad b{color:#B3261E}.wb-ev small{display:block;font-size:12.5px;line-height:1.35;font-weight:600;color:#5A4A3A;margin-top:2px}.wb-ev small b{display:inline;font-size:inherit;color:inherit}.dark .wb-ev{background:rgba(255,255,255,.06)}.dark .wb-ev b{color:#fff}.dark .wb-ev small{color:#D8CFC0}html.nui .dim .dlg.gmc.gmc .wb-amt{padding:10px 8px 8px;border-radius:16px;background:rgba(255,255,255,.45)}
 html.nui .dim .dlg.gmc.gmc .hl{color:#1C6E8C}html.nui .dim .dlg.gmc.gmc .hlg{color:#22801A;font-family:Bungee,var(--font);font-weight:400}
 html.nui .dim .dlg.gmc.gmc ul.wnew{display:inline-flex;width:auto;max-width:100%;margin:0 auto 14px;font-size:15px;font-weight:800}
@@ -3491,6 +3492,16 @@ function awayNoteHTML(){const J=s.awayJails||[],L=s.awayLost||[],R=s.awayRaid||[
  ${L.map(d=>ev('deals','bad',`${esc(d.who)}'s deal was seized`,`You were in jail when it paid out. Lost the <b class="num">${$m(d.cost)}</b> stake and the <b class="num">${$m(d.pay)}</b> return.`)).join('')}
  ${R.map(r=>ev('mwarn','bad',`Thieves raided your vault`,`${esc(r.who)}'s deal tipped them off and nobody was there to lock it. They stole <b class="num">${r.gold.toLocaleString('en-US')} gold</b>.`)).join('')}
  ${P.map(d=>ev('deals','good',`${esc(d.who)}'s deal paid out`,`<b class="num">${$m(d.pay)}</b> is waiting for you in Deals.`)).join('')}</div>`}
+// Christmas Day (the player's own date): one gift from Santa, the first time they open the game that day
+const xmasDue=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()===25&&!!s.name&&s.xmas!==d.getFullYear()};
+function xmasGift(){const y=new Date().getFullYear(),cash=Math.max(1e3,income()*60),gems=100,gold=goldOn()?250:0,xg=gold?0:50;
+ s.xmas=y;s.xmasTro=y;s.cash+=cash;s.earned=(s.earned||0)+cash;s.gems+=gems+xg;if(gold){s.gold=(s.gold||0)+gold;s.goldTot=(s.goldTot||0)+gold}save();hud();
+ const row=(ic,v,l)=>`<div class="xm-r"><span class="xm-i">${UIC(ic)}</span><b class="num">${v}</b><small>${l}</small></div>`;
+ dialog(`Merry Christmas, ${esc(s.name)}!`,`<p class="xm-say">Ho ho ho! You've been a very good tycoon this year, so I've filled your sack with a little something:</p>
+  <div class="xm-rs">${row('tcash',$m(cash),'Cash')}${row('tcry',(gems+xg).toLocaleString('en-US'),'Crystals')}${gold?row('goldbar',gold.toLocaleString('en-US'),'Gold'):''}</div>
+  <div class="xm-tro"><img src="img/ui/xmastro.webp" alt=""><span>Your <b>Christmas ${y}</b> trophy is now on display in the Net Worth Vault.</span></div>`,
+  `<button class="yes" data-act="close">Thanks, Santa!</button>`,null,'img/ui/santa-lg.webp');sfx('gift')}
+setInterval(()=>{if(xmasDue()&&!ovKind&&!gmNow&&!document.querySelector('.gmsg,#trilfx,#boot,#splash'))xmasGift()},3000);
 let fixSplit=false; // set while catching up to the moment of an away breakdown, so it isn't rolled twice
 function advance(t,quiet){if(s.last<t){fixSched(s.last);if(!s.fixDone&&s.fixAt>s.last&&s.fixAt<t&&t-s.last>60000){
   // a breakdown fell while you were away: earn up to that moment, break it there, then carry on to now
@@ -5417,7 +5428,9 @@ function claimId(id){const a=GACH.find(x=>x[0]===id);if(!a||s.ach[id]!==1)return
 let wantAward=false;
 function autoAward(){if(CLUB&&(wantAward||(!s.trilAw&&S.wing===0))){wantAward=false;s.trilAw=1;save();award()}}
 /* the plaque only exists for players who've reached $1T */
-const clubCell=()=>CLUB?`<button class="club" data-a="club" aria-label="Trillionaire Club plaque">${clubPlaque()}</button>`:'';
+// Santa's Christmas trophy: on the shelf for anyone who checked in on Christmas Day
+  const xmasCell=()=>s.xmasTro?`<button class="fr tro xmas" data-a="xmas"><span class="glow"></span><span class="pic"><img src="img/ui/xmastro-lg.webp" alt="" draggable="false" style="width:86%;height:auto;object-fit:contain"></span><span class="plq">Christmas ${s.xmasTro}</span><span class="val">A gift from Santa</span></button>`:'';
+  const clubCell=()=>CLUB?`<button class="club" data-a="club" aria-label="Trillionaire Club plaque">${clubPlaque()}</button>`:'';
 
 const STARPOS=[[12,18,0],[86,14,.5],[92,62,1.1],[8,74,1.5],[50,6,.9],[34,92,.3],[70,90,1.8],[64,40,.7]];
 const gstars=()=>`<span class="gstars" aria-hidden="true">${STARPOS.map(([x,y,d])=>`<i style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join('')}</span>`;
@@ -5522,7 +5535,7 @@ function render(){
     return `<button class="wtab${i===S.wing?' on':''}" data-a="goWing" data-k="${i}">${lk?`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">${ICON.lock}</svg>`:''}${x.short}${r?`<span class="dt">${r}</span>`:''}</button>`}).join('')}</div>`;
   let cells,info;
   if(w.kind==='ach'){
-    cells=clubCell()+ACH.map((a,k)=>`<button class="fr tro${a.st?'':' lock'}" data-a="item" data-k="${k}"><span class="glow"></span>${a.st===1?'<span class="new">CLAIM!</span>':''}${a.fresh?'<span class="fresh">NEW</span>':''}
+    cells=clubCell()+xmasCell()+ACH.map((a,k)=>`<button class="fr tro${a.st?'':' lock'}" data-a="item" data-k="${k}"><span class="glow"></span>${a.st===1?'<span class="new">CLAIM!</span>':''}${a.fresh?'<span class="fresh">NEW</span>':''}
       <span class="pic">${trophy(a.sh,a.st?a.m:'locked')}${a.st?'':`<span class="lk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D8C2F0" stroke-width="2.4" stroke-linecap="square" aria-hidden="true">${ICON.lock}</svg></span>`}</span>
       <span class="plq">${a.t}</span><span class="val">${a.v?money(a.v):'First collect'}</span></button>`).join('');
     const got=ACH.filter(a=>a.st===2).length,nx=ACH.find(a=>a.st===0);
@@ -5615,7 +5628,7 @@ function bindClicks(){VR.addEventListener('click',e=>{
     case'goWing':{const k=+b.dataset.k;if(k!==S.wing)through(()=>{S.wing=k;render()});break}
     case'xclaim':{const w=WINGS[S.wing],x=w.kind==='world'?WORLDW[w.w].items[+b.dataset.k]:LEGACY[+b.dataset.k];if(x.st!==1)return;$('.dim').remove();claimId(x.id);break}
     case'item':sheet(+b.dataset.k);break;
-    case'club':award();break;
+    case'club':award();break;     case'xmas':toast(`Santa's trophy for checking in on Christmas Day ${s.xmasTro}. Ho ho ho!`,'good');break;
     case'awardClose':{const a=$('.award');if(a){a._stop&&a._stop();a.remove()}$('#app').classList.remove('awarding');break}
     case'close':{const d=$('.dim');if(d)d.remove();break}
     case'claim':{const a=ACH[+b.dataset.k];if(a.st!==1)return;$('.dim').remove();claimId(a.id);break}
