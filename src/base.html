@@ -3030,7 +3030,7 @@ const VAULT_W=[
   ['wc4','Deep Vein','city','Own 10 canyon businesses',75,()=>wOwn(2)>=10,()=>vPr(wOwn(2),10)],['wc5','Flawless','up','Get a canyon business to level 50',100,()=>wMaxLv(2)>=50,()=>vPr(wMaxLv(2),50)],
   ['wc6','Clean Hands','shield','Own 15 canyon businesses with threat under 10%',150,()=>wOwn(2)>=15&&threat()<10,()=>vPr(wOwn(2),15)],['wc7','Full Canyon','flag','Own every canyon business',200,()=>wOwn(2)>=wAll(2),()=>vPr(wOwn(2),wAll(2))],
   ['wc8',"Smuggler’s Run",'crown','Own the Gem Smuggling Ring',250,()=>hasB('dc20')]]},
- {key:'coast',w:3,crest:'Oil Tycoon',items:[
+ {key:'coast',w:3,crest:'Tech Titan',items:[
   ['wo1','Silicon Rush','drop','Open Silicon Lagoon',75,()=>vWo(3)],['wo2','Brine Pools','drop','Own the Lithium Brine Pools',50,()=>hasB('gc01')],['wo3','Tech Baron','city','Own 10 lagoon businesses',100,()=>wOwn(3)>=10,()=>vPr(wOwn(3),10)],
   ['wo4','Chip Row','up','Get 10 lagoon businesses to level 25',150,()=>wAtLv(3,25)>=10,()=>vPr(wAtLv(3,25),10)],['wo5','Spotless Week','shield','Go 7 days without a raid once the lagoon is open',150,()=>vWo(3)&&raidFree()>=7,()=>vWo(3)?vPr(Math.floor(raidFree()),7)+' days':''],
   ['wo6','Full Lagoon','flag','Own every lagoon business',250,()=>wOwn(3)>=wAll(3),()=>vPr(wOwn(3),wAll(3))],['wo7','AI Megafactory','crown','Own the Autonomous AI Megafactory',300,()=>hasB('gc20')]]},
@@ -5434,7 +5434,7 @@ function build(){
 /* one claim path for everything: the game's own logic */
 function claimId(id){const a=GACH.find(x=>x[0]===id);if(!a||s.ach[id]!==1)return;s.ach[id]=2;s.gems+=a[4];gemLog(a[4],'Awards');vib(25);
   let label=null;
-  for(const w of VAULT_W){if(!w.items.some(it=>it.id===id))continue;s.crest=s.crest||{};if(!s.crest[w.key]&&w.items.every(it=>s.ach[it.id]===2)){s.crest[w.key]=w.crest;s.gems+=500;gemLog(500,'Awards');label=`${w.crest.toUpperCase()} CREST · +${a[4]+500}`}}
+  for(const w of VAULT_W){if(!w.items.some(it=>it.id===id))continue;s.crest=s.crest||{};if(s.crest.coast==='Oil Tycoon')s.crest.coast='Tech Titan';if(!s.crest[w.key]&&w.items.every(it=>s.ach[it.id]===2)){s.crest[w.key]=w.crest;s.gems+=500;gemLog(500,'Awards');label=`${w.crest.toUpperCase()} CREST · +${a[4]+500}`}}
   save();upd();build();reward(a[4],label)}
 let wantAward=false;
 function autoAward(){if(CLUB&&(wantAward||(!s.trilAw&&S.wing===0))){wantAward=false;s.trilAw=1;save();award()}}
