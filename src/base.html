@@ -5723,7 +5723,9 @@ stage.addEventListener('pointerup',dragEnd);stage.addEventListener('pointercance
 // Fast taps (December 2026): tapping the building (or a building site / good cause) acts the moment your finger lifts,
 // instead of waiting for the browser's click, which comes later and is sometimes dropped when you tap quickly (seen as a double tap)
 let fastTapAt=0,ftX=null,ftY=0;
-stage.addEventListener('pointerdown',e=>{ftX=e.clientX;ftY=e.clientY},{passive:true});
+stage.addEventListener('pointerdown',e=>{ftX=e.clientX;ftY=e.clientY;const f=document.activeElement;if(f&&f.matches&&f.matches('input,textarea,select,[contenteditable]'))f.blur()},{passive:true});
+// a text box can only take focus while it's on screen in an open dialog or sheet; anything else (hidden or left behind) is blurred, so fast tapping never brings up the keyboard
+document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches||!t.matches('input,textarea,select,[contenteditable]'))return;const r=t.getBoundingClientRect();if(!ovKind||!t.offsetParent||r.width<2||r.height<2)t.blur()},true);
 stage.addEventListener('pointerup',e=>{if(ftX==null)return;const mv=Math.hypot(e.clientX-ftX,e.clientY-ftY);ftX=null;if(mv>12||ovKind)return;
  const el=e.target.closest('[data-act]');if(!el||!stage.contains(el))return;const a=el.dataset.act;if(a!=='tapearn'&&a!=='site')return;
  fastTapAt=performance.now();if(a==='site')tapSite(e);else tapEarn(e)},{passive:true});
