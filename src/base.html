@@ -29,7 +29,7 @@
 .mslide.locked .mart{filter:saturate(.55) brightness(1.15) opacity(.45)}.dark .mslide.locked .mart{filter:brightness(.42) saturate(.6) opacity(1)}.dio.art{transform:scale(var(--dz,1.3)) translateY(-4%)}
 
 /* bottom panel as a card (same in light and dark) */
-@media not all and (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
+@media all{ /* was: everything but the retired wide desktop layout */
 html body #stage{z-index:0;overflow:visible;clip-path:inset(0 0 calc(-1 * var(--pov,0px)) 0)}html body #city{bottom:calc(-1 * var(--pov,0px))}#panel,.dark #panel{background:transparent;z-index:1;zoom:.95}
 body #panel{isolation:isolate;padding:20px max(26px,calc(env(safe-area-inset-right,0px) + 18px)) calc(24px + env(safe-area-inset-bottom,0px)) max(26px,calc(env(safe-area-inset-left,0px) + 18px))}
 #panel::before{content:"";position:absolute;inset:6px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:-1;border-radius:26px;border:7px solid #FFFFFF;
@@ -1661,7 +1661,7 @@ html.nui .callout.fix .lbl::before{border-top-color:#E08E1B}
 .fullflag{position:absolute;left:calc(var(--pilex,62%) + 2px);background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 8px;z-index:4;animation:nudge 1s infinite}
 
 .arrow{position:absolute;top:44%;width:38px;height:38px;border-radius:50%;background:#ffffffd9;border:2px solid var(--green);color:var(--green);display:grid;place-items:center;z-index:5;box-shadow:0 3px 0 #0001}
-.arrow svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){.arrow.l.navi{right:88px}}
+.arrow svg{width:18px;height:18px;stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}@media not all{ /* the wide desktop layout is retired: desktop browsers get the phone layout in a phone-shaped frame */.arrow.l.navi{right:88px}}
 @keyframes navr{0%{transform:scale(.82)}45%{transform:translateX(7px) scale(1.12)}100%{transform:none}}
 @keyframes navl{0%{transform:scaleX(-1) scale(.82)}45%{transform:translateX(-7px) scaleX(-1) scale(1.12)}100%{transform:scaleX(-1)}}
 .arrow.l{left:auto;right:110px;top:auto;bottom:4%}
@@ -2313,7 +2313,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
   #app{width:clamp(360px,calc((100dvh - 40px)*.5),430px);height:min(932px,calc(100dvh - 40px));max-width:none;margin:0;border-radius:28px;padding-bottom:12px;box-shadow:0 0 0 8px #0E1A0D22,0 24px 60px #0007;clip-path:inset(0 round 28px)}
   .fullscreen{position:absolute;border-radius:28px;overflow:hidden;isolation:isolate}
 }
-@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
+@media not all{ /* the wide desktop layout is retired: desktop browsers get the phone layout in a phone-shaped frame */
   body{display:block}
   #app{width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;border-radius:0;padding:0;clip-path:none;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) 80px;grid-template-rows:auto auto minmax(0,1fr)}
   #app::before{content:"";grid-column:2;grid-row:2/4;background:var(--green-d)}
@@ -2364,7 +2364,7 @@ img.mgbc{object-fit:contain;filter:drop-shadow(0 2px 1px #0003)}
 .mapbtn svg{width:calc(var(--tsz,44px)*.55);height:calc(var(--tsz,44px)*.55);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .mapbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #14191A}
 #dealBtn{top:calc(8px + var(--tsz,44px) + 14px)}
-@media (hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4){
+@media not all{ /* the wide desktop layout is retired: desktop browsers get the phone layout in a phone-shaped frame */
   .mapbtn{left:16px;top:16px;width:52px;height:52px}
   .vtog{left:80px;top:16px}
   .mapbtn svg{width:28px;height:28px}
@@ -2859,7 +2859,7 @@ function citySVG(w=0){let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;ret
  if(w===4)for(let k=0;k<60;k++){const sx=-700+rnd()*1400,sy=-700+rnd()*900;s+=`<circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="${(1+rnd()*1.8).toFixed(1)}" fill="#fff" opacity="${(.4+rnd()*.6).toFixed(2)}"/>`}
  return`<svg viewBox="${VB}" preserveAspectRatio="xMidYMid slice">${s}<rect x="-700" y="-700" width="1400" height="1400" fill="${T.veil}" opacity="${T.vo}"/></svg>`}
 const TOPS=[-118,-100,-160,-225,-268,-160,-210,-205];
-const VW=600,VH=500;let VY=-300,VWc=VW,VHc=VH;const WIDEQ=matchMedia('(hover:hover) and (pointer:fine) and (min-width:1000px) and (min-height:600px) and (min-aspect-ratio:5/4)');let wideNow=WIDEQ.matches;
+const VW=600,VH=500;let VY=-300,VWc=VW,VHc=VH;const WIDEQ=matchMedia('not all') /* wide desktop layout retired (Dec 2026): every browser gets the phone layout */;let wideNow=WIDEQ.matches;
 // New layout (frameless icons, bottom bar, name above the business). On for everyone except the wide desktop layout; add ?nui=0 to see the old layout.
 const NUI=!WIDEQ.matches&&!/[?&]nui=0/.test(location.search);if(NUI)try{document.querySelector('meta[name=theme-color]').content='#000000'}catch(_){}else try{document.querySelector('meta[name=theme-color]').content='#3E9B37'}catch(_){}if(NUI)document.documentElement.classList.add('nui');
 const UIC=k=>`<img class="ic" src="img/ui/${k}.webp" alt="" draggable="false">`;
