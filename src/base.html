@@ -4668,9 +4668,12 @@ function prizeInfo(p){switch(p.k){
  case'manual':return{n:'Training manual',sm:'+1 manager level',d:'Instantly trains your manager one level, lowering their commission by 1%.',r:'r'};
  case'mgr':return{n:mgrName(p.v),sm:p.v+'-hour shift',d:'Your businesses keep earning past full. Extra cash goes in the safe.',r:'r'}}}
 // Clean record is retired (December 2026): upgrading already lowers threat, so it's no longer sold or won; any left in a wallet still work
+// daily-chance crystals grow with your progress: the further island you've opened sets the range, and your streak day adds up to +60%
+const DC_GEMS=[[8,15],[15,30],[25,50],[40,80],[60,120]];
+const dcGems=day=>{const r=DC_GEMS[Math.min(DC_GEMS.length-1,s.wopen|0)];return Math.round((r[0]+Math.random()*(r[1]-r[0]))*(1+.1*(Math.max(1,Math.min(7,day|0))-1)))};
 function rollPrize(day,avoid){const w=[['cash',30],['gems',22],['boost',16],['crew',12],['jail',6],['mgr',3+day],['manual',4]].filter(x=>!avoid.includes(x[0]));
  let r=Math.random()*w.reduce((a,x)=>a+x[1],0),k=w[0][0];for(const[kk,ww]of w){if((r-=ww)<0){k=kk;break}}
- const v=k==='cash'?Math.max(2000,Math.round(income()*(45+Math.random()*75))):k==='gems'?8+Math.floor(Math.random()*8):k==='mgr'?mgrHours():1;return{k,v}}
+ const v=k==='cash'?Math.max(2000,Math.round(income()*(45+Math.random()*75))):k==='gems'?dcGems(day):k==='mgr'?mgrHours():1;return{k,v}}
 function dcPick(i){if(!dcReady()||(CLOCK_GUARD&&!clockChecked))return openDaily();bonusOwed();const n=dcAlive()+1,pos=(n-1)%7+1,cards=[];
  for(let j=0;j<3;j++)cards.push(rollPrize(pos,cards.map(c=>c.k)));
  if(pos===7)cards[i]={k:'mgr',v:8,streak:true,bonus:rollPrize(1,['mgr'])};
