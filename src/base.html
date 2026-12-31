@@ -3510,7 +3510,10 @@ function awayNoteHTML(){const J=s.awayJails||[],L=s.awayLost||[],R=s.awayRaid||[
  ${P.map(d=>ev('deals','good',`${esc(d.who)}'s deal paid out`,`<b class="num">${$m(d.pay)}</b> is waiting for you in Deals.`)).join('')}</div>`}
 // Christmas Day (the player's own date): one gift from Santa, the first time they open the game that day
 const xmasDue=()=>{const d=new Date();return d.getMonth()===11&&d.getDate()===25&&!!s.name&&s.xmas!==d.getFullYear()};
-function xmasGift(){const y=new Date().getFullYear(),cash=Math.max(1e3,income()*60),gems=100,gold=goldOn()?250:0,xg=gold?0:50;
+// holiday gifts scale with how far you've got: 4 hours of income, and crystals and gold by the furthest island you've opened
+const HOL_GEMS=[60,120,200,300,500],HOL_GOLD=[150,300,500,750,1200];
+const holGift=()=>{const w=Math.min(4,s.wopen|0),gold=goldOn()?HOL_GOLD[w]:0;return{cash:Math.max(1e3,income()*240),gems:HOL_GEMS[w],gold,xg:gold?0:Math.round(HOL_GEMS[w]/2)}};
+function xmasGift(){const y=new Date().getFullYear(),{cash,gems,gold,xg}=holGift();
  s.xmas=y;s.xmasTro=y;s.cash+=cash;s.earned=(s.earned||0)+cash;s.gems+=gems+xg;if(gold){s.gold=(s.gold||0)+gold;s.goldTot=(s.goldTot||0)+gold}save();hud();
  const row=(ic,v,l)=>`<div class="xm-r"><span class="xm-i">${UIC(ic)}</span><b class="num">${v}</b><small>${l}</small></div>`;
  dialog(`Merry Christmas, ${esc(s.name)}!`,`<p class="xm-say">Ho ho ho! You've been a very good tycoon this year, so I've filled your sack with a little something:</p>
@@ -3519,7 +3522,7 @@ function xmasGift(){const y=new Date().getFullYear(),cash=Math.max(1e3,income()*
   `<button class="yes" data-act="close">Thanks, Santa!</button>`,null,'img/ui/santa-lg.webp');sfx('gift')}
 // New Year's Day (the player's own date, from the stroke of midnight): one gift and a trophy, once a year
 const nyDue=()=>{const d=new Date();return d.getMonth()===0&&d.getDate()===1&&!!s.name&&s.ny!==d.getFullYear()};
-function nyGift(){const y=new Date().getFullYear(),cash=Math.max(1e3,income()*60),gems=100,gold=goldOn()?250:0,xg=gold?0:50;
+function nyGift(){const y=new Date().getFullYear(),{cash,gems,gold,xg}=holGift();
  s.ny=y;(s.nyTro=s.nyTro||[]).includes(y)||s.nyTro.push(y);s.cash+=cash;s.earned=(s.earned||0)+cash;s.gems+=gems+xg;if(gold){s.gold=(s.gold||0)+gold;s.goldTot=(s.goldTot||0)+gold}cashTween=performance.now();save();hud();
  const row=(ic,v,l)=>`<div class="xm-r"><span class="xm-i">${UIC(ic)}</span><b class="num">${v}</b><small>${l}</small></div>`;
  dialog(`Happy New Year, ${esc(s.name)}!`,`<p class="xm-say">Welcome to ${y}, tycoon! Here's a little something to make it your richest year yet:</p>
