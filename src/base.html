@@ -1639,6 +1639,7 @@ html.nui .callout.fix .lbl::before{border-top-color:#E08E1B}
 .tkroll{display:inline-block;animation:tkroll .3s cubic-bezier(.3,1.4,.5,1)}@keyframes tkroll{0%{transform:translateY(-.4em);opacity:.25}100%{transform:none;opacity:1}}
 .nwplus{position:fixed;z-index:60;pointer-events:none;white-space:nowrap;font-family:Bungee,'Arial Black',sans-serif;font-size:22px;color:#C8FF6A;-webkit-text-stroke:5px #14191A;paint-order:stroke fill;text-shadow:0 3px 0 #14191A,0 0 16px rgba(170,255,90,.7)}
 .tkpop{display:inline-block;animation:tkpop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes tkpop{0%{transform:scale(1.22)}55%{transform:scale(.96)}100%{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.tkon,.tkpop{animation:none;transform:none}}
+.uc-fs{flex:none;width:58px;height:58px}.uc-fs .ic{width:100%;height:100%;object-fit:contain}html.nui .lotuc h2{color:#2A1A10}html.nui .lotuc p{color:#7A6A50;font-size:13px;font-weight:700}html.nui.dark .lotuc h2,html.nui .dark .lotuc h2{color:#fff}html.nui.dark .lotuc p{color:#C9BFAE}
 .cr-hb{color:#1F7FC0}.dark .cr-hb{color:#8FD4FF}.cr-t .cr-s{font-size:11px;font-weight:700;color:#7A8380}.cr-t.best{box-shadow:0 0 0 3px #3AA6E8,0 4px 14px rgba(20,25,26,.14)}
 #nwT .t-cry,.hud .t-cry{cursor:pointer}.atag.gbest{background:linear-gradient(#FCE652,#FFC537);color:#3A2A08;border:1.5px solid #14191A}.atag.gpc{background:#8A7550}
 .gl-note{margin:-4px 14px 10px;font-size:12px;font-weight:700;color:#6B7572}.dark .gl-note{color:#A9B2AD}
@@ -2919,6 +2920,12 @@ const bimgTopOf=b=>{const m=BIMG[b.code];return Math.round(69-(m[3]-m[1])*bimgK(
 // Custom art can nudge it with BRIEF_POS: code -> [x, y, width] in stage units.
 const BRIEF_W=70,BRIEF_POS={};
 function briefAt(b){if(b&&BRIEF_POS[b.code])return BRIEF_POS[b.code];const m=b&&BIMG[b.code],w=m?(m[2]-m[0])*bimgK(m):BIMG_PLOT;return[-w*.08,69+25,BRIEF_W]}
+// the empty plot: a painted island with the game's For Sale sign, drawn at the same scale as the painted businesses
+const LOT_BBS=[[67,129,955,921],[37,107,987,925],[49,98,975,950],[51,145,970,915],[18,113,1006,908]],LOT_K=.7; /* drawn at 70%, about the size of a mid-tier business; one plot per island */
+const lotW=()=>{const w=s.world|0;return LOT_BBS[w]?w:0};
+function lotImg(){const w=lotW(),[x0,y0,x1,y1]=LOT_BBS[w],k=bimgK()*LOT_K,S=1024*k,u=`img/lot-w${w}${document.documentElement.classList.contains('dark')?'-n':''}.webp`;
+ return`<svg viewBox="0 0 1 1"><image href="${u}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`}
+const lotStage=()=>NUI?onStage(lotImg(),Math.round(69-(LOT_BBS[lotW()][3]-LOT_BBS[lotW()][1])*bimgK()*LOT_K)):onStage(lotArt(),-80,1.3);
 function bizArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,k=bimgK(m),S=1024*k;
  return gw(b,`<svg viewBox="0 0 1 1"><image href="${bimgUrl(b.code)}" data-bb="${m.join(',')}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`)}
 // Small pictures (shop cards and popups): the same image file, cropped to the building.
@@ -3738,16 +3745,15 @@ function renderStage(){stageSig=sigNow();const o=cur();panel.classList.remove('f
  else if(o&&!both&&G.length>1)L+=`<div class="pager num">${G.indexOf(s.cur)+1} / ${G.length}</div>`;}
  L+=`<div class="boost num" id="boostChip" hidden></div>`;
  if(false){const w=s.world|0,ps=wPlots(w),pi=plotSel!=null&&ps.includes(plotSel)?plotSel:ps[0];
-  if(pi==null){artEl.innerHTML=onStage(lotArt(),-80,1.3);artEl.dataset.act='shop';panel.innerHTML=`<div class="uc">${CONE}<div><h2>All plots built</h2><p>${WN[w]} is full</p></div></div>`}
+  if(pi==null){artEl.innerHTML=lotStage();artEl.dataset.act='shop';panel.innerHTML=`<div class="uc">${CONE}<div><h2>All plots built</h2><p>${WN[w]} is full</p></div></div>`}
   else{const have=landIn(w),stt=plotOwned(w,pi)?'sold':'sale',pr=plotPrice(w,pi),n=plotsIn(w);
   artEl.innerHTML=onStage(stagePlot(w,stt,pi),-80,1.3);artEl.dataset.act=stt==='sold'?'plotview':'landask';artEl.dataset.w=w;artEl.dataset.i=pi;
   const sb=siteBiz(w,pi),sok=available(sb)&&reqOk(sb),spr=buyPrice(sb);
   panel.innerHTML=stt==='sold'?`<div class="uc">${CONE}<div><h2>Plot ${pi+1} · ${esc(sb.name)} site</h2><p>Ready to build · <button type="button" class="plsl" data-act="landsellask" data-w="${w}" data-i="${pi}">Sell land</button></p></div></div>${sok?`<button class="bigbtn num ${canBuy(sb,spr)?'':'off'}" data-act="ask" data-bid="${sb.id}">Build ${esc(sb.name)} · ${buyHTML(sb,spr)}</button>`:`<button class="bigbtn off" data-act="plotview" data-w="${w}" data-i="${pi}">${esc(reqText(sb))}</button>`}`
    :stt==='sale'?`<div class="uc">${CONE}<div><h2>Plot ${pi+1} · For sale</h2><p>Site for ${esc(sb.name)}</p></div></div><button class="bigbtn num ${s.cash>=pr?'':'off'}" data-act="landask" data-w="${w}" data-i="${pi}">Buy plot ${pi+1} · ${COIN} ${money(pr)}</button>`:''}
- }else if(!o){artEl.innerHTML=onStage(lotArt(),-80,1.3);artEl.dataset.act='shop';
+ }else if(!o){artEl.innerHTML=lotStage();artEl.dataset.act='shop';
   if(!s.seenShop){L+=`<div class="getmore" id="getmore" data-act="shop"><span>GET MORE<br>BUSINESS HERE</span><i></i></div>`;requestAnimationFrame(aimGetMore)}
-  {const w=s.world|0;panel.innerHTML=w?`<div class="uc">${CONE}<div><h2>Empty lot</h2><p>Ready to build</p></div></div><button class="bigbtn" data-act="shop">Build a business</button>`:
-  `<div class="uc">${CONE}<div><h2>Empty lot</h2><p>Ready to build</p></div></div><button class="bigbtn" data-act="shop">Buy your first business</button>`}
+  {const w=s.world|0,ic=NUI?`<span class="uc-fs">${UIC('forsale')}</span>`:CONE;panel.innerHTML=`<div class="uc lotuc">${ic}<div><h2>Empty plot</h2><p>${w?`Pick a ${esc(WN[w])} business in For Sale to build here`:'Pick your first business in For Sale'}</p></div></div><button class="bigbtn" data-act="shop">${w?'Build a business':'Buy your first business'}</button>`}
  }else if(o.busy&&o.dig){const b=B[o.bid];artEl.dataset.act='site';
   L+=`<div class="callout"><div class="timer">EXCAVATING</div><div class="lbl">TAP TO DIG · <span id="digpct">0%</span></div></div><div class="digtrack"><i id="digbar"></i></div>`;
   panel.innerHTML=`<div class="uc">${CONE}<div><h2>${esc(b.name)}</h2><p>Digging · <span id="digf"></span></p></div></div>`;
