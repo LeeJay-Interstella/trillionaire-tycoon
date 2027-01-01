@@ -2802,6 +2802,41 @@ span.bgold{white-space:nowrap}
 #jail .jrow .jb,#jail .jexit .freecard{animation:jbin .45s ease-out 1s both}@keyframes jbin{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 .dark #jail .jtime{background:#1C2425}.dark #jail .jsent{background:none}
 #jail .jdigw .jhint,#jail .jdigw .jdig{margin-top:12px}#jail .jcrowd .jdig{display:none}#jail.jcrowd .jdig{display:none}#jail.jcrowd .gavel{display:none}
+/* DIG like mining: a painted block with cracks that spread, and the painted pickaxe swinging at it from the lower right */
+#jail .jdigw .jsent{flex:none;width:240px;max-width:240px;height:auto;border-radius:0;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;padding:0;overflow:visible}
+#jail .jdigw .jsent:active{transform:none}
+#jail .jdigw .jsent .mcw{position:relative;width:240px;height:200px;display:grid;place-items:center;pointer-events:none}
+#jail .mblkw{position:relative;width:170px;height:170px}
+#jail .mblkw .mblk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 0 rgba(60,10,6,.3)) drop-shadow(0 14px 14px rgba(0,0,0,.2));user-select:none;-webkit-user-drag:none}
+#jail .mcrk{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#jail .mcrk g{opacity:0;transition:opacity .08s}
+#jail .mcrk .cs{fill:none;stroke:rgba(255,255,255,.45);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transform:translate(.8px,.8px)}
+#jail .mcrk .cd{fill:none;stroke:#1C1512;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#jail .mblkw[data-st="1"] .c1,#jail .mblkw[data-st="2"] :is(.c1,.c2),#jail .mblkw[data-st="3"] :is(.c1,.c2,.c3),#jail .mblkw[data-st="4"] :is(.c1,.c2,.c3,.c4),#jail .mblkw[data-st="5"] g{opacity:1}
+#jail .jsent.hit .mblkw{animation:mbhit .16s ease-out}
+@keyframes mbhit{40%{transform:translateX(-4px) translateY(3px) scale(.96,.98)}100%{transform:none}}
+#jail .mblkw.pop{animation:mbpop .32s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mbpop{0%{transform:translateY(-24px) scale(.3);opacity:0}100%{transform:none;opacity:1}}
+#jail .jdigw .jsent .mcw .jpick{position:absolute;right:-62px;bottom:14px;width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(60,10,6,.3));transform-origin:12% 92%;transform:scaleX(-1) rotate(-28deg);animation:mpidle 2.2s ease-in-out infinite;user-select:none;-webkit-user-drag:none}
+@keyframes mpidle{50%{transform:scaleX(-1) rotate(-22deg) translateY(-3px)}}
+#jail .jdigw .jsent.hit .mcw .jpick{animation:mpswing .24s ease-out}
+@keyframes mpswing{0%{transform:scaleX(-1) rotate(-34deg)}30%{transform:scaleX(-1) rotate(22deg) translate(4px,4px)}55%{transform:scaleX(-1) rotate(10deg)}100%{transform:scaleX(-1) rotate(-28deg)}}
+#jail .jdigw .jsent .serve{width:auto;height:auto;margin-top:2px;padding:0;background:none!important;border:0!important;box-shadow:none!important;border-radius:0;display:flex;flex-direction:column;align-items:center;overflow:visible}
+#jail .jdigw .jsent .serve b{font-family:Bungee,var(--font);font-weight:400;font-size:38px;line-height:1;color:#fff;-webkit-text-stroke:6px #14191A;paint-order:stroke fill;text-shadow:0 4px 0 #14191A;letter-spacing:1px}
+#jail .jdigw .jsent .serve small{margin-top:6px;color:#FFE27A;font-weight:900;font-size:14px;text-shadow:0 2px 0 #0006}
+#jail .jdigw .jsent.hit .serve b{animation:jsq .2s ease-out}@keyframes jsq{40%{transform:scale(1.12,.9)}100%{transform:none}}
+#jail .jdirt{position:absolute;z-index:6;pointer-events:none;animation:jdirt .78s cubic-bezier(.2,.7,.4,1) forwards}
+#jail .jdirt.ch{width:10px;height:9px;margin:-4px 0 0 -5px;border-radius:3px 4px 2px 4px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25),0 0 0 1.5px rgba(20,14,10,.55)}
+#jail .jdirt.ch.big{width:16px;height:13px;border-radius:5px 6px 3px 6px}
+@keyframes jdirt{0%{transform:scale(.6)}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 70px)) rotate(var(--r));opacity:0}}
+#jail .jdigw .jsent .jpop{z-index:7;font-size:30px;top:-4px}
+#jail.jcrowd .jdigw .jsent .mcw{height:160px;transform:scale(.8)}
+#jail .mblkw .mhole{position:absolute;left:50%;top:47%;width:calc(34% + var(--p,0) * 46%);aspect-ratio:1;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:width .4s ease-out;pointer-events:none}
+#jail .mblkw .mhole.pop{animation:mhpop .25s ease-out}@keyframes mhpop{40%{transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%)}}
+#jail .mcrk{z-index:2}
+#jail .jdigw:before{content:"";position:absolute;left:-40px;right:-40px;top:-6px;bottom:-6px;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(40,12,10,.2) 34px 44px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);pointer-events:none}
+#jail .jdigw{position:relative}#jail .jdigw>*{position:relative}
+@media (prefers-reduced-motion: reduce){#jail .mblkw,#jail .jsent.hit .mblkw,#jail .jdigw .jsent .mcw .jpick,#jail .jdigw .jsent.hit .mcw .jpick,#jail .jdigw .jsent.hit .serve b{animation:none}}
 </style>
 
 <div id="app">
@@ -3223,6 +3258,22 @@ const DIG_MAX=3,DIG_ODDS=.05;
 function digLoot(){const j=s.jail;if(!j||(j.loot||0)>=DIG_MAX||Math.random()>=DIG_ODDS)return;j.loot=(j.loot||0)+1;
  if(Math.random()<.25){s.gems+=1;gemLog(1,'Found in jail');jailPop('💎 +1 found!','gem')}else{const v=Math.max(100,Math.round(income()*2));s.cash+=v;s.earned+=v;jailPop('+'+$m(v)+' found!','cash')}
  vib([20,30,20]);const d=document.querySelector('#jail .jdig');if(d)d.textContent=`Dig your way out. You might find loot in the dirt (${j.loot}/${DIG_MAX} found).`;save();upd()}
+/* digging out of jail: each tap swings the pick at the cell wall and cracks spread; every sixth hit knocks a chunk of brick out.
+   The escape hole in the wall grows as the sentence runs down. Crystals and loot still come from digLoot as before */
+const JRUB=['#8E9498','#B9BEC1','#5E6468','#6B4A33'],JHITS=6;
+const JCRK=`<svg class="mcrk" viewBox="0 0 100 100" aria-hidden="true">${[
+ 'M50 50 L44 44 L46 36 L40 30','M50 50 L57 55 L55 64 L61 72','M50 50 L60 44 L66 46 L72 40','M50 50 L41 57 L34 55 L28 61 L27 69','M46 36 L52 28 L50 20 M61 72 L68 76 M34 55 L30 46 L24 43'
+].map((d,i)=>`<g class="c${i+1}" transform="translate(34 30) scale(.62)"><path d="${d}" class="cs"/><path d="${d}" class="cd"/></g>`).join('')}</svg>`;
+let jHit=0;
+function jailDigFx(){const b=document.querySelector('#jail .jsent');if(!b)return;sfxBuild();
+ const bw=b.querySelector('.mblkw'),r=b.getBoundingClientRect(),q=(bw||b).getBoundingClientRect(),x=q.left-r.left+q.width/2,y=q.top-r.top+q.height*.5;
+ b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');jHit++;
+ const broke=jHit%JHITS===0;
+ for(let k=0;k<(broke?18:4);k++){const d=document.createElement('i'),big=broke&&k<7;d.className='jdirt ch'+(big?' big':'');d.style.background=JRUB[k%4];d.style.left=(x+(Math.random()-.5)*(broke?70:30))+'px';d.style.top=(y+(Math.random()-.5)*(broke?60:24))+'px';
+  const a=Math.random()*Math.PI*2,v=(broke?80:45)+Math.random()*(broke?90:50);d.style.setProperty('--dx',Math.cos(a)*v+'px');d.style.setProperty('--dy',(Math.sin(a)*v*.5-30-Math.random()*40)+'px');d.style.setProperty('--r',(Math.random()*540-270)+'deg');
+  b.appendChild(d);setTimeout(()=>d.remove(),800)}
+ if(broke){vib([10,20,10]);const h=b.querySelector('.mhole');if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}}
+ if(bw)bw.dataset.st=jHit%JHITS}
 function jailPop(txt,kind){const b=document.querySelector('#jail .jsent');if(!b)return;const p=document.createElement('span');p.className='jpop'+(kind?' loot '+kind:'');p.textContent=txt||'−3s';p.style.left=(30+Math.random()*40)+'%';b.appendChild(p);setTimeout(()=>p.remove(),kind?1500:700)}
 function dur(sec){sec=Math.max(0,Math.ceil(sec));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=sec%60;
  return d?`${d}d${String(h).padStart(2,'0')}h`:h?`${h}h${String(m).padStart(2,'0')}m`:m?`${m}m${String(x).padStart(2,'0')}s`:`${x}s`}
@@ -5103,7 +5154,7 @@ function openJail(){if(ovKind==='jail')return;ovKind='jail';jailAt=performance.n
  ovl.innerHTML=`<div class="fullscreen" id="jail">${jailNoteHTML()}<div class="jhd">${GAVEL}<h2>CONVICTED!</h2><p>${j.sev==='deal'?`Caught in the middle of ${j.who||'a shady'}${j.who?'\'s':''} deal. ${typeof j.risk==='string'?`The deal's threat was ${j.risk}, with your own threat at ${j.th}%.`:`Your threat was ${j.th}% while it ran.`}`:`Your ${j.th}% threat caught up with you.`}${j.loss?` Fined <b class="num">${$m(j.loss)}</b>.`:''}</p></div>
  <div class="jtime"><small>Time left in jail · ${sevL}</small><b class="num" id="jt"></b><div id="jbar"><i id="jb"></i></div></div>
  <div class="jwarn" id="jwarn" hidden></div>
- <div class="jdigw"><div class="jsent" data-act="serve" role="button" aria-label="Dig your way out: 3 seconds off each tap, and you might find loot"><span class="serve"><i class="pick">⛏️</i>DIG<small>−3s a tap</small></span></div>
+ <div class="jdigw"><div class="jsent" data-act="serve" role="button" aria-label="Dig your way out: 3 seconds off each tap, and you might find loot"><div class="mcw"><div class="mblkw"><img class="mblk" src="img/ui/jwall.webp" alt="" draggable="false"><img class="mhole" src="img/ui/jhole.webp" alt="" draggable="false">${JCRK}</div><img class="jpick" src="img/ui/pickaxe.webp" alt="" draggable="false"></div><span class="serve"><b>DIG</b><small>−3s a tap</small></span></div>
  <small class="jdig">Dig your way out. You might find loot in the dirt${(j.loot||0)?` (${j.loot}/${DIG_MAX} found)`:''}.</small>
  <small id="jhint" class="jhint" hidden>Keep tapping to make it out in time</small></div>
  <div class="jexit"><small class="jor">Or get out now</small>${s.perks.jail?`<button class="freecard" data-act="jailcard">${PICON.jail}<span>USE GET-OUT-OF-JAIL-FREE CARD<small>You have ${s.perks.jail}</small></span></button>`:''}
@@ -5998,7 +6049,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'jnotex':{jailNote=null;const n=$('jnote');if(n){n.classList.add('out');setTimeout(()=>n.remove(),250)}break}
   case'jailhide':jailHid=true;closeOv();updPill();break;
   case'openjail':if(s.jail){jailHid=false;if(ovKind)closeOv();openJail();updPill()}break;
-  case'serve':if(!s.jail)return;s.jail.until-=3000;if(s.jail.mgr)s.mgrUntil-=3000;s.taps++;vib(6);jailPop();digLoot();if(now()>=s.jail.until)release('Sentence served. Back to business!','served');else updJail();break;
+  case'serve':if(!s.jail)return;s.jail.until-=3000;if(s.jail.mgr)s.mgrUntil-=3000;s.taps++;vib(6);jailDigFx();jailPop();digLoot();if(now()>=s.jail.until)release('Sentence served. Back to business!','served');else updJail();break;
   case'jailcard':if(!s.jail||!(s.perks.jail>0))return;s.perks.jail--;release('Get out of jail free! You walked straight out.','card');break;
   case'lawyer':if(s.jail)lawOpen();break;
   case'lawspin':lawyerCall();break;
