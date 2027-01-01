@@ -2774,7 +2774,34 @@ span.bgold{white-space:nowrap}
 .nwv.on{background:#E5484D;color:#fff;animation:nwvp 1.6s ease-in-out infinite}@keyframes nwvp{50%{transform:scale(1.06)}}
 
 .vaultcover #app{visibility:hidden}
-#jail .jexit .jb,#jail .jexit .freecard{animation:jbin .45s ease-out 1s both}@keyframes jbin{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* jail layout: timer up top, a big DIG button in the middle, the ways out along the bottom */
+#jail{justify-content:space-between;gap:10px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+#jail>*{width:100%;max-width:380px}
+#jail .jhd{margin-top:0;gap:2px}
+
+#jail h2{font-size:32px;margin:0}
+#jail .jhd p{font-size:13px;text-align:center;line-height:1.35}
+#jail .jtime{display:flex;flex-direction:column;align-items:center;background:#fff;color:#E04B3A;padding:10px 16px 14px;border-radius:18px;box-shadow:0 5px 0 #0003}
+#jail .jtime small{font-weight:900;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#B2443A}
+#jail .jtime b{font-weight:900;font-size:60px;line-height:1.02;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#jail .jtime #jbar{width:100%;height:10px;border-radius:5px;overflow:hidden;background:#F7D2CB;margin-top:6px}#jail .jtime #jbar i{display:block;height:100%;background:#E04B3A;border-radius:5px}
+#jail .jdigw{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0}
+#jail .jdigw .jsent{flex:none;width:176px;max-width:176px;height:176px;border-radius:50%;background:none;box-shadow:none;display:block;padding:0}
+#jail .jsent .serve{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#FFD66E,#F5B946 60%,#E09A22);color:#5A3A08;font-size:34px;box-shadow:0 8px 0 #B9781A,0 14px 24px #0003;border:6px solid #fff;padding:0}
+#jail .jsent:active{transform:translateY(5px);box-shadow:none}#jail .jsent:active .serve{box-shadow:0 3px 0 #B9781A}
+#jail .jsent .serve .pick{font-size:42px;line-height:1}#jail .jdigw .jsent .serve{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#jail .jsent .serve small{font-size:14px;font-weight:800}
+#jail .jdig{margin:4px 0 0;font-size:12.5px}
+#jail .jexit{margin:0;gap:8px}
+#jail .jor{font-weight:900;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.85}
+#jail .jrow{display:flex;gap:10px;width:100%}
+#jail .jrow .jb{flex:1;min-width:0;flex-direction:column;gap:4px;padding:10px 8px;font-size:16px;border-radius:14px}
+#jail .jrow .jb svg{width:24px;height:24px}#jail .jrow .jb>b{font-size:20px;width:auto}
+#jail .jrow .jb small{font-size:11px}
+#jail .freecard{border-radius:14px;padding:8px 14px;font-size:13px}#jail .freecard svg{width:28px;height:28px}
+#jail .jrow .jb,#jail .jexit .freecard{animation:jbin .45s ease-out 1s both}@keyframes jbin{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dark #jail .jtime{background:#1C2425}.dark #jail .jsent{background:none}
+#jail .jdigw .jhint,#jail .jdigw .jdig{margin-top:12px}#jail .jcrowd .jdig{display:none}#jail.jcrowd .jdig{display:none}#jail.jcrowd .gavel{display:none}
 </style>
 
 <div id="app">
@@ -3196,7 +3223,7 @@ const DIG_MAX=3,DIG_ODDS=.05;
 function digLoot(){const j=s.jail;if(!j||(j.loot||0)>=DIG_MAX||Math.random()>=DIG_ODDS)return;j.loot=(j.loot||0)+1;
  if(Math.random()<.25){s.gems+=1;gemLog(1,'Found in jail');jailPop('💎 +1 found!','gem')}else{const v=Math.max(100,Math.round(income()*2));s.cash+=v;s.earned+=v;jailPop('+'+$m(v)+' found!','cash')}
  vib([20,30,20]);const d=document.querySelector('#jail .jdig');if(d)d.textContent=`Dig your way out. You might find loot in the dirt (${j.loot}/${DIG_MAX} found).`;save();upd()}
-function jailPop(txt,kind){const b=document.querySelector(kind?'#jail .jsent':'#jail .serve');if(!b)return;const p=document.createElement('span');p.className='jpop'+(kind?' loot '+kind:'');p.textContent=txt||'−3s';p.style.left=(30+Math.random()*40)+'%';b.appendChild(p);setTimeout(()=>p.remove(),kind?1500:700)}
+function jailPop(txt,kind){const b=document.querySelector('#jail .jsent');if(!b)return;const p=document.createElement('span');p.className='jpop'+(kind?' loot '+kind:'');p.textContent=txt||'−3s';p.style.left=(30+Math.random()*40)+'%';b.appendChild(p);setTimeout(()=>p.remove(),kind?1500:700)}
 function dur(sec){sec=Math.max(0,Math.ceil(sec));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),x=sec%60;
  return d?`${d}d${String(h).padStart(2,'0')}h`:h?`${h}h${String(m).padStart(2,'0')}m`:m?`${m}m${String(x).padStart(2,'0')}s`:`${x}s`}
 const $=id=>document.getElementById(id);
@@ -5071,14 +5098,17 @@ const GAVEL=`<svg class="gavel" viewBox="0 0 120 100" aria-hidden="true"><g tran
 const SCALES=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 let jailAt=0; /* when the jail screen opened: taps still landing from the business screen must not press its buttons */
 function openJail(){if(ovKind==='jail')return;ovKind='jail';jailAt=performance.now();const j=s.jail;
+ const sevL=j.sev==='deal'?'Caught in the act':j.sev==='high'?'Heavy sentence':j.sev==='mid'?'Medium sentence':'Light sentence';
+ /* layout: reason at the top, a big countdown, DIG in the middle where you were tapping, the ways out kept at the bottom */
  ovl.innerHTML=`<div class="fullscreen" id="jail">${jailNoteHTML()}<div class="jhd">${GAVEL}<h2>CONVICTED!</h2><p>${j.sev==='deal'?`Caught in the middle of ${j.who||'a shady'}${j.who?'\'s':''} deal. ${typeof j.risk==='string'?`The deal's threat was ${j.risk}, with your own threat at ${j.th}%.`:`Your threat was ${j.th}% while it ran.`}`:`Your ${j.th}% threat caught up with you.`}${j.loss?` Fined <b class="num">${$m(j.loss)}</b>.`:''}</p></div>
+ <div class="jtime"><small>Time left in jail · ${sevL}</small><b class="num" id="jt"></b><div id="jbar"><i id="jb"></i></div></div>
  <div class="jwarn" id="jwarn" hidden></div>
- <div class="jexit">${s.perks.jail?`<button class="freecard" data-act="jailcard">${PICON.jail}<span>USE GET-OUT-OF-JAIL-FREE CARD<small>You have ${s.perks.jail}</small></span></button>`:''}
- <button class="jb law" data-act="lawyer">${SCALES}<span>CALL LAWYER<small id="jlaw"></small></span></button>
- <button class="jb bribe" data-act="bribe"><b>💰</b><span>BRIBE THE JUDGE<small class="num" id="jbribe"></small></span></button>
- <div class="jsent" data-act="serve" role="button" aria-label="Dig your way out: 3 seconds off each tap, and you might find loot"><div class="jst"><small>${j.sev==='deal'?'Caught in the act':j.sev==='high'?'Heavy sentence':j.sev==='mid'?'Medium sentence':'Light sentence'}</small><b class="num" id="jt"></b><div id="jbar"><i id="jb"></i></div></div><span class="serve"><i class="pick">⛏️</i>DIG<small>−3s a tap</small></span></div>
+ <div class="jdigw"><div class="jsent" data-act="serve" role="button" aria-label="Dig your way out: 3 seconds off each tap, and you might find loot"><span class="serve"><i class="pick">⛏️</i>DIG<small>−3s a tap</small></span></div>
  <small class="jdig">Dig your way out. You might find loot in the dirt${(j.loot||0)?` (${j.loot}/${DIG_MAX} found)`:''}.</small>
  <small id="jhint" class="jhint" hidden>Keep tapping to make it out in time</small></div>
+ <div class="jexit"><small class="jor">Or get out now</small>${s.perks.jail?`<button class="freecard" data-act="jailcard">${PICON.jail}<span>USE GET-OUT-OF-JAIL-FREE CARD<small>You have ${s.perks.jail}</small></span></button>`:''}
+ <div class="jrow"><button class="jb law" data-act="lawyer">${SCALES}<span>LAWYER<small id="jlaw"></small></span></button>
+ <button class="jb bribe" data-act="bribe"><b>💰</b><span>BRIBE<small class="num" id="jbribe"></small></span></button></div></div>
  <div id="lawpop" hidden></div></div>`;updJail()}
 // lawyer: spin for a result. First call each conviction is free, then 1 crystal a call
 const LAW_GEMS=3; // crystals per lawyer call after the free first one
@@ -5115,7 +5145,7 @@ function lawyerCall(){const j=s.jail;if(!j||lawSpinning)return;const calls=j.cal
   if(k==='free'){const sl=$('lawslot');if(sl)sl.classList.add('win');$('lawpop')&&($('lawpop').querySelector('.lpm').innerHTML='<span><b>Case thrown out!</b></span>');setTimeout(()=>release('Your lawyer got the case thrown out. Free to go!','lawyer',cost?cost+' crystals':'free call'),900);return}
   if(k==='cut25'||k==='cut50'){const left=Math.max(0,j.until-now()),cut=left*(k==='cut25'?.25:.5);j.until-=cut}
   j.prevK=k;save();if(ovKind==='jail'){lawOpen();const sl=$('lawslot');if(sl)sl.classList.add('win')}updJail()},ms+80)}
-function updJail(){if(!s.jail&&ovKind==='jail'){closeJail();return}if(!s.jail||ovKind!=='jail')return;const l=(s.jail.until-now())/1000;{const w=$('jwarn'),h=$('jhint'),t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,b)=>a.end-b.end);if(w){w.hidden=!run.length;if(run.length)w.innerHTML=`⚠ ${esc(run[0].who)}'s deal pays out in <b class="num">${dur((run[0].end-t)/1000)}</b>. Get out before then, or it's seized and you lose your <b class="num">${$m(run[0].cost)}</b> stake <b>and</b> the <b class="num">${$m(run[0].pay)}</b> return.`}if(h)h.hidden=!run.length}$('jt').textContent=jdur(l);{const a=$('jlaw'),b=$('jbribe');if(a)a.innerHTML=(s.jail.calls?`${GEM} ${LAW_GEMS} per call · try again`:'First call free');if(b)b.innerHTML=`${COIN} ${money(bribeCost())}`;const lb=document.querySelector('#jail .law');if(lb)lb.disabled=false}$('jb').style.width=Math.min(100,100-l*1000/s.jail.total*100)+'%'}
+function updJail(){if(!s.jail&&ovKind==='jail'){closeJail();return}if(!s.jail||ovKind!=='jail')return;const l=(s.jail.until-now())/1000;{const w=$('jwarn'),h=$('jhint'),t=now(),run=(s.deals||[]).filter(d=>d.end>t).sort((a,b)=>a.end-b.end);if(w){w.hidden=!run.length;if(run.length)w.innerHTML=`⚠ ${esc(run[0].who)}'s deal pays out in <b class="num">${dur((run[0].end-t)/1000)}</b>. Get out before then, or it's seized and you lose your <b class="num">${$m(run[0].cost)}</b> stake <b>and</b> the <b class="num">${$m(run[0].pay)}</b> return.`}if(h)h.hidden=!run.length;const J=$('jail');if(J)J.classList.toggle('jcrowd',!!run.length||!!document.querySelector('#jail .freecard'))}$('jt').textContent=jdur(l);{const a=$('jlaw'),b=$('jbribe');if(a)a.innerHTML=(s.jail.calls?`${GEM} ${LAW_GEMS} per call · try again`:'First call free');if(b)b.innerHTML=`${COIN} ${money(bribeCost())}`;const lb=document.querySelector('#jail .law');if(lb)lb.disabled=false}{const pc=Math.max(0,Math.min(100,100-l*1000/s.jail.total*100));$('jb').style.width=pc+'%';const js=document.querySelector('#jail .jsent');if(js)js.style.setProperty('--p',pc/100)}}
 const lawyerCost=()=>s.jail?Math.max(1,Math.ceil((s.jail.until-now())/600000)):1; // 1 crystal per 10 minutes left (3 at most)
 const bribeCost=()=>{if(!s.jail)return 100;const f=Math.min(1,Math.max(0,(s.jail.until-now())/s.jail.total));return Math.max(200,s.cash*.06*f,(s.jail.law&&s.jail.law.fee||0)*2)}; // 6% of your cash for a full sentence (always at least double the lawyer's fee), less as you serve it
 function closeJail(){if(ovKind==='jail')closeOv();jailHid=false;updPill()}
