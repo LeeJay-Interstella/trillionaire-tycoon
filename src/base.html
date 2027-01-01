@@ -2774,6 +2774,7 @@ span.bgold{white-space:nowrap}
 .nwv.on{background:#E5484D;color:#fff;animation:nwvp 1.6s ease-in-out infinite}@keyframes nwvp{50%{transform:scale(1.06)}}
 
 .vaultcover #app{visibility:hidden}
+#jail .jexit .jb,#jail .jexit .freecard{animation:jbin .45s ease-out 1s both}@keyframes jbin{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
 
 <div id="app">
@@ -5068,7 +5069,8 @@ function jailNoteHTML(){const n=jailNote;if(!n||!s.jail)return'';const ago=now()
  return`<div class="jnote" id="jnote" role="status"><div><b>${n.raided?'⚖️ Convicted while you were away':'⚖️ Still serving your sentence'}</b><span>${n.raided?`You were convicted <b>${dur(ago/1000)}</b> ago.${made}`:`You were away <b>${dur(n.dt/1000)}</b>.${n.gained>0?` Your businesses made <b>${$m(n.gained)}</b>.`:''}`}</span></div><button data-act="jnotex" aria-label="Dismiss">✕</button></div>`}
 const GAVEL=`<svg class="gavel" viewBox="0 0 120 100" aria-hidden="true"><g transform="rotate(-28 60 40)"><rect x="56" y="34" width="56" height="9" rx="4" fill="#8A4A1E"/><rect x="22" y="14" width="44" height="46" rx="5" fill="#E7892E"/><rect x="22" y="14" width="44" height="12" rx="5" fill="#C9681C"/><rect x="22" y="48" width="44" height="12" rx="5" fill="#C9681C"/><rect x="30" y="26" width="14" height="22" fill="#F5D24A"/></g><rect x="30" y="80" width="56" height="9" rx="2" fill="#C9681C"/><rect x="38" y="72" width="40" height="10" rx="2" fill="#E7892E"/><rect x="38" y="72" width="16" height="10" rx="2" fill="#F5D24A"/></svg>`;
 const SCALES=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M7 20h10M4 7h16M6 7l-3 7h6zM18 7l-3 7h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
-function openJail(){if(ovKind==='jail')return;ovKind='jail';const j=s.jail;
+let jailAt=0; /* when the jail screen opened: taps still landing from the business screen must not press its buttons */
+function openJail(){if(ovKind==='jail')return;ovKind='jail';jailAt=performance.now();const j=s.jail;
  ovl.innerHTML=`<div class="fullscreen" id="jail">${jailNoteHTML()}<div class="jhd">${GAVEL}<h2>CONVICTED!</h2><p>${j.sev==='deal'?`Caught in the middle of ${j.who||'a shady'}${j.who?'\'s':''} deal. ${typeof j.risk==='string'?`The deal's threat was ${j.risk}, with your own threat at ${j.th}%.`:`Your threat was ${j.th}% while it ran.`}`:`Your ${j.th}% threat caught up with you.`}${j.loss?` Fined <b class="num">${$m(j.loss)}</b>.`:''}</p></div>
  <div class="jwarn" id="jwarn" hidden></div>
  <div class="jexit">${s.perks.jail?`<button class="freecard" data-act="jailcard">${PICON.jail}<span>USE GET-OUT-OF-JAIL-FREE CARD<small>You have ${s.perks.jail}</small></span></button>`:''}
@@ -5813,6 +5815,7 @@ stage.addEventListener('pointerup',e=>{if(ftX==null)return;const mv=Math.hypot(e
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;
  if((el.dataset.act==='tapearn'||el.dataset.act==='site')&&performance.now()-fastTapAt<700)return; // already handled on finger-up
  if(ovKind==='daily'&&s.dc.got&&s.dc.got.fresh&&['perks','perkuse','close'].includes(el.dataset.act)||(el.dataset.act==='dimclose'&&e.target===el&&ovKind==='daily'&&s.dc.got)){if(s.dc.got)s.dc.got.fresh=false;save()}if(swiped&&stage.contains(el)){swiped=false;return}
+ if(ovKind==='jail'&&performance.now()-jailAt<1200&&['lawyer','bribe','jailcard'].includes(el.dataset.act))return; /* ignore stray taps for a moment after getting busted */
  const a=el.dataset.act,bid=el.dataset.bid!=null?+el.dataset.bid:null;
  if(!NOCHG.has(a))markChg();
  switch(a){
