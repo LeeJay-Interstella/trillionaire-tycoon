@@ -2925,7 +2925,8 @@ const LOT_BBS=[[67,129,955,921],[37,107,987,925],[49,98,975,950],[51,145,970,915
 const lotW=()=>{const w=s.world|0;return LOT_BBS[w]?w:0};
 function lotImg(){const w=lotW(),[x0,y0,x1,y1]=LOT_BBS[w],k=bimgK()*LOT_K,S=1024*k,u=`img/lot-w${w}${document.documentElement.classList.contains('dark')?'-n':''}.webp`;
  return`<svg viewBox="0 0 1 1"><image href="${u}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`}
-const lotStage=()=>NUI?onStage(lotImg(),Math.round(69-(LOT_BBS[lotW()][3]-LOT_BBS[lotW()][1])*bimgK()*LOT_K)):onStage(lotArt(),-80,1.3);
+const LOT_DROP=84; /* the plot is short, so pull the view up to sit it in the middle of the free space */
+const lotStage=()=>NUI?onStage(lotImg(),Math.round(69-(LOT_BBS[lotW()][3]-LOT_BBS[lotW()][1])*bimgK()*LOT_K)-LOT_DROP):onStage(lotArt(),-80,1.3);
 function bizArt(b){const m=BIMG[b.code];if(!m)return gw(b,art(b));const[x0,y0,x1,y1]=m,k=bimgK(m),S=1024*k;
  return gw(b,`<svg viewBox="0 0 1 1"><image href="${bimgUrl(b.code)}" data-bb="${m.join(',')}" x="${(-(x0+x1)/2*k).toFixed(1)}" y="${(69-(y1+1)*k).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}" preserveAspectRatio="xMidYMid meet" decoding="async"/></svg>`)}
 // Small pictures (shop cards and popups): the same image file, cropped to the building.
