@@ -808,19 +808,19 @@ html.nui .sheet.nd #sb>.lb:last-child,html.nui .sheet.nd #sb>.lbsw:last-child{ma
 html.nui .dav:has(.dpic){overflow:hidden;background:none!important;border-radius:14px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}html.nui .dav.s:has(.dpic){border-radius:9px!important}html.nui .dav .dpic{width:100%;height:100%;border-radius:inherit;object-fit:cover;object-position:50% 100%}
 html.nui .dav>img.ic{width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 /* new layout: daily chance */
-html.nui .ndaily .dn-streak{margin:12px 14px 2px;padding:12px 12px 10px;background:#FBF8F1;border:4px solid #fff;border-radius:18px;box-shadow:0 3px 10px rgba(43,36,34,.12)}
-html.nui .ndaily .dn-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
-html.nui .ndaily .dn-st b{font-family:Bungee,var(--font);font-weight:400;font-size:13px;color:#2B2422}
-html.nui .ndaily .dn-st span{font-size:11px;font-weight:800;color:#C98F1E;text-align:right}
-html.nui .ndaily .dn-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-html.nui .ndaily .dn-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;border-radius:11px;background:#EFE8D8}
-html.nui .ndaily .dn-d b{font-family:Bungee,var(--font);font-weight:400;font-size:15px;line-height:20px;color:#B0A792}
-html.nui .ndaily .dn-d small{font-size:8.5px;font-weight:900;letter-spacing:.2px;color:#B0A792}
-html.nui .ndaily .dn-d img{width:24px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-html.nui .ndaily .dn-d.done{background:#3E9B37;box-shadow:inset 0 -3px 0 #2A7424}html.nui .ndaily .dn-d.done b,html.nui .ndaily .dn-d.done small{color:#fff}
-html.nui .ndaily .dn-d.today{background:#fff;box-shadow:0 0 0 3px #F5B946;animation:dnpulse 1.6s ease-in-out infinite}html.nui .ndaily .dn-d.today b{color:#2B2422}html.nui .ndaily .dn-d.today small{color:#C98F1E}
-html.nui .ndaily .dn-d.gold{background:linear-gradient(#FFE7A8,#F5B946);box-shadow:inset 0 -3px 0 #C98F1E}html.nui .ndaily .dn-d.gold small{color:#7A4B10}
-html.nui .ndaily .dn-d.gold.done{background:#3E9B37}html.nui .ndaily .dn-d.gold.today{box-shadow:0 0 0 3px #14191A,inset 0 -3px 0 #C98F1E}
+html.nui :is(.ndaily,.nboss) .dn-streak{margin:12px 14px 2px;padding:12px 12px 10px;background:#FBF8F1;border:4px solid #fff;border-radius:18px;box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui :is(.ndaily,.nboss) .dn-st{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:9px}
+html.nui :is(.ndaily,.nboss) .dn-st b{font-family:Bungee,var(--font);font-weight:400;font-size:13px;color:#2B2422}
+html.nui :is(.ndaily,.nboss) .dn-st span{font-size:11px;font-weight:800;color:#C98F1E;text-align:right}
+html.nui :is(.ndaily,.nboss) .dn-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+html.nui :is(.ndaily,.nboss) .dn-d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;border-radius:11px;background:#EFE8D8}
+html.nui :is(.ndaily,.nboss) .dn-d b{font-family:Bungee,var(--font);font-weight:400;font-size:15px;line-height:20px;color:#B0A792}
+html.nui :is(.ndaily,.nboss) .dn-d small{font-size:8.5px;font-weight:900;letter-spacing:.2px;color:#B0A792}
+html.nui :is(.ndaily,.nboss) .dn-d img{width:24px;height:22px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+html.nui :is(.ndaily,.nboss) .dn-d.done{background:#3E9B37;box-shadow:inset 0 -3px 0 #2A7424}html.nui :is(.ndaily,.nboss) .dn-d.done b,html.nui :is(.ndaily,.nboss) .dn-d.done small{color:#fff}
+html.nui :is(.ndaily,.nboss) .dn-d.today{background:#fff;box-shadow:0 0 0 3px #F5B946;animation:dnpulse 1.6s ease-in-out infinite}html.nui :is(.ndaily,.nboss) .dn-d.today b{color:#2B2422}html.nui :is(.ndaily,.nboss) .dn-d.today small{color:#C98F1E}
+html.nui :is(.ndaily,.nboss) .dn-d.gold{background:linear-gradient(#FFE7A8,#F5B946);box-shadow:inset 0 -3px 0 #C98F1E}html.nui :is(.ndaily,.nboss) .dn-d.gold small{color:#7A4B10}
+html.nui :is(.ndaily,.nboss) .dn-d.gold.done{background:#3E9B37}html.nui :is(.ndaily,.nboss) .dn-d.gold.today{box-shadow:0 0 0 3px #14191A,inset 0 -3px 0 #C98F1E}
 html.nui .ndaily .dn-title{text-align:center;padding:14px 18px 2px}
 html.nui .ndaily .dn-title b{display:block;font-family:Bungee,var(--font);font-weight:400;font-size:28px;line-height:1.08;color:#fff;-webkit-text-stroke:6px #14191A;paint-order:stroke fill;text-shadow:0 4px 0 #14191A;letter-spacing:.5px}
 html.nui .ndaily .dn-title span{display:block;margin-top:9px;font-size:13px;font-weight:700;color:#7A746B;line-height:1.35}
@@ -878,9 +878,9 @@ html.nui .ndaily .dc-done{text-align:center;padding:10px;border-radius:14px;back
 html.nui .ndaily .dc-wbar{margin:12px 14px 4px;border-radius:16px;background:#FBF8F1;border:4px solid #fff;box-shadow:0 3px 10px rgba(43,36,34,.12)}
 html.nui .ndaily .dc-wbar .go{border-radius:10px;font-family:Bungee,var(--font);font-weight:400}
 html.nui .ndaily .dc-slot,html.nui .ndaily .dc-reel{border-radius:12px}
-html.nui.dark .ndaily .dn-streak,html.nui.dark .ndaily .dc-wbar{background:#1E2526;border-color:#2C3536;box-shadow:0 3px 10px rgba(0,0,0,.35)}
-html.nui.dark .ndaily .dn-st b,html.nui.dark .ndaily .dn-next b{color:#ECEFE9}
-html.nui.dark .ndaily .dn-d{background:#2B3536}html.nui.dark .ndaily .dn-d.today{background:#1E2526}html.nui.dark .ndaily .dn-d.today b{color:#fff}
+html.nui.dark :is(.ndaily,.nboss) .dn-streak,html.nui.dark .ndaily .dc-wbar{background:#1E2526;border-color:#2C3536;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+html.nui.dark :is(.ndaily,.nboss) .dn-st b,html.nui.dark .ndaily .dn-next b{color:#ECEFE9}
+html.nui.dark :is(.ndaily,.nboss) .dn-d{background:#2B3536}html.nui.dark :is(.ndaily,.nboss) .dn-d.today{background:#1E2526}html.nui.dark :is(.ndaily,.nboss) .dn-d.today b{color:#fff}
 html.nui.dark .ndaily .dn-title span{color:#9AA39D}
 html.nui.dark .ndaily .dn-chip{background:#1E2526;border-color:#3A4546;color:#C9D0CC}html.nui.dark .ndaily .dn-chip.r{background:#2A2340;border-color:#5B4A8F;color:#CDB9FF}
 html.nui.dark .ndaily .dn-mini{background:#232B2C;border-color:#3A4546}html.nui.dark .ndaily .dn-mini b{color:#C9D0CC}
@@ -893,7 +893,7 @@ html.nui.dark .ndaily .dn-mini{background:#232B2C;border-color:#3A4546}html.nui.
 @keyframes dnfade{from{opacity:0;transform:scale(.4)}}
 @keyframes dnreveal{0%{transform:rotateY(90deg) scale(.55);opacity:0}55%{transform:rotateY(-14deg) scale(1.07);opacity:1}100%{transform:none}}
 @keyframes dnmini{0%{transform:rotateY(90deg);opacity:0}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-card,html.nui .ndaily .dn-shine,html.nui .ndaily .dn-rays,html.nui .ndaily .dn-tap,html.nui .ndaily .dn-d.today{animation:none}}
+@media (prefers-reduced-motion:reduce){html.nui .ndaily .dn-card,html.nui .ndaily .dn-shine,html.nui .ndaily .dn-rays,html.nui .ndaily .dn-tap,html.nui :is(.ndaily,.nboss) .dn-d.today{animation:none}}
 /* bottom bar glyphs: white fill, bold black outline, hard black shadow */
 html.nui .bnav svg.nvg{width:23px;height:23px;margin:0 0 2px;overflow:visible;filter:drop-shadow(1.6px 1.6px 0 #000)}html.nui .bnav.hnvg{padding-top:max(10px,calc(env(safe-area-inset-bottom,0px) - 24px));padding-bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 24px))}html.nui svg.nvg *{stroke:#000!important;stroke-width:2.2px!important;stroke-linejoin:round;stroke-linecap:round}html.nui svg.nvg :is(path,rect,circle,ellipse):not([style]){fill:#fff!important}
 html.nui .bnav>button:active svg.nvg{transform:translateY(2px);filter:none}
@@ -1291,6 +1291,57 @@ html.nui body #panel.npile .info h2{font-size:17.67px!important}
 html.nui #panel .info h2{padding:3px 8px 5px!important;transform:translateZ(0)}
 /* Empire tab icons */
 html.nui .sft button img.ic{width:26px;height:26px;margin-right:6px;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+
+/* Profile drawer in the new style: cream sheet, white rounded cards, Bungee numbers */
+html.nui .sheet.nd.nboss .sheet-b{padding:0 0 calc(14px + env(safe-area-inset-bottom,0px))}
+html.nui .nboss .bprof{margin:12px 12px 0;padding:14px;gap:14px;background:#FBF8F1;border:4px solid #fff;border-radius:20px;box-shadow:0 3px 10px rgba(43,36,34,.12)}
+html.nui .nboss .bav{width:72px;height:72px;border:4px solid #fff;border-radius:20px;background:linear-gradient(180deg,#8FD16A,#3E9B37);box-shadow:0 0 0 3px #F5B946,0 4px 8px rgba(0,0,0,.18)}
+html.nui .nboss .bav img,html.nui .nboss .bav svg{border-radius:16px}
+html.nui .nboss .bav .cam{right:-10px;bottom:-10px;background:#F5B946;border:3px solid #fff}html.nui .nboss .bav .cam svg{stroke:#5A3A06}
+html.nui .nboss .bprof .who b{font-family:Bungee,var(--font);font-weight:400;font-size:21px;color:#2B2422;letter-spacing:.2px}
+html.nui .nboss .bprof .who small{font-family:Bungee,var(--font);font-weight:400;font-size:13px;color:#22801A;margin-top:4px}
+html.nui .nboss .bprof .who .lk{gap:6px;margin-top:9px}
+html.nui .nboss .bprof .who .lk .avl,html.nui .nboss .bprof .who .lk button{text-decoration:none;font-size:11.5px;font-weight:900;padding:6px 11px;border-radius:999px;background:#E8E1D2;color:#2B2422}
+html.nui .nboss .bprof .who .lk .avl{background:var(--lime);color:#1F4D17;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+html.nui .nboss .statgrid{gap:8px;padding:10px 12px 0}
+html.nui .nboss .statgrid div{position:relative;background:#FBF8F1;border:4px solid #fff;border-radius:16px;padding:10px 12px;box-shadow:0 3px 8px rgba(43,36,34,.09)}
+html.nui .nboss .statgrid small{font-size:9.5px;color:#8A847B;letter-spacing:.6px}
+html.nui .nboss .statgrid b{display:block;font-family:Bungee,var(--font);font-weight:400;font-size:18px;color:#2B2422;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.nui .nboss .statgrid .rl{background:#EEF7D6;border-color:#DDEFB0}html.nui .nboss .statgrid .rl b{color:#22801A}
+html.nui .nboss .statgrid .rlic{position:absolute;right:8px;top:50%;width:34px;height:34px;transform:translateY(-50%);object-fit:contain;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+html.nui .nboss .bsec{margin:18px 14px 0;padding:0;background:none;color:#8A847B;font-size:11px;letter-spacing:.8px;align-items:baseline}
+html.nui .nboss .bsec span{opacity:1;color:#C98F1E;text-transform:none;letter-spacing:0;font-size:11.5px}
+html.nui .nboss .bstreak{margin:0}html.nui .nboss .dn-streak{margin:8px 12px 0}
+html.nui .nboss .sgrp{margin:8px 12px 0;background:#FBF8F1;border:4px solid #fff;border-radius:18px;overflow:hidden;box-shadow:0 3px 10px rgba(43,36,34,.1)}
+html.nui .nboss .srow,html.nui .nboss .sgrp .switch{border-top:1px solid #ECE5D6;background:none}
+html.nui .nboss .sgrp>.srow:first-child,html.nui .nboss .sgrp>.switch:first-child{border-top:0}
+html.nui .nboss .srow .si{width:36px;height:36px;border-radius:12px;background:#EEF7D6;color:#2F7A22}
+html.nui .nboss .srow .si.bk{background:none;border-radius:0}html.nui .nboss .srow .si.bk img{width:34px;height:34px}
+html.nui .nboss .srow .st b,html.nui .nboss .switch>span:first-child{color:#2B2422}
+html.nui .nboss .srow .st small,html.nui .nboss .switch small{color:#8A847B}
+html.nui .nboss .srow .chev{stroke:#C4BBA8}
+html.nui .nboss .srow .mini{border-radius:999px;padding:7px 11px;color:#1F4D17}
+html.nui .nboss .srow.warn .si{background:#FDE3E3;color:#D33A3F}
+html.nui .nboss .seg{background:#E8E1D2;border-radius:999px}html.nui .nboss .seg button{border-radius:999px;color:#8A847B}
+html.nui .nboss .seg button[aria-pressed=true]{background:#fff;color:#2B2422;box-shadow:0 2px 0 #D5CCB9}
+html.nui .nboss .sback{color:#2F7A22;padding:12px 14px 4px}
+html.nui .nboss .shead{font-family:Bungee,var(--font);font-weight:400;font-size:19px;color:#2B2422;padding:2px 16px 4px}
+html.nui .nboss .sfld{border-top:1px solid #ECE5D6}html.nui .nboss .sfld label{color:#8A847B}
+html.nui .nboss .snote{color:#8A847B;padding:10px 16px 0}
+html.nui.dark .nboss .bprof,html.nui.dark .nboss .statgrid div,html.nui.dark .nboss .sgrp{background:#1E2526;border-color:#2C3536;box-shadow:none}
+html.nui.dark .nboss .bav{border-color:#2C3536}html.nui.dark .nboss .bav .cam{border-color:#1E2526}
+html.nui.dark .nboss .bprof .who b,html.nui.dark .nboss .statgrid b,html.nui.dark .nboss .srow .st b,html.nui.dark .nboss .switch>span:first-child,html.nui.dark .nboss .shead{color:#ECEFE9}
+html.nui.dark .nboss .bprof .who small,html.nui.dark .nboss .statgrid .rl b{color:#6FD35A}
+html.nui.dark .nboss .statgrid small,html.nui.dark .nboss .bsec,html.nui.dark .nboss .srow .st small,html.nui.dark .nboss .switch small,html.nui.dark .nboss .snote,html.nui.dark .nboss .sfld label{color:#9AA39D}
+html.nui.dark .nboss .statgrid .rl{background:#22301F;border-color:#35502C}
+html.nui.dark .nboss .bprof .who .lk button{background:#2B3637;color:#ECEFE9}
+html.nui.dark .nboss .srow,html.nui.dark .nboss .sgrp .switch,html.nui.dark .nboss .sfld{border-top-color:#2C3536}
+html.nui.dark .nboss .srow .si{background:#22301F;color:#8FE07A}html.nui.dark .nboss .srow.warn .si{background:#3A2022;color:#FF7B7F}
+html.nui.dark .nboss .seg{background:#2B3637}html.nui.dark .nboss .seg button[aria-pressed=true]{background:#3C4A4B;color:#fff;box-shadow:none}
+html.nui.dark .nboss .sback{color:#8FE07A}
+html.nui .nboss .sfld input.nm{border:3px solid #E2DACA;border-radius:14px;background:#fff;font-family:Bungee,var(--font);font-weight:400;font-size:17px}html.nui .nboss .sfld input.nm:focus{border-color:var(--lime);outline:0}
+html.nui .nboss .sfld .bigbtn{border-radius:16px}
+html.nui.dark .nboss .sfld input.nm{background:#14191A;border-color:#2C3536;color:#fff}
 </style></head><body><div id="boot" style="position:fixed;inset:0;z-index:2147483000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding-bottom:6vh;box-sizing:border-box;transition:opacity .35s ease"><video id="bootv" src="img/intro.mp4" poster="img/intro-poster.webp" muted autoplay playsinline preload="auto" disablepictureinpicture aria-label="Pirate Games" style="width:min(60vw,290px);aspect-ratio:720/440;display:block;background:#000;pointer-events:none;opacity:0;transition:opacity .5s ease"></video><div id="boott" aria-hidden="true" style="opacity:0;transition:opacity .4s ease;width:min(38vw,160px);height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden"><div id="bootb" style="height:100%;width:0;border-radius:3px;background:#fff"></div></div></div>
 <script>
 // Pirate Games intro: the logo fades in on black, then a thin progress bar; once the clip has played and the page has loaded, both fade out and the black lifts.
@@ -4099,8 +4150,8 @@ function closeOv(){if(ovKind==='deals'){dealChat=null;if((s.dealPaid||[]).length
 function dialog(title,body,btns,kind,ic){ovKind=kind||'dlg';const cd=NUI&&ic;ovl.innerHTML=`<div class="dim" data-act="dimclose"><div class="dlg${cd?' gmc':''}">${cd?`<div class="gm-ic">${String(ic).includes('/')?`<img class="ic big" src="${ic}" alt="">`:UIC(ic)}</div>`:''}<h3>${title}</h3><div class="body">${body}${btns?`<div class="btns">${btns}</div>`:''}</div></div></div>`}
 function sheet(title,body,kind){ovKind=kind;ovl.innerHTML=`<div class="sheet" data-act="dimclose"><div class="sheet-in"><div class="sheet-h"><svg viewBox="0 0 24 24" style="opacity:.0"><path d="M0 0"/></svg><h3>${title}</h3><button data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="sheet-b" id="sb">${body}</div></div></div>`;if(NUI&&NUI_DRAWER[kind])nuiDrawer(kind);if(NUI&&kind==='vault'){const sh=document.querySelector('#ovl .sheet');if(sh)sh.classList.add('nroom')}}
 // new layout: Empire, Store and Perks open as slide-up drawers like Shady Deals
-const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds'],gildl:['gild','Gild','2× earnings forever, best value first'],cryl:['tcry','Crystals','Your crystal earners, the biggest first'],cashl:['tcash','Cash','Your businesses, highest earner first']};
-function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
+const NUI_DRAWER={shop:['forsale','Empire','Your businesses and what you can buy'],store:['shop','Store','Crystals, perks and offers'],perks:['wallet','Your perks','Saved perks and manager shifts'],shiftrep:['../briefcase','Manager shift','How your manager is doing'],ranks:['mtrophy','Rich list','The richest tycoons and your friends'],daily:['daily','Daily chance','One card a day. Keep your streak for better odds'],gildl:['gild','Gild','2× earnings forever, best value first'],cryl:['tcry','Crystals','Your crystal earners, the biggest first'],cashl:['tcash','Cash','Your businesses, highest earner first'],boss:['stats','Profile','Your stats and settings']};
+function nuiDrawer(kind){const sh=document.querySelector('#ovl .sheet');if(!sh)return;let [ic,t,sub]=kind==='shop'&&nuiShop==='sale'?['forsale','For sale','Businesses and good causes you can buy']:kind==='shop'?['biz','Your empire','Everything you own on this island']:NUI_DRAWER[kind];sh.classList.add('drawer','nd');sh.classList.toggle('nperks',kind==='perks'||kind==='shiftrep');sh.classList.toggle('ndaily',kind==='daily');sh.classList.toggle('nboss',kind==='boss');sh.classList.toggle('nshift',kind==='shiftrep');sh.classList.toggle('nsale',kind==='shop'&&nuiShop==='sale');if(kind==='shop'||kind==='store')nuiPurse(sh);sh.classList.toggle('nemp',kind==='shop'&&nuiShop==='empire');const h=sh.querySelector('.sheet-h h3');if(h)h.innerHTML=`<span class="dav">${kind==='boss'?`<img class="ic" src="img/ui/${ic}.webp" alt="">`:UIC(ic)}</span><span class="dwho">${t}<small>${sub}</small></span>`;dragClose(sh)}
 
 // wishlist: up to 5 businesses you're saving for (stored by code)
 const WISH_MAX=5,HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.2 0 3.6 1.2 5.4 3.2C13.8 6.2 15.2 5 17.4 5 21 5 23.1 8.6 21.6 11.9 19.5 16.4 12 21 12 21z"/></svg>';
@@ -4625,12 +4676,12 @@ let bossView='main';
 function bossBody(){return bossView==='acct'?acctView():bossView==='data'?dataView():bossMain()}
 function bossMain(){const pic=s.avatar?`<img src="${s.avatar}" alt="">`:BOSS_SVG,signed=cloudOn()&&cloudUser,nst=notifState(),ntx={unsupported:'Open from your Home Screen icon to use these',blocked:'Blocked in iPhone Settings',signin:'Sign in to turn these on',ask:'Off',on:'On'}[nst];
  return`<div class="bprof"><label class="bav" aria-label="Change profile picture">${pic}<input type="file" class="avf" accept="image/*" onchange="window.__avPick&&window.__avPick(this)"><span class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></label><div class="who"><b>${esc(s.name||'Boss')}${s.tril?`<i class="tclub btag g" data-act="plaque" role="button" aria-label="Your Trillionaire badge">${s.tril.n?'T#'+s.tril.n:'T'}</i>`:''}</b><small>Net worth ${$m(nw())}</small><span class="lk"><label class="avl">${s.avatar?'Change photo':'Add photo'}<input type="file" class="avf" accept="image/*" onchange="window.__avPick&&window.__avPick(this)"></label>${s.avatar?'<button type="button" data-act="avdel">Remove</button>':''}</span></div></div>
- <div class="statgrid num"><div class="rl" data-act="ranks"><small>Rich list</small><b>#${myRank()}</b></div><div><small>Total earned</small><b>${$m(s.earned)}</b></div><div><small>Businesses</small><b>${s.owned.length} / ${B.length}</b></div><div><small>Arrests</small><b>${s.arrests}</b></div><div><small>Taps</small><b>${s.taps.toLocaleString()}</b></div><div><small>Playing for</small><b>${dur((now()-s.start)/1000)}</b></div></div>
- <div class="bsec">Daily streak<span>${dcReady()?'Today\'s card is waiting':'Come back tomorrow'}</span></div><div class="bstreak">${streakHTML()}</div>
+ <div class="statgrid num"><div class="rl" data-act="ranks">${NUI?'<img class="rlic" src="img/ui/mtrophy.webp" alt="">':''}<small>Rich list</small><b>#${myRank()}</b></div><div><small>Total earned</small><b>${$m(s.earned)}</b></div><div><small>Businesses</small><b>${s.owned.length} / ${B.length}</b></div><div><small>Arrests</small><b>${s.arrests}</b></div><div><small>Taps</small><b>${s.taps.toLocaleString()}</b></div><div><small>Playing for</small><b>${dur((now()-s.start)/1000)}</b></div></div>
+ <div class="bsec">Daily streak<span>${dcReady()?'Today\'s card is waiting':'Come back tomorrow'}</span></div><div class="bstreak">${NUI?dnStreak():streakHTML()}</div>
  <div class="bsec">Account &amp; settings</div>
  <div class="sgrp">
   <div class="srow" data-act="bossview" data-v="acct" role="button">${sico('user')}<span class="st"><b>Account details</b><small>${signed?esc(cloudUser.email||'Signed in')+' · <span id="syncst">'+syncText()+'</span>':cloudOn()?'Not signed in · progress stays on this device':'Name and photo'}</small></span>${signed?'<button type="button" class="mini" data-act="syncnow">Sync now</button>':''}${CHEV}</div>
-  ${nst==='off'?'':`<div class="srow" data-act="${nst==='ask'?'notifon':nst==='on'?'notifask':'notifinfo'}" role="button">${sico('bell')}<span class="st"><b>Notifications</b><small>${ntx}</small></span>${CHEV}</div>`}
+  ${nst==='off'?'':`<div class="srow" data-act="${nst==='ask'?'notifon':nst==='on'?'notifask':'notifinfo'}" role="button">${NUI?'<span class="si bk"><img src="img/ui/mbell.webp" alt=""></span>':sico('bell')}<span class="st"><b>Notifications</b><small>${ntx}</small></span>${CHEV}</div>`}
   <div class="switch"><span>Day &amp; night<small>${lookMode==='auto'?'Auto follows your clock: night from 7pm to 7am':lookMode==='dark'?'Always night':'Always day'}</small></span><span class="seg">${[['auto','Auto'],['light','Day'],['dark','Night']].map(([k,l])=>`<button type="button" data-act="look" data-look="${k}" aria-pressed="${lookMode===k}">${l}</button>`).join('')}</span></div>
   <div class="switch"><span>Sound<small>${musicNote()}</small></span><span class="seg">${[['1','On'],['0','Off']].map(([k,l])=>`<button type="button" data-act="music" data-m="${k}" aria-pressed="${(musicOn()?'1':'0')===k}">${l}</button>`).join('')}</span></div>
   ${NUI?`<div class="srow" data-mact="advise" role="button"><span class="si bk"><img src="mentor/thinking.webp" alt=""></span><span class="st"><b>Ask Mr Tycoon</b><small>What to spend on next to grow your income</small></span>${CHEV}</div>`:''}
