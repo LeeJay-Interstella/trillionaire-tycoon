@@ -2837,6 +2837,27 @@ span.bgold{white-space:nowrap}
 #jail .jdigw:before{content:"";position:absolute;left:-40px;right:-40px;top:-6px;bottom:-6px;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(40,12,10,.2) 34px 44px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);pointer-events:none}
 #jail .jdigw{position:relative}#jail .jdigw>*{position:relative}
 @media (prefers-reduced-motion: reduce){#jail .mblkw,#jail .jsent.hit .mblkw,#jail .jdigw .jsent .mcw .jpick,#jail .jdigw .jsent.hit .mcw .jpick,#jail .jdigw .jsent.hit .serve b{animation:none}}
+/* Store: custom crystal amount */
+.st-cust{margin:2px 14px 6px;padding:12px 14px;background:#FBF8F1;border:5px solid #fff;border-radius:20px;box-shadow:0 4px 14px rgba(43,36,34,.14)}
+.st-cust .sc-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.st-cust .sc-h b{font-family:Bungee,var(--font);font-weight:400;font-size:17px;color:#2B2422}.st-cust .sc-h span{font-size:12px;font-weight:800;color:#8A847B}
+.st-cust .sc-row{display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.st-cust input[type=range]{flex:1;height:30px;accent-color:#4CAF50;-webkit-appearance:none;appearance:none;background:none}
+.st-cust input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:#E8E1D2}
+.st-cust input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;border-radius:50%;background:#7DD6F0;border:4px solid #fff;box-shadow:0 2px 0 #3A8FB0,0 3px 6px rgba(0,0,0,.2)}
+.st-cust input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#E8E1D2}
+.st-cust input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#7DD6F0;border:4px solid #fff}
+.st-cust .sc-max{flex:none;padding:7px 11px;border-radius:999px;border:0;background:#E8E1D2;color:#2B2422;font-family:Bungee,var(--font);font-size:12px}
+.st-cust .sc-f{display:flex;align-items:center;gap:10px}
+.st-cust .sc-n{flex:1;font-family:Bungee,var(--font);font-size:24px;color:#2B2422;white-space:nowrap}
+.st-cust .st-buy{flex:1;border-radius:12px;font-family:Bungee,var(--font);font-weight:400;font-size:15px;box-shadow:0 3px 0 #1F6B0E}
+.st-cust .st-buy.off{box-shadow:0 3px 0 #9C9C95}
+.st-cust .sc-note{display:block;margin-top:8px;font-size:12px;font-weight:800;color:#8A847B}
+.st-cust.off input,.st-cust.off .sc-max{opacity:.5}
+.st-cust input[type=range]{outline:none;border:0;padding:0}.st-cust input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #4CAF5080,0 2px 0 #3A8FB0}
+.st-cust .sc-n svg,.st-cust .sc-n .gem{color:#2FA6E0;fill:#2FA6E0}
+.dark .st-cust{background:#1E2526;border-color:#2C3536;box-shadow:0 4px 14px rgba(0,0,0,.35)}.dark .st-cust .sc-h b,.dark .st-cust .sc-n{color:#ECEFE9}
+.dark .st-cust input[type=range]::-webkit-slider-runnable-track{background:#2B3637}.dark .st-cust .sc-max{background:#2B3637;color:#ECEFE9}
 </style>
 
 <div id="app">
@@ -5909,6 +5930,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
   case'store':case'openstore':openStore();break;
   case'storetab':if(NUI){storeGo(el.dataset.v);break}storeTab=el.dataset.v;$('sb').innerHTML=storeBody();$('sb').scrollTop=0;break;
   case'stask':stAsk(el.dataset.v);break;
+  case'stcmax':{const m=stCustMax();if(m){stCustSet(m);const r=$('stcr');if(r)r.value=m}}break;
   case'stinfo':stInfo(el.dataset.v);break;
   case'stbuy':stBuy(el.dataset.v,+el.dataset.c);break;
   case'aerial':if(!s.seenShop){s.seenShop=true;$('getmore')?.remove();save()}openShop(NUI||s.owned.some(o=>(B[o.bid].w|0)===(s.world|0))?'mine':kindF);break;
@@ -6580,7 +6602,9 @@ const start=()=>{};window.claude?.hot?.ready?window.claude.hot.ready(start):star
 // Perks: priced at 80–90% of what they'd realistically earn you right now (see perkValue). Prices are never shown to players in time.
 // Buying the same item again on the same day costs 25% more each time, up to 3 a day; counts reset at midnight.
 const ST_RATE=1.5,ST_MGR='<svg viewBox="0 0 30 30"><circle cx="15" cy="10" r="6" fill="#F2C9A0" stroke="#14191A" stroke-width="1.5"/><path d="M4 28c1-7 5-10 11-10s10 3 11 10z" fill="#2F6DB5" stroke="#14191A" stroke-width="1.5"/><path d="M15 18l-2 5 2 3 2-3z" fill="#F2694B"/></svg>';
-const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE']];
+const ST_PACKS=[[25,0,''],[80,10,''],[250,20,'POPULAR'],[1000,30,'BEST VALUE'],[5,0,''],[10,0,'']]; /* 5 and 10 were added later, so they keep the last slots (daily counts are saved by slot) */
+const ST_PORD=[4,5,0,1,2,3],ST_CMAX=1000; /* smallest first; a custom amount goes up to 1,000 crystals a buy */
+let stCustN=25;
 // Gold packs for cash (December 2026): so cash keeps a use in space. Gold costs 1 minute of income a gold (50 gold = 50 min, 500 gold = 8h 20m),
 // with the same 3-a-day limit and 25% rise: buying gold with cash is a real sacrifice, and gold is still mostly earned on Earth
 const ST_GOLDP=[[50,0,''],[150,10,'POPULAR'],[500,30,'BEST VALUE']],ST_GRATE=1; // [gold, bonus %, tag]: bigger packs get bonus gold, like the crystal packs
@@ -6644,12 +6668,22 @@ function stXch(){const xb=BY[XCH_CODE];if(!xb)return'';const left=xchLeft(),can=
  return xchOn()?`<div class="vxch st-xch"><div class="vx-h"><b>Bullion Exchange</b><span class="num">${left}/${XCH_DAY} ${GEM} left today</span></div><p>Trade <b class="num">1 ${GEM}</b> for <b class="num">${XCH_GOLD} ${gb} gold</b>. You have <b class="num">${s.gems.toLocaleString('en-US')} ${GEM}</b>.</p>${(()=>{const w=XCH_GOLD*stCost(ST_GRATE),x=w/stCost(ST_RATE);return x>1.2?`<p class="vx-save">${XCH_GOLD} gold is worth <b class="num">${$m(w)}</b>. That's <b class="num">${x>=10?Math.round(x):+x.toFixed(1)}× cheaper</b> than buying gold.</p>`:''})()}
   <div class="vx-b"><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${a}">${gb} ${a*XCH_GOLD} gold<small>${a} ${GEM}</small></button><button type="button" class="${can>=1?'':'off'}" data-act="xch" data-v="${Math.max(1,can)}">${gb} ${can>a?can*XCH_GOLD+' gold':'Max'}<small>${Math.max(1,can)} ${GEM}</small></button></div></div>`
   :`<div class="vxch st-xch lock" data-act="pfgo" data-bid="${xb.id}" role="button"><div class="vx-h"><b>Bullion Exchange</b><span>Locked</span></div><p>Own the <b>Bullion Exchange</b> in Bullion Bay to trade crystals for gold here (1 ${GEM} = ${XCH_GOLD} gold, up to ${XCH_DAY} ${GEM} a day).</p></div>`}
+// custom amount: a slider to turn spare cash into any number of crystals, at the 25-pack's rate (no bonus).
+// It counts as its own item: up to 3 buys a day, each 25% dearer, like the packs
+const stPer=()=>stPrice('gc',ST_RATE),stCustMax=()=>{let m=Math.max(0,Math.min(ST_CMAX,Math.floor(s.cash/stPer())));while(m>0&&stPrice('gc',m*ST_RATE)>s.cash)m--;return m};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='stcr')stCustSet(e.target.value)});
+function stCustHTML(){const mx=stCustMax(),out=stOut('gc');stCustN=Math.max(1,Math.min(stCustN,mx||1));const ln=stLine('gc',ST_RATE);
+ return`<div class="st-cust${!mx||out?' off':''}"><div class="sc-h"><b>Custom amount</b><span class="num">${out?'Sold out today':`${COIN} ${money(stPer())} each`}</span></div>
+ <div class="sc-row"><input type="range" id="stcr" min="1" max="${Math.max(1,mx)}" value="${stCustN}" ${!mx||out?'disabled':''} aria-label="Crystals to buy"><button type="button" class="sc-max" data-act="stcmax" ${!mx||out?'disabled':''}>MAX</button></div>
+ <div class="sc-f"><span class="sc-n num"><span id="stcn">${stCustN.toLocaleString('en-US')}</span> ${GEM}</span><button class="st-buy num ${!mx||out?'off':''}" data-act="stask" data-v="gc"><span>${COIN} <span id="stcc">${money(stPrice('gc',stCustN*ST_RATE))}</span></span>${ln?`<small>${ln}</small>`:''}</button></div>
+ ${!mx&&!out?`<small class="sc-note">You need ${$m(stPer()-s.cash)} more for 1 crystal</small>`:''}</div>`}
+function stCustSet(v){stCustN=Math.max(1,Math.min(ST_CMAX,v|0));const n=$('stcn'),c=$('stcc');if(n)n.textContent=stCustN.toLocaleString('en-US');if(c)c.textContent=money(stPrice('gc',stCustN*ST_RATE))}
 function storeBody(){
  const ti=k=>NUI?gly({tcry:'gem',tperk:'gift',tcash:'cash'}[k]):'',tabs=`<div class="sr-tabs"><button data-act="storetab" data-v="gems" class="${storeTab==='gems'?'on':''}">${ti('tcry')}Crystals</button><button data-act="storetab" data-v="perks" class="${storeTab==='perks'?'on':''}">${ti('tperk')}Perks</button><button data-act="storetab" data-v="real" class="${storeTab==='real'?'on':''}">${ti('tcash')}Real money</button></div>`;
  const rate=`<div class="st-rate">${PICON.gems}<div><b>1 crystal = <em class="num">${$m(stCost(ST_RATE))}</em></b><small>Prices grow with your income, so they're just as steep at every stage.</small></div></div>`;
- if(storeTab==='gems')return tabs+rate+`<div class="st-grid">${ST_PACKS.map(([n,bon,tag],i)=>{const c=stPrice('g'+i,n*ST_RATE),got=n+Math.round(n*bon/100);
-  return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i+1}.webp" alt="">`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
-  <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>
+ if(storeTab==='gems')return tabs+rate+`<div class="st-grid">${ST_PORD.map(i=>{const[n,bon,tag]=ST_PACKS[i],c=stPrice('g'+i,n*ST_RATE),got=n+Math.round(n*bon/100);
+  return`<div class="st-pack">${tag?`<span class="rib${i===3?' best':''}">${tag}</span>`:bon?`<span class="rib">+${bon}% BONUS</span>`:''}<div class="gm">${NUI?`<img src="img/ui/gp${i>3?1:i+1}.webp" alt=""${i>3?` style="transform:scale(${i===4?.7:.85})"`:''}>`:gemStack(n)}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'crystals'}</small></h4>
+  <button class="st-buy num ${s.cash>=c&&!stOut('g'+i)?'':'off'}" data-act="stask" data-v="g${i}"><span>${COIN} ${money(c)}</span>${stLine('g'+i,n*ST_RATE)?`<small>${stLine('g'+i,n*ST_RATE)}</small>`:''}</button></div>`}).join('')}</div>${stCustHTML()}
   <h3 class="st-sec">Gold</h3><div class="st-grid st-gold">${ST_GOLDP.map(([n,bon,tag],i)=>{const v='o'+i,c=stPrice(v,n*ST_GRATE),got=n+Math.round(n*bon/100);
    return`<div class="st-pack">${tag?`<span class="rib${i===2?' best':''}">${tag}</span>`:''}<div class="gm">${UIC('goldbar')}</div><h4 class="num">${got.toLocaleString('en-US')}<small>${bon?`${n} + ${got-n} bonus`:'gold'}</small></h4>
    <button class="st-buy num ${s.cash>=c&&!stOut(v)?'':'off'}" data-act="stask" data-v="${v}"><span>${COIN} ${money(c)}</span>${stLine(v,n*ST_GRATE)?`<small>${stLine(v,n*ST_GRATE)}</small>`:''}</button></div>`}).join('')}</div>
@@ -6683,6 +6717,7 @@ function storeSwipe(sb){if(!sb)return;let x0=null,y0=0,t0=0;
  const st=(x,y,tg)=>{x0=tg.closest('button,.st-buy')&&false?null:x;y0=y;t0=Date.now()},en=(x,y)=>{if(x0==null||ovKind!=='store')return;const dx=x-x0,dy=y-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-t0<700){const i=ST_TABS.indexOf(storeTab)+(dx<0?1:-1);if(i>=0&&i<ST_TABS.length)storeGo(ST_TABS[i])}};
  sb.addEventListener('touchstart',e=>{const t=e.touches[0];st(t.clientX,t.clientY,e.target)},{passive:true});sb.addEventListener('touchend',e=>{const t=e.changedTouches[0];en(t.clientX,t.clientY)},{passive:true})}
 function stItem(v){if(v[0]==='o'&&v.length===2){const[n,bon]=ST_GOLDP[+v[1]],g=n+Math.round(n*bon/100);return{n:`${g} gold`,min:n*ST_GRATE,give:()=>{s.gold=(s.gold||0)+g;s.goldTot=(s.goldTot||0)+g}}}
+ if(v==='gc'){const n=stCustN;return{n:`${n} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n;gemLog(n,'Bought with cash')}}}
  if(v[0]==='g'&&v.length===2){const[n,bon]=ST_PACKS[+v[1]];return{n:`${n+Math.round(n*bon/100)} crystals`,min:n*ST_RATE,give:()=>{s.gems+=n+Math.round(n*bon/100);gemLog(n+Math.round(n*bon/100),'Bought with cash')}}}
  const p=ST_PERKS.find(x=>x[0]===v);if(!p)return null;return{n:p[2],min:pMin(v,p[1]),give:()=>{if(v==='mgr8')s.perks.mgr.push(8);else s.perks[v]=(s.perks[v]||0)+1}}}
 const stHave=k=>k==='mgr8'?s.perks.mgr.filter(h=>h===8).length:(s.perks[k]||0);
